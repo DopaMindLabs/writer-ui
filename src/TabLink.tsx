@@ -1,4 +1,4 @@
-import { Icon, type IconSource } from './icon.js';
+import { Icon, type IconSource } from './icons/icon.js';
 import { cn } from './cn.js';
 import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip.js';
 import { Link } from './Link.js';

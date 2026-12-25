@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import { X } from '../icons.js';
+import { X } from '../icons/index.js';
 import { cn } from '../cn.js';
 import {
   DialogPrimitiveClose,

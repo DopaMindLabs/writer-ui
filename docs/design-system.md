@@ -45,17 +45,17 @@ The application supplies translated labels, navigation destinations and any doma
 
 ## Interface icons
 
-Pass an [action or destination name](../src/iconNames.ts) to `IconButton`, `MenuItem`, `FormattingToolbar`, `TabLink` or `MobileTabBar`. Use `Icon` for standalone symbols. The control supplies the accessible name and its icon is decorative. A standalone icon that conveys information needs an `aria-label`. The `/icon` entry exports `Icon`, `IconButton` and the `IconName` type.
+Pass an [action or destination name](../src/icons/iconNames.ts) to `IconButton`, `MenuItem`, `FormattingToolbar`, `TabLink` or `MobileTabBar`. Use `Icon` for standalone symbols. The control supplies the accessible name and its icon is decorative. A standalone icon that conveys information needs an `aria-label`. The `/icon` entry exports `Icon`, `IconButton` and the `IconName` type.
 
 Use `InspectorRail` and `InspectorPanel` from the `/InspectorRail` entry for the collapsed and expanded inspector. Share the same list of `{ id, label }` items, active ID and selection handler between them. The rail recognises `outline`, `info`, `history` and `actions`. For a custom section ID, supply an explicit `icon`. The host supplies the panel contents.
 
 Writer UI owns the Lucide dependency. Register new action names here so they work in all apps. Controls also accept component references from `@dopamindlabs/writer-ui/icons` for compatibility.
 
-Define a new symbol once in [icons.ts](../src/icons.ts) with `createLucideIcon` on a 24 × 24 grid. Inherit colour, size and stroke width from the control. Check it in Storybook under **Foundations → InterfaceIcons**.
+Define a new symbol once in [the icon catalogue](../src/icons/index.ts) with `createLucideIcon` on a 24 × 24 grid. Inherit colour, size and stroke width from the control. Check it in Storybook under **Foundations → InterfaceIcons**.
 
 ## App icons
 
-Choose a mark from the [web artwork](../icons/web/). All marks are available to every app. Use the standard SVG in browsers and the maskable or monochrome variant when a launcher requests it.
+Choose a mark from the [web artwork](../src/icons/web/). All marks are available to every app. Use the standard SVG in browsers and the maskable or monochrome variant when a launcher requests it.
 
 | Mark | Standard | Maskable | Monochrome |
 | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ Choose a mark from the [web artwork](../icons/web/). All marks are available to 
 | Brush | `brush-icon.svg` | `brush-icon-maskable.svg` | `brush-icon-monochrome.svg` |
 | Page | `page-icon.svg` | `page-icon-maskable.svg` | `page-icon-monochrome.svg` |
 
-The web folder also contains the monogram favicon, Apple touch icon and PWA images. The [desktop artwork](../icons/desktop/) includes `monogram.icns` and `monogram.png`.
+The web folder also contains the monogram favicon, Apple touch icon and PWA images. The [desktop artwork](../src/icons/desktop/) includes `monogram.icns` and `monogram.png`.
 
 - **The L** uses Source Serif 4 upright regular (400) at the same size in all four marks.
 - **The symbol** sits above the foot, level with the top of the L and never touching it. Use a notebook with three rings, a brush, or a folded page with two lines. The folded page has the same width, height and right edge as the notebook page without its binding.

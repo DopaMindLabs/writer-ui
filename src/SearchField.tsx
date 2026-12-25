@@ -6,7 +6,7 @@ import {
   type ChangeEvent,
   type InputHTMLAttributes,
 } from 'react';
-import { Search, X } from './icons.js';
+import { Search, X } from './icons/index.js';
 import { cn } from './cn.js';
 
 export interface SearchFieldProps

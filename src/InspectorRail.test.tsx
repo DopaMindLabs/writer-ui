@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
-import { Info, List } from './icons.js';
+import { Info, List } from './icons/index.js';
 import { InspectorPanel, InspectorRail } from './InspectorRail.js';
 import { ControlRow } from './ControlRow.js';
 import { MetaRow } from './MetaRow.js';

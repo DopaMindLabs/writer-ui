@@ -117,8 +117,8 @@
       "default": "./dist/FormattingToolbar.js"
     },
     "./Glyph": {
-      "types": "./dist/Glyph.d.ts",
-      "default": "./dist/Glyph.js"
+      "types": "./dist/icons/Glyph.d.ts",
+      "default": "./dist/icons/Glyph.js"
     },
     "./ImageLightbox": {
       "types": "./dist/ImageLightbox.d.ts",
@@ -305,8 +305,8 @@
       "default": "./dist/StatusBadge.js"
     },
     "./StatusGlyph": {
-      "types": "./dist/StatusGlyph.d.ts",
-      "default": "./dist/StatusGlyph.js"
+      "types": "./dist/icons/StatusGlyph.d.ts",
+      "default": "./dist/icons/StatusGlyph.js"
     },
     "./StepNavigation": {
       "types": "./dist/StepNavigation.d.ts",
@@ -381,13 +381,13 @@
       "default": "./dist/formatChord.js"
     },
     "./icon": {
-      "types": "./dist/icon.d.ts",
-      "default": "./dist/icon.js"
+      "types": "./dist/icons/icon.d.ts",
+      "default": "./dist/icons/icon.js"
     },
     "./icons/*": "./icons/*",
     "./icons": {
-      "types": "./dist/icons.d.ts",
-      "default": "./dist/icons.js"
+      "types": "./dist/icons/index.d.ts",
+      "default": "./dist/icons/index.js"
     },
     "./input": {
       "types": "./dist/input.d.ts",
@@ -414,8 +414,8 @@
       "default": "./dist/separator.js"
     },
     "./statusRole": {
-      "types": "./dist/statusRole.d.ts",
-      "default": "./dist/statusRole.js"
+      "types": "./dist/icons/statusRole.d.ts",
+      "default": "./dist/icons/statusRole.js"
     },
     "./styles.css": "./dist/styles.css",
     "./tabs": {
@@ -451,7 +451,7 @@
   },
   "scripts": {
     "prepare": "npm run build",
-    "build": "tsc -p tsconfig.build.json && node scripts/build-css.mjs",
+    "build": "tsc -p tsconfig.build.json && node scripts/build-assets.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src test scripts .storybook",
     "test": "vitest run",

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { ButtonBase } from './Button.js';
 import { cn } from './cn.js';
 import { Eyebrow } from './Eyebrow.js';
-import { Icon, type IconName } from './icon.js';
+import { Icon, type IconName } from './icons/icon.js';
 
 export interface ReaderRailProps<Key extends IconName> {
   items: readonly { id: Key; label: string; count?: number; testId?: string }[];

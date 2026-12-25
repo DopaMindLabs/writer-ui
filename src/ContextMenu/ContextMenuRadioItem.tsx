@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import { cn } from '../cn.js';
-import { Check } from '../icons.js';
-import { Icon } from '../icon.js';
+import { Check } from '../icons/index.js';
+import { Icon } from '../icons/icon.js';
 import {
   ContextMenuPrimitiveItemIndicator,
   ContextMenuPrimitiveRadioItem,

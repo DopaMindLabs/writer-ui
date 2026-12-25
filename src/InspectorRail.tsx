@@ -1,6 +1,6 @@
-import { ChevronLeft, X } from './icons.js';
-import { IconButton, type IconName, type IconSource } from './icon.js';
-import { InspectorSectionIcon } from './InspectorSectionIcon.js';
+import { ChevronLeft, X } from './icons/index.js';
+import { IconButton, type IconName, type IconSource } from './icons/icon.js';
+import { InspectorSectionIcon } from './icons/InspectorSectionIcon.js';
 
 export { InspectorPanel, type InspectorPanelProps } from './InspectorPanel.js';
 

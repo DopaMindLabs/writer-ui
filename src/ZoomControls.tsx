@@ -1,7 +1,7 @@
 import { cn } from './cn.js';
-import { IconButton } from './icon.js';
+import { IconButton } from './icons/icon.js';
 import { Eyebrow } from './Eyebrow.js';
-import { ZoomIn, ZoomOut } from './icons.js';
+import { ZoomIn, ZoomOut } from './icons/index.js';
 
 interface ZoomControlsProps {
   /** Current page scale (1 = 100%). */

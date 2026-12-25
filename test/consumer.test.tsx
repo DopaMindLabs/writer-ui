@@ -2,6 +2,8 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { Button } from '@dopamindlabs/writer-ui/Button';
+import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { Search } from '@dopamindlabs/writer-ui/icons';
 import {
   Dialog,
   DialogContent,
@@ -59,4 +61,15 @@ it('keeps the shared focus indicator available when tabbing through invalid fiel
     expect(field).toHaveAttribute('aria-invalid', 'true');
     expect(field).not.toHaveClass('outline-none');
   }
+});
+
+it('accepts a catalogue icon and a named action through the public icon entry', async () => {
+  const user = userEvent.setup();
+  const onClick = vi.fn();
+  const { rerender } = render(<IconButton icon={Search} label="Find" onClick={onClick} />);
+  await user.tab();
+  await user.keyboard('{Enter}');
+  rerender(<IconButton icon="search" label="Find" onClick={onClick} />);
+  await user.click(screen.getByRole('button', { name: 'Find' }));
+  expect(onClick).toHaveBeenCalledTimes(2);
 });

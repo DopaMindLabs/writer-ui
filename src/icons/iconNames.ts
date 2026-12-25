@@ -6,7 +6,7 @@ import {
   Maximize2, Menu, MoreHorizontal, MoreVertical, PanelRight, Pencil, Pilcrow,
   Pin, Plus, Quote, Redo2, RotateCcw, Search, Settings, Smartphone, Smile, Sparkles,
   StrokeSample, Trash2, Undo2, X, type LucideIcon,
-} from './icons.js';
+} from './index.js';
 
 // Apps describe the action or destination. The same names work in every control.
 const icons = {

@@ -1,4 +1,4 @@
-import { Trash2 } from './icons.js';
+import { Trash2 } from './icons/index.js';
 import { Button } from './Button.js';
 
 export const DrawerDeleteFooter = ({ label, onDelete, testId }: {

@@ -1,5 +1,5 @@
-import { X } from '../icons.js';
-import { IconButton } from '../icon.js';
+import { X } from '../icons/index.js';
+import { IconButton } from '../icons/icon.js';
 import { Eyebrow } from '../Eyebrow.js';
 
 export const LightboxHeader = ({

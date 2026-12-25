@@ -5,7 +5,7 @@ import {
   MoreHorizontal,
   MoreVertical,
   Search,
-} from './icons.js';
+} from './index.js';
 import { Glyph } from './Glyph';
 import { Icon } from './icon';
 

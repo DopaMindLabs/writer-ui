@@ -1,5 +1,5 @@
 import { Link } from './Link.js';
-import { Maximize2, Minimize2 } from './icons.js';
+import { Maximize2, Minimize2 } from './icons/index.js';
 import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip.js';
 
 interface FocusLinkProps {

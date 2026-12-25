@@ -1,4 +1,4 @@
-import { Icon } from './icon.js';
+import { Icon } from './icons/icon.js';
 import { Link } from './Link.js';
 import { cn } from './cn.js';
 import type { MobileTabItem } from './MobileTabBar.js';

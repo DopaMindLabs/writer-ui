@@ -1,4 +1,4 @@
-import { Check } from '../icons.js';
+import { Check } from '../icons/index.js';
 
 export const PlaceholderAccentDots = () => {
   const colours = ['#111111', '#7a6a55', '#5a6f55', '#6a5a7a', '#7a5a5a'];

@@ -1,5 +1,5 @@
 import { forwardRef, type SelectHTMLAttributes } from 'react';
-import { ChevronDown } from './icons.js';
+import { ChevronDown } from './icons/index.js';
 import { cva, type VariantProps } from './variants.js';
 import { editInputClass } from './editFieldStyles.js';
 import { cn } from './cn.js';

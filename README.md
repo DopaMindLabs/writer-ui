@@ -47,6 +47,8 @@ For routing, install the optional React Router DOM 7 peer and provide a router. 
 
 ## Icons
 
+All icon sources, stories and launcher artwork live in [src/icons](src/icons/). The build copies the platform folders to `icons/` for tools that read files directly from the installed package. Edit the sources under `src/icons/`.
+
 Pass an action name, a translated label and a callback. Writer UI chooses the artwork, styles the control and handles keyboard activation. The same names work across apps.
 
 ```tsx
@@ -62,7 +64,7 @@ export function Actions({ onSearch, onSettings }: { onSearch: () => void, onSett
 }
 ```
 
-See [the full set of action names](src/iconNames.ts) and [the design guide](docs/design-system.md#interface-icons). Lucide and custom SVGs live in Writer UI. Existing consumers can still pass a component from `@dopamindlabs/writer-ui/icons`.
+See [the full set of action names](src/icons/iconNames.ts) and [the design guide](docs/design-system.md#interface-icons). Lucide and custom SVGs live in Writer UI. Existing consumers can still pass a component from `@dopamindlabs/writer-ui/icons`.
 
 [Launcher artwork](docs/design-system.md#app-icons) is grouped by platform. Any app can use the monogram, journal, brush or page mark. For example, use `@dopamindlabs/writer-ui/icons/web/brush-icon.svg` for the brush and `@dopamindlabs/writer-ui/icons/desktop/monogram.icns` for the desktop monogram.
 

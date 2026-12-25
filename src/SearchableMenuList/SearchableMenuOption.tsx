@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Check } from '../icons.js';
+import { Check } from '../icons/index.js';
 import { cn } from '../cn.js';
 import { menuItemRecipe } from '../MenuItem.recipe.js';
 

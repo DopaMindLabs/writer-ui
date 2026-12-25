@@ -1,6 +1,6 @@
 import { createRef } from 'react';
 import userEvent from '@testing-library/user-event';
-import { ChevronLeft } from './icons';
+import { ChevronLeft } from './index.js';
 import { render, screen } from '@testing-library/react';
 import { Icon, IconButton } from './icon';
 

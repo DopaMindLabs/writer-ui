@@ -1,4 +1,4 @@
-import { AlertTriangle, Check, Info, X } from './icons';
+import { AlertTriangle, Check, Info, X } from './index.js';
 import { STATUS_ICON } from './statusRole';
 
 describe('STATUS_ICON', () => {
