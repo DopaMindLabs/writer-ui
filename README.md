@@ -12,6 +12,8 @@ npm install 'git+https://github.com/DopaMindLabs/writer-ui.git#<commit>'
 
 npm builds the JavaScript, type declarations and CSS during installation. Keep lifecycle scripts enabled. The package is marked private to prevent accidental publication to the npm registry.
 
+When shipping new components, styles or assets, bump the package version and commit both npm files. npm can keep files from an earlier Git revision when the package version stays the same. In applications, use `npm ci` after updating the lockfile so every build installs the pinned revision.
+
 ## Use the library
 
 Load the compiled stylesheet once in the application entry. The host can override the default fonts and variables.
