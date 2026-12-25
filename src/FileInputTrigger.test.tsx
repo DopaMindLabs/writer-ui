@@ -109,3 +109,11 @@ describe('FileInputTrigger', () => {
     expect(onPick).not.toHaveBeenCalled();
   });
 });
+
+it('exposes an accessible native input when the host supplies a label', () => {
+  renderTrigger({ 'aria-label': 'Import a file' });
+  const input = screen.getByLabelText('Import a file');
+  expect(input).toHaveAttribute('type', 'file');
+  expect(input).toHaveClass('sr-only');
+  expect(input).not.toHaveAttribute('aria-hidden');
+});

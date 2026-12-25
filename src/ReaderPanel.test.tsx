@@ -1,6 +1,6 @@
-import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
-import { ReaderPanel } from './ReaderPanel.js';
+import { describe, it, expect, vi } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
+import { ReaderPanel, ReaderRail } from './ReaderPanel.js';
 
 describe('ReaderPanel', () => {
   it('renders the title, count and body', () => {
@@ -34,4 +34,22 @@ describe('ReaderPanel', () => {
     );
     expect(screen.getByRole('button', { name: 'add' })).toBeInTheDocument();
   });
+});
+
+it('routes panel selection, reports counts and closes an open panel on a second click', () => {
+  const change = vi.fn();
+  const items = [{ id: 'highlights', label: 'Notes', count: 2 }, { id: 'info', label: 'Info' }] as const;
+  const rail = (active: 'highlights' | 'info' | null) => (
+    <ReaderRail items={items} active={active} onChange={change} overlay={<div>Page marks</div>} />
+  );
+  const { rerender } = render(rail(null));
+  expect(screen.getByText('Page marks')).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'Notes 2', pressed: false }));
+  expect(change).toHaveBeenLastCalledWith('highlights');
+  rerender(rail('highlights'));
+  expect(screen.queryByText('Page marks')).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Notes 2', pressed: true }));
+  expect(change).toHaveBeenLastCalledWith(null);
+  fireEvent.click(screen.getByRole('button', { name: 'Info' }));
+  expect(change).toHaveBeenLastCalledWith('info');
 });

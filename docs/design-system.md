@@ -21,7 +21,7 @@ Set `data-theme` on the document element so menus, dialogs and tooltips mounted 
 
 - Use `ButtonBase` from `/Button` for a clickable card or canvas control with its own layout. It provides visible keyboard focus, defaults to a non-submitting button and blocks activation for `aria-disabled` controls.
 - `NativeSelect` from `/Select` accepts options, reports the selected value via `onValueChange` and keeps the browser's picker. Use the edit or compact variant. For a repeatable command, pass a placeholder and control the value with an empty string.
-- `FileInputTrigger` supplies the click handler and resets the input so the user can choose the same file again. Pass the selected files to the app through `onPick`.
+- `FileInputTrigger` supplies the click handler and resets the input so the user can choose the same file again. Pass the selected files to the app through `onPick`. Give the input an `aria-label` to make it available to assistive technology alongside the trigger.
 
 - Use a primary button for the main action. Choose a secondary or ghost button for supporting actions. Give every icon-only button an accessible name. Keep a visible focus indicator and check disabled states.
 - Pair every field with a label. Use a fieldset and legend for related choices. Provide a visible error message and connect it to the field.
@@ -37,6 +37,8 @@ The application supplies translated labels, navigation destinations and any doma
 - `QrScanInput` accepts a `scanner` implementing [QrScanner](../src/QrScanInput/QrScanner.ts), `onScan` and labels. The host supplies the decoder and any WASM assets.
 - `LanguagePicker` receives the host's available languages and selection handler. The host applies and stores the preference.
 - `SplitPanes` accepts a percentage and reports changes to the host. Pass headers, pane contents and an optional `InspectorRail` as slots. The host chooses how to store the divider position and active section.
+- Pass a count to `SidebarCount` from the root entry. Use `marked` for a trailing circle. The component aligns empty and populated counts across rows.
+- `ReaderRail` from `/ReaderPanel` accepts labelled destinations and optional counts. Selecting the active panel closes it and reports `null`. The app can supply page markers as an overlay while the rail is closed.
 - `PageControls`, `StepNavigation` and `PageThumbnail` use one-based page numbers. `Pagination` accepts a zero-based list index. Pass labels in the current locale. Use `ZoomControls` with a scale of 1 for 100%.
 - `SidebarInput` and `InlineRenameField` take a draft value and report edits. The host handles validation, keyboard commands and saving. The rename field connects the error to the input.
 - Render `QuickLink` and `PopoverMenuItem` inside a popover, and `SheetMenuLink` inside a dialog. Each closes its parent when activated.

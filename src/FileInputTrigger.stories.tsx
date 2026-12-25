@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ImagePlus } from './icons';
 import { Button } from './Button';
 import { Icon } from './icon';
 import { FileInputTrigger } from './FileInputTrigger';
@@ -16,10 +15,11 @@ export const WithSecondaryButton: Story = {
   args: {
     accept: 'image/*',
     multiple: true,
+    'aria-label': 'Choose pictures',
     onPick: () => {},
     children: (open: () => void) => (
       <Button kind="secondary" size="sm" onClick={open} className="gap-1.5">
-        <Icon icon={ImagePlus} size="sm" />
+        <Icon icon="addImage" size="sm" />
         Add picture
       </Button>
     ),

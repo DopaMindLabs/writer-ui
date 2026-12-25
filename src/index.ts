@@ -58,6 +58,7 @@ export * from './SettingRow.js';
 export * from './SheetMenuGroup.js';
 export * from './ShortcutList.js';
 export * from './SidebarAddButton.js';
+export * from './SidebarCount.js';
 export * from './SidebarEmpty.js';
 export * from './SidebarInput.js';
 export * from './SkipLink.js';

@@ -7,6 +7,8 @@ export interface FileInputTriggerProps {
   disabled?: boolean;
   onPick: (files: File[]) => void;
   children: (open: () => void) => ReactNode;
+  /** Expose a labelled native input to assistive technology alongside the trigger. */
+  'aria-label'?: string;
   'data-testid'?: string;
 }
 
@@ -18,6 +20,7 @@ export const FileInputTrigger = ({
   onPick,
   children,
   'data-testid': testId,
+  'aria-label': label,
 }: FileInputTriggerProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -43,9 +46,10 @@ export const FileInputTrigger = ({
         disabled={disabled}
         onChange={handleChange}
         data-testid={testId}
-        className="hidden"
+        aria-label={label}
+        className={label ? 'sr-only' : 'hidden'}
         tabIndex={-1}
-        aria-hidden
+        aria-hidden={label ? undefined : true}
       />
       {children(open)}
     </>
