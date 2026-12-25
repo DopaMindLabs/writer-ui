@@ -4,9 +4,9 @@ import {
   type MouseEvent as ReactMouseEvent,
   type ReactNode,
 } from 'react';
-import { Check, X } from './icons.js';
+import { Check, X } from './icons/index.js';
 import { cn } from './cn.js';
-import { Icon, type IconSource } from './icon.js';
+import { Icon, type IconSource } from './icons/icon.js';
 import { menuItemRecipe } from './MenuItem.recipe.js';
 import { SlotPrimitive } from './slot.primitives.js';
 

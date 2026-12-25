@@ -4,7 +4,7 @@ import {
   type InputHTMLAttributes,
   type ReactNode,
 } from 'react';
-import { Check } from './icons.js';
+import { Check } from './icons/index.js';
 import { cn } from './cn.js';
 
 export interface CheckboxProps

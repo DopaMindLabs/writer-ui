@@ -1,7 +1,7 @@
-import { HelpCircle } from './icons.js';
+import { HelpCircle } from './icons/index.js';
 import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip.js';
 import { Checkbox } from './Checkbox.js';
-import { IconButton } from './icon.js';
+import { IconButton } from './icons/icon.js';
 import { SettingRow } from './SettingRow.js';
 import { ComingSoonBadge } from './ComingSoonBadge.js';
 

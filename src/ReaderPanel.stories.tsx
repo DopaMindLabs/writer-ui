@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ReaderPanel } from './ReaderPanel.js';
+import { useState } from 'react';
+import { ReaderPanel, ReaderRail } from './ReaderPanel.js';
 import { Eyebrow } from './Eyebrow.js';
 
 const meta = {
@@ -35,3 +36,20 @@ export const WithFooter: Story = {
     ),
   },
 };
+
+const Reader = () => {
+  const [active, setActive] = useState<'highlights' | 'info' | null>('highlights');
+  const items = [
+    { id: 'highlights', label: 'Highlights', count: 6 },
+    { id: 'info', label: 'Document info' },
+  ] as const;
+  const panel = items.find(({ id }) => id === active);
+  return (
+    <>
+      {panel && <ReaderPanel title={panel.label}><p className="p-5">Panel body</p></ReaderPanel>}
+      <ReaderRail active={active} onChange={setActive} items={items} />
+    </>
+  );
+};
+
+export const WithRail: Story = { render: () => <Reader /> };

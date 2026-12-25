@@ -1,5 +1,5 @@
 import { MobileTab } from './MobileTab.js';
-import type { IconSource } from './icon.js';
+import type { IconSource } from './icons/icon.js';
 
 export interface MobileTabItem {
   key: string;

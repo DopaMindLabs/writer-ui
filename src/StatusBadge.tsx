@@ -1,8 +1,8 @@
 import { forwardRef, type HTMLAttributes } from 'react';
 import { cva, type VariantProps } from './variants.js';
 import { cn } from './cn.js';
-import { Icon } from './icon.js';
-import { STATUS_ICON, STATUS_ICON_TONE, type StatusKind } from './statusRole.js';
+import { Icon } from './icons/icon.js';
+import { STATUS_ICON, STATUS_ICON_TONE, type StatusKind } from './icons/statusRole.js';
 
 const statusBadgeRecipe = cva(
   'inline-flex items-center gap-1.5 border font-sans text-[12px] leading-none',

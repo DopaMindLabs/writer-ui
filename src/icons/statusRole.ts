@@ -4,7 +4,7 @@ import {
   Info,
   X,
   type LucideIcon,
-} from './icons.js';
+} from './index.js';
 
 export type StatusKind = 'error' | 'warning' | 'success' | 'info';
 

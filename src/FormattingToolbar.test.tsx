@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 import { FormattingToolbar } from './FormattingToolbar.js';
-import { Bold } from './icons.js';
+import { Bold } from './icons/index.js';
 
 it('keeps focus on pointer activation and also supports the keyboard', async () => {
   const ref = createRef<HTMLDivElement>();

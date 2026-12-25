@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { IconButton } from './icon.js';
-import { MenuItem } from './MenuItem.js';
+import { MenuItem } from '../MenuItem.js';
 
 const meta = {
   title: 'Foundations/InterfaceIcons',

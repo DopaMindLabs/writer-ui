@@ -1,6 +1,6 @@
-import { IconButton } from './icon.js';
+import { IconButton } from './icons/icon.js';
 import { Eyebrow } from './Eyebrow.js';
-import { ChevronLeft, ChevronRight } from './icons.js';
+import { ChevronLeft, ChevronRight } from './icons/index.js';
 
 export interface PageControlsProps {
   page: number;

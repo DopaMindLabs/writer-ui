@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Copy, Pencil, Save } from './icons';
+import { Copy, Pencil, Save } from './icons/index.js';
 import { MenuItem } from './MenuItem';
 import { Separator } from './separator';
 

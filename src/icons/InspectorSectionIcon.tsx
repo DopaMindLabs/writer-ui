@@ -1,5 +1,5 @@
 import { Icon, type IconSource } from './icon.js';
-import { cn } from './cn.js';
+import { cn } from '../cn.js';
 
 interface SectionIconProps {
   label: string;

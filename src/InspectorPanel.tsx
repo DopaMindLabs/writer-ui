@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { ButtonBase } from './Button.js';
 import { cn } from './cn.js';
-import { IconButton } from './icon.js';
+import { IconButton } from './icons/icon.js';
 import { eyebrowRecipe } from './recipes.js';
 
 export interface InspectorPanelProps<Key extends string> {
