@@ -20,5 +20,15 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - name: Keep develop unversioned
+        if: github.ref == 'refs/heads/develop' || github.base_ref == 'develop'
+        run: |
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const lock = require('./package-lock.json');
+          for (const pkg of [require('./package.json'), lock, lock.packages['']]) {
+            assert.ok(!Object.hasOwn(pkg, 'version'), 'Reserve Writer UI versions for releases from main');
+          }
+          NODE
       - run: npm ci
       - run: npm run check

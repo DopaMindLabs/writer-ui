@@ -4,15 +4,18 @@
 
 ## Install from GitHub
 
-Use Node 24, npm and Git. Replace `<commit>` with the full commit hash you want to use. Commit the updated manifest and lockfile in your app.
+Writer UI is in alpha. Keep `develop` unversioned. Reserve package versions, Git tags and GitHub releases for releases from `main`.
+
+Use Node 24, npm and Git. Replace `<commit>` with a full commit hash from `develop`. Commit the updated manifest and lockfile in your app.
 
 ```sh
-npm install 'git+https://github.com/DopaMindLabs/writer-ui.git#<commit>'
+npm install --package-lock-only 'git+https://github.com/DopaMindLabs/writer-ui.git#<commit>'
+npm ci
 ```
 
 npm builds the JavaScript, type declarations and CSS during installation. Keep lifecycle scripts enabled. The package is marked private to prevent accidental publication to the npm registry.
 
-When shipping new components, styles or assets, bump the package version and commit both npm files. npm can keep files from an earlier Git revision when the package version stays the same. In applications, use `npm ci` after updating the lockfile so every build installs the pinned revision.
+When updating the pin, run `npm ci` after refreshing the lockfile to clear any files left over from the previous commit.
 
 ## Use the library
 
