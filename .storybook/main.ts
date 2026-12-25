@@ -4,6 +4,7 @@ import tailwind from '@tailwindcss/postcss';
 
 const config: StorybookConfig = {
   framework: '@storybook/react-vite',
+  staticDirs: [{ from: '../app-icons', to: '/app-icons' }],
   stories: ['../src/**/*.stories.@(ts|tsx)'],
   addons: ['@storybook/addon-a11y', '@storybook/addon-docs'],
   viteFinal: (base) => mergeConfig(base, {

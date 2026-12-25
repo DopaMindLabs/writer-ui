@@ -32,3 +32,28 @@ The application supplies translated labels, navigation destinations and any doma
 - `QrCode` requires `value`, `label` and an `encode` function. The `QrEncoder` contract accepts the text and an object containing `ecc`, and returns SVG `viewBox` and `path` strings. Provide `unencodableLabel` for values beyond the encoder's limits.
 - `QrScanInput` accepts a `scanner` implementing [QrScanner](../src/QrScanInput/QrScanner.ts), `onScan` and labels. The host supplies the decoder and any WASM assets.
 - `LanguagePicker` receives the host's available languages and selection handler. The host applies and stores the preference.
+- `SplitPanes` accepts a percentage and reports changes to the host. Pass headers, pane contents and an optional `InspectorRail` as slots. The host chooses how to store the divider position and active section.
+- `PageControls`, `StepNavigation` and `PageThumbnail` use one-based page numbers. `Pagination` accepts a zero-based list index. Pass labels in the current locale. Use `ZoomControls` with a scale of 1 for 100%.
+- `SidebarInput` and `InlineRenameField` take a draft value and report edits. The host handles validation, keyboard commands and saving. The rename field connects the error to the input.
+- Render `QuickLink` and `PopoverMenuItem` inside a popover, and `SheetMenuLink` inside a dialog. Each closes its parent when activated.
+
+## App icons
+
+The [app artwork](../app-icons/) includes three SVG variants for each LIpsum app. Use the standard icon on the web and the maskable and monochrome versions for launchers that request them.
+
+| App | Mark | Standard | Extra margin (Android) | One colour (Android) |
+|---|---|---|---|---|
+| LIpsum Writer | L | `writer/icon.svg` | `writer/icon-maskable.svg` | `writer/icon-monochrome.svg` |
+| LIpsum Notebook | L + notebook | `notebook/icon.svg` | `notebook/icon-maskable.svg` | `notebook/icon-monochrome.svg` |
+| LIpsum Paper | L + brush | `paper/icon.svg` | `paper/icon-maskable.svg` | `paper/icon-monochrome.svg` |
+| LIpsum PDF | L + page | `pdf/icon.svg` | `pdf/icon-maskable.svg` | `pdf/icon-monochrome.svg` |
+
+- **The L:** Source Serif 4, upright, never italic, regular (400). The same L, at the same size, in every app. Writer is the L alone.
+- **Symbol:** in the gap above the foot, level with the top of the L and never touching it. A few details only: a notebook with three rings, a brush, a page with a fold and two lines. The PDF page is as wide as the notebook page without its binding, with the same height and right edge.
+- **Line:** 17 px on the 512 px master, no fill. Sharp corners and square line ends, never rounded.
+- **Outlined:** the L is a shape in the SVG, so no font is needed.
+- **Height:** the L is 73% of the square.
+- **Position:** Writer is centred. In the other three the L moves left to make room, to the same spot each time.
+- **Shape:** a plain white square, no rounding or border in the file. The device rounds it.
+- **Colour:** `#111111` on `#ffffff`. No red for PDF: colour is kept for status.
+- **Size:** the L reads at 16 px. Use 32 px or bigger where the symbol has to tell apps apart.

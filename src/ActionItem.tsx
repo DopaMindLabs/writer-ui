@@ -1,0 +1,21 @@
+import { Kbd } from './Kbd.js';
+import { Eyebrow } from './Eyebrow.js';
+
+interface ActionItemProps {
+  text: string;
+  /** A platform-neutral chord for {@link Kbd}, e.g. `mod+e`. */
+  keys?: string;
+  badge?: string;
+}
+
+export const ActionItem = ({ text, keys, badge }: ActionItemProps) => (
+  <div className="flex items-center gap-2 px-4 py-1.5 text-[13px] text-ink-2 hover:bg-paper hover:text-ink">
+    <span className="flex-1">{text}</span>
+    {badge && (
+      <Eyebrow asChild tone="ink3">
+        <span>{badge}</span>
+      </Eyebrow>
+    )}
+    {keys && <Kbd keys={keys} />}
+  </div>
+);

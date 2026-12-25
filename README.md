@@ -36,7 +36,13 @@ export function Details() {
 }
 ```
 
-The root entry also exports common controls. Import icons, drag and drop, recipes and the router-aware Link through their respective subpaths. Only `@dopamindlabs/writer-ui/Link` needs the optional React Router DOM 7 peer and a router for internal navigation. Use `TooltipProvider` from the `/tooltip` entry for tooltips.
+The root entry exports common controls and hooks. Import icons, drag and drop and recipes through their respective subpaths. Use `TooltipProvider` from the `/tooltip` entry for tooltips.
+
+For routing, install the optional React Router DOM 7 peer and provide a router. Import `Link`, `TabLink`, `FocusLink`, `MobileTabBar`, `QuickLink`, `SheetMenuLink` and `PopoverMenuItem` individually, for example from `@dopamindlabs/writer-ui/TabLink`. The root entry works without a router.
+
+## Icons
+
+Use the React components in `@dopamindlabs/writer-ui/icons` for interface icons. For launcher artwork use `@dopamindlabs/writer-ui/app-icons/<app>/icon.svg`, where the app is `writer`, `notebook`, `paper` or `pdf`. Each directory includes maskable and monochrome variants. The Writer directory includes the favicon, touch icon and PWA images. Native builds use `@dopamindlabs/writer-ui/desktop-icons/writer/icon.icns` and `icon.png`.
 
 ## Use with Tailwind CSS 4
 

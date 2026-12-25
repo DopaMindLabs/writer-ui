@@ -12,12 +12,12 @@ test('installs independently under the public scope', () => {
   assert.equal(pkg.private, true);
   assert.equal(pkg.peerDependenciesMeta['react-router-dom'].optional, true);
   assert.equal('writer-qr' in pkg.dependencies, false);
-  assert.equal(Object.keys(pkg.exports).filter(key => key !== '.' && !key.endsWith('.css')).length, 63);
+  assert.equal(Object.keys(pkg.exports).filter(key => key !== '.' && typeof pkg.exports[key] === 'object').length, 106);
 });
 
 test('each public entry loads from the built package with declarations', async () => {
   for (const [path, entry] of Object.entries(pkg.exports)) {
-    if (path.endsWith('.css')) continue;
+    if (typeof entry === 'string') continue;
     const name = pkg.name + path.slice(1);
     assert.ok(import.meta.resolve(name).endsWith(entry.default.slice(1)), name);
     const declarations = readFileSync(new URL('../' + entry.types, import.meta.url), 'utf8');
@@ -39,5 +39,28 @@ test('Tailwind hosts discover component classes through the public stylesheet', 
   const { css } = await postcss([tailwind()]).process(input, { from });
   for (const selector of ['--ink:', '.bg-ink', '.text-paper', '.shadow-overlay-dialog']) {
     assert.ok(css.includes(selector), selector);
+  }
+});
+
+test('ships the standard, maskable and monochrome icons for each app', () => {
+  for (const app of ['writer', 'notebook', 'paper', 'pdf']) {
+    for (const variant of ['', '-maskable', '-monochrome']) {
+      const url = import.meta.resolve(pkg.name + '/app-icons/' + app + '/icon' + variant + '.svg');
+      assert.match(readFileSync(new URL(url), 'utf8'), /<svg\b/);
+    }
+  }
+});
+
+test('exposes the shared layout, navigation and editing components', async () => {
+  const ui = await import(pkg.name);
+  for (const name of [
+    'InspectorRail', 'SplitPanes', 'FormattingButton', 'FormattingToolbar', 'ToolbarSeparator', 'ReaderPanel',
+    'PageControls', 'PageThumbnail', 'ZoomControls', 'TextSetting', 'SecretField',
+    'DeleteConfirmField', 'DiffRow', 'QuickSettingRow', 'ActionItem', 'MetaRow', 'ControlRow',
+  ]) {
+    assert.ok(ui[name], name);
+  }
+  for (const name of ['SheetMenuLink', 'PopoverMenuItem', 'QuickLink', 'TabLink']) {
+    assert.ok((await import(pkg.name + '/' + name))[name], name);
   }
 });

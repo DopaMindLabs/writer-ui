@@ -1,0 +1,43 @@
+import { Link } from './Link.js';
+import { cn } from './cn.js';
+import type { MobileTabItem } from './MobileTabBar.js';
+import { Eyebrow } from './Eyebrow.js';
+
+export const MobileTab = ({ item, testId }: { item: MobileTabItem; testId?: string }) => {
+  const { active, icon: Icon } = item;
+  const className = cn(
+    'flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink',
+    active ? 'text-ink' : 'text-ink-3 hover:text-ink',
+  );
+  const inner = (
+    <>
+      <Icon className="h-4 w-4" aria-hidden />
+      <Eyebrow asChild tone="inherit">
+        <span>{item.label}</span>
+      </Eyebrow>
+    </>
+  );
+  if (item.href) {
+    return (
+      <Link
+        data-testid={testId}
+        to={item.href}
+        aria-current={active ? 'page' : undefined}
+        className={className}
+      >
+        {inner}
+      </Link>
+    );
+  }
+  return (
+    <button
+      data-testid={testId}
+      type="button"
+      onClick={item.onClick}
+      aria-pressed={active}
+      className={className}
+    >
+      {inner}
+    </button>
+  );
+};
