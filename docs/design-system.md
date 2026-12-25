@@ -19,6 +19,10 @@ Set `data-theme` on the document element so menus, dialogs and tooltips mounted 
 
 ## Controls and keyboard behaviour
 
+- Use `ButtonBase` from `/Button` for a clickable card or canvas control with its own layout. It provides visible keyboard focus, defaults to a non-submitting button and blocks activation for `aria-disabled` controls.
+- `NativeSelect` from `/Select` accepts options, reports the selected value via `onValueChange` and keeps the browser's picker. Use the edit or compact variant. For a repeatable command, pass a placeholder and control the value with an empty string.
+- `FileInputTrigger` supplies the click handler and resets the input so the user can choose the same file again. Pass the selected files to the app through `onPick`.
+
 - Use a primary button for the main action. Choose a secondary or ghost button for supporting actions. Give every icon-only button an accessible name. Keep a visible focus indicator and check disabled states.
 - Pair every field with a label. Use a fieldset and legend for related choices. Provide a visible error message and connect it to the field.
 - Give dialogs a title and description. Put focus on the first useful control, support Escape to dismiss, and return focus to the trigger. Keep the trigger mounted until focus returns.
@@ -39,7 +43,11 @@ The application supplies translated labels, navigation destinations and any doma
 
 ## Interface icons
 
-Import named components from `@dopamindlabs/writer-ui/icons`. This entry exposes Lucide alongside custom icons such as `StrokeSample`. Pass either kind to `Icon`, `IconButton`, `MenuItem` or `FormattingToolbar`. The control supplies the accessible name and the icon is decorative. Use the same icon for the same action across apps.
+Pass an [action or destination name](../src/iconNames.ts) to `IconButton`, `MenuItem`, `FormattingToolbar`, `TabLink` or `MobileTabBar`. Use `Icon` for standalone symbols. The control supplies the accessible name and its icon is decorative. A standalone icon that conveys information needs an `aria-label`. The `/icon` entry exports `Icon`, `IconButton` and the `IconName` type.
+
+Use `InspectorRail` and `InspectorPanel` from the `/InspectorRail` entry for the collapsed and expanded inspector. Share the same list of `{ id, label }` items, active ID and selection handler between them. The rail recognises `outline`, `info`, `history` and `actions`. For a custom section ID, supply an explicit `icon`. The host supplies the panel contents.
+
+Writer UI owns the Lucide dependency. Register new action names here so they work in all apps. Controls also accept component references from `@dopamindlabs/writer-ui/icons` for compatibility.
 
 Define a new symbol once in [icons.ts](../src/icons.ts) with `createLucideIcon` on a 24 × 24 grid. Inherit colour, size and stroke width from the control. Check it in Storybook under **Foundations → InterfaceIcons**.
 

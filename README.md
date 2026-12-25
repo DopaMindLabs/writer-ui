@@ -41,27 +41,28 @@ export function Details() {
 }
 ```
 
-The root entry exports common controls and hooks. Import icons, drag and drop and recipes through their respective subpaths. Use `TooltipProvider` from the `/tooltip` entry for tooltips.
+The root entry exports common controls and hooks. Import drag and drop and recipes through their respective subpaths. Use `TooltipProvider` from the `/tooltip` entry for tooltips.
 
 For routing, install the optional React Router DOM 7 peer and provide a router. Import `Link`, `TabLink`, `FocusLink`, `MobileTabBar`, `QuickLink`, `SheetMenuLink` and `PopoverMenuItem` individually, for example from `@dopamindlabs/writer-ui/TabLink`. The root entry works without a router.
 
 ## Icons
 
-Import Lucide icons and custom icons from `@dopamindlabs/writer-ui/icons`. Use named imports so the bundler can drop unused icons. Every app can pass the same components to toolbar buttons and menus.
+Pass an action name, a translated label and a callback. Writer UI chooses the artwork, styles the control and handles keyboard activation. The same names work across apps.
 
 ```tsx
-import { Search, StrokeSample } from '@dopamindlabs/writer-ui/icons';
 import { IconButton, MenuItem } from '@dopamindlabs/writer-ui';
 
-export function Actions() {
+export function Actions({ onSearch, onSettings }: { onSearch: () => void, onSettings: () => void }) {
   return (
     <>
-      <IconButton icon={Search} label="Search" />
-      <MenuItem icon={StrokeSample} label="Stroke width" />
+      <IconButton icon="search" label="Search" onClick={onSearch} />
+      <MenuItem icon="settings" label="Settings" onClick={onSettings} />
     </>
   );
 }
 ```
+
+See [the full set of action names](src/iconNames.ts) and [the design guide](docs/design-system.md#interface-icons). Lucide and custom SVGs live in Writer UI. Existing consumers can still pass a component from `@dopamindlabs/writer-ui/icons`.
 
 [Launcher artwork](docs/design-system.md#app-icons) is grouped by platform. Any app can use the monogram, journal, brush or page mark. For example, use `@dopamindlabs/writer-ui/icons/web/brush-icon.svg` for the brush and `@dopamindlabs/writer-ui/icons/desktop/monogram.icns` for the desktop monogram.
 

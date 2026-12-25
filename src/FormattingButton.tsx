@@ -1,13 +1,12 @@
 import { cn } from './cn.js';
-import { Icon } from './icon.js';
-import type { LucideIcon } from './icons.js';
+import { Icon, type IconSource } from './icon.js';
 
 export type FormattingButtonProps = {
   active?: boolean;
   ariaLabel: string;
   onPress: () => void;
 } & (
-  | { icon: LucideIcon; label?: never }
+  | { icon: IconSource; label?: never }
   | { label: string; icon?: never }
 );
 

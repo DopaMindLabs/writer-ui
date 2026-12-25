@@ -1,9 +1,15 @@
-import { ChevronLeft, X, type LucideIcon } from './icons.js';
-import { IconButton } from './icon.js';
+import { ChevronLeft, X } from './icons.js';
+import { IconButton, type IconName, type IconSource } from './icon.js';
 import { InspectorSectionIcon } from './InspectorSectionIcon.js';
 
+export { InspectorPanel, type InspectorPanelProps } from './InspectorPanel.js';
+
+type InspectorItem<Key extends string> =
+  | { id: Key & IconName; label: string; icon?: never }
+  | { id: Key; label: string; icon: IconSource };
+
 export interface InspectorRailProps<Key extends string> {
-  items: readonly { id: Key; label: string; icon: LucideIcon }[];
+  items: readonly InspectorItem<Key>[];
   active: Key;
   onSelect: (id: Key) => void;
   expandLabel: string;
@@ -32,7 +38,7 @@ export const InspectorRail = <Key extends string>({
       <InspectorSectionIcon
         key={id}
         label={label}
-        icon={icon}
+        icon={icon ?? id}
         active={active === id}
         testId={testId && `${testId}-${id}`}
         onSelect={() => { onSelect(id); }}

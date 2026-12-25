@@ -1,10 +1,10 @@
 import { MobileTab } from './MobileTab.js';
-import type { LucideIcon } from './icons.js';
+import type { IconSource } from './icon.js';
 
 export interface MobileTabItem {
   key: string;
   label: string;
-  icon: LucideIcon;
+  icon: IconSource;
   active: boolean;
   href?: string;
   onClick?: () => void;

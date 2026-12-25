@@ -1,12 +1,42 @@
 import { forwardRef, type SelectHTMLAttributes } from 'react';
 import { ChevronDown } from './icons.js';
 import { cva, type VariantProps } from './variants.js';
+import { editInputClass } from './editFieldStyles.js';
 import { cn } from './cn.js';
 
 export interface SelectOption {
   value: string;
   label: string;
 }
+
+interface NativeSelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
+  options: readonly SelectOption[];
+  placeholder?: string;
+  onValueChange?: (value: string) => void;
+  variant?: 'edit' | 'compact';
+}
+
+export const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
+  ({ options, placeholder, onValueChange, onChange, variant, className, ...props }, ref) => (
+    <select
+      ref={ref}
+      className={variant ? cn(
+        variant === 'edit' && editInputClass,
+        variant === 'compact' && 'border border-rule bg-paper px-2 py-0.5 text-[12px] text-ink outline-none focus:border-ink',
+        className,
+      ) : className}
+      onChange={(event) => {
+        onChange?.(event);
+        onValueChange?.(event.currentTarget.value);
+      }}
+      {...props}
+    >
+      {placeholder !== undefined && <option value="" disabled>{placeholder}</option>}
+      {options.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+    </select>
+  ),
+);
+NativeSelect.displayName = 'NativeSelect';
 
 export type SelectVariant = 'baseline' | 'bare';
 
@@ -62,19 +92,14 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           className,
         )}
       >
-        <select
+        <NativeSelect
           ref={ref}
+          options={options}
           disabled={disabled}
           aria-invalid={error ? true : undefined}
           className={selectRecipe({ variant, tone })}
           {...rest}
-        >
-          {options.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </select>
+        />
         {showChevron ? (
           <ChevronDown
             className={cn(

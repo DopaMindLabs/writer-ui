@@ -4,9 +4,9 @@ import {
   type MouseEvent as ReactMouseEvent,
   type ReactNode,
 } from 'react';
-import { Check, X, type LucideIcon } from './icons.js';
+import { Check, X } from './icons.js';
 import { cn } from './cn.js';
-import { Icon } from './icon.js';
+import { Icon, type IconSource } from './icon.js';
 import { menuItemRecipe } from './MenuItem.recipe.js';
 import { SlotPrimitive } from './slot.primitives.js';
 
@@ -15,7 +15,7 @@ export interface MenuItemProps
   /** The row label. Omitted in `asChild` mode, where the child owns the content. */
   label?: ReactNode;
   /** Leading glyph. Ignored when `danger` is set (danger always shows the ✕ icon). */
-  icon?: LucideIcon;
+  icon?: IconSource;
   /**
    * Trailing shortcut hint (a `Kbd`, or any node). Hidden when `checked` under
    * the default trailing check; kept visible when `checkPosition="leading"`.
@@ -42,7 +42,7 @@ export interface MenuItemProps
   asChild?: boolean;
 }
 
-const leadingGlyph = (icon: LucideIcon, danger: boolean): ReactNode => (
+const leadingGlyph = (icon: IconSource, danger: boolean): ReactNode => (
   <span
     className={cn(
       'flex w-3.5 shrink-0 items-center justify-center',
@@ -84,7 +84,7 @@ const leadingCheck = (checked: boolean): ReactNode => (
 );
 
 const leadingSlot = (
-  icon: LucideIcon | undefined,
+  icon: IconSource | undefined,
   danger: boolean | undefined,
 ): ReactNode => {
   const leadingIcon = danger ? X : icon;

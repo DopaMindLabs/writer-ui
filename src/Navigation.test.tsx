@@ -96,3 +96,22 @@ it('enables only actionable menu items', () => {
   fireEvent.click(screen.getByRole('button', { name: /Drafts/ }));
   expect(onClick).toHaveBeenCalledOnce();
 });
+
+it('uses shared action names in compact navigation and phone tabs', () => {
+  const onClick = vi.fn();
+  render(
+    <MemoryRouter>
+      <TooltipProvider>
+        <TabLink active compact icon="read" label="Read" to="/read" />
+        <MobileTabBar label="Browse" items={[
+          { key: 'more', label: 'Options', icon: 'more', active: false, onClick },
+        ]} />
+      </TooltipProvider>
+    </MemoryRouter>,
+  );
+  expect(screen.getByRole('link').querySelector('svg')).toHaveClass('lucide-book-open');
+  const more = screen.getByRole('button', { name: 'Options' });
+  expect(more.querySelector('svg')).toHaveClass('lucide-more-horizontal');
+  fireEvent.click(more);
+  expect(onClick).toHaveBeenCalledOnce();
+});

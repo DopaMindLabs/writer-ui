@@ -1,15 +1,15 @@
-import type { LucideIcon } from './icons.js';
+import { Icon, type IconSource } from './icon.js';
 import { cn } from './cn.js';
 
 interface SectionIconProps {
   label: string;
-  icon: LucideIcon;
+  icon: IconSource;
   active: boolean;
   onSelect: () => void;
   testId?: string;
 }
 
-export const InspectorSectionIcon = ({ label, icon: Icon, active, onSelect, testId }: SectionIconProps) => (
+export const InspectorSectionIcon = ({ label, icon, active, onSelect, testId }: SectionIconProps) => (
   <button
     data-testid={testId}
     type="button"
@@ -22,6 +22,6 @@ export const InspectorSectionIcon = ({ label, icon: Icon, active, onSelect, test
       active ? 'text-ink' : 'text-ink-3 hover:bg-paper hover:text-ink',
     )}
   >
-    <Icon className="h-3.5 w-3.5" aria-hidden />
+    <Icon icon={icon} />
   </button>
 );

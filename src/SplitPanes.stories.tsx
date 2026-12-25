@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Button } from './Button.js';
-import { Info, List } from './icons.js';
-import { InspectorRail } from './InspectorRail.js';
+import { InspectorPanel, InspectorRail } from './InspectorRail.js';
 import { SplitPanes } from './SplitPanes.js';
 
 const meta = { title: 'Layout/SplitPanes', component: SplitPanes } satisfies Meta<typeof SplitPanes>;
@@ -10,12 +9,12 @@ export default meta;
 
 const Workspace = () => {
   const [value, setValue] = useState(50);
-  const [active, setActive] = useState('details');
+  const [active, setActive] = useState<'info' | 'outline'>('info');
   const [mode, setMode] = useState<'icons' | 'open' | 'closed'>('icons');
   const items = [
-    { id: 'details', icon: Info, label: 'Details' },
-    { id: 'outline', icon: List, label: 'Outline' },
-  ];
+    { id: 'info', label: 'Details' },
+    { id: 'outline', label: 'Outline' },
+  ] as const;
   return (
     <div className="flex h-96 w-full border border-rule bg-paper text-ink">
       <SplitPanes
@@ -37,10 +36,16 @@ const Workspace = () => {
             onCollapse={() => { setMode('closed'); }}
           />
         ) : mode === 'open' && (
-          <aside className="border-l border-rule p-3">
+          <InspectorPanel
+            title="Draft"
+            items={items}
+            active={active}
+            onSelect={setActive}
+            collapseLabel="Collapse"
+            onCollapse={() => { setMode('icons'); }}
+          >
             <p>{items.find((item) => item.id === active)?.label}</p>
-            <Button onClick={() => { setMode('icons'); }}>Collapse</Button>
-          </aside>
+          </InspectorPanel>
         )}
       />
     </div>

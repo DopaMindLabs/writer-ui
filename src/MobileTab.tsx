@@ -1,17 +1,18 @@
+import { Icon } from './icon.js';
 import { Link } from './Link.js';
 import { cn } from './cn.js';
 import type { MobileTabItem } from './MobileTabBar.js';
 import { Eyebrow } from './Eyebrow.js';
 
 export const MobileTab = ({ item, testId }: { item: MobileTabItem; testId?: string }) => {
-  const { active, icon: Icon } = item;
+  const { active, icon } = item;
   const className = cn(
     'flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink',
     active ? 'text-ink' : 'text-ink-3 hover:text-ink',
   );
   const inner = (
     <>
-      <Icon className="h-4 w-4" aria-hidden />
+      <Icon icon={icon} size="md" />
       <Eyebrow asChild tone="inherit">
         <span>{item.label}</span>
       </Eyebrow>

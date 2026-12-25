@@ -7,6 +7,7 @@ interface EditTextFieldProps {
   value: string;
   onChange: (value: string) => void;
   testId?: string;
+  className?: string;
   mono?: boolean;
   numeric?: boolean;
   autoFocus?: boolean;
@@ -17,12 +18,13 @@ export const EditTextField = ({
   value,
   onChange,
   testId,
+  className,
   mono = false,
   numeric = false,
   autoFocus = false,
 }: EditTextFieldProps) => {
   return (
-    <Label tone="ink3" weight="regular" className={editLabelClass}>
+    <Label tone="ink3" weight="regular" className={cn(editLabelClass, className)}>
       {label}
       <input
         type="text"

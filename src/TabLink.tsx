@@ -1,10 +1,10 @@
-import type { LucideIcon } from './icons.js';
+import { Icon, type IconSource } from './icon.js';
 import { cn } from './cn.js';
 import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip.js';
 import { Link } from './Link.js';
 
 interface TabLinkProps {
-  icon: LucideIcon;
+  icon: IconSource;
   desktopOnly?: boolean;
   to: string;
   active: boolean;
@@ -12,7 +12,7 @@ interface TabLinkProps {
   label: string;
 }
 
-export const TabLink = ({ icon: Icon, desktopOnly, to, active, compact, label }: TabLinkProps) => {
+export const TabLink = ({ icon, desktopOnly, to, active, compact, label }: TabLinkProps) => {
   if (compact) {
     return (
       <Tooltip>
@@ -29,7 +29,7 @@ export const TabLink = ({ icon: Icon, desktopOnly, to, active, compact, label }:
               desktopOnly && 'hidden md:inline-flex',
             )}
           >
-            <Icon className="h-3.5 w-3.5" />
+            <Icon icon={icon} />
           </Link>
         </TooltipTrigger>
         <TooltipContent side="bottom">{label}</TooltipContent>

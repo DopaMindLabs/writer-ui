@@ -1,5 +1,5 @@
 import { fireEvent, render } from '@testing-library/react';
-import { Select, type SelectOption } from './Select';
+import { Select, NativeSelect, type SelectOption } from './Select';
 
 const THEMES: SelectOption[] = [
   { value: 'light', label: 'Light' },
@@ -119,4 +119,16 @@ describe('Select', () => {
       expect(container).toMatchSnapshot();
     });
   });
+});
+
+it('keeps the placeholder disabled and reports the chosen value without a DOM event', () => {
+  const choose = vi.fn();
+  const { getByRole } = render(
+    <NativeSelect aria-label="Theme" value="" placeholder="Choose" options={THEMES} onValueChange={choose} />
+  );
+  expect(getByRole('option', { name: 'Choose' })).toBeDisabled();
+  const select = getByRole('combobox', { name: 'Theme' });
+  fireEvent.change(select, { target: { value: 'dark' } });
+  expect(choose).toHaveBeenCalledWith('dark');
+  expect(select).toHaveValue('');
 });
