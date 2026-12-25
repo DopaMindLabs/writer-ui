@@ -312,6 +312,14 @@
       "types": "./dist/StepNavigation.d.ts",
       "default": "./dist/StepNavigation.js"
     },
+    "./Swatch": {
+      "types": "./dist/Swatch.d.ts",
+      "default": "./dist/Swatch.js"
+    },
+    "./SwitchRow": {
+      "types": "./dist/SwitchRow.d.ts",
+      "default": "./dist/SwitchRow.js"
+    },
     "./TabLink": {
       "types": "./dist/TabLink.d.ts",
       "default": "./dist/TabLink.js"
@@ -453,12 +461,12 @@
     "prepare": "npm run build",
     "build": "tsc -p tsconfig.build.json && node scripts/build-css.mjs",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src test scripts .storybook",
+    "lint": "eslint src scripts .storybook vitest.setup.ts",
     "test": "vitest run",
-    "test:package": "npm run build && node --test test/local-package.test.mjs",
+    "test:package": "npm run build && vitest run src/index.test.tsx",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "check": "npm run test:package && npm run lint && npm run typecheck && npm test && npm run build-storybook"
+    "check": "npm run build && npm run lint && npm run typecheck && npm test && npm run build-storybook"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

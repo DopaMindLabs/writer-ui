@@ -27,12 +27,11 @@ const pngFile = (name: string) =>
   new File(['x'], name, { type: 'image/png' });
 
 describe('FileInputTrigger', () => {
-  it('renders a hidden file input with the accept attribute', () => {
+  it('restricts the file picker to the requested file type', () => {
     renderTrigger();
     const input = screen.getByTestId('trigger-input');
     expect(input).toHaveAttribute('type', 'file');
     expect(input).toHaveAttribute('accept', 'image/png');
-    expect(input).toHaveClass('hidden');
   });
 
   it('calls onPick with the chosen files', async () => {

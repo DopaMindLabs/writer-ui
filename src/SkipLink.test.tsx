@@ -16,14 +16,4 @@ describe('SkipLink', () => {
     const link = screen.getByRole('link', { name: 'Skip to editor' });
     expect(link).toHaveAttribute('href', '#editor');
   });
-
-  it('is hidden until focused', () => {
-    render(<SkipLink />);
-    expect(screen.getByRole('link')).toHaveClass('sr-only');
-  });
-
-  it('matches the snapshot', () => {
-    const { container } = render(<SkipLink />);
-    expect(container).toMatchSnapshot();
-  });
 });

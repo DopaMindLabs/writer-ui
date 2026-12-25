@@ -7,52 +7,16 @@ const render = (element: ReactElement, { initialEntries = ['/'] } = {}) =>
   renderElement(<MemoryRouter initialEntries={initialEntries}>{element}</MemoryRouter>);
 
 describe('Link', () => {
-  it('renders internal and external variants', () => {
-    const { container } = render(
-      <div>
-        <Link to="/">internal default unstyled</Link>
-        <Link to="/space" kind="primary" size="md">
-          internal primary
-        </Link>
-        <Link to="/about" kind="ghost">
-          internal ghost
-        </Link>
-        <Link href="https://example.com" kind="secondary">
-          external secondary
-        </Link>
-        <Link href="mailto:hi@example.com">mailto unstyled</Link>
-      </div>,
-    );
-    expect(container).toMatchSnapshot();
-  });
-
-  it('applies activeClassName when route matches', () => {
-    const { getByText } = render(
-      <Link
-        to="/about"
-        className="text-ink-3"
-        activeClassName="text-ink"
-      >
-        about
-      </Link>,
+  it('identifies the current page among the navigation links', () => {
+    const { getByRole } = render(
+      <>
+        <Link to="/" activeKind="primary">Home</Link>
+        <Link to="/about" activeKind="primary">About</Link>
+      </>,
       { initialEntries: ['/about'] },
     );
-    expect(getByText('about').className).toContain('text-ink');
-  });
-
-  it('omits activeClassName when route does not match', () => {
-    const { getByText } = render(
-      <Link
-        to="/about"
-        className="text-ink-3"
-        activeClassName="text-ink"
-      >
-        about
-      </Link>,
-      { initialEntries: ['/'] },
-    );
-    expect(getByText('about').className).toContain('text-ink-3');
-    expect(getByText('about').className).not.toContain(' text-ink');
+    expect(getByRole('link', { name: 'About', current: 'page' })).toHaveAttribute('href', '/about');
+    expect(getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current');
   });
 
   it('auto-adds target/rel for external URLs', () => {

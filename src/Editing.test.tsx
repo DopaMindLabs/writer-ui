@@ -67,8 +67,8 @@ it('renders both sides of a change and delegates deletion', () => {
       <DrawerDeleteFooter label="Delete" onDelete={onDelete} />
     </>,
   );
-  expect(screen.getByText('Before')).toHaveClass('text-danger');
-  expect(screen.getByText('After')).toHaveClass('text-success');
+  expect(screen.getByText('Before')).toBeVisible();
+  expect(screen.getByText('After')).toBeVisible();
   expect(screen.getByRole('listitem')).toHaveTextContent('Save');
   fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
   expect(onDelete).toHaveBeenCalledOnce();

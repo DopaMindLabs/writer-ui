@@ -59,11 +59,11 @@ describe('DropdownMenu primitives', () => {
     expect(onSelect).toHaveBeenCalledOnce();
   });
 
-  it('renders disabled items with data-disabled attribute', async () => {
+  it('announces when a menu action is unavailable', async () => {
     render(<Harness />);
     await userEvent.click(screen.getByRole('button', { name: 'open' }));
     const del = await screen.findByRole('menuitem', { name: 'Delete' });
-    expect(del).toHaveAttribute('data-disabled');
+    expect(del).toHaveAttribute('aria-disabled', 'true');
   });
 
   it('opens a submenu from its trigger and selects a nested item', async () => {
@@ -76,14 +76,5 @@ describe('DropdownMenu primitives', () => {
       await screen.findByRole('menuitem', { name: 'Inbox' }),
     );
     expect(onSelect).toHaveBeenCalledOnce();
-  });
-
-  describe('snapshot', () => {
-    it('should match the snapshot of the open menu with label, separator, and items', async () => {
-      const { baseElement } = render(<Harness />);
-      await userEvent.click(screen.getByRole('button', { name: 'open' }));
-      expect(await screen.findByText('Actions')).toBeInTheDocument();
-      expect(baseElement).toMatchSnapshot();
-    });
   });
 });

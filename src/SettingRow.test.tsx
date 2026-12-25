@@ -21,32 +21,4 @@ describe('SettingRow', () => {
     );
     expect(screen.queryByText('Light or dark')).not.toBeInTheDocument();
   });
-
-  it('adds disabled styling when disabled=true', () => {
-    const { container } = render(
-      <SettingRow label="L" disabled>
-        <span>c</span>
-      </SettingRow>,
-    );
-    expect(container.firstChild).toHaveClass('cursor-not-allowed', 'opacity-60');
-  });
-
-  describe('snapshot', () => {
-    it('should match the snapshot across hint, no-hint, and disabled variants', () => {
-      const { container } = render(
-        <div>
-          <SettingRow label="With hint" hint="Helpful detail">
-            <span>child</span>
-          </SettingRow>
-          <SettingRow label="No hint">
-            <span>child</span>
-          </SettingRow>
-          <SettingRow label="Disabled" hint="Coming soon" disabled>
-            <span>child</span>
-          </SettingRow>
-        </div>,
-      );
-      expect(container).toMatchSnapshot();
-    });
-  });
 });

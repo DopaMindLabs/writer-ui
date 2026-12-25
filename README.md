@@ -66,6 +66,8 @@ See [the full set of action names](src/iconNames.ts) and [the design guide](docs
 
 [Launcher artwork](docs/design-system.md#app-icons) is grouped by platform. Any app can use the monogram, journal, brush or page mark. For example, use `@dopamindlabs/writer-ui/icons/web/brush-icon.svg` for the brush and `@dopamindlabs/writer-ui/icons/desktop/monogram.icns` for the desktop monogram.
 
+Native builds can use the brush artwork under `@dopamindlabs/writer-ui/icons/android` and `@dopamindlabs/writer-ui/icons/ios/brush-1024.png`.
+
 ## Use with Tailwind CSS 4
 
 If your app already builds its own Tailwind stylesheet, use the following imports in place of the compiled stylesheet. The second import includes the tokens and theme and tells Tailwind where to find the component classes. Writer also loads `tailwindcss-animate` through its Tailwind configuration.

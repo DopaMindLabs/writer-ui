@@ -65,6 +65,8 @@ export * from './SplitPanes.js';
 export * from './StatusBadge.js';
 export * from './StatusGlyph.js';
 export * from './StepNavigation.js';
+export * from './Swatch.js';
+export * from './SwitchRow.js';
 export * from './TextArea.js';
 export * from './TextField.js';
 export * from './TextSetting.js';

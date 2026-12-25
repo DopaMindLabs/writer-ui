@@ -1,0 +1,30 @@
+import { cn } from './cn.js';
+
+export interface SwatchProps {
+  colour: string;
+  label: string;
+  selected?: boolean;
+  onSelect: () => void;
+  disabled?: boolean;
+  className?: string;
+}
+
+/** One flat colour. The double outline marks the chosen one, so choice never rests on colour. */
+export const Swatch = ({ colour, label, selected, onSelect, disabled, className }: SwatchProps) => (
+  <button
+    type="button"
+    aria-label={label}
+    title={label}
+    aria-pressed={selected}
+    disabled={disabled}
+    onClick={onSelect}
+    style={colour === 'transparent'
+      ? { background: 'var(--check, conic-gradient(#ececec 25%, #fff 0 50%, #ececec 0 75%, #fff 0) 0 0 / 8px 8px)' }
+      : { backgroundColor: colour }}
+    className={cn(
+      'size-6 flex-none border border-ink/15 disabled:opacity-40',
+      selected && 'shadow-[0_0_0_2px_var(--paper),0_0_0_3px_var(--ink)]',
+      className,
+    )}
+  />
+);

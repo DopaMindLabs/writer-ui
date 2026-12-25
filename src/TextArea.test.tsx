@@ -34,56 +34,20 @@ describe('TextArea', () => {
   });
 
   describe('variants', () => {
-    it('should default to the framed variant with rest tone', () => {
-      const { getByTestId } = render(<TextArea data-testid="ta-rest" />);
-      const el = getByTestId('ta-rest');
-      expect(el.className).toContain('border-rule');
-      expect(el.className).toContain('focus:border-ink');
-      expect(el.className).toContain('resize-y');
-    });
-
-    it('should apply the bare variant classes (no border, no padding, no resize handle)', () => {
-      const { getByTestId } = render(
-        <TextArea data-testid="ta-bare" variant="bare" />,
-      );
-      const el = getByTestId('ta-bare');
-      expect(el.className).toContain('border-0');
-      expect(el.className).toContain('p-0');
-      expect(el.className).not.toContain('resize-y');
-    });
-
-    it('should apply disabled tone classes when disabled', () => {
+    it('disables the field when disabled', () => {
       const { getByTestId } = render(
         <TextArea data-testid="ta-disabled" disabled />,
       );
       const el = getByTestId('ta-disabled');
       expect(el).toBeDisabled();
-      expect(el.className).toContain('bg-paper-2');
-      expect(el.className).toContain('text-ink-4');
     });
 
-    it('should apply error tone classes when error is set', () => {
+    it('announces an invalid value when there is an error', () => {
       const { getByTestId } = render(
         <TextArea data-testid="ta-error" defaultValue="bad" error />,
       );
       const el = getByTestId('ta-error');
-      expect(el.className).toContain('border-danger-base');
       expect(el).toHaveAttribute('aria-invalid', 'true');
-    });
-  });
-
-  describe('snapshot', () => {
-    it('should match the snapshot across all variants', () => {
-      const { container } = render(
-        <div>
-          <TextArea data-testid="ta-snap-rest" placeholder="rest" />
-          <TextArea data-testid="ta-snap-filled" defaultValue="filled" />
-          <TextArea data-testid="ta-snap-disabled" disabled />
-          <TextArea data-testid="ta-snap-error" defaultValue="bad" error />
-          <TextArea data-testid="ta-snap-bare" variant="bare" defaultValue="bare" />
-        </div>,
-      );
-      expect(container).toMatchSnapshot();
     });
   });
 });

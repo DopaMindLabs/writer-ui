@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Search, Settings, Plus, Trash2 } from './icons';
+import { Brush, Eraser, Search, Settings, Plus, StrokeSample, Trash2 } from './icons';
 import { Icon, IconButton } from './icon';
 
 const meta = {
@@ -34,6 +34,17 @@ export const Buttons: Story = {
       <IconButton icon={Settings} label="Settings" />
       <IconButton icon={Plus} label="Add" buttonSize="md" />
       <IconButton icon={Trash2} label="Delete" active />
+    </div>
+  ),
+};
+
+export const DrawingTools: Story = {
+  render: () => (
+    <div role="group" aria-label="Drawing tools" className="flex items-center gap-2">
+      <IconButton variant="tool" icon={Brush} label="Brush" active />
+      <IconButton variant="tool" icon={Eraser} label="Eraser" active={false} />
+      <StrokeSample strokeWidth={2} />
+      <StrokeSample strokeWidth={6} />
     </div>
   ),
 };

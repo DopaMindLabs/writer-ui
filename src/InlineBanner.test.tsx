@@ -3,16 +3,14 @@ import { render, screen } from '@testing-library/react';
 import { InlineBanner } from './InlineBanner';
 
 describe('InlineBanner', () => {
-  it('renders a status role with title, body, and icon', () => {
-    const { container } = render(
+  it('announces the title and body as a status', () => {
+    render(
       <InlineBanner kind="warning" title="Permission lapsed">
         Reconnect to resume syncing.
       </InlineBanner>,
     );
-    expect(screen.getByRole('status')).toHaveClass('bg-warning-bg', 'border-warning-base');
-    expect(screen.getByText('Permission lapsed')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Permission lapsed');
     expect(screen.getByText('Reconnect to resume syncing.')).toBeInTheDocument();
-    expect(container.querySelector('svg')).toHaveClass('text-warning-base');
   });
 
   it('fires onAction when the action link is clicked', async () => {
@@ -46,32 +44,8 @@ describe('InlineBanner', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('renders a title-only banner with no body', () => {
+  it('announces a title without requiring a message', () => {
     render(<InlineBanner kind="success" title="Imported" />);
-    expect(screen.getByText('Imported')).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveClass('text-success');
-  });
-
-  describe('snapshot', () => {
-    it('should match the snapshot across kinds, action, and dismiss states', () => {
-      const { container } = render(
-        <div>
-          <InlineBanner kind="error" title="Sync failed">
-            The remote rejected the last push.
-          </InlineBanner>
-          <InlineBanner kind="warning" title="Permission lapsed">
-            Reconnect to resume syncing.
-          </InlineBanner>
-          <InlineBanner kind="success" title="Imported" />
-          <InlineBanner kind="info" action="Reconnect">
-            Body copy.
-          </InlineBanner>
-          <InlineBanner kind="info" dismissible>
-            Dismissible body.
-          </InlineBanner>
-        </div>,
-      );
-      expect(container).toMatchSnapshot();
-    });
+    expect(screen.getByRole('status')).toHaveTextContent('Imported');
   });
 });

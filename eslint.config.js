@@ -98,7 +98,7 @@ export default tseslint.config(
     files: [
       'src/**/*.test.{ts,tsx}',
       'src/**/*.stories.{ts,tsx}',
-      'test/**/*.{ts,tsx}',
+      'vitest.setup.ts',
       '.storybook/**/*.{ts,tsx}',
     ],
     rules: {

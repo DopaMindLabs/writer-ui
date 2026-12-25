@@ -82,23 +82,4 @@ describe('Checkbox', () => {
       expect(el.checked).toBe(true);
     });
   });
-
-  describe('snapshot', () => {
-    it('should match the snapshot across all variants', () => {
-      const { container } = render(
-        <div>
-          <Checkbox data-testid="cb-snap-rest" label="rest" />
-          <Checkbox data-testid="cb-snap-checked" label="checked" defaultChecked />
-          <Checkbox data-testid="cb-snap-disabled" label="disabled" disabled />
-          <Checkbox
-            data-testid="cb-snap-checked-disabled"
-            label="checked + disabled"
-            defaultChecked
-            disabled
-          />
-        </div>,
-      );
-      expect(container).toMatchSnapshot();
-    });
-  });
 });

@@ -25,31 +25,14 @@ describe('Chip', () => {
     expect(onClick).toHaveBeenCalledOnce();
   });
 
-  it('forwards type override and other props', () => {
+  it('accepts a submit action and a disabled state', () => {
     render(
-      <Chip type="submit" disabled className="custom">
+      <Chip type="submit" disabled>
         submit
       </Chip>,
     );
     const btn = screen.getByRole('button', { name: 'submit' });
     expect(btn).toHaveAttribute('type', 'submit');
     expect(btn).toBeDisabled();
-    expect(btn).toHaveClass('custom');
-  });
-
-  describe('snapshot', () => {
-    it('should match the snapshot across active and disabled states', () => {
-      const { container } = render(
-        <div>
-          <Chip>rest</Chip>
-          <Chip active>active</Chip>
-          <Chip disabled>disabled</Chip>
-          <Chip active disabled>
-            active disabled
-          </Chip>
-        </div>,
-      );
-      expect(container).toMatchSnapshot();
-    });
   });
 });

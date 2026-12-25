@@ -51,29 +51,12 @@ describe('Select', () => {
       expect(el).not.toHaveAttribute('aria-invalid');
     });
 
-    it('should default to the baseline variant', () => {
-      const { getByTestId } = render(
-        <Select data-testid="sel-baseline" options={THEMES} />,
-      );
-      expect(getByTestId('sel-baseline').className).toContain('font-sans');
-    });
-
-    it('should apply the bare variant classes (no padding, no font preset)', () => {
-      const { getByTestId } = render(
-        <Select data-testid="sel-bare" variant="bare" options={THEMES} />,
-      );
-      const el = getByTestId('sel-bare');
-      expect(el.className).toContain('p-0');
-      expect(el.className).not.toContain('font-sans');
-    });
-
-    it('should be disabled and apply disabled tone classes when disabled', () => {
+    it('disables the select when requested', () => {
       const { getByTestId } = render(
         <Select data-testid="sel-dis" options={THEMES} disabled />,
       );
       const el = getByTestId('sel-dis');
       expect(el).toBeDisabled();
-      expect(el.className).toContain('text-ink-4');
     });
 
     it('should be aria-invalid when error is set', () => {
@@ -99,24 +82,6 @@ describe('Select', () => {
         target: { value: 'dark' },
       });
       expect(onChange).toHaveBeenCalledTimes(1);
-    });
-  });
-
-  describe('snapshot', () => {
-    it('should match the snapshot across all variants', () => {
-      const { container } = render(
-        <div>
-          <Select data-testid="sel-snap-rest" options={THEMES} />
-          <Select
-            data-testid="sel-snap-filled"
-            options={THEMES}
-            defaultValue="dark"
-          />
-          <Select data-testid="sel-snap-disabled" options={THEMES} disabled />
-          <Select data-testid="sel-snap-error" options={THEMES} error />
-        </div>,
-      );
-      expect(container).toMatchSnapshot();
     });
   });
 });

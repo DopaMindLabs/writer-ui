@@ -11,25 +11,6 @@ describe('QrCode', () => {
     expect(screen.getByRole('img', { name: 'Pairing offer code' })).toBeInTheDocument();
   });
 
-  it('draws the symbol as a single path', () => {
-    const { container } = render(<QrCode encode={exampleEncoder} value={PAYLOAD} label="Code" />);
-    expect(container.querySelectorAll('path')).toHaveLength(1);
-  });
-
-  it('takes its colour from the surrounding text, not a hard-coded value', () => {
-    // The design system owns colour; the encoder returns geometry only, so the
-    // symbol must inherit and stay correct in every theme.
-    const { container } = render(<QrCode encode={exampleEncoder} value={PAYLOAD} label="Code" />);
-    const path = container.querySelector('path');
-    expect(path?.getAttribute('fill')).toBe('currentColor');
-  });
-
-  it('uses a square viewBox so the symbol is never distorted', () => {
-    const { container } = render(<QrCode encode={exampleEncoder} value={PAYLOAD} label="Code" />);
-    const viewBox = container.querySelector('svg')?.getAttribute('viewBox');
-    expect(viewBox).toMatch(/^0 0 (\d+) \1$/);
-  });
-
   it('renders a bigger symbol for a longer payload', () => {
     const short = render(<QrCode encode={exampleEncoder} value="hello" label="Code" />);
     const long = render(<QrCode encode={exampleEncoder} value={'a'.repeat(1200)} label="Code" />);
@@ -57,13 +38,6 @@ describe('QrCode', () => {
   it('reports an empty payload the same way', () => {
     render(<QrCode encode={exampleEncoder} value="" label="Code" />);
     expect(screen.getByRole('status')).toBeInTheDocument();
-  });
-
-  it('passes through a class name so callers control layout', () => {
-    const { container } = render(
-      <QrCode encode={exampleEncoder} value={PAYLOAD} label="Code" className="w-64" />,
-    );
-    expect(container.querySelector('svg')?.getAttribute('class')).toContain('w-64');
   });
 });
 

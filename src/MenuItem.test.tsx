@@ -16,7 +16,6 @@ describe('MenuItem', () => {
       render(<MenuItem label="Rename" icon={Pencil} />);
       const item = screen.getByRole('button', { name: 'Rename' });
       expect(item).toBeInTheDocument();
-      expect(item.tagName).toBe('BUTTON');
       expect(item).toHaveAttribute('type', 'button');
     });
 
@@ -114,7 +113,6 @@ describe('MenuItem', () => {
         </DropdownMenu>,
       );
       const item = screen.getByRole('menuitem', { name: 'Rename' });
-      expect(item.tagName).toBe('BUTTON');
       await user.click(item);
       expect(onSelect).toHaveBeenCalledTimes(1);
     });

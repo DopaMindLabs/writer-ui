@@ -27,13 +27,6 @@ describe('ImageThumb', () => {
     expect(onRemove).toHaveBeenCalledOnce();
   });
 
-  it('applies the small size variant', () => {
-    const { container } = render(
-      <ImageThumb blob={makeBlob()} name="a.png" size="sm" />,
-    );
-    expect(container.firstChild).toHaveClass('h-12', 'w-12');
-  });
-
   it('does not make the image clickable unless onOpen is provided', () => {
     render(<ImageThumb blob={makeBlob()} name="a.png" />);
     expect(

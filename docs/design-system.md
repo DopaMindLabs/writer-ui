@@ -62,7 +62,7 @@ Choose a mark from the [web artwork](../icons/web/). All marks are available to 
 | Brush | `brush-icon.svg` | `brush-icon-maskable.svg` | `brush-icon-monochrome.svg` |
 | Page | `page-icon.svg` | `page-icon-maskable.svg` | `page-icon-monochrome.svg` |
 
-The web folder also contains the monogram favicon, Apple touch icon and PWA images. The [desktop artwork](../icons/desktop/) includes `monogram.icns` and `monogram.png`.
+The web folder also contains the monogram favicon, plus Apple touch icons and PWA images for the monogram and brush. The [desktop catalogue](../icons/desktop/) includes PNG and ICNS files for both marks and ICO for the brush. The brush also has [Android resources](../icons/android/) and a [1024 px iOS icon](../icons/ios/brush-1024.png).
 
 - **The L** uses Source Serif 4 upright regular (400) at the same size in all four marks.
 - **The symbol** sits above the foot, level with the top of the L and never touching it. Use a notebook with three rings, a brush, or a folded page with two lines. The folded page has the same width, height and right edge as the notebook page without its binding.
@@ -73,3 +73,14 @@ The web folder also contains the monogram favicon, Apple touch icon and PWA imag
 - **Shape:** a plain white square, no rounding or border in the file. The device rounds it.
 - **Colour:** `#111111` on `#ffffff`. Reserve colour for status.
 - **Size:** the L reads at 16 px. Use 32 px or bigger where the symbol has to distinguish the marks.
+
+## Drawing controls
+
+Import glyphs from `@dopamindlabs/writer-ui/icons` and `IconButton` from
+`@dopamindlabs/writer-ui/icon`. Use `variant="tool"` for a toolbar with a
+filled selection. Supply `active` for toggles and omit it for commands.
+The host can set `--hit` and `--glyph` to enlarge buttons and icons together.
+Use `StrokeSample` inside a labelled control to preview a line weight.
+
+Use `Swatch` for named colour choices and `SwitchRow` when the entire
+labelled setting toggles. The row height follows `--control` when set.

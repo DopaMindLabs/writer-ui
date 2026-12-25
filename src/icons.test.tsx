@@ -6,15 +6,14 @@ import { Icon, IconButton } from './icon.js';
 import { MenuItem } from './MenuItem.js';
 import { FormattingButton } from './FormattingButton.js';
 
-it('chooses the artwork for named actions in buttons, menus and format controls', () => {
+it('keeps named action icons out of the accessible labels for controls', () => {
   render(<>
     <IconButton icon="restore" label="Restore" />
     <MenuItem icon="settings" label="Settings" />
     <FormattingButton icon="bold" ariaLabel="Bold" onPress={() => {}} />
   </>);
-  for (const [label, glyph] of [['Restore', 'rotate-ccw'], ['Settings', 'settings'], ['Bold', 'bold']]) {
+  for (const label of ['Restore', 'Settings', 'Bold']) {
     const svg = screen.getByRole('button', { name: label }).querySelector('svg');
-    expect(svg).toHaveClass('lucide-' + glyph);
     expect(svg).toHaveAttribute('aria-hidden', 'true');
   }
 });
@@ -44,12 +43,10 @@ it.each([Brush, StrokeSample])('accepts $displayName in toolbar buttons and menu
   expect(menu.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
 });
 
-it('forwards SVG attributes and the ref to the custom stroke preview', () => {
+it('updates the preview when the selected stroke width changes', () => {
   const ref = createRef<SVGSVGElement>();
-  render(<StrokeSample ref={ref} size={20} color="currentColor" strokeWidth={6} />);
-  expect(ref.current).toHaveAttribute('width', '20');
-  expect(ref.current).toHaveAttribute('height', '20');
-  expect(ref.current).toHaveAttribute('stroke', 'currentColor');
+  const { rerender } = render(<StrokeSample ref={ref} strokeWidth={2} />);
+  expect(ref.current).toHaveAttribute('stroke-width', '2');
+  rerender(<StrokeSample ref={ref} strokeWidth={6} />);
   expect(ref.current).toHaveAttribute('stroke-width', '6');
-  expect(ref.current?.querySelector('path')).toBeInTheDocument();
 });

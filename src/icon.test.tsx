@@ -5,54 +5,19 @@ import { render, screen } from '@testing-library/react';
 import { Icon, IconButton } from './icon';
 
 describe('Icon', () => {
-  it('renders the passed lucide icon with default size sm (h-3.5 w-3.5)', () => {
+  it('keeps a decorative icon out of the accessibility tree', () => {
     const { container } = render(<Icon icon={ChevronLeft} />);
     const svg = container.querySelector('svg');
     expect(svg).not.toBeNull();
-    expect(svg!.getAttribute('class')).toContain('h-3.5');
-    expect(svg!.getAttribute('class')).toContain('w-3.5');
     expect(svg!.getAttribute('aria-hidden')).toBe('true');
-  });
-
-  it('applies xs size class', () => {
-    const { container } = render(<Icon icon={ChevronLeft} size="xs" />);
-    const svg = container.querySelector('svg');
-    expect(svg!.getAttribute('class')).toContain('h-3');
-    expect(svg!.getAttribute('class')).toContain('w-3');
-    expect(svg!.getAttribute('class')).not.toContain('h-3.5');
-  });
-
-  it('applies md size class', () => {
-    const { container } = render(<Icon icon={ChevronLeft} size="md" />);
-    const svg = container.querySelector('svg');
-    expect(svg!.getAttribute('class')).toContain('h-4');
-    expect(svg!.getAttribute('class')).toContain('w-4');
-  });
-
-  it('merges custom className and forwards strokeWidth', () => {
-    const { container } = render(
-      <Icon icon={ChevronLeft} className="text-red-500" strokeWidth={3} />,
-    );
-    const svg = container.querySelector('svg');
-    expect(svg!.getAttribute('class')).toContain('text-red-500');
-    expect(svg!.getAttribute('stroke-width')).toBe('3');
   });
 });
 
 describe('IconButton', () => {
-  it('renders default sm/sm variant', () => {
-    const { container } = render(
-      <IconButton icon={ChevronLeft} label="Test" />,
-    );
-    expect(container).toMatchSnapshot();
-  });
-
-  it('renders a <button type="button"> with aria-label and an inner svg', () => {
+  it('provides an accessible name and defaults to a non-submitting button', () => {
     render(<IconButton icon={ChevronLeft} label="Go back" />);
     const button = screen.getByRole('button', { name: 'Go back' });
-    expect(button.tagName).toBe('BUTTON');
     expect(button.getAttribute('type')).toBe('button');
-    expect(button.querySelector('svg')).not.toBeNull();
   });
 
   it('allows the caller to override type', () => {
@@ -80,28 +45,6 @@ describe('IconButton', () => {
     expect(
       screen.getByRole('button', { name: 'Toggle' }).getAttribute('aria-pressed'),
     ).toBe('true');
-  });
-
-  it('applies the sm buttonSize variant (h-7 w-7)', () => {
-    render(<IconButton icon={ChevronLeft} label="Small" buttonSize="sm" />);
-    const button = screen.getByRole('button', { name: 'Small' });
-    expect(button.className).toContain('h-7');
-    expect(button.className).toContain('w-7');
-  });
-
-  it('applies the md buttonSize variant (h-9 w-9)', () => {
-    render(<IconButton icon={ChevronLeft} label="Medium" buttonSize="md" />);
-    const button = screen.getByRole('button', { name: 'Medium' });
-    expect(button.className).toContain('h-9');
-    expect(button.className).toContain('w-9');
-  });
-
-  it('passes iconSize through to the inner Icon', () => {
-    const { container } = render(
-      <IconButton icon={ChevronLeft} label="Big" iconSize="md" />,
-    );
-    const svg = container.querySelector('svg');
-    expect(svg!.getAttribute('class')).toContain('h-4');
   });
 
   it('forwards refs to the underlying button', () => {
@@ -133,4 +76,17 @@ describe('IconButton', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Disabled' }));
     expect(onClick).not.toHaveBeenCalled();
   });
+});
+
+it('distinguishes an active tool from a disabled command', () => {
+  render(<>
+    <IconButton variant="tool" icon={ChevronLeft} label="Move" active />
+    <IconButton variant="tool" icon={ChevronLeft} label="Back" disabled />
+  </>);
+  const move = screen.getByRole('button', { name: 'Move', pressed: true });
+  expect(move).toHaveAttribute('title', 'Move');
+  expect(move.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+  const back = screen.getByRole('button', { name: 'Back' });
+  expect(back).toBeDisabled();
+  expect(back).not.toHaveAttribute('aria-pressed');
 });

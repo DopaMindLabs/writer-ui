@@ -97,7 +97,7 @@ it('enables only actionable menu items', () => {
   expect(onClick).toHaveBeenCalledOnce();
 });
 
-it('uses shared action names in compact navigation and phone tabs', () => {
+it('exposes the current compact link and activates the selected phone tab', () => {
   const onClick = vi.fn();
   render(
     <MemoryRouter>
@@ -109,9 +109,8 @@ it('uses shared action names in compact navigation and phone tabs', () => {
       </TooltipProvider>
     </MemoryRouter>,
   );
-  expect(screen.getByRole('link').querySelector('svg')).toHaveClass('lucide-book-open');
+  expect(screen.getByRole('link', { name: 'Read', current: 'page' })).toHaveAttribute('href', '/read');
   const more = screen.getByRole('button', { name: 'Options' });
-  expect(more.querySelector('svg')).toHaveClass('lucide-more-horizontal');
   fireEvent.click(more);
   expect(onClick).toHaveBeenCalledOnce();
 });

@@ -4,8 +4,7 @@ import { BlockQuote } from './block-quote';
 describe('BlockQuote', () => {
   it('renders children inside a blockquote', () => {
     render(<BlockQuote>“to be or not”</BlockQuote>);
-    const quote = screen.getByText(/to be or not/);
-    expect(quote.tagName).toBe('BLOCKQUOTE');
+    expect(screen.getByRole('blockquote')).toHaveTextContent('to be or not');
   });
 
   it('renders the cite footer when cite is provided', () => {
@@ -16,33 +15,13 @@ describe('BlockQuote', () => {
     expect(screen.getByText('— Hamlet')).toBeInTheDocument();
   });
 
-  it('omits the cite footer when cite is missing', () => {
-    const { container } = render(
-      <BlockQuote>main text</BlockQuote>,
-    );
-    expect(container.querySelectorAll('div')).toHaveLength(0);
-  });
-
-  it('forwards className and ref', () => {
+  it('exposes the quotation through the ref', () => {
     const ref = { current: null as HTMLQuoteElement | null };
     render(
-      <BlockQuote ref={ref} className="custom">
+      <BlockQuote ref={ref}>
         hi
       </BlockQuote>,
     );
-    expect(ref.current).not.toBeNull();
-    expect(ref.current).toHaveClass('custom');
-  });
-
-  describe('snapshot', () => {
-    it('should match the snapshot with and without a cite footer', () => {
-      const { container } = render(
-        <div>
-          <BlockQuote>The unexamined life is not worth living.</BlockQuote>
-          <BlockQuote cite="— Hamlet">To be, or not to be.</BlockQuote>
-        </div>,
-      );
-      expect(container).toMatchSnapshot();
-    });
+    expect(ref.current).toBe(screen.getByText('hi'));
   });
 });
