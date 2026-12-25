@@ -1,0 +1,67 @@
+# Writer UI
+
+`@dopamindlabs/writer-ui` provides React 19 controls, design tokens and themes for Writer and related apps. Read the [design system](docs/design-system.md) for visual and accessibility conventions. The [export map](package.json) lists the public entry points.
+
+## Install from GitHub
+
+Use Node 24, npm and Git. Replace `<commit>` with the full commit hash you want to use. Commit the updated manifest and lockfile in your app.
+
+```sh
+npm install 'git+https://github.com/DopaMindLabs/writer-ui.git#<commit>'
+```
+
+npm builds the JavaScript, type declarations and CSS during installation. Keep lifecycle scripts enabled. The package is marked private to prevent accidental publication to the npm registry.
+
+## Use the library
+
+Load the compiled stylesheet once in the application entry. The host can override the default fonts and variables.
+
+```tsx
+import '@dopamindlabs/writer-ui/styles.css';
+import { Button } from '@dopamindlabs/writer-ui/Button';
+import {
+  Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger,
+} from '@dopamindlabs/writer-ui/dialog';
+
+export function Details() {
+  return (
+    <Dialog>
+      <DialogTrigger asChild><Button>Details</Button></DialogTrigger>
+      <DialogContent>
+        <DialogTitle>Project details</DialogTitle>
+        <DialogDescription>Review the current project.</DialogDescription>
+      </DialogContent>
+    </Dialog>
+  );
+}
+```
+
+The root entry also exports common controls. Import icons, drag and drop, recipes and the router-aware Link through their respective subpaths. Only `@dopamindlabs/writer-ui/Link` needs the optional React Router DOM 7 peer and a router for internal navigation. Use `TooltipProvider` from the `/tooltip` entry for tooltips.
+
+## Use with Tailwind CSS 4
+
+If your app already builds its own Tailwind stylesheet, use the following imports in place of the compiled stylesheet. The second import includes the tokens and theme and tells Tailwind where to find the component classes. Writer also loads `tailwindcss-animate` through its Tailwind configuration.
+
+```css
+@import 'tailwindcss';
+@import '@dopamindlabs/writer-ui/tailwind.css';
+```
+
+For custom styles that need only the CSS variables, import `@dopamindlabs/writer-ui/tokens.css`.
+
+## Develop the library
+
+Run these commands from a checkout of this repository.
+
+```sh
+npm ci
+npm run storybook
+```
+
+Storybook serves the component catalogue on port 6006. Run `npm run check` to build and test the public package, lint, type-check, run the component tests and build Storybook. Run `npm run build` to refresh `dist/`.
+
+Keep each component, its tests and its stories together in `src/`. Use relative ESM imports with a `.js` extension inside the package. Give each public subpath a `types` and a `default` entry in `package.json`. Add shared exports to `src/index.ts` where appropriate. Keep optional dependencies outside that root entry.
+
+## Origin and licence
+
+Extracted from [DopaMindLabs/writer at a081310](https://github.com/DopaMindLabs/writer/tree/a08131068d98c905fa36fb0503d3548909078479/packages/writer-ui). See [LICENSE](LICENSE) for copyright and PolyForm Noncommercial 1.0.0 terms.

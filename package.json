@@ -1,0 +1,358 @@
+{
+  "name": "@dopamindlabs/writer-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Accessible React components, themes and design tokens for the Writer family.",
+  "license": "SEE LICENSE IN LICENSE",
+  "files": [
+    "dist",
+    "styles/tokens.css",
+    "styles/theme.css",
+    "styles/tailwind.css",
+    "docs"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./Button": {
+      "types": "./dist/Button.d.ts",
+      "default": "./dist/Button.js"
+    },
+    "./Checkbox": {
+      "types": "./dist/Checkbox.d.ts",
+      "default": "./dist/Checkbox.js"
+    },
+    "./Chip": {
+      "types": "./dist/Chip.d.ts",
+      "default": "./dist/Chip.js"
+    },
+    "./ChipGroup": {
+      "types": "./dist/ChipGroup.d.ts",
+      "default": "./dist/ChipGroup.js"
+    },
+    "./ComingSoonBadge": {
+      "types": "./dist/ComingSoonBadge.d.ts",
+      "default": "./dist/ComingSoonBadge.js"
+    },
+    "./ComingSoonRow": {
+      "types": "./dist/ComingSoonRow.d.ts",
+      "default": "./dist/ComingSoonRow.js"
+    },
+    "./ConfirmDialog": {
+      "types": "./dist/ConfirmDialog.d.ts",
+      "default": "./dist/ConfirmDialog.js"
+    },
+    "./DateField": {
+      "types": "./dist/DateField.d.ts",
+      "default": "./dist/DateField.js"
+    },
+    "./EmptyState": {
+      "types": "./dist/EmptyState.d.ts",
+      "default": "./dist/EmptyState.js"
+    },
+    "./Eyebrow": {
+      "types": "./dist/Eyebrow.d.ts",
+      "default": "./dist/Eyebrow.js"
+    },
+    "./Fieldset": {
+      "types": "./dist/Fieldset.d.ts",
+      "default": "./dist/Fieldset.js"
+    },
+    "./FileInputTrigger": {
+      "types": "./dist/FileInputTrigger.d.ts",
+      "default": "./dist/FileInputTrigger.js"
+    },
+    "./FormRow": {
+      "types": "./dist/FormRow.d.ts",
+      "default": "./dist/FormRow.js"
+    },
+    "./Glyph": {
+      "types": "./dist/Glyph.d.ts",
+      "default": "./dist/Glyph.js"
+    },
+    "./ImageLightbox": {
+      "types": "./dist/ImageLightbox.d.ts",
+      "default": "./dist/ImageLightbox.js"
+    },
+    "./ImageThumb": {
+      "types": "./dist/ImageThumb.d.ts",
+      "default": "./dist/ImageThumb.js"
+    },
+    "./InlineBanner": {
+      "types": "./dist/InlineBanner.d.ts",
+      "default": "./dist/InlineBanner.js"
+    },
+    "./Kbd": {
+      "types": "./dist/Kbd.d.ts",
+      "default": "./dist/Kbd.js"
+    },
+    "./Label": {
+      "types": "./dist/Label.d.ts",
+      "default": "./dist/Label.js"
+    },
+    "./LanguagePicker": {
+      "types": "./dist/LanguagePicker.d.ts",
+      "default": "./dist/LanguagePicker.js"
+    },
+    "./Link": {
+      "types": "./dist/Link.d.ts",
+      "default": "./dist/Link.js"
+    },
+    "./MenuItem": {
+      "types": "./dist/MenuItem.d.ts",
+      "default": "./dist/MenuItem.js"
+    },
+    "./NavTabs": {
+      "types": "./dist/NavTabs.d.ts",
+      "default": "./dist/NavTabs.js"
+    },
+    "./NoticeDock": {
+      "types": "./dist/NoticeDock.d.ts",
+      "default": "./dist/NoticeDock.js"
+    },
+    "./PillToggle": {
+      "types": "./dist/PillToggle.d.ts",
+      "default": "./dist/PillToggle.js"
+    },
+    "./PlaceholderPrimitives": {
+      "types": "./dist/PlaceholderPrimitives.d.ts",
+      "default": "./dist/PlaceholderPrimitives.js"
+    },
+    "./QrCode": {
+      "types": "./dist/QrCode.d.ts",
+      "default": "./dist/QrCode.js"
+    },
+    "./QrScanInput": {
+      "types": "./dist/QrScanInput/QrScanInput.d.ts",
+      "default": "./dist/QrScanInput/QrScanInput.js"
+    },
+    "./RadioRow": {
+      "types": "./dist/RadioRow.d.ts",
+      "default": "./dist/RadioRow.js"
+    },
+    "./SearchField": {
+      "types": "./dist/SearchField.d.ts",
+      "default": "./dist/SearchField.js"
+    },
+    "./SearchableMenuList": {
+      "types": "./dist/SearchableMenuList/index.d.ts",
+      "default": "./dist/SearchableMenuList/index.js"
+    },
+    "./SectionLabel": {
+      "types": "./dist/SectionLabel.d.ts",
+      "default": "./dist/SectionLabel.js"
+    },
+    "./Select": {
+      "types": "./dist/Select.d.ts",
+      "default": "./dist/Select.js"
+    },
+    "./SettingRow": {
+      "types": "./dist/SettingRow.d.ts",
+      "default": "./dist/SettingRow.js"
+    },
+    "./SkipLink": {
+      "types": "./dist/SkipLink.d.ts",
+      "default": "./dist/SkipLink.js"
+    },
+    "./StatusBadge": {
+      "types": "./dist/StatusBadge.d.ts",
+      "default": "./dist/StatusBadge.js"
+    },
+    "./StatusGlyph": {
+      "types": "./dist/StatusGlyph.d.ts",
+      "default": "./dist/StatusGlyph.js"
+    },
+    "./TextArea": {
+      "types": "./dist/TextArea.d.ts",
+      "default": "./dist/TextArea.js"
+    },
+    "./TextField": {
+      "types": "./dist/TextField.d.ts",
+      "default": "./dist/TextField.js"
+    },
+    "./VisuallyHidden": {
+      "types": "./dist/VisuallyHidden.d.ts",
+      "default": "./dist/VisuallyHidden.js"
+    },
+    "./block-quote": {
+      "types": "./dist/block-quote.d.ts",
+      "default": "./dist/block-quote.js"
+    },
+    "./card": {
+      "types": "./dist/card.d.ts",
+      "default": "./dist/card.js"
+    },
+    "./cn": {
+      "types": "./dist/cn.d.ts",
+      "default": "./dist/cn.js"
+    },
+    "./context-menu": {
+      "types": "./dist/context-menu.d.ts",
+      "default": "./dist/context-menu.js"
+    },
+    "./dialog": {
+      "types": "./dist/dialog.d.ts",
+      "default": "./dist/dialog.js"
+    },
+    "./dialog-parts": {
+      "types": "./dist/dialog.primitives.d.ts",
+      "default": "./dist/dialog.primitives.js"
+    },
+    "./dnd": {
+      "types": "./dist/dnd.d.ts",
+      "default": "./dist/dnd.js"
+    },
+    "./dropdown-menu": {
+      "types": "./dist/dropdown-menu.d.ts",
+      "default": "./dist/dropdown-menu.js"
+    },
+    "./formatChord": {
+      "types": "./dist/formatChord.d.ts",
+      "default": "./dist/formatChord.js"
+    },
+    "./icon": {
+      "types": "./dist/icon.d.ts",
+      "default": "./dist/icon.js"
+    },
+    "./icons": {
+      "types": "./dist/icons.d.ts",
+      "default": "./dist/icons.js"
+    },
+    "./input": {
+      "types": "./dist/input.d.ts",
+      "default": "./dist/input.js"
+    },
+    "./platform": {
+      "types": "./dist/platform.d.ts",
+      "default": "./dist/platform.js"
+    },
+    "./popover": {
+      "types": "./dist/popover.d.ts",
+      "default": "./dist/popover.js"
+    },
+    "./recipes": {
+      "types": "./dist/recipes.d.ts",
+      "default": "./dist/recipes.js"
+    },
+    "./scroll-area": {
+      "types": "./dist/scroll-area.d.ts",
+      "default": "./dist/scroll-area.js"
+    },
+    "./separator": {
+      "types": "./dist/separator.d.ts",
+      "default": "./dist/separator.js"
+    },
+    "./statusRole": {
+      "types": "./dist/statusRole.d.ts",
+      "default": "./dist/statusRole.js"
+    },
+    "./tabs": {
+      "types": "./dist/tabs.d.ts",
+      "default": "./dist/tabs.js"
+    },
+    "./tooltip": {
+      "types": "./dist/tooltip.d.ts",
+      "default": "./dist/tooltip.js"
+    },
+    "./typography": {
+      "types": "./dist/typography/index.d.ts",
+      "default": "./dist/typography/index.js"
+    },
+    "./useObjectUrl": {
+      "types": "./dist/useObjectUrl.d.ts",
+      "default": "./dist/useObjectUrl.js"
+    },
+    "./variants": {
+      "types": "./dist/variants.d.ts",
+      "default": "./dist/variants.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tokens.css": "./styles/tokens.css",
+    "./tailwind.css": "./styles/tailwind.css"
+  },
+  "scripts": {
+    "prepare": "npm run build",
+    "build": "tsc -p tsconfig.build.json && node scripts/build-css.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test scripts .storybook",
+    "test": "vitest run",
+    "test:package": "npm run build && node --test test/local-package.test.mjs",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "check": "npm run test:package && npm run lint && npm run typecheck && npm test && npm run build-storybook"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@radix-ui/react-context-menu": "^2.4.4",
+    "@radix-ui/react-dialog": "^1.3.4",
+    "@radix-ui/react-dropdown-menu": "^2.2.4",
+    "@radix-ui/react-popover": "^1.3.4",
+    "@radix-ui/react-scroll-area": "^1.4.3",
+    "@radix-ui/react-separator": "^1.2.3",
+    "@radix-ui/react-slot": "^1.5.3",
+    "@radix-ui/react-tabs": "^1.2.4",
+    "@radix-ui/react-tooltip": "^1.4.4",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.91.0",
+    "tailwind-merge": "^3.7.3"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react-router-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@fontsource/geist": "5.3.1",
+    "@fontsource/geist-mono": "5.3.1",
+    "@fontsource/source-serif-4": "5.3.2",
+    "@storybook/addon-a11y": "11.0.5",
+    "@storybook/addon-docs": "11.0.5",
+    "@storybook/react": "11.0.5",
+    "@storybook/react-vite": "11.0.5",
+    "@tailwindcss/postcss": "4.3.5",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/jest-dom": "7.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.8",
+    "globals": "17.15.0",
+    "jsdom": "31.3.0",
+    "postcss": "8.5.35",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "7.18.7",
+    "storybook": "11.0.5",
+    "tailwindcss": "4.3.5",
+    "tailwindcss-animate": "1.0.7",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "uqr": "0.1.3",
+    "vite": "8.4.3",
+    "vitest": "5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DopaMindLabs/writer-ui.git"
+  }
+}
