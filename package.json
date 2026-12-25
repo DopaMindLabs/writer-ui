@@ -10,8 +10,7 @@
     "styles/theme.css",
     "styles/tailwind.css",
     "docs",
-    "app-icons",
-    "desktop-icons"
+    "icons"
   ],
   "sideEffects": [
     "**/*.css"
@@ -341,7 +340,6 @@
       "types": "./dist/ZoomControls.d.ts",
       "default": "./dist/ZoomControls.js"
     },
-    "./app-icons/*": "./app-icons/*",
     "./block-quote": {
       "types": "./dist/block-quote.d.ts",
       "default": "./dist/block-quote.js"
@@ -358,7 +356,6 @@
       "types": "./dist/context-menu.d.ts",
       "default": "./dist/context-menu.js"
     },
-    "./desktop-icons/*": "./desktop-icons/*",
     "./dialog": {
       "types": "./dist/dialog.d.ts",
       "default": "./dist/dialog.js"
@@ -387,6 +384,7 @@
       "types": "./dist/icon.d.ts",
       "default": "./dist/icon.js"
     },
+    "./icons/*": "./icons/*",
     "./icons": {
       "types": "./dist/icons.d.ts",
       "default": "./dist/icons.js"

@@ -47,7 +47,23 @@ For routing, install the optional React Router DOM 7 peer and provide a router. 
 
 ## Icons
 
-Use the React components in `@dopamindlabs/writer-ui/icons` for interface icons. For launcher artwork use `@dopamindlabs/writer-ui/app-icons/<app>/icon.svg`, where the app is `writer`, `notebook`, `paper` or `pdf`. Each directory includes maskable and monochrome variants. The Writer directory includes the favicon, touch icon and PWA images. Native builds use `@dopamindlabs/writer-ui/desktop-icons/writer/icon.icns` and `icon.png`.
+Import Lucide icons and custom icons from `@dopamindlabs/writer-ui/icons`. Use named imports so the bundler can drop unused icons. Every app can pass the same components to toolbar buttons and menus.
+
+```tsx
+import { Search, StrokeSample } from '@dopamindlabs/writer-ui/icons';
+import { IconButton, MenuItem } from '@dopamindlabs/writer-ui';
+
+export function Actions() {
+  return (
+    <>
+      <IconButton icon={Search} label="Search" />
+      <MenuItem icon={StrokeSample} label="Stroke width" />
+    </>
+  );
+}
+```
+
+[Launcher artwork](docs/design-system.md#app-icons) is grouped by platform. Any app can use the monogram, journal, brush or page mark. For example, use `@dopamindlabs/writer-ui/icons/web/brush-icon.svg` for the brush and `@dopamindlabs/writer-ui/icons/desktop/monogram.icns` for the desktop monogram.
 
 ## Use with Tailwind CSS 4
 

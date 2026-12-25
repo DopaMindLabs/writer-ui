@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Eyebrow } from './Eyebrow.js';
 
-const APPS = [
-  { file: 'writer', name: 'LIpsum Writer' },
-  { file: 'notebook', name: 'LIpsum Notebook' },
-  { file: 'paper', name: 'LIpsum Paper' },
-  { file: 'pdf', name: 'LIpsum PDF' },
+const MARKS = [
+  { file: 'monogram', name: 'Monogram' },
+  { file: 'journal', name: 'Journal' },
+  { file: 'brush', name: 'Brush' },
+  { file: 'page', name: 'Page' },
 ] as const;
 
 const SIZES = [128, 64, 48, 32] as const;
@@ -21,10 +21,10 @@ type Story = StoryObj<typeof meta>;
 export const Suite: Story = {
   render: () => (
     <div className="flex flex-wrap gap-8">
-      {APPS.map(({ file, name }) => (
+      {MARKS.map(({ file, name }) => (
         <figure key={file} className="flex flex-col gap-3">
           <img
-            src={`app-icons/${file}/icon.svg`}
+            src={`icons/web/${file}-icon.svg`}
             alt=""
             className="size-32 border border-rule"
           />
@@ -40,12 +40,12 @@ export const Suite: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className="flex flex-col gap-6">
-      {APPS.map(({ file, name }) => (
+      {MARKS.map(({ file, name }) => (
         <div key={file} className="flex items-end gap-6">
           {SIZES.map((size) => (
             <img
               key={size}
-              src={`app-icons/${file}/icon.svg`}
+              src={`icons/web/${file}-icon.svg`}
               alt={`${name}, ${size} px`}
               width={size}
               height={size}
@@ -62,10 +62,10 @@ export const Sizes: Story = {
 export const AndroidMask: Story = {
   render: () => (
     <div className="flex flex-wrap gap-8">
-      {APPS.map(({ file, name }) => (
+      {MARKS.map(({ file, name }) => (
         <img
           key={file}
-          src={`app-icons/${file}/icon-maskable.svg`}
+          src={`icons/web/${file}-icon-maskable.svg`}
           alt={name}
           className="size-32 rounded-full border border-rule"
         />
@@ -78,10 +78,10 @@ export const AndroidMask: Story = {
 export const OneColour: Story = {
   render: () => (
     <div className="flex flex-wrap gap-8">
-      {APPS.map(({ file, name }) => (
+      {MARKS.map(({ file, name }) => (
         <img
           key={file}
-          src={`app-icons/${file}/icon-monochrome.svg`}
+          src={`icons/web/${file}-icon-monochrome.svg`}
           alt={name}
           className="size-32 bg-white"
         />

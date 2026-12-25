@@ -127,6 +127,19 @@ export default tseslint.config(
   },
 
   {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/icons.ts'],
+    rules: {
+      'no-restricted-imports': ['error', {
+        patterns: [{
+          group: ['lucide-react', 'lucide-react/*'],
+          message: 'Import shared and custom icons from icons.ts.',
+        }],
+      }],
+    },
+  },
+
+  {
     files: ['**/*.{js,cjs,mjs}'],
     languageOptions: { parserOptions: { tsconfigRootDir: import.meta.dirname } },
     extends: [tseslint.configs.disableTypeChecked],

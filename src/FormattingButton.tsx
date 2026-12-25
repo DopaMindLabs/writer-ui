@@ -1,17 +1,22 @@
 import { cn } from './cn.js';
+import { Icon } from './icon.js';
+import type { LucideIcon } from './icons.js';
 
-export interface FormattingButtonProps {
+export type FormattingButtonProps = {
   active?: boolean;
-  label: string;
   ariaLabel: string;
   onPress: () => void;
-}
+} & (
+  | { icon: LucideIcon; label?: never }
+  | { label: string; icon?: never }
+);
 
-export const FormattingButton = ({ active, label, ariaLabel, onPress }: FormattingButtonProps) => {
+export const FormattingButton = ({ active, icon, label, ariaLabel, onPress }: FormattingButtonProps) => {
   return (
     <button
       type="button"
       aria-label={ariaLabel}
+      title={icon ? ariaLabel : undefined}
       aria-pressed={active ? 'true' : 'false'}
       onMouseDown={(e) => {
         e.preventDefault();
@@ -26,7 +31,7 @@ export const FormattingButton = ({ active, label, ariaLabel, onPress }: Formatti
         active && 'bg-paper-2 text-ink',
       )}
     >
-      {label}
+      {icon ? <Icon icon={icon} /> : label}
     </button>
   );
 };

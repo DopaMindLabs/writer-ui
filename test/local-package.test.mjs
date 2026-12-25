@@ -42,10 +42,17 @@ test('Tailwind hosts discover component classes through the public stylesheet', 
   }
 });
 
-test('ships the standard, maskable and monochrome icons for each app', () => {
-  for (const app of ['writer', 'notebook', 'paper', 'pdf']) {
+test('exposes Lucide and custom icons through one public entry', async () => {
+  const icons = await import(pkg.name + '/icons');
+  for (const name of ['Search', 'Brush', 'StrokeSample', 'BookCheck', 'Heading4', 'ListOrdered']) {
+    assert.ok(icons[name], name);
+  }
+});
+
+test('ships standard, maskable and monochrome web icons for every mark', () => {
+  for (const mark of ['monogram', 'journal', 'brush', 'page']) {
     for (const variant of ['', '-maskable', '-monochrome']) {
-      const url = import.meta.resolve(pkg.name + '/app-icons/' + app + '/icon' + variant + '.svg');
+      const url = import.meta.resolve(pkg.name + '/icons/web/' + mark + '-icon' + variant + '.svg');
       assert.match(readFileSync(new URL(url), 'utf8'), /<svg\b/);
     }
   }

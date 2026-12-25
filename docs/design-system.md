@@ -37,23 +37,31 @@ The application supplies translated labels, navigation destinations and any doma
 - `SidebarInput` and `InlineRenameField` take a draft value and report edits. The host handles validation, keyboard commands and saving. The rename field connects the error to the input.
 - Render `QuickLink` and `PopoverMenuItem` inside a popover, and `SheetMenuLink` inside a dialog. Each closes its parent when activated.
 
+## Interface icons
+
+Import named components from `@dopamindlabs/writer-ui/icons`. This entry exposes Lucide alongside custom icons such as `StrokeSample`. Pass either kind to `Icon`, `IconButton`, `MenuItem` or `FormattingToolbar`. The control supplies the accessible name and the icon is decorative. Use the same icon for the same action across apps.
+
+Define a new symbol once in [icons.ts](../src/icons.ts) with `createLucideIcon` on a 24 × 24 grid. Inherit colour, size and stroke width from the control. Check it in Storybook under **Foundations → InterfaceIcons**.
+
 ## App icons
 
-The [app artwork](../app-icons/) includes three SVG variants for each LIpsum app. Use the standard icon on the web and the maskable and monochrome versions for launchers that request them.
+Choose a mark from the [web artwork](../icons/web/). All marks are available to every app. Use the standard SVG in browsers and the maskable or monochrome variant when a launcher requests it.
 
-| App | Mark | Standard | Extra margin (Android) | One colour (Android) |
-|---|---|---|---|---|
-| LIpsum Writer | L | `writer/icon.svg` | `writer/icon-maskable.svg` | `writer/icon-monochrome.svg` |
-| LIpsum Notebook | L + notebook | `notebook/icon.svg` | `notebook/icon-maskable.svg` | `notebook/icon-monochrome.svg` |
-| LIpsum Paper | L + brush | `paper/icon.svg` | `paper/icon-maskable.svg` | `paper/icon-monochrome.svg` |
-| LIpsum PDF | L + page | `pdf/icon.svg` | `pdf/icon-maskable.svg` | `pdf/icon-monochrome.svg` |
+| Mark | Standard | Maskable | Monochrome |
+| --- | --- | --- | --- |
+| Monogram | `monogram-icon.svg` | `monogram-icon-maskable.svg` | `monogram-icon-monochrome.svg` |
+| Journal | `journal-icon.svg` | `journal-icon-maskable.svg` | `journal-icon-monochrome.svg` |
+| Brush | `brush-icon.svg` | `brush-icon-maskable.svg` | `brush-icon-monochrome.svg` |
+| Page | `page-icon.svg` | `page-icon-maskable.svg` | `page-icon-monochrome.svg` |
 
-- **The L:** Source Serif 4, upright, never italic, regular (400). The same L, at the same size, in every app. Writer is the L alone.
-- **Symbol:** in the gap above the foot, level with the top of the L and never touching it. A few details only: a notebook with three rings, a brush, a page with a fold and two lines. The PDF page is as wide as the notebook page without its binding, with the same height and right edge.
+The web folder also contains the monogram favicon, Apple touch icon and PWA images. The [desktop artwork](../icons/desktop/) includes `monogram.icns` and `monogram.png`.
+
+- **The L** uses Source Serif 4 upright regular (400) at the same size in all four marks.
+- **The symbol** sits above the foot, level with the top of the L and never touching it. Use a notebook with three rings, a brush, or a folded page with two lines. The folded page has the same width, height and right edge as the notebook page without its binding.
 - **Line:** 17 px on the 512 px master, no fill. Sharp corners and square line ends, never rounded.
 - **Outlined:** the L is a shape in the SVG, so no font is needed.
 - **Height:** the L is 73% of the square.
-- **Position:** Writer is centred. In the other three the L moves left to make room, to the same spot each time.
+- **Position:** The monogram is centred. In the other three the L moves left to make room, to the same spot each time.
 - **Shape:** a plain white square, no rounding or border in the file. The device rounds it.
-- **Colour:** `#111111` on `#ffffff`. No red for PDF: colour is kept for status.
-- **Size:** the L reads at 16 px. Use 32 px or bigger where the symbol has to tell apps apart.
+- **Colour:** `#111111` on `#ffffff`. Reserve colour for status.
+- **Size:** the L reads at 16 px. Use 32 px or bigger where the symbol has to distinguish the marks.
