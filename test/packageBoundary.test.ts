@@ -23,6 +23,16 @@ describe('writer-ui', () => {
     expect(violations).toEqual([]);
   });
 
+  it('keeps literal colours out of component implementations', () => {
+    const files = globSync('**/*.{ts,tsx}', {
+      cwd: source,
+      exclude: ['palettes.ts', '**/*.{stories,fixture,test}.{ts,tsx}'],
+    });
+    expect(files).toContain(join('placeholders', 'PlaceholderThemeCards.tsx'));
+    const literal = /#[\da-f]{3,8}\b|\b(?:rgba?|hsla?|oklch)\(\s*[\d.]/i;
+    expect(files.filter(file => literal.test(readFileSync(join(source, file), 'utf8')))).toEqual([]);
+  });
+
   it('keeps imports unambiguous on case-insensitive file systems', () => {
     const modules = readdirSync(source, { recursive: true, encoding: 'utf8' })
       .filter((path) => /\.tsx?$/.test(path))

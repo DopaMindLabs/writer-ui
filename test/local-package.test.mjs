@@ -12,7 +12,7 @@ test('installs independently under the public scope', () => {
   assert.equal(pkg.private, true);
   assert.equal(pkg.peerDependenciesMeta['react-router-dom'].optional, true);
   assert.equal('writer-qr' in pkg.dependencies, false);
-  assert.equal(Object.keys(pkg.exports).filter(key => key !== '.' && typeof pkg.exports[key] === 'object').length, 106);
+  assert.equal(Object.keys(pkg.exports).filter(key => key !== '.' && typeof pkg.exports[key] === 'object').length, 107);
 });
 
 test('each public entry loads from the built package with declarations', async () => {
@@ -26,6 +26,25 @@ test('each public entry loads from the built package with declarations', async (
   }
 });
 
+test('the public palettes and CSS variables agree in every theme', async () => {
+  const { palettes, themeNames } = await import(pkg.name + '/palettes');
+  assert.equal((await import(pkg.name)).palettes, palettes);
+  assert.deepEqual(themeNames, ['light', 'dark', 'hc-light', 'hc-dark']);
+  const css = readFileSync(new URL(import.meta.resolve(pkg.name + '/tokens.css')), 'utf8');
+  const root = postcss.parse(css);
+  for (const theme of themeNames) {
+    const selector = theme === 'light' ? ':root' : `[data-theme='${theme}']`;
+    const properties = new Map();
+    root.walkRules(selector, rule => {
+      rule.walkDecls(decl => { properties.set(decl.prop, decl.value); });
+    });
+    assert.deepEqual(Object.keys(palettes[theme]).sort(), Object.keys(palettes.light).sort());
+    for (const [token, value] of Object.entries(palettes[theme])) {
+      assert.equal(properties.get('--' + token), value, `${theme} --${token}`);
+    }
+  }
+});
+
 test('compiled stylesheet exposes four themes and component styles', () => {
   const css = readFileSync(new URL(import.meta.resolve(pkg.name + '/styles.css')), 'utf8');
   for (const key of [':root', 'hc-light', 'hc-dark', 'dark', '--ink:', '--paper:', '.bg-ink', '.text-paper', '.shadow-overlay-dialog', 'prefers-reduced-motion']) {
@@ -35,8 +54,16 @@ test('compiled stylesheet exposes four themes and component styles', () => {
 
 test('Tailwind hosts discover component classes through the public stylesheet', async () => {
   const from = fileURLToPath(import.meta.resolve(pkg.name + '/tailwind.css'));
-  const input = '@import "tailwindcss" source(none);\n' + readFileSync(from, 'utf8');
-  const { css } = await postcss([tailwind()]).process(input, { from });
+  const { palettes } = await import(pkg.name + '/palettes');
+  const colours = Object.keys(palettes.light);
+  const input = '@import "tailwindcss" source(none);\n' + readFileSync(from, 'utf8')
+    + `@source inline("bg-{${colours.join(',')}}");`;
+  const { css, root } = await postcss([tailwind()]).process(input, { from });
+  const backgrounds = new Map();
+  root.walkDecls('background-color', decl => { backgrounds.set(decl.parent.selector, decl.value); });
+  for (const token of colours) {
+    assert.equal(backgrounds.get('.bg-' + token), `var(--${token})`, token);
+  }
   for (const selector of ['--ink:', '.bg-ink', '.text-paper', '.shadow-overlay-dialog']) {
     assert.ok(css.includes(selector), selector);
   }

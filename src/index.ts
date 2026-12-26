@@ -82,6 +82,7 @@ export * from './editFieldStyles.js';
 export * from './formatChord.js';
 export * from './icons/icon.js';
 export * from './input.js';
+export * from './palettes.js';
 export * from './platform.js';
 export * from './popover.js';
 export * from './scroll-area.js';

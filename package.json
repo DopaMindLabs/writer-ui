@@ -6,8 +6,6 @@
   "license": "SEE LICENSE IN LICENSE",
   "files": [
     "dist",
-    "styles/tokens.css",
-    "styles/theme.css",
     "styles/tailwind.css",
     "docs",
     "icons"
@@ -393,6 +391,10 @@
       "types": "./dist/input.d.ts",
       "default": "./dist/input.js"
     },
+    "./palettes": {
+      "types": "./dist/palettes.d.ts",
+      "default": "./dist/palettes.js"
+    },
     "./platform": {
       "types": "./dist/platform.d.ts",
       "default": "./dist/platform.js"
@@ -423,7 +425,7 @@
       "default": "./dist/tabs.js"
     },
     "./tailwind.css": "./styles/tailwind.css",
-    "./tokens.css": "./styles/tokens.css",
+    "./tokens.css": "./dist/tokens.css",
     "./tooltip": {
       "types": "./dist/tooltip.d.ts",
       "default": "./dist/tooltip.js"
@@ -451,13 +453,14 @@
   },
   "scripts": {
     "prepare": "npm run build",
-    "build": "tsc -p tsconfig.build.json && node scripts/build-assets.mjs",
+    "build:palettes": "node scripts/build-palettes.mjs",
+    "build": "tsc -p tsconfig.build.json && npm run build:palettes && node scripts/build-assets.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src test scripts .storybook",
     "test": "vitest run",
     "test:package": "npm run build && node --test test/local-package.test.mjs",
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
+    "storybook": "npm run build:palettes && storybook dev -p 6006",
+    "build-storybook": "npm run build:palettes && storybook build",
     "check": "npm run test:package && npm run lint && npm run typecheck && npm test && npm run build-storybook"
   },
   "dependencies": {

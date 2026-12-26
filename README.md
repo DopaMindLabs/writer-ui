@@ -45,6 +45,22 @@ The root entry exports common controls and hooks. Import drag and drop and recip
 
 For routing, install the optional React Router DOM 7 peer and provide a router. Import `Link`, `TabLink`, `FocusLink`, `MobileTabBar`, `QuickLink`, `SheetMenuLink` and `PopoverMenuItem` individually, for example from `@dopamindlabs/writer-ui/TabLink`. The root entry works without a router.
 
+## Colour palettes
+
+[The palettes](src/palettes.ts) define the colours for `light`, `dark`, `hc-light` and `hc-dark`. Set `data-theme` on the document element. Use CSS variables such as `var(--paper)` and `var(--ink)` in controls so they follow theme changes and host overrides.
+
+For a canvas, export or other consumer that needs the built-in values, use the standalone entry.
+
+```ts
+import { palettes, type ThemeName } from '@dopamindlabs/writer-ui/palettes';
+
+function setPen(context: CanvasRenderingContext2D, theme: ThemeName) {
+  context.strokeStyle = palettes[theme].ink;
+}
+```
+
+Compare the palettes in Storybook under **Foundations → Colours**. See [the design guide](docs/design-system.md#colour-palettes) for how to add or change a colour.
+
 ## Icons
 
 All icon sources, stories and launcher artwork live in [src/icons](src/icons/). The build copies the platform folders to `icons/` for tools that read files directly from the installed package. Edit the sources under `src/icons/`.

@@ -1,20 +1,22 @@
 import { Eyebrow } from '../Eyebrow.js';
+import { palettes, themeSwatches } from '../palettes.js';
+
+const cards = [
+  ['Linen', 'default', true],
+  ['Studio', 'neutral', false],
+  ['Midnight', 'dark', false],
+] as const;
 
 export const PlaceholderThemeCards = () => {
-  const cards: [string, string, string, boolean][] = [
-    ['Linen', '#fafaf6', 'default', true],
-    ['Studio', '#f3f3f0', 'neutral', false],
-    ['Midnight', '#111111', 'dark', false],
-  ];
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-      {cards.map(([name, bg, sub, on]) => {
-        const isDark = bg === '#111111';
+      {cards.map(([name, sub, on]) => {
+        const { paper, ink } = themeSwatches[name];
         return (
           <div
             key={name}
             className="relative border border-rule p-3.5"
-            style={{ background: bg, color: isDark ? '#fff' : '#111' }}
+            style={{ background: paper, color: ink }}
           >
             <div className="mb-3 h-9">
               <div className="mb-1.5 h-[2px] w-[40%] bg-current opacity-50" />
@@ -33,10 +35,7 @@ export const PlaceholderThemeCards = () => {
             {on && (
               <span
                 className="absolute right-2.5 top-2.5 px-1.5 font-sans text-[12px]"
-                style={{
-                  background: isDark ? '#fff' : '#111',
-                  color: isDark ? '#111' : '#fff',
-                }}
+                style={{ background: ink, color: palettes.light.paper }}
               >
                 On
               </span>

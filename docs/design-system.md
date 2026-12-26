@@ -4,7 +4,15 @@ Use Storybook to review each control in context. Set the theme in the toolbar an
 
 ## Foundations
 
-[Token values](../styles/tokens.css) and [Tailwind mappings](../styles/theme.css) are shared by the standalone build and Writer. The compiled `/styles.css` entry includes both. Tailwind 4 hosts can [import `/tailwind.css`](../README.md#use-with-tailwind-css-4) to generate their own utilities. Use `/tokens.css` alone for access to the variables without component utilities.
+The compiled `/styles.css` entry includes tokens and component utilities. Tailwind 4 hosts can [import `/tailwind.css`](../README.md#use-with-tailwind-css-4) to generate their own utilities. Use `/tokens.css` alone for access to the variables without component utilities.
+
+## Colour palettes
+
+Edit [src/palettes.ts](../src/palettes.ts) to change a colour. Each key defines a CSS variable and a Tailwind colour. For example, `danger-bg` supplies both `var(--danger-bg)` and `bg-danger-bg`. Add a new key to `light` and supply it in every other palette. TypeScript checks that the themes agree. Keep the fixed settings samples in `accentSwatches` and `themeSwatches` separate from selectable document themes.
+
+The package and Storybook builds generate the CSS variables and Tailwind mappings in `dist/`. During a Storybook session, run `npm run build:palettes` after edits to refresh the styles. Check **Foundations → Colours** and use the theme toolbar to review controls. [Other tokens](../styles/tokens.css) and [utilities](../styles/theme.css) stay in CSS.
+
+The `/palettes` entry exports `palettes`, `themeNames` and the types `ThemeName`, `ColourToken` and `Palette`. These values describe the built-in themes. For live host overrides use CSS variables or read them with `getComputedStyle`.
 
 | Role | Guidance |
 | --- | --- |
