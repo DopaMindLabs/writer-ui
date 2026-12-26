@@ -14,3 +14,9 @@ it('toggles from the labelled row and respects disabled state', async () => {
   await userEvent.click(row);
   expect(onChange).toHaveBeenCalledTimes(1);
 });
+
+it('can describe the action without repeating it in each visible tool name', () => {
+  render(<SwitchRow label="Highlight" aria-label="Show Highlight" checked onChange={vi.fn()} />);
+  const row = screen.getByRole('switch', { name: 'Show Highlight', checked: true });
+  expect(row).toHaveTextContent(/^Highlight$/);
+});

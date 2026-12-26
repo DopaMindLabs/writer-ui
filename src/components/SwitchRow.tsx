@@ -1,14 +1,22 @@
 export interface SwitchRowProps {
   label: string;
+  'aria-label'?: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
   disabled?: boolean;
 }
 
-export const SwitchRow = ({ label, checked, onChange, disabled }: SwitchRowProps) => (
+export const SwitchRow = ({
+  label,
+  'aria-label': ariaLabel,
+  checked,
+  onChange,
+  disabled,
+}: SwitchRowProps) => (
   <button
     type="button"
     role="switch"
+    aria-label={ariaLabel}
     aria-checked={checked}
     disabled={disabled}
     onClick={() => { onChange(!checked); }}
