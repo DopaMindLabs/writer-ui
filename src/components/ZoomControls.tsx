@@ -26,7 +26,7 @@ export const ZoomControls = ({
   onZoomOut,
   onResetZoom,
 }: ZoomControlsProps) => {
-  const pct = Math.round(scale * 100);
+  const zoomPercent = Math.round(scale * 100);
 
   return (
     <div
@@ -45,10 +45,10 @@ export const ZoomControls = ({
         data-testid={testId && `${testId}-reset`}
         aria-label={resetLabel}
         onClick={onResetZoom}
-        className="px-1 hover:bg-paper-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
+        className="px-1 hover:bg-paper-2 writer-focus-ring"
       >
         <Eyebrow asChild>
-          <span>{pct}%</span>
+          <span>{zoomPercent}%</span>
         </Eyebrow>
       </button>
       <IconButton

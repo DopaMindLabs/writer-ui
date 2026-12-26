@@ -9,7 +9,7 @@ export const TabsList = forwardRef<
   <TabsPrimitiveList
     ref={ref}
     className={cn(
-      'inline-flex h-9 items-center gap-4 text-ink-3',
+      'inline-flex h-(--writer-control-md) items-center gap-4 text-ink-3',
       className,
     )}
     {...props}

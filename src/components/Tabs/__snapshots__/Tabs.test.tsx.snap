@@ -8,7 +8,7 @@ exports[`Tabs > renders tab list and content 1`] = `
   >
     <div
       aria-orientation="horizontal"
-      class="inline-flex h-9 items-center gap-4 text-ink-3"
+      class="inline-flex h-(--writer-control-md) items-center gap-4 text-ink-3"
       data-orientation="horizontal"
       role="tablist"
       style="outline: medium;"
@@ -17,7 +17,7 @@ exports[`Tabs > renders tab list and content 1`] = `
       <button
         aria-controls="radix-_r_*_-content-a"
         aria-selected="true"
-        class="inline-flex items-center justify-center whitespace-nowrap border-b border-transparent pb-0.5 text-control transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 data-[state=active]:border-ink data-[state=active]:font-medium data-[state=active]:text-ink"
+        class="writer-tab writer-focus-ring inline-flex items-center justify-center whitespace-nowrap pb-0.5 text-control disabled:pointer-events-none disabled:opacity-50"
         data-orientation="horizontal"
         data-radix-collection-item=""
         data-state="active"
@@ -31,7 +31,7 @@ exports[`Tabs > renders tab list and content 1`] = `
       <button
         aria-controls="radix-_r_*_-content-b"
         aria-selected="false"
-        class="inline-flex items-center justify-center whitespace-nowrap border-b border-transparent pb-0.5 text-control transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 data-[state=active]:border-ink data-[state=active]:font-medium data-[state=active]:text-ink"
+        class="writer-tab writer-focus-ring inline-flex items-center justify-center whitespace-nowrap pb-0.5 text-control disabled:pointer-events-none disabled:opacity-50"
         data-orientation="horizontal"
         data-radix-collection-item=""
         data-state="inactive"
@@ -45,7 +45,7 @@ exports[`Tabs > renders tab list and content 1`] = `
     </div>
     <div
       aria-labelledby="radix-_r_*_-trigger-a"
-      class="mt-2 ring-offset-paper focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
+      class="mt-2 ring-offset-paper writer-focus-ring"
       data-orientation="horizontal"
       data-state="active"
       id="radix-_r_*_-content-a"
@@ -57,7 +57,7 @@ exports[`Tabs > renders tab list and content 1`] = `
     </div>
     <div
       aria-labelledby="radix-_r_*_-trigger-b"
-      class="mt-2 ring-offset-paper focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
+      class="mt-2 ring-offset-paper writer-focus-ring"
       data-orientation="horizontal"
       data-state="inactive"
       hidden=""

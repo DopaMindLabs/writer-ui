@@ -11,7 +11,7 @@ exports[`FormRow > snapshot > should match the snapshot across all variants 1`] 
         class="flex flex-col gap-1"
       >
         <label
-          class="text-control font-medium leading-tight text-ink"
+          class="text-control leading-tight text-ink font-medium"
           data-testid="fr-snap-min-label"
         >
           Name
@@ -22,7 +22,7 @@ exports[`FormRow > snapshot > should match the snapshot across all variants 1`] 
       >
         <div>
           <input
-            class="block w-full bg-transparent text-field leading-tight text-ink transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 border-rule focus:border-ink focus-visible:outline-none"
+            class="writer-field text-field leading-tight writer-field-line writer-field-padded"
             type="text"
           />
         </div>
@@ -36,7 +36,7 @@ exports[`FormRow > snapshot > should match the snapshot across all variants 1`] 
         class="flex flex-col gap-1"
       >
         <label
-          class="text-control font-medium leading-tight text-ink"
+          class="text-control leading-tight text-ink font-medium"
           data-testid="fr-snap-hint-label"
         >
           Name
@@ -55,7 +55,7 @@ exports[`FormRow > snapshot > should match the snapshot across all variants 1`] 
         <div>
           <input
             aria-describedby="_r_*_-hint"
-            class="block w-full bg-transparent text-field leading-tight text-ink transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 border-rule focus:border-ink focus-visible:outline-none"
+            class="writer-field text-field leading-tight writer-field-line writer-field-padded"
             type="text"
           />
         </div>
@@ -69,7 +69,7 @@ exports[`FormRow > snapshot > should match the snapshot across all variants 1`] 
         class="flex flex-col gap-1"
       >
         <label
-          class="text-control font-medium leading-tight text-ink"
+          class="text-control leading-tight text-ink font-medium"
           data-testid="fr-snap-err-label"
         >
           Name
@@ -82,7 +82,7 @@ exports[`FormRow > snapshot > should match the snapshot across all variants 1`] 
           <input
             aria-describedby="_r_*_-error"
             aria-invalid="true"
-            class="block w-full bg-transparent text-field leading-tight text-ink transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 border-danger-base focus:border-ink focus-visible:outline-none"
+            class="writer-field text-field leading-tight writer-field-line writer-field-padded"
             type="text"
           />
         </div>
@@ -126,7 +126,7 @@ exports[`FormRow > snapshot > should match the snapshot across all variants 1`] 
         class="flex flex-col gap-1"
       >
         <label
-          class="text-control font-medium leading-tight text-ink"
+          class="text-control leading-tight text-ink font-medium"
           data-testid="fr-snap-full-label"
         >
           Name
@@ -146,7 +146,7 @@ exports[`FormRow > snapshot > should match the snapshot across all variants 1`] 
           <input
             aria-describedby="_r_*_-hint _r_*_-error"
             aria-invalid="true"
-            class="block w-full bg-transparent text-field leading-tight text-ink transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 border-danger-base focus:border-ink focus-visible:outline-none"
+            class="writer-field text-field leading-tight writer-field-line writer-field-padded"
             type="text"
           />
         </div>

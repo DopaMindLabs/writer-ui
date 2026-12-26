@@ -22,8 +22,8 @@ export const PlaceholderSwatchRow = ({
         <div className="text-body font-medium text-ink">{name}</div>
         <Eyebrow>{color.toUpperCase()}</Eyebrow>
       </div>
-      <span className="text-caption text-ink-3">{rename}</span>
-      <span className="text-caption text-ink-3">{tune}</span>
+      <span className="writer-caption">{rename}</span>
+      <span className="writer-caption">{tune}</span>
     </div>
   );
 };

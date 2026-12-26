@@ -54,7 +54,7 @@ export const ImageThumb = forwardRef<HTMLDivElement, ImageThumbProps>(
             onClick={onOpen}
             aria-label={openLabel}
             data-testid={openTestId}
-            className="h-full w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
+            className="h-full w-full cursor-zoom-in writer-focus-ring"
           >
             <img src={url} alt={name} className="h-full w-full object-cover" />
           </button>

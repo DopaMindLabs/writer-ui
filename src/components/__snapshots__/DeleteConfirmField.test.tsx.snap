@@ -9,7 +9,7 @@ exports[`DeleteConfirmField > snapshot > should match the snapshot for empty and
       Type "Novel" to confirm
       <input
         aria-label="Type "Novel" to confirm"
-        class="w-full border-0 border-b border-rule bg-transparent px-0 py-1.5 text-control text-ink outline-none transition-colors focus:border-ink"
+        class="writer-field writer-field-line writer-field-padded text-control"
         data-testid="confirm-empty"
         type="text"
         value=""
@@ -21,7 +21,7 @@ exports[`DeleteConfirmField > snapshot > should match the snapshot for empty and
       Type "Novel" to confirm
       <input
         aria-label="Type "Novel" to confirm"
-        class="w-full border-0 border-b border-rule bg-transparent px-0 py-1.5 text-control text-ink outline-none transition-colors focus:border-ink"
+        class="writer-field writer-field-line writer-field-padded text-control"
         data-testid="confirm-filled"
         type="text"
         value="Novel"

@@ -4,7 +4,7 @@ import {
   DropdownMenuPrimitiveContent,
   DropdownMenuPrimitivePortal,
 } from './DropdownMenu.primitives.js';
-import { panelClass } from './menuStyles.js';
+import { menuPanelClass } from '@/components/menuStyles.js';
 
 export const DropdownMenuContent = forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitiveContent>,
@@ -14,7 +14,7 @@ export const DropdownMenuContent = forwardRef<
     <DropdownMenuPrimitiveContent
       ref={ref}
       sideOffset={sideOffset}
-      className={cn(panelClass, className)}
+      className={cn(menuPanelClass, className)}
       {...props}
     />
   </DropdownMenuPrimitivePortal>

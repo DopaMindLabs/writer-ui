@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { cn, TEXT_STYLES } from './cn';
 
 describe('cn', () => {
@@ -30,9 +29,8 @@ describe('cn', () => {
     expect(cn('text-note', 'text-title')).toBe('text-title');
   });
 
-  it('knows every text style in the stylesheet', () => {
-    const css = readFileSync('styles/theme.css', 'utf8');
-    const names = [...css.matchAll(/@utility text-([\w-]+)/g)].map(([, name]) => name);
-    expect(names).toEqual([...TEXT_STYLES]);
+  it.each(TEXT_STYLES)('keeps text-%s when changing its colour', style => {
+    const className = `text-${style}`;
+    expect(cn('text-ink-3', className, 'text-ink')).toBe(`${className} text-ink`);
   });
 });

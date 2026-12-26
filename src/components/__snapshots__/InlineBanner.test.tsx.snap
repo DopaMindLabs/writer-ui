@@ -4,7 +4,7 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
 <div>
   <div>
     <div
-      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-danger-base bg-danger-bg text-danger-bg-ink"
+      class="writer-banner writer-status-error"
       role="status"
     >
       <svg
@@ -43,7 +43,7 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
       </div>
     </div>
     <div
-      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-warning-base bg-warning-bg text-warning-bg-ink"
+      class="writer-banner writer-status-warning"
       role="status"
     >
       <svg
@@ -85,7 +85,7 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
       </div>
     </div>
     <div
-      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-success-base bg-success-bg text-success-bg-ink"
+      class="writer-banner writer-status-success"
       role="status"
     >
       <svg
@@ -116,7 +116,7 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
       </div>
     </div>
     <div
-      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-info-base bg-info-bg text-info-bg-ink"
+      class="writer-banner writer-status-info"
       role="status"
     >
       <svg
@@ -161,7 +161,7 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
       </div>
     </div>
     <div
-      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-info-base bg-info-bg text-info-bg-ink"
+      class="writer-banner writer-status-info"
       role="status"
     >
       <svg

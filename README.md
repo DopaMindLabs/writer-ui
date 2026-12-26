@@ -19,7 +19,7 @@ When updating the pin, run `npm ci` after refreshing the lockfile to clear any f
 
 ## Use the library
 
-Load the compiled stylesheet once in the application entry. It sets Geist for the whole page. The host can override the default fonts and variables.
+Load the compiled stylesheet once in the application entry. It sets Geist for the whole page. The host can [theme controls](docs/design-system.md#theming-controls) with CSS variables for fonts, action colours, sizes and spacing.
 
 ```tsx
 import '@dopamindlabs/writer-ui/styles.css';
@@ -32,7 +32,7 @@ export function Details() {
   return (
     <Dialog>
       <DialogTrigger asChild><Button>Details</Button></DialogTrigger>
-      <DialogContent>
+      <DialogContent closeLabel="Close">
         <DialogTitle>Project details</DialogTitle>
         <DialogDescription>Review the current project.</DialogDescription>
       </DialogContent>
@@ -109,6 +109,8 @@ If your app already builds its own Tailwind stylesheet, use the following import
 @import 'tailwindcss';
 @import '@dopamindlabs/writer-ui/tailwind.css';
 ```
+
+Use `cn` from `@dopamindlabs/writer-ui/cn` when combining classes. It keeps named text styles alongside colours, for example `cn('text-caption', 'text-ink-3')`. If your app configures its own `tailwind-merge`, the same entry exports `TEXT_STYLES` for registering the style names.
 
 For custom styles that need only the CSS variables, import `@dopamindlabs/writer-ui/tokens.css`.
 

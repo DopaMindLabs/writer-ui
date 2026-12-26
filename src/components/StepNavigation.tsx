@@ -30,7 +30,7 @@ export const StepNavigation = ({
         {arrows ? <Icon icon={ArrowLeft} /> : previousLabel}
       </Button>
       {arrows ? (
-        <span className="text-caption text-ink-3">{positionLabel}</span>
+        <span className="writer-caption">{positionLabel}</span>
       ) : (
         <p role="status" aria-live="polite" className="text-caption text-ink-2">{positionLabel}</p>
       )}

@@ -8,7 +8,7 @@ export const DropdownMenuSeparator = forwardRef<
 >(({ className, ...props }, ref) => (
   <DropdownMenuPrimitiveSeparator
     ref={ref}
-    className={cn('my-1.5 h-px bg-rule', className)}
+    className={cn('writer-menu-separator', className)}
     {...props}
   />
 ));

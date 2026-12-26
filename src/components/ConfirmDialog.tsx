@@ -52,7 +52,7 @@ export const ConfirmDialog = ({
             </DialogDescription>
           )}
         </DialogHeader>
-        <div className="-mx-6 -mb-6 mt-2 flex justify-end gap-2 border-t border-rule px-6 py-3.5">
+        <div className="writer-dialog-footer">
           <DialogClose asChild>
             <Button kind="secondary" size="sm" data-testid="confirm-dialog-cancel">
               {cancelLabel}

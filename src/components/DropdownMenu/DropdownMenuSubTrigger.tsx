@@ -2,7 +2,7 @@ import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
 import { ChevronRight } from '@/icons/index.js';
 import { DropdownMenuPrimitiveSubTrigger } from './DropdownMenu.primitives.js';
-import { itemClass } from './menuStyles.js';
+import { menuItemClass } from '@/components/menuStyles.js';
 
 export const DropdownMenuSubTrigger = forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitiveSubTrigger>,
@@ -10,7 +10,7 @@ export const DropdownMenuSubTrigger = forwardRef<
 >(({ className, children, ...props }, ref) => (
   <DropdownMenuPrimitiveSubTrigger
     ref={ref}
-    className={cn(itemClass, 'data-[state=open]:bg-paper-2 data-[state=open]:text-ink', className)}
+    className={cn(menuItemClass, className)}
     {...props}
   >
     {children}

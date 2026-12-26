@@ -4,10 +4,10 @@ import {
   type MouseEvent as ReactMouseEvent,
   type ReactNode,
 } from 'react';
-import { Check, X } from '@/icons/index.js';
 import { cn } from '@/lib/cn.js';
-import { Icon, type IconSource } from '@/icons/Icon.js';
+import type { IconSource } from '@/icons/Icon.js';
 import { menuItemRecipe } from './MenuItem.recipe.js';
+import { MenuItemContent } from './MenuItemContent.js';
 import { SlotPrimitive } from './Slot.primitives.js';
 
 export interface MenuItemProps
@@ -42,78 +42,6 @@ export interface MenuItemProps
   asChild?: boolean;
 }
 
-const leadingGlyph = (icon: IconSource, danger: boolean): ReactNode => (
-  <span
-    className={cn(
-      'flex w-3.5 shrink-0 items-center justify-center',
-      danger
-        ? 'text-ink-2'
-        : 'text-ink-3 group-hover:text-ink group-data-[highlighted]:text-ink',
-    )}
-  >
-    <Icon icon={icon} size="xs" />
-  </span>
-);
-
-const trailingShortcut = (shortcut: ReactNode): ReactNode => {
-  if (shortcut === undefined || shortcut === null) return null;
-  return (
-    <span className="shrink-0 text-caption text-ink-3">
-      {shortcut}
-    </span>
-  );
-};
-
-const trailing = (checked: boolean, shortcut: ReactNode): ReactNode => {
-  if (checked) {
-    return <Icon icon={Check} size="xs" className="shrink-0 text-ink" />;
-  }
-  return trailingShortcut(shortcut);
-};
-
-/** A leading tick that always occupies its gutter, so rows align when unticked. */
-const leadingCheck = (checked: boolean): ReactNode => (
-  <span className="flex w-3.5 shrink-0 items-center justify-center">
-    <Icon
-      icon={Check}
-      size="xs"
-      className={cn('text-ink', checked ? 'opacity-100' : 'opacity-0')}
-      aria-hidden
-    />
-  </span>
-);
-
-const leadingSlot = (
-  icon: IconSource | undefined,
-  danger: boolean | undefined,
-): ReactNode => {
-  const leadingIcon = danger ? X : icon;
-  return leadingIcon ? leadingGlyph(leadingIcon, danger ?? false) : null;
-};
-
-type StructuredContent = Pick<
-  MenuItemProps,
-  'label' | 'icon' | 'danger' | 'checked' | 'shortcut' | 'checkPosition'
->;
-
-const structuredContent = ({
-  label,
-  icon,
-  danger,
-  checked,
-  shortcut,
-  checkPosition = 'trailing',
-}: StructuredContent): ReactNode => {
-  const leads = checkPosition === 'leading';
-  return (
-    <>
-      {leads ? leadingCheck(checked ?? false) : leadingSlot(icon, danger)}
-      <span className="flex-1 truncate">{label}</span>
-      {leads ? trailingShortcut(shortcut) : trailing(checked ?? false, shortcut)}
-    </>
-  );
-};
-
 /**
  * A native `<button disabled>` blocks focus and activation for free, but the
  * `asChild` path (a router `Link` / anchor) keeps neither. Guarding the click
@@ -121,7 +49,7 @@ const structuredContent = ({
  * a click on a link — so a router `Link` sees `defaultPrevented` and stays put.
  * Focus is removed separately via `tabIndex={-1}`.
  */
-const guardedClick =
+const getMenuClickHandler =
   (disabled: boolean, onClick: MenuItemProps['onClick']) =>
   (event: ReactMouseEvent<HTMLButtonElement>) => {
     if (disabled) {
@@ -131,7 +59,7 @@ const guardedClick =
     onClick?.(event);
   };
 
-interface InteractiveArgs {
+interface MenuInteractionProps {
   asChild: boolean;
   disabled: boolean;
   danger: boolean;
@@ -146,20 +74,20 @@ interface InteractiveArgs {
  * (a link) can't take it, so it leans on `aria-disabled`, `tabIndex={-1}` and
  * the click guard instead.
  */
-const interactiveProps = ({
+const getMenuItemProps = ({
   asChild,
   disabled,
   danger,
   type,
   tabIndex,
   onClick,
-}: InteractiveArgs) => ({
+}: MenuInteractionProps) => ({
   type: asChild ? undefined : (type ?? 'button'),
   disabled: asChild ? undefined : disabled,
   'aria-disabled': disabled || undefined,
   'data-danger': danger || undefined,
   tabIndex: disabled ? -1 : tabIndex,
-  onClick: guardedClick(disabled, onClick),
+  onClick: getMenuClickHandler(disabled, onClick),
 });
 
 export const MenuItem = forwardRef<HTMLButtonElement, MenuItemProps>(
@@ -187,13 +115,20 @@ export const MenuItem = forwardRef<HTMLButtonElement, MenuItemProps>(
       <Comp
         ref={ref}
         {...rest}
-        {...interactiveProps({ asChild, disabled, danger, type, tabIndex, onClick })}
+        {...getMenuItemProps({ asChild, disabled, danger, type, tabIndex, onClick })}
         data-checked={checked || undefined}
         className={cn(menuItemRecipe({ disabled }), className)}
       >
-        {asChild
-          ? children
-          : structuredContent({ label, icon, danger, checked, shortcut, checkPosition })}
+        {asChild ? children : (
+          <MenuItemContent
+            label={label}
+            icon={icon}
+            danger={danger}
+            checked={checked}
+            shortcut={shortcut}
+            checkPosition={checkPosition}
+          />
+        )}
       </Comp>
     );
   },

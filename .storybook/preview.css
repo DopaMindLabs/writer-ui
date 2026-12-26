@@ -10,5 +10,5 @@ body,
 
 /* The docs page sets its own font around each story. */
 .docs-story {
-  font-family: Geist, system-ui, -apple-system, sans-serif;
+  font-family: var(--writer-font-sans);
 }

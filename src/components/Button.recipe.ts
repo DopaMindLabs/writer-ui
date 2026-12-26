@@ -1,38 +1,29 @@
 import { cva, type VariantProps } from '@/lib/variants.js';
 
-export const buttonRecipe = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-medium tracking-control transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50',
-  {
-    variants: {
-      kind: {
-        primary: 'bg-ink text-paper hover:bg-ink-2',
-        secondary: 'border border-ink bg-transparent text-ink hover:bg-paper-2',
-        ghost:
-          'border-b border-ink bg-transparent px-0 text-ink hover:text-ink-2',
-        dangerous: 'bg-ink text-paper hover:bg-ink-2',
-        // Unstyled: no surface of its own — the base reset (focus ring, disabled
-        // handling) only. For bespoke inline triggers that own their layout and
-        // type via className; pair with `size: 'none'`.
-        bare: '',
-      },
-      size: {
-        xs: 'h-7 px-3 text-caption',
-        sm: 'h-7 px-3 text-xs',
-        md: 'h-9 px-4 text-control',
-        lg: 'h-11 px-[22px] text-sm',
-        // No box: caller sizes it via className (used with `kind: 'bare'`).
-        none: '',
-      },
+const smallButtonClass = 'h-(--writer-control-sm) px-3 text-caption';
+
+export const buttonRecipe = cva('writer-button', {
+  variants: {
+    kind: {
+      primary: 'writer-button-filled',
+      secondary: 'writer-button-outline',
+      ghost: 'writer-button-ghost',
+      dangerous: 'writer-button-filled',
+      bare: '',
     },
-    compoundVariants: [
-      { kind: 'ghost', size: 'xs', class: 'h-auto px-0 pb-[2px] text-caption' },
-      { kind: 'ghost', size: 'sm', class: 'h-auto px-0 pb-[2px] text-xs' },
-      { kind: 'ghost', size: 'md', class: 'h-auto px-0 pb-[2px] text-control' },
-      { kind: 'ghost', size: 'lg', class: 'h-auto px-0 pb-[2px] text-sm' },
-    ],
-    defaultVariants: { kind: 'primary', size: 'md' },
+    size: {
+      xs: smallButtonClass,
+      sm: smallButtonClass,
+      md: 'h-(--writer-control-md) px-4 text-control',
+      lg: 'h-(--writer-control-lg) px-[22px] text-field',
+      none: '',
+    },
   },
-);
+  compoundVariants: [
+    { kind: 'ghost', size: ['xs', 'sm', 'md', 'lg'], class: 'h-auto px-0 pb-0.5' },
+  ],
+  defaultVariants: { kind: 'primary', size: 'md' },
+});
 
 export type ButtonKind = NonNullable<VariantProps<typeof buttonRecipe>['kind']>;
 export type ButtonSize = NonNullable<VariantProps<typeof buttonRecipe>['size']>;

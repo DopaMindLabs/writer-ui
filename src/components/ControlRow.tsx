@@ -12,7 +12,7 @@ export const ControlRow = ({
 }) => (
   <div
     data-testid={testId}
-    className="grid grid-cols-[88px_1fr] items-center gap-2.5 border-b border-rule-s py-1.5"
+    className="writer-info-row"
   >
     <InfoLabel>{label}</InfoLabel>
     <div>{children}</div>

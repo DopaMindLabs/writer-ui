@@ -28,8 +28,8 @@ export const NavTabs = ({ groups, active, onSelect, label }: NavTabsProps) => {
         data-testid="settings-tabs-mobile"
         className="flex overflow-x-auto border-b border-rule-s bg-paper-2 md:hidden"
       >
-        {groups.flatMap((g) =>
-          g.tabs.map((tab) => (
+        {groups.flatMap((group) =>
+          group.tabs.map((tab) => (
             <li key={tab.id} className="shrink-0">
               <NavTabButton
                 tab={tab}
@@ -45,17 +45,17 @@ export const NavTabs = ({ groups, active, onSelect, label }: NavTabsProps) => {
         data-testid="settings-tabs-desktop"
         className="hidden flex-1 overflow-auto pb-3 pt-1.5 md:-ml-px md:block"
       >
-        {groups.map((g, gi) => (
-          <div key={gi} className="mb-1.5 last:mb-0">
+        {groups.map((group, groupIndex) => (
+          <div key={groupIndex} className="mb-1.5 last:mb-0">
             <SectionLabel
               tone="ink3"
-              data-testid={`settings-tabs-group-${String(gi)}`}
+              data-testid={`settings-tabs-group-${String(groupIndex)}`}
               className="px-6 pb-1 pt-2.5"
             >
-              {g.label}
+              {group.label}
             </SectionLabel>
             <ul>
-              {g.tabs.map((tab) => (
+              {group.tabs.map((tab) => (
                 <li key={tab.id}>
                   <NavTabButton
                     tab={tab}

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Check } from '@/icons/index.js';
 import { cn } from '@/lib/cn.js';
-import { menuItemRecipe } from '@/components/MenuItem.recipe.js';
+import { menuItemClass } from '@/components/menuStyles.js';
 
 export interface SearchableMenuOptionProps {
   /** The item's stable id, passed back on selection. */
@@ -47,7 +47,7 @@ export const SearchableMenuOption = ({
         e.preventDefault();
         onSelect(id);
       }}
-      className={cn(menuItemRecipe({ disabled: false }))}
+      className={menuItemClass}
     >
       <span className="flex-1 truncate">{label}</span>
       <Check

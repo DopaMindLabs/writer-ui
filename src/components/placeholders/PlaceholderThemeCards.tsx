@@ -30,7 +30,7 @@ export const PlaceholderThemeCards = ({ cards, activeLabel }: PlaceholderThemeCa
               <div className="h-[2px] w-[60%] bg-current opacity-25" />
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="font-serif text-base tracking-tight">
+              <span className="text-description tracking-tight">
                 {name}
               </span>
               <span className="flex-1" />

@@ -12,13 +12,7 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(
         ref={ref}
         type={type}
         aria-pressed={active ? 'true' : 'false'}
-        className={cn(
-          'inline-flex items-center justify-center border px-3.5 py-1.5 text-caption tracking-control transition-colors',
-          active
-            ? 'border-ink bg-ink font-medium text-paper'
-            : 'border-rule bg-transparent text-ink-2 hover:border-ink hover:text-ink',
-          className,
-        )}
+        className={cn('writer-chip', className)}
         {...rest}
       >
         {children}

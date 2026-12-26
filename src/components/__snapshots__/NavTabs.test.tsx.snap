@@ -15,7 +15,7 @@ exports[`NavTabs > snapshot > should match the snapshot across all variants > ac
         class="shrink-0"
       >
         <button
-          class="flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-control transition-colors md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 border-transparent text-ink-2 hover:bg-paper hover:text-ink"
+          class="writer-tab flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-control md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 text-ink-2 hover:bg-paper hover:text-ink"
           data-testid="settings-tab-mobile-general"
           type="button"
         >
@@ -27,7 +27,7 @@ exports[`NavTabs > snapshot > should match the snapshot across all variants > ac
       >
         <button
           aria-current="page"
-          class="flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-control transition-colors md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 border-ink bg-paper font-medium text-ink"
+          class="writer-tab flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-control md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 bg-paper"
           data-testid="settings-tab-mobile-editor"
           type="button"
         >
@@ -38,7 +38,7 @@ exports[`NavTabs > snapshot > should match the snapshot across all variants > ac
         class="shrink-0"
       >
         <button
-          class="flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-control transition-colors md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 border-transparent text-ink-2 hover:bg-paper hover:text-ink"
+          class="writer-tab flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-control md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 text-ink-2 hover:bg-paper hover:text-ink"
           data-testid="settings-tab-mobile-sync"
           type="button"
         >
@@ -62,7 +62,7 @@ exports[`NavTabs > snapshot > should match the snapshot across all variants > ac
         <ul>
           <li>
             <button
-              class="flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-control transition-colors md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 border-transparent text-ink-2 hover:bg-paper hover:text-ink"
+              class="writer-tab flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-control md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 text-ink-2 hover:bg-paper hover:text-ink"
               data-testid="settings-tab-general"
               type="button"
             >
@@ -72,7 +72,7 @@ exports[`NavTabs > snapshot > should match the snapshot across all variants > ac
           <li>
             <button
               aria-current="page"
-              class="flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-control transition-colors md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 border-ink bg-paper font-medium text-ink"
+              class="writer-tab flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-control md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 bg-paper"
               data-testid="settings-tab-editor"
               type="button"
             >
@@ -93,7 +93,7 @@ exports[`NavTabs > snapshot > should match the snapshot across all variants > ac
         <ul>
           <li>
             <button
-              class="flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-control transition-colors md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 border-transparent text-ink-2 hover:bg-paper hover:text-ink"
+              class="writer-tab flex w-full items-center whitespace-nowrap border-b-2 px-4 py-2.5 text-left text-control md:border-b-0 md:border-l-2 md:px-6 md:py-1.5 text-ink-2 hover:bg-paper hover:text-ink"
               data-testid="settings-tab-sync"
               type="button"
             >

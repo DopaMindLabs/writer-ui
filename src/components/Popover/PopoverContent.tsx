@@ -4,6 +4,7 @@ import {
   PopoverPrimitiveContent,
   PopoverPrimitivePortal,
 } from './Popover.primitives.js';
+import { overlayFadeClass } from '@/components/overlayStyles.js';
 
 export const PopoverContent = forwardRef<
   React.ComponentRef<typeof PopoverPrimitiveContent>,
@@ -17,7 +18,7 @@ export const PopoverContent = forwardRef<
       collisionPadding={8}
       className={cn(
         'z-50 border border-rule bg-paper text-ink shadow-overlay-popover outline-none',
-        'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
+        overlayFadeClass,
         className,
       )}
       {...props}

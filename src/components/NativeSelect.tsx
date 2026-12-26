@@ -19,8 +19,8 @@ export const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
     <select
       ref={ref}
       className={variant ? cn(
-        variant === 'edit' && editInputClass,
-        variant === 'compact' && 'border-0 border-b border-rule bg-transparent px-0 py-0.5 text-caption text-ink outline-none transition-colors focus:border-ink',
+        editInputClass,
+        variant === 'compact' && 'inline-block w-auto py-0.5 text-caption',
         className,
       ) : className}
       onChange={(event) => {

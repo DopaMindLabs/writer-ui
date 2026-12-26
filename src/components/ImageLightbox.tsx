@@ -2,7 +2,6 @@ import { useCallback, useEffect } from 'react';
 import {
   DialogPrimitiveContent,
   DialogPrimitiveDescription,
-  DialogPrimitiveOverlay,
   DialogPrimitivePortal,
   DialogPrimitiveRoot,
   DialogPrimitiveTitle,
@@ -11,6 +10,8 @@ import { useObjectUrl } from '@/hooks/useObjectUrl.js';
 import { cn } from '@/lib/cn.js';
 import { LightboxHeader } from '@/components/ImageLightbox/LightboxHeader.js';
 import { LightboxStage } from '@/components/ImageLightbox/LightboxStage.js';
+import { overlayFadeClass } from './overlayStyles.js';
+import { DialogOverlay } from '@/components/Dialog/DialogOverlay.js';
 
 export interface LightboxImage {
   blob: Blob;
@@ -67,12 +68,12 @@ export const ImageLightbox = ({
   return (
     <DialogPrimitiveRoot open={open} onOpenChange={onOpenChange}>
       <DialogPrimitivePortal>
-        <DialogPrimitiveOverlay className="fixed inset-0 z-50 bg-scrim data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        <DialogOverlay />
         <DialogPrimitiveContent
           data-testid="image-lightbox"
           className={cn(
-            'fixed left-1/2 top-1/2 z-50 flex max-h-[90vh] max-w-[92vw] -translate-x-1/2 -translate-y-1/2 flex-col border border-rule bg-paper p-2 shadow-overlay-dialog',
-            'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
+            'writer-dialog flex max-h-[90vh] max-w-[92vw] flex-col p-2',
+            overlayFadeClass,
           )}
         >
           <DialogPrimitiveTitle className="sr-only">
@@ -100,7 +101,7 @@ export const ImageLightbox = ({
             <div
               data-testid="image-lightbox-counter"
               aria-live="polite"
-              className="pt-1 text-center text-caption text-ink-3"
+              className="pt-1 text-center writer-caption"
             >
               {index + 1} / {count}
             </div>
