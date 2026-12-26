@@ -10,7 +10,7 @@ const meta = {
   args: {
     title: 'Highlights & notes',
     count: 6,
-    children: <div className="p-5 font-serif text-[13px] text-ink-2">Panel body</div>,
+    children: <div className="p-5 text-body-sm text-ink-2">Panel body</div>,
   },
   parameters: { layout: 'fullscreen' },
   decorators: [

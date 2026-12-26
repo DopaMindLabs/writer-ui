@@ -46,7 +46,7 @@ export const InspectorPanel = <Key extends string>({
           onClick={() => { onSelect(id); }}
           aria-current={active === id ? 'page' : undefined}
           className={cn(
-            '-mb-px flex-1 border-b-2 px-1.5 py-2 text-center font-sans text-[12px] transition-colors',
+            '-mb-px flex-1 border-b-2 px-1.5 py-2 text-center text-caption transition-colors',
             active === id ? 'border-ink font-medium text-ink' : 'border-transparent text-ink-3 hover:text-ink-2',
           )}
         >

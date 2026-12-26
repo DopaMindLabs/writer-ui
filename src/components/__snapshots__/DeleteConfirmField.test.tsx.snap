@@ -4,24 +4,24 @@ exports[`DeleteConfirmField > snapshot > should match the snapshot for empty and
 <div>
   <div>
     <label
-      class="text-ink-3 font-normal font-sans text-[12px] leading-none flex flex-col gap-2"
+      class="text-ink-3 font-normal text-caption leading-none flex flex-col gap-2"
     >
       Type "Novel" to confirm
       <input
         aria-label="Type "Novel" to confirm"
-        class="w-full border-0 border-b border-rule bg-transparent px-0 py-1.5 font-sans text-[13px] text-ink outline-none transition-colors focus:border-ink"
+        class="w-full border-0 border-b border-rule bg-transparent px-0 py-1.5 text-control text-ink outline-none transition-colors focus:border-ink"
         data-testid="confirm-empty"
         type="text"
         value=""
       />
     </label>
     <label
-      class="text-ink-3 font-normal font-sans text-[12px] leading-none flex flex-col gap-2"
+      class="text-ink-3 font-normal text-caption leading-none flex flex-col gap-2"
     >
       Type "Novel" to confirm
       <input
         aria-label="Type "Novel" to confirm"
-        class="w-full border-0 border-b border-rule bg-transparent px-0 py-1.5 font-sans text-[13px] text-ink outline-none transition-colors focus:border-ink"
+        class="w-full border-0 border-b border-rule bg-transparent px-0 py-1.5 text-control text-ink outline-none transition-colors focus:border-ink"
         data-testid="confirm-filled"
         type="text"
         value="Novel"

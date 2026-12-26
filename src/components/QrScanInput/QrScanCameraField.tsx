@@ -61,7 +61,7 @@ export const QrScanCameraField = ({
 
   return (
     <div className="flex flex-col gap-2">
-      <span className="font-sans text-[12px] text-ink-2">{label}</span>
+      <span className="text-caption text-ink-2">{label}</span>
       <video
         ref={videoRef}
         autoPlay
@@ -84,7 +84,7 @@ export const QrScanCameraField = ({
         {live ? stopLabel : startLabel}
       </Button>
       {status !== null && (
-        <p role="status" aria-live="polite" className="font-sans text-[12px] text-ink-2">
+        <p role="status" aria-live="polite" className="text-caption text-ink-2">
           {status}
         </p>
       )}

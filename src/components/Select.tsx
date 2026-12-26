@@ -22,7 +22,7 @@ export const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
       ref={ref}
       className={variant ? cn(
         variant === 'edit' && editInputClass,
-        variant === 'compact' && 'border-0 border-b border-rule bg-transparent px-0 py-0.5 font-sans text-[12px] text-ink outline-none transition-colors focus:border-ink',
+        variant === 'compact' && 'border-0 border-b border-rule bg-transparent px-0 py-0.5 text-caption text-ink outline-none transition-colors focus:border-ink',
         className,
       ) : className}
       onChange={(event) => {
@@ -45,7 +45,7 @@ const selectRecipe = cva(
   {
     variants: {
       variant: {
-        baseline: 'pl-0 pr-6 py-1.5 font-sans text-[14px]',
+        baseline: 'pl-0 pr-6 py-1.5 text-field',
         bare: 'p-0',
       },
       tone: {

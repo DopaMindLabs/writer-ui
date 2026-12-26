@@ -37,6 +37,13 @@ it('resets the switch button with the published stylesheet alone', () => {
   expect(style.fontSize).toBe('18px');
 });
 
+it('sets Geist for the page and its controls with the published stylesheet alone', () => {
+  const css = createRequire(import.meta.url).resolve('@dopamindlabs/writer-ui/styles.css');
+  render(<><style>{readFileSync(css, 'utf8')}</style><p>Text</p><button>Plain</button></>);
+  expect(getComputedStyle(screen.getByText('Text')).fontFamily).toMatch(/^Geist/);
+  expect(getComputedStyle(screen.getByRole('button')).fontFamily).toMatch(/^Geist/);
+});
+
 it('composes a keyboard-operable search dialog using only the public package', async () => {
   const user = userEvent.setup();
   const input = createRef<HTMLInputElement>();

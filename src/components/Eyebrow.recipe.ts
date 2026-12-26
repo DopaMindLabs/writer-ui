@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from '@/lib/variants.js';
 
 export const eyebrowRecipe = cva(
-  'font-sans text-[12px] leading-none',
+  'text-caption leading-none',
   {
     variants: {
       tone: {

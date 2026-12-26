@@ -19,7 +19,7 @@ When updating the pin, run `npm ci` after refreshing the lockfile to clear any f
 
 ## Use the library
 
-Load the compiled stylesheet once in the application entry. The host can override the default fonts and variables.
+Load the compiled stylesheet once in the application entry. It sets Geist for the whole page. The host can override the default fonts and variables.
 
 ```tsx
 import '@dopamindlabs/writer-ui/styles.css';

@@ -43,14 +43,14 @@ export const QrScanFileField = ({
 
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={fieldId} className="font-sans text-[12px] text-ink-2">
+      <label htmlFor={fieldId} className="text-caption text-ink-2">
         {label}
       </label>
       <input
         id={fieldId}
         type="file"
         accept="image/*"
-        className="font-sans text-[13px] text-ink-3 file:mr-3 file:border file:border-ink file:bg-transparent file:px-3 file:py-1 file:text-[12px] file:font-medium file:text-ink"
+        className="text-control text-ink-3 file:mr-3 file:border file:border-ink file:bg-transparent file:px-3 file:py-1 file:text-caption file:font-medium file:text-ink"
         onChange={(event) => {
           void read(event.target.files?.[0]);
         }}

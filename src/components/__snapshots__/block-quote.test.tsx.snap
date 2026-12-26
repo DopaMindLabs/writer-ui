@@ -4,16 +4,16 @@ exports[`BlockQuote > snapshot > should match the snapshot with and without a ci
 <div>
   <div>
     <blockquote
-      class="my-6 border-l border-ink px-5 py-1 font-serif text-[18px] italic leading-[1.5] text-ink [&>p+p]:mt-2"
+      class="my-6 border-l border-ink px-5 py-1 text-quote leading-normal text-ink [&>p+p]:mt-2"
     >
       The unexamined life is not worth living.
     </blockquote>
     <blockquote
-      class="my-6 border-l border-ink px-5 py-1 font-serif text-[18px] italic leading-[1.5] text-ink [&>p+p]:mt-2"
+      class="my-6 border-l border-ink px-5 py-1 text-quote leading-normal text-ink [&>p+p]:mt-2"
     >
       To be, or not to be.
       <div
-        class="mt-2.5 font-sans text-[12px] not-italic text-ink-3"
+        class="mt-2.5 text-caption not-italic text-ink-3"
       >
         — Hamlet
       </div>

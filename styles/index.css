@@ -10,18 +10,22 @@
 
 /* Supply the sizing and border defaults used by the controls without a page reset. */
 @layer writer-base {
-  :where(.font-sans, .font-serif, .font-mono, .border-rule, .bg-paper, .bg-ink, .ring-ink) {
+  :where([class*='text-ink'], [class*='text-caption'], [class*='text-control'], [class*='text-field'], .font-serif, .font-mono, .border-rule, .bg-paper, .bg-ink, .ring-ink) {
     box-sizing: border-box;
     border-width: 0;
     border-style: solid;
   }
 
-  :where(button, input, select, textarea):where(.font-sans, .inline-flex, .border-rule, .bg-paper) {
+  /* Browsers give controls their own font. Take the page's instead. */
+  :where(button, input, select, textarea) {
+    font: inherit;
+  }
+
+  :where(button, input, select, textarea):where([class*='text-ink'], [class*='text-caption'], [class*='text-control'], [class*='text-field'], .inline-flex, .border-rule, .bg-paper) {
     background-color: transparent;
     color: inherit;
     border: 0 solid;
     padding: 0;
-    font: inherit;
   }
 
   /* One thin ink line for keyboard focus, in place of the browser's own ring.
@@ -30,7 +34,7 @@
     outline: var(--focus-ring-width) solid var(--ink);
   }
 
-  :where(p, h1, h2, label):where(.font-serif, .font-sans, .font-mono) {
+  :where(p, h1, h2, label):where([class*='text-ink'], [class*='text-caption'], [class*='text-control'], [class*='text-field'], .font-serif, .font-mono) {
     margin: 0;
   }
 }

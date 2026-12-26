@@ -37,7 +37,7 @@ export const InlineRenameField = ({
         data-testid={testId && `${testId}-input`}
         className={cn(
           'flex-1 border-b border-ink focus-visible:outline-none',
-          heading ? eyebrowRecipe({ tone: 'inherit' }) : 'py-1.5 text-[13px]',
+          heading ? eyebrowRecipe({ tone: 'inherit' }) : 'py-1.5 text-control',
         )}
       />
       {error !== null && (

@@ -24,7 +24,7 @@ export const PlaceholderThemeCards = () => {
               <div className="h-[2px] w-[60%] bg-current opacity-25" />
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="font-serif text-[15px] tracking-tight">
+              <span className="font-serif text-base tracking-tight">
                 {name}
               </span>
               <span className="flex-1" />
@@ -34,7 +34,7 @@ export const PlaceholderThemeCards = () => {
             </div>
             {on && (
               <span
-                className="absolute right-2.5 top-2.5 px-1.5 font-sans text-[12px]"
+                className="absolute right-2.5 top-2.5 px-1.5 text-caption"
                 style={{ background: ink, color: palettes.light.paper }}
               >
                 On

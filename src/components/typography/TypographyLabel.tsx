@@ -2,7 +2,7 @@ import { forwardRef, type HTMLAttributes } from 'react';
 import { cn } from '@/lib/cn.js';
 import { SlotPrimitive } from '@/components/slot.primitives.js';
 
-const LABEL_CLASS = 'font-sans text-[12px] text-ink-3';
+const LABEL_CLASS = 'text-caption text-ink-3';
 
 export interface TypographyLabelProps
   extends HTMLAttributes<HTMLElement> {

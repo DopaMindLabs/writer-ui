@@ -5,7 +5,7 @@ import { Icon } from '@/icons/icon.js';
 import { STATUS_ICON, STATUS_ICON_TONE_ON_BG, type StatusKind } from '@/icons/statusRole.js';
 
 const statusBadgeRecipe = cva(
-  'inline-flex items-center gap-1.5 border font-sans text-[12px] leading-none',
+  'inline-flex items-center gap-1.5 border text-caption leading-none',
   {
     variants: {
       kind: {

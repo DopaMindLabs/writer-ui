@@ -19,7 +19,7 @@ export const SidebarAddButton = ({ label, ariaLabel, onClick, testId }: SidebarA
       onClick={onClick}
       data-testid={testId && `${testId}-trigger`}
       aria-label={ariaLabel}
-      className="flex w-full items-center justify-start gap-1 font-sans text-[12px] font-normal text-ink-3 opacity-0 transition-opacity hover:text-ink focus-visible:text-ink focus-visible:opacity-100 focus-visible:outline-none group-hover:opacity-100"
+      className="flex w-full items-center justify-start gap-1 text-caption font-normal text-ink-3 opacity-0 transition-opacity hover:text-ink focus-visible:text-ink focus-visible:opacity-100 focus-visible:outline-none group-hover:opacity-100"
     >
       <Plus className="h-3 w-3" />
       <span>{label}</span>

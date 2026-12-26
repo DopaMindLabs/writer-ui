@@ -26,7 +26,7 @@ export const FormattingButton = ({ active, icon, label, ariaLabel, onPress }: Fo
         if (event.detail === 0) onPress();
       }}
       className={cn(
-        'inline-flex h-7 min-w-[28px] items-center justify-center px-1.5 font-sans text-[12px] text-ink-2 hover:bg-paper-2 hover:text-ink',
+        'inline-flex h-7 min-w-[28px] items-center justify-center px-1.5 text-caption text-ink-2 hover:bg-paper-2 hover:text-ink',
         active && 'bg-paper-2 text-ink',
       )}
     >

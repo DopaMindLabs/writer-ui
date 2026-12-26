@@ -35,7 +35,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     return (
       <span
         className={cn(
-          'inline-flex items-center gap-2 font-sans',
+          'inline-flex items-center gap-2',
           disabled && 'opacity-50',
           className,
         )}
@@ -61,7 +61,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           <label
             htmlFor={inputId}
             className={cn(
-              'cursor-pointer text-[13px] text-ink-2',
+              'cursor-pointer text-control text-ink-2',
               disabled && 'cursor-not-allowed',
               labelClassName,
             )}

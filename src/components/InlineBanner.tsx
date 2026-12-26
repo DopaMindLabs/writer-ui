@@ -59,10 +59,10 @@ export const InlineBanner = forwardRef<HTMLDivElement, InlineBannerProps>(
       />
       <div className="flex-1">
         {title ? (
-          <p className="font-sans text-[13px] font-semibold">{title}</p>
+          <p className="text-control font-semibold">{title}</p>
         ) : null}
         {children ? (
-          <div className="font-serif text-[13px] leading-relaxed">
+          <div className="text-body-sm leading-relaxed">
             {children}
           </div>
         ) : null}
@@ -70,7 +70,7 @@ export const InlineBanner = forwardRef<HTMLDivElement, InlineBannerProps>(
           <button
             type="button"
             onClick={onAction}
-            className="mt-1 font-sans text-[12px] font-medium underline underline-offset-2 focus-visible:outline-current"
+            className="mt-1 text-caption font-medium underline underline-offset-2 focus-visible:outline-current"
           >
             {action}
           </button>

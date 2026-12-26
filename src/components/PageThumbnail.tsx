@@ -41,7 +41,7 @@ export const PageThumbnail = ({
       )}
     >
       {url ? <img src={url} alt="" aria-hidden className="h-full w-full object-contain" /> : null}
-      <span className="absolute bottom-1 right-1 bg-paper/90 px-1 font-sans text-[12px] text-ink-3">
+      <span className="absolute bottom-1 right-1 bg-paper/90 px-1 text-caption text-ink-3">
         {pageNumber}
       </span>
     </button>

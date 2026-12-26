@@ -16,12 +16,12 @@ export const ShortcutList = ({ heading, items }: ShortcutListProps) => {
         {items.map(({ keys, label }) => (
           <li
             key={keys}
-            className="flex items-center justify-between font-sans text-[14px] text-ink-2"
+            className="flex items-center justify-between text-field text-ink-2"
           >
             <span>{label}</span>
             <Kbd
               keys={keys}
-              className="border border-rule bg-paper-2 px-1.5 py-0.5 text-[12px] text-ink-3"
+              className="border border-rule bg-paper-2 px-1.5 py-0.5 text-caption text-ink-3"
             />
           </li>
         ))}

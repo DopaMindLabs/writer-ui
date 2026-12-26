@@ -7,7 +7,7 @@ export const CardTitle = forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn('font-serif text-base font-normal leading-tight', className)}
+    className={cn('text-card-title', className)}
     {...props}
   />
 ));
