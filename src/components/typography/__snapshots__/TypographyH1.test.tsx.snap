@@ -4,27 +4,27 @@ exports[`TypographyH1 > snapshot > should match the snapshot across all variants
 <div>
   <div>
     <h1
-      class="font-serif font-normal tracking-tight text-ink text-4xl leading-[1.05] md:text-6xl md:tracking-[-1.2px]"
+      class="text-ink text-display"
     >
       Display
     </h1>
     <h1
-      class="font-serif font-normal tracking-tight text-ink text-3xl leading-[1.05] md:text-5xl"
+      class="text-ink text-page-title"
     >
       Page
     </h1>
     <h1
-      class="font-serif font-normal tracking-tight text-ink text-[32px] leading-tight"
+      class="text-ink text-section-title"
     >
       Section
     </h1>
     <h1
-      class="font-serif font-normal tracking-tight text-ink text-[22px]"
+      class="text-ink text-title"
     >
       Compact
     </h1>
     <h1
-      class="font-serif font-normal tracking-tight text-ink text-3xl"
+      class="text-ink font-serif text-3xl font-normal tracking-tight"
     >
       Simple
     </h1>

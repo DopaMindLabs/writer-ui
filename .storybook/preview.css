@@ -6,5 +6,9 @@ body,
 .docs-story {
   background-color: var(--paper);
   color: var(--ink);
+}
+
+/* The docs page sets its own font around each story. */
+.docs-story {
   font-family: Geist, system-ui, -apple-system, sans-serif;
 }

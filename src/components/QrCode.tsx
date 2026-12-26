@@ -54,7 +54,7 @@ export const QrCode = ({
 
   if (geometry === null) {
     return (
-      <p role="status" className={cn('font-sans text-[12px] text-ink-3', className)}>
+      <p role="status" className={cn('text-caption text-ink-3', className)}>
         {unencodableLabel}
       </p>
     );

@@ -50,7 +50,7 @@ exports[`DropdownMenu primitives > snapshot > should match the snapshot of the o
       tabindex="-1"
     >
       <div
-        class="font-sans text-[12px] leading-none text-ink-3 px-3.5 pb-1 pt-2"
+        class="text-caption leading-none text-ink-3 px-3.5 pb-1 pt-2"
       >
         Actions
       </div>
@@ -60,7 +60,7 @@ exports[`DropdownMenu primitives > snapshot > should match the snapshot of the o
         role="separator"
       />
       <div
-        class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink data-[disabled]:pointer-events-none data-[disabled]:text-ink-4"
+        class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left text-control font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink data-[disabled]:pointer-events-none data-[disabled]:text-ink-4"
         data-orientation="vertical"
         data-radix-collection-item=""
         role="menuitem"
@@ -70,7 +70,7 @@ exports[`DropdownMenu primitives > snapshot > should match the snapshot of the o
       </div>
       <div
         aria-disabled="true"
-        class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left font-sans text-[13px] font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink data-[disabled]:pointer-events-none data-[disabled]:text-ink-4"
+        class="group relative flex w-full cursor-pointer select-none items-center gap-2.5 px-3.5 py-1.5 text-left text-control font-normal text-ink-2 outline-none transition-colors hover:bg-paper-2 hover:text-ink focus-visible:bg-paper-2 focus-visible:text-ink data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink data-[disabled]:pointer-events-none data-[disabled]:text-ink-4"
         data-disabled=""
         data-orientation="vertical"
         data-radix-collection-item=""

@@ -15,7 +15,7 @@ const tokens = Object.keys(palettes.light) as ColourToken[];
 export const Palettes: StoryObj<typeof meta> = {
   render: () => (
     <div className="overflow-x-auto">
-      <table className="w-full text-left font-sans text-sm">
+      <table className="w-full text-left text-sm">
         <caption className="sr-only">Colour tokens by theme</caption>
         <thead>
           <tr>

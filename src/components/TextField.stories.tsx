@@ -46,7 +46,7 @@ export const InlineEdit: Story = {
       <TextField
         variant="bare"
         defaultValue="The bell-keeper"
-        className="w-40 font-serif text-[14px] font-medium"
+        className="w-40 text-body font-medium"
       />
     </div>
   ),

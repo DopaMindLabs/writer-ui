@@ -4,7 +4,7 @@ exports[`StatusGlyph > snapshot > should match the snapshot across kinds and siz
 <div>
   <div>
     <span
-      class="inline-flex items-center gap-1.5 text-danger font-sans text-[12px]"
+      class="inline-flex items-center gap-1.5 text-danger text-caption"
     >
       <svg
         aria-hidden="true"
@@ -31,7 +31,7 @@ exports[`StatusGlyph > snapshot > should match the snapshot across kinds and siz
       </span>
     </span>
     <span
-      class="inline-flex items-center gap-1.5 text-warning font-sans text-[12px]"
+      class="inline-flex items-center gap-1.5 text-warning text-caption"
     >
       <svg
         aria-hidden="true"
@@ -61,7 +61,7 @@ exports[`StatusGlyph > snapshot > should match the snapshot across kinds and siz
       </span>
     </span>
     <span
-      class="inline-flex items-center gap-1.5 text-success font-sans text-[12px]"
+      class="inline-flex items-center gap-1.5 text-success text-caption"
     >
       <svg
         aria-hidden="true"
@@ -85,7 +85,7 @@ exports[`StatusGlyph > snapshot > should match the snapshot across kinds and siz
       </span>
     </span>
     <span
-      class="inline-flex items-center gap-1.5 text-info font-sans text-[12px]"
+      class="inline-flex items-center gap-1.5 text-info text-caption"
     >
       <svg
         aria-hidden="true"
@@ -117,7 +117,7 @@ exports[`StatusGlyph > snapshot > should match the snapshot across kinds and siz
       </span>
     </span>
     <span
-      class="inline-flex items-center gap-1.5 text-info font-sans text-[13px] font-medium"
+      class="inline-flex items-center gap-1.5 text-info text-control font-medium"
     >
       <svg
         aria-hidden="true"

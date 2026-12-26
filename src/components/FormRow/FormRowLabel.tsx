@@ -28,7 +28,7 @@ export const FormRowLabel = ({
       htmlFor={htmlFor}
       data-testid={labelTestId}
       className={cn(
-        'font-sans text-[13px] font-medium leading-tight text-ink',
+        'text-control font-medium leading-tight text-ink',
         labelClassName,
       )}
     >
@@ -38,7 +38,7 @@ export const FormRowLabel = ({
       <div
         id={hintId}
         data-testid={hintTestId}
-        className="font-serif text-[12px] italic leading-snug text-ink-3"
+        className="text-note-sm leading-snug text-ink-3"
       >
         {hint}
       </div>

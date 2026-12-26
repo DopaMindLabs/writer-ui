@@ -12,7 +12,7 @@ export const PopoverMenuItemContent = ({
 }: Omit<PopoverMenuItemProps, 'href' | 'onClick'>) => (
   <span
     className={cn(
-      'flex w-full items-center gap-2 px-3.5 py-1.5 font-sans text-[13px]',
+      'flex w-full items-center gap-2 px-3.5 py-1.5 text-control',
       danger ? 'text-ink' : 'text-ink-2',
       muted && 'text-ink-3',
       disabled
@@ -24,11 +24,11 @@ export const PopoverMenuItemContent = ({
     {badge !== undefined && (
       <span
         data-testid={testId ? `${testId}-badge` : undefined}
-        className="font-sans text-[12px] text-ink-3"
+        className="text-caption text-ink-3"
       >
         {badge}
       </span>
     )}
-    {kbd && <span className="font-sans text-[12px] text-ink-3">{kbd}</span>}
+    {kbd && <span className="text-caption text-ink-3">{kbd}</span>}
   </span>
 );

@@ -8,7 +8,7 @@ exports[`Fieldset > snapshot > should match the snapshot with and without rows 1
       data-testid="fs-snap-empty"
     >
       <legend
-        class="font-sans text-[12px] leading-none text-ink-3 mb-2 block w-full border-b border-ink pb-1"
+        class="text-caption leading-none text-ink-3 mb-2 block w-full border-b border-ink pb-1"
         data-testid="fs-snap-empty-legend"
       >
         empty
@@ -25,7 +25,7 @@ exports[`Fieldset > snapshot > should match the snapshot with and without rows 1
       data-testid="fs-snap-rows"
     >
       <legend
-        class="font-sans text-[12px] leading-none text-ink-3 mb-2 block w-full border-b border-ink pb-1"
+        class="text-caption leading-none text-ink-3 mb-2 block w-full border-b border-ink pb-1"
         data-testid="fs-snap-rows-legend"
       >
         rows
@@ -42,7 +42,7 @@ exports[`Fieldset > snapshot > should match the snapshot with and without rows 1
             class="flex flex-col gap-1"
           >
             <label
-              class="font-sans text-[13px] font-medium leading-tight text-ink"
+              class="text-control font-medium leading-tight text-ink"
               data-testid="fs-snap-rows-row-label"
             >
               Name
@@ -53,7 +53,7 @@ exports[`Fieldset > snapshot > should match the snapshot with and without rows 1
           >
             <div>
               <input
-                class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 border-rule focus:border-ink focus-visible:outline-none"
+                class="block w-full bg-transparent text-field leading-tight text-ink transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 border-rule focus:border-ink focus-visible:outline-none"
                 type="text"
               />
             </div>

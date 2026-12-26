@@ -19,7 +19,7 @@ export const MetaRow = ({
     className="grid grid-cols-[88px_1fr] items-center gap-2.5 border-b border-rule-s py-1.5"
   >
     <InfoLabel>{label}</InfoLabel>
-    <span className="inline-flex items-center gap-1.5 font-serif text-[13px] text-ink">
+    <span className="inline-flex items-center gap-1.5 text-body-sm text-ink">
       {warning ? (
         <Icon icon={STATUS_ICON.warning} size="xs" className={STATUS_ICON_TONE.warning} />
       ) : null}

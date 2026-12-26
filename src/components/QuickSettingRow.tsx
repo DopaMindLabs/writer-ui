@@ -33,7 +33,7 @@ export const QuickSettingRow = ({
       )}
     >
       <div className="min-w-0 pt-px">
-        <div className="font-sans text-[12px] font-medium text-ink">{label}</div>
+        <div className="text-caption font-medium text-ink">{label}</div>
         {showHint && (
           <Eyebrow className="mt-0.5">
             {hint}

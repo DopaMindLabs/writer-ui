@@ -27,14 +27,14 @@ export const SettingRow = ({
       <div>
         <div
           data-testid={testId ? `${testId}-label` : undefined}
-          className="font-sans text-[14px] font-medium text-ink"
+          className="text-field font-medium text-ink"
         >
           {label}
         </div>
         {hint ? (
           <div
             data-testid={testId ? `${testId}-hint` : undefined}
-            className="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+            className="mt-1 max-w-[520px] text-note text-ink-3"
           >
             {hint}
           </div>

@@ -12,7 +12,7 @@ const glyphRecipe = cva(
       },
       italic: {
         true: 'font-serif italic',
-        false: 'font-sans',
+        false: '',
       },
     },
     defaultVariants: { on: false, italic: false },

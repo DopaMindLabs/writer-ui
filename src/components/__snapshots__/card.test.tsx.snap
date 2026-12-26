@@ -9,12 +9,12 @@ exports[`Card > renders full card composition 1`] = `
       class="flex flex-col gap-1.5 p-4"
     >
       <div
-        class="font-serif text-base font-normal leading-tight"
+        class="text-card-title"
       >
         Title here
       </div>
       <div
-        class="font-serif text-[14px] italic text-ink-3"
+        class="text-note-lg text-ink-3"
       >
         Description text
       </div>

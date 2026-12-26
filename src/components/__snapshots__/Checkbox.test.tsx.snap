@@ -4,7 +4,7 @@ exports[`Checkbox > snapshot > should match the snapshot across all variants 1`]
 <div>
   <div>
     <span
-      class="inline-flex items-center gap-2 font-sans"
+      class="inline-flex items-center gap-2"
     >
       <span
         class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center"
@@ -35,14 +35,14 @@ exports[`Checkbox > snapshot > should match the snapshot across all variants 1`]
         </svg>
       </span>
       <label
-        class="cursor-pointer text-[13px] text-ink-2"
+        class="cursor-pointer text-control text-ink-2"
         for="_r_*_"
       >
         rest
       </label>
     </span>
     <span
-      class="inline-flex items-center gap-2 font-sans"
+      class="inline-flex items-center gap-2"
     >
       <span
         class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center"
@@ -74,14 +74,14 @@ exports[`Checkbox > snapshot > should match the snapshot across all variants 1`]
         </svg>
       </span>
       <label
-        class="cursor-pointer text-[13px] text-ink-2"
+        class="cursor-pointer text-control text-ink-2"
         for="_r_*_"
       >
         checked
       </label>
     </span>
     <span
-      class="inline-flex items-center gap-2 font-sans opacity-50"
+      class="inline-flex items-center gap-2 opacity-50"
     >
       <span
         class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center"
@@ -113,14 +113,14 @@ exports[`Checkbox > snapshot > should match the snapshot across all variants 1`]
         </svg>
       </span>
       <label
-        class="text-[13px] text-ink-2 cursor-not-allowed"
+        class="text-control text-ink-2 cursor-not-allowed"
         for="_r_*_"
       >
         disabled
       </label>
     </span>
     <span
-      class="inline-flex items-center gap-2 font-sans opacity-50"
+      class="inline-flex items-center gap-2 opacity-50"
     >
       <span
         class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center"
@@ -153,7 +153,7 @@ exports[`Checkbox > snapshot > should match the snapshot across all variants 1`]
         </svg>
       </span>
       <label
-        class="text-[13px] text-ink-2 cursor-not-allowed"
+        class="text-control text-ink-2 cursor-not-allowed"
         for="_r_*_"
       >
         checked + disabled

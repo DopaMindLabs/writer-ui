@@ -15,7 +15,7 @@ export const Pagination = ({
   currentPage, totalPages, onSetPage, previousLabel, nextLabel, testId,
 }: PaginationProps) => {
   return (
-    <span className="flex items-center gap-2 font-sans text-[12px] text-ink-3">
+    <span className="flex items-center gap-2 text-caption text-ink-3">
       <IconButton
         icon={ChevronLeft}
         label={previousLabel}

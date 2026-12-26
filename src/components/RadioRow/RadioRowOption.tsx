@@ -25,7 +25,7 @@ export const RadioRowOption = ({
       htmlFor={id}
       data-testid={optionTestId ? `${optionTestId}-label` : undefined}
       className={cn(
-        'inline-flex cursor-pointer items-center gap-2 text-[13px] text-ink-2',
+        'inline-flex cursor-pointer items-center gap-2 text-control text-ink-2',
         disabled && 'cursor-not-allowed',
       )}
     >

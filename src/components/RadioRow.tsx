@@ -25,7 +25,7 @@ export const RadioRow = forwardRef<HTMLDivElement, RadioRowProps>(
         role="radiogroup"
         aria-disabled={disabled ? true : undefined}
         className={cn(
-          'inline-flex items-center gap-4 font-sans',
+          'inline-flex items-center gap-4',
           disabled && 'opacity-50',
           className,
         )}

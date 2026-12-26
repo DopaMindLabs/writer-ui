@@ -23,17 +23,17 @@ exports[`PlaceholderPrimitives > snapshot > should match the snapshot across eve
       class="flex flex-wrap gap-1.5"
     >
       <span
-        class="inline-flex items-center justify-center border px-3.5 py-1.5 font-sans text-[12px] tracking-[0.01em] border-rule bg-transparent text-ink-2"
+        class="inline-flex items-center justify-center border px-3.5 py-1.5 text-caption tracking-control border-rule bg-transparent text-ink-2"
       >
         A
       </span>
       <span
-        class="inline-flex items-center justify-center border px-3.5 py-1.5 font-sans text-[12px] tracking-[0.01em] border-ink bg-ink font-medium text-paper"
+        class="inline-flex items-center justify-center border px-3.5 py-1.5 text-caption tracking-control border-ink bg-ink font-medium text-paper"
       >
         B
       </span>
       <span
-        class="inline-flex items-center justify-center border px-3.5 py-1.5 font-sans text-[12px] tracking-[0.01em] border-rule bg-transparent text-ink-2"
+        class="inline-flex items-center justify-center border px-3.5 py-1.5 text-caption tracking-control border-rule bg-transparent text-ink-2"
       >
         C
       </span>
@@ -42,7 +42,7 @@ exports[`PlaceholderPrimitives > snapshot > should match the snapshot across eve
       class="flex items-center gap-3"
     >
       <span
-        class="font-serif text-[12px] text-ink-3"
+        class="text-caption font-serif text-ink-3"
       >
         S
       </span>
@@ -59,26 +59,26 @@ exports[`PlaceholderPrimitives > snapshot > should match the snapshot across eve
         />
       </div>
       <span
-        class="font-serif text-[16px] text-ink"
+        class="font-serif text-base text-ink"
       >
         L
       </span>
       <span
-        class="ml-1 font-sans text-[12px] text-ink-3"
+        class="ml-1 text-caption text-ink-3"
       >
         40%
       </span>
     </div>
     <span
       aria-hidden="true"
-      class="inline-block border-b border-rule py-1.5 font-sans text-[14px] text-ink"
+      class="inline-block border-b border-rule py-1.5 text-field text-ink"
       style="width: 220px;"
     >
       hello
     </span>
     <span
       aria-hidden="true"
-      class="inline-block border-b border-rule py-1.5 text-ink font-mono text-[12px]"
+      class="inline-block border-b border-rule py-1.5 text-ink text-caption font-mono"
       style="width: 220px;"
     >
       HELLO
@@ -154,7 +154,7 @@ exports[`PlaceholderPrimitives > snapshot > should match the snapshot across eve
           class="flex items-baseline gap-2"
         >
           <span
-            class="font-serif text-[15px] tracking-tight"
+            class="font-serif text-base tracking-tight"
           >
             Linen
           </span>
@@ -162,13 +162,13 @@ exports[`PlaceholderPrimitives > snapshot > should match the snapshot across eve
             class="flex-1"
           />
           <span
-            class="font-sans text-[12px] leading-none opacity-60"
+            class="text-caption leading-none opacity-60"
           >
             default
           </span>
         </div>
         <span
-          class="absolute right-2.5 top-2.5 px-1.5 font-sans text-[12px]"
+          class="absolute right-2.5 top-2.5 px-1.5 text-caption"
           style="background: rgb(17, 17, 17); color: rgb(255, 255, 255);"
         >
           On
@@ -195,7 +195,7 @@ exports[`PlaceholderPrimitives > snapshot > should match the snapshot across eve
           class="flex items-baseline gap-2"
         >
           <span
-            class="font-serif text-[15px] tracking-tight"
+            class="font-serif text-base tracking-tight"
           >
             Studio
           </span>
@@ -203,7 +203,7 @@ exports[`PlaceholderPrimitives > snapshot > should match the snapshot across eve
             class="flex-1"
           />
           <span
-            class="font-sans text-[12px] leading-none opacity-60"
+            class="text-caption leading-none opacity-60"
           >
             neutral
           </span>
@@ -230,7 +230,7 @@ exports[`PlaceholderPrimitives > snapshot > should match the snapshot across eve
           class="flex items-baseline gap-2"
         >
           <span
-            class="font-serif text-[15px] tracking-tight"
+            class="font-serif text-base tracking-tight"
           >
             Midnight
           </span>
@@ -238,7 +238,7 @@ exports[`PlaceholderPrimitives > snapshot > should match the snapshot across eve
             class="flex-1"
           />
           <span
-            class="font-sans text-[12px] leading-none opacity-60"
+            class="text-caption leading-none opacity-60"
           >
             dark
           </span>
@@ -257,23 +257,23 @@ exports[`PlaceholderPrimitives > snapshot > should match the snapshot across eve
         class="min-w-0 flex-1"
       >
         <div
-          class="font-serif text-[14px] font-medium text-ink"
+          class="text-body font-medium text-ink"
         >
           Bone
         </div>
         <div
-          class="font-sans text-[12px] leading-none text-ink-3"
+          class="text-caption leading-none text-ink-3"
         >
           #FAFAF6
         </div>
       </div>
       <span
-        class="font-sans text-[12px] text-ink-3"
+        class="text-caption text-ink-3"
       >
         rename
       </span>
       <span
-        class="font-sans text-[12px] text-ink-3"
+        class="text-caption text-ink-3"
       >
         tune
       </span>

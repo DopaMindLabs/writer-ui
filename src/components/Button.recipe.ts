@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from '@/lib/variants.js';
 
 export const buttonRecipe = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-sans font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-medium tracking-control transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       kind: {
@@ -16,18 +16,18 @@ export const buttonRecipe = cva(
         bare: '',
       },
       size: {
-        xs: 'h-7 px-3 text-[12px]',
+        xs: 'h-7 px-3 text-caption',
         sm: 'h-7 px-3 text-xs',
-        md: 'h-9 px-4 text-[13px]',
+        md: 'h-9 px-4 text-control',
         lg: 'h-11 px-[22px] text-sm',
         // No box: caller sizes it via className (used with `kind: 'bare'`).
         none: '',
       },
     },
     compoundVariants: [
-      { kind: 'ghost', size: 'xs', class: 'h-auto px-0 pb-[2px] text-[12px]' },
+      { kind: 'ghost', size: 'xs', class: 'h-auto px-0 pb-[2px] text-caption' },
       { kind: 'ghost', size: 'sm', class: 'h-auto px-0 pb-[2px] text-xs' },
-      { kind: 'ghost', size: 'md', class: 'h-auto px-0 pb-[2px] text-[13px]' },
+      { kind: 'ghost', size: 'md', class: 'h-auto px-0 pb-[2px] text-control' },
       { kind: 'ghost', size: 'lg', class: 'h-auto px-0 pb-[2px] text-sm' },
     ],
     defaultVariants: { kind: 'primary', size: 'md' },

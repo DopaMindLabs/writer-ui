@@ -8,7 +8,7 @@ interface SidebarCountProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'child
 
 export const SidebarCount = ({ count, marked, className, ...props }: SidebarCountProps) => (
   <span
-    className={cn('inline-flex h-3 min-w-3 items-center justify-center font-sans text-[12px] text-ink-3', className)}
+    className={cn('inline-flex h-3 min-w-3 items-center justify-center text-caption text-ink-3', className)}
     {...props}
   >
     {count > 0 ? `${count.toLocaleString()}${marked ? '◦' : ''}` : '◌'}

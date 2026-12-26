@@ -4,7 +4,7 @@ exports[`TypographyLead > snapshot > should match the snapshot of the lead parag
 <div>
   <div>
     <p
-      class="font-serif text-ink-2 text-[17px] leading-relaxed"
+      class="text-ink-2 text-lead"
     >
       A lead paragraph introduces the body copy that follows.
     </p>

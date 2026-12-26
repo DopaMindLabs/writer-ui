@@ -28,7 +28,7 @@ export const TabsTrigger = forwardRef<
   <TabsPrimitiveTrigger
     ref={ref}
     className={cn(
-      'inline-flex items-center justify-center whitespace-nowrap border-b border-transparent pb-0.5 font-sans text-[13px] transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 data-[state=active]:border-ink data-[state=active]:font-medium data-[state=active]:text-ink',
+      'inline-flex items-center justify-center whitespace-nowrap border-b border-transparent pb-0.5 text-control transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 data-[state=active]:border-ink data-[state=active]:font-medium data-[state=active]:text-ink',
       className,
     )}
     {...props}

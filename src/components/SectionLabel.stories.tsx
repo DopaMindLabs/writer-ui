@@ -24,10 +24,10 @@ export const InAGroup: Story = {
       <SectionLabel className="border-b border-rule px-3.5 pb-2 pt-3">
         Writing
       </SectionLabel>
-      <div className="px-3.5 py-2 font-sans text-[13px] text-ink-2">
+      <div className="px-3.5 py-2 text-control text-ink-2">
         Focus mode
       </div>
-      <div className="px-3.5 py-2 font-sans text-[13px] text-ink-2">
+      <div className="px-3.5 py-2 text-control text-ink-2">
         Floating toolbar
       </div>
     </div>

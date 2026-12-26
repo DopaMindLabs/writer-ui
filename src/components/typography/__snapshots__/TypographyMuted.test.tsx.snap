@@ -4,12 +4,12 @@ exports[`TypographyMuted > snapshot > should match the snapshot across all varia
 <div>
   <div>
     <p
-      class="font-sans text-ink-3 text-sm"
+      class="text-ink-3 text-sm"
     >
       Default
     </p>
     <p
-      class="font-sans text-ink-3 text-xs"
+      class="text-ink-3 text-xs"
     >
       Xs
     </p>
