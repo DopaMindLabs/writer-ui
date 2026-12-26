@@ -4,7 +4,7 @@ import { createRef } from 'react';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { Glyph } from '@dopamindlabs/writer-ui/Glyph';
 import { Icon, IconButton } from '@dopamindlabs/writer-ui/icon';
-import { AlignLeft, MessageSquarePlus, Pipette, Search, StrokeSample } from '@dopamindlabs/writer-ui/icons';
+import { AlignLeft, Bookmark, MessageSquarePlus, Pipette, Search, StrokeSample } from '@dopamindlabs/writer-ui/icons';
 import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
 import {
   Dialog,
@@ -16,6 +16,7 @@ import {
 import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { SearchField } from '@dopamindlabs/writer-ui/SearchField';
+import { expectDecorativeIcon } from './icons/expectIcon.fixture.js';
 
 it('composes a keyboard-operable search dialog using only the public package', async () => {
   const user = userEvent.setup();
@@ -68,9 +69,11 @@ it('accepts a catalogue icon and a named action through the public icon entry', 
   const user = userEvent.setup();
   const onClick = vi.fn();
   const { rerender } = render(<IconButton icon={Search} label="Find" onClick={onClick} />);
+  expectDecorativeIcon(screen.getByRole('button', { name: 'Find' }), Search);
   await user.tab();
   await user.keyboard('{Enter}');
   rerender(<IconButton icon="search" label="Find" onClick={onClick} />);
+  expectDecorativeIcon(screen.getByRole('button', { name: 'Find' }), Search);
   await user.click(screen.getByRole('button', { name: 'Find' }));
   expect(onClick).toHaveBeenCalledTimes(2);
 });
@@ -83,11 +86,10 @@ it('renders Writer and Paper tools alongside the custom stroke preview', () => {
       <IconButton icon={StrokeSample} label="Stroke width" strokeWidth={6} />
     </>,
   );
-  for (const name of ['Align left', 'Pick colour', 'Stroke width']) {
-    const svg = screen.getByRole('button', { name }).querySelector('svg');
-    expect(svg).toHaveAttribute('aria-hidden', 'true');
-  }
+  expectDecorativeIcon(screen.getByRole('button', { name: 'Align left' }), AlignLeft);
+  expectDecorativeIcon(screen.getByRole('button', { name: 'Pick colour' }), Pipette);
   const preview = screen.getByRole('button', { name: 'Stroke width' });
+  expectDecorativeIcon(preview, StrokeSample);
   expect(preview.querySelector('svg')).toHaveAttribute('stroke-width', '6');
 });
 
@@ -102,8 +104,8 @@ it('lets keyboard users move from a bookmarked page to adding a note', async () 
   );
   const bookmark = screen.getByRole('button', { name: 'Bookmark this page', pressed: true });
   const note = screen.getByRole('button', { name: 'Add note' });
-  expect(bookmark.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
-  expect(note.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+  expectDecorativeIcon(bookmark, Bookmark);
+  expectDecorativeIcon(note, MessageSquarePlus);
   expect(note).not.toHaveAttribute('aria-pressed');
   await user.tab();
   expect(bookmark).toHaveFocus();
@@ -120,6 +122,6 @@ it('composes a labelled search button and result count through the public glyph 
     </>,
   );
   const search = screen.getByRole('button', { name: 'Search' });
-  expect(search.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+  expectDecorativeIcon(search, Search);
   expect(screen.getByRole('status')).toHaveTextContent('3 results');
 });
