@@ -31,7 +31,7 @@ export const LightboxStage = ({
         src={url}
         alt={name ?? ''}
         data-testid="image-lightbox-image"
-        className="max-h-[80vh] max-w-[88vw] object-contain"
+        className="max-h-[min(80vh,calc(90vh-5rem))] max-w-[88vw] object-contain"
       />
     ) : null}
     {canPage && (
