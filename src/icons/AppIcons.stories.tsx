@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Eyebrow } from '../Eyebrow.js';
+import { Eyebrow } from '../components/Eyebrow.js';
 
 const MARKS = [
   { file: 'monogram', name: 'Monogram' },

@@ -34,7 +34,7 @@ Set `data-theme` on the document element so menus, dialogs and tooltips mounted 
 The application supplies translated labels, navigation destinations and any domain data. Keep application stores, persistence and device configuration in the host.
 
 - `QrCode` requires `value`, `label` and an `encode` function. The `QrEncoder` contract accepts the text and an object containing `ecc`, and returns SVG `viewBox` and `path` strings. Provide `unencodableLabel` for values beyond the encoder's limits.
-- `QrScanInput` accepts a `scanner` implementing [QrScanner](../src/QrScanInput/QrScanner.ts), `onScan` and labels. The host supplies the decoder and any WASM assets.
+- `QrScanInput` accepts a `scanner` implementing [QrScanner](../src/components/QrScanInput/QrScanner.ts), `onScan` and labels. The host supplies the decoder and any WASM assets.
 - `LanguagePicker` receives the host's available languages and selection handler. The host applies and stores the preference.
 - `SplitPanes` accepts a percentage and reports changes to the host. Pass headers, pane contents and an optional `InspectorRail` as slots. The host chooses how to store the divider position and active section.
 - Pass a count to `SidebarCount` from the root entry. Use `marked` for a trailing circle. The component aligns empty and populated counts across rows.

@@ -92,7 +92,9 @@ npm run storybook
 
 Storybook serves the component catalogue on port 6006. Run `npm run check` to build and test the public package, lint, type-check, run the component tests and build Storybook. Run `npm run build` to refresh `dist/`. Snapshots of the rendered markup sit in `__snapshots__` folders beside the tests. After an intended markup or class change, run `npx vitest run --update` and review the snapshot diff before committing it.
 
-Keep each component, its tests and its stories together in `src/`. Use relative ESM imports with a `.js` extension inside the package. Give each public subpath a `types` and a `default` entry in `package.json`. Add shared exports to `src/index.ts` where appropriate. Keep optional dependencies outside that root entry.
+Keep each component, its tests, snapshots and stories together in [src/components](src/components/). Shared hooks live in [src/hooks](src/hooks/) and utilities in [src/lib](src/lib/). Keep component-specific hooks and helpers with their component.
+
+Use relative ESM imports with a `.js` extension inside the package. Give each public subpath a `types` and a `default` entry in `package.json`. Add shared exports to `src/index.ts` where appropriate. Keep optional dependencies outside that root entry.
 
 ## Origin and licence
 

@@ -1,6 +1,6 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
-import { cva, type VariantProps } from '../variants.js';
-import { cn } from '../cn.js';
+import { cva, type VariantProps } from '../lib/variants.js';
+import { cn } from '../lib/cn.js';
 
 const glyphRecipe = cva(
   'inline-flex items-center justify-center bg-transparent transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50',

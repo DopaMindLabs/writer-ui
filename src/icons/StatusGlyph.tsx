@@ -1,6 +1,6 @@
 import { forwardRef, type HTMLAttributes } from 'react';
-import { cva, type VariantProps } from '../variants.js';
-import { cn } from '../cn.js';
+import { cva, type VariantProps } from '../lib/variants.js';
+import { cn } from '../lib/cn.js';
 import { Icon } from './icon.js';
 import { STATUS_ICON, STATUS_ICON_TONE, type StatusKind } from './statusRole.js';
 
