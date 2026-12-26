@@ -24,3 +24,9 @@
   --shadow-overlay-drawer-start: 18px 0 50px rgb(var(--shadow-overlay-rgb) / 0.5);
   --shadow-overlay-sheet: 0 -14px 40px rgb(var(--shadow-overlay-rgb) / 0.5);
 }
+
+/* The browser draws its own date icon, option list and scrollbars; keep those light on dark pages. */
+[data-theme='dark'],
+[data-theme='hc-dark'] {
+  color-scheme: dark;
+}

@@ -26,7 +26,7 @@ export const Swatch = ({ colour, label, selected, onSelect, disabled, className 
       ? { background: `var(--check, ${check})` }
       : { backgroundColor: colour }}
     className={cn(
-      'size-6 flex-none border border-ink/15 disabled:opacity-40',
+      'size-6 flex-none border border-rule disabled:opacity-50',
       selected && 'shadow-[0_0_0_2px_var(--paper),0_0_0_3px_var(--ink)]',
       className,
     )}

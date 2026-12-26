@@ -22,7 +22,7 @@ export const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
       ref={ref}
       className={variant ? cn(
         variant === 'edit' && editInputClass,
-        variant === 'compact' && 'border border-rule bg-paper px-2 py-0.5 text-[12px] text-ink outline-none focus:border-ink',
+        variant === 'compact' && 'border-0 border-b border-rule bg-transparent px-0 py-0.5 font-sans text-[12px] text-ink outline-none transition-colors focus:border-ink',
         className,
       ) : className}
       onChange={(event) => {
@@ -77,7 +77,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     const isBaseline = variant === 'baseline';
     const wrapperBorder = isBaseline
       ? error
-        ? 'border-b border-ink'
+        ? 'border-b border-danger-base'
         : 'border-b border-rule focus-within:border-ink'
       : '';
     const wrapperBg = disabled && isBaseline ? 'bg-paper-2' : '';

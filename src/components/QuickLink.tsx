@@ -23,7 +23,7 @@ export const QuickLink = ({ to, label, kbd, testId }: QuickLinkProps) => {
       <PopoverClose asChild>
         <Link
           to={to}
-          className="inline-flex items-center gap-1 border-b border-ink pb-px text-[12px] font-medium text-ink"
+          className="inline-flex items-center gap-1 border-b border-ink pb-px font-sans text-[12px] font-medium text-ink"
           data-testid={testId}
         >
           {label}

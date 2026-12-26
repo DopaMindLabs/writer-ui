@@ -25,7 +25,7 @@ export const NavTabs = ({ groups, active, onSelect, label = 'Settings sections' 
     >
       <ul
         data-testid="settings-tabs-mobile"
-        className="flex overflow-x-auto border-b border-rule/60 bg-paper-2 md:hidden"
+        className="flex overflow-x-auto border-b border-rule-s bg-paper-2 md:hidden"
       >
         {groups.flatMap((g) =>
           g.tabs.map((tab) => (

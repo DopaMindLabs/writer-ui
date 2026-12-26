@@ -40,7 +40,7 @@ export const ComingSoonRow = ({
               data-testid="coming-soon-row-help"
               icon={HelpCircle}
               label={helpLabel}
-              className="h-5 w-5"
+              className="-m-1"
             />
           </TooltipTrigger>
           <TooltipContent

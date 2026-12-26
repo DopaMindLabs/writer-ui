@@ -2,7 +2,7 @@ import { forwardRef, type HTMLAttributes } from 'react';
 import { cva, type VariantProps } from '@/lib/variants.js';
 import { cn } from '@/lib/cn.js';
 
-const typographyMutedVariants = cva('text-ink-3', {
+const typographyMutedVariants = cva('font-sans text-ink-3', {
   variants: {
     variant: {
       default: 'text-sm',

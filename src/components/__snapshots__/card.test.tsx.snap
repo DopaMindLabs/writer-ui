@@ -14,7 +14,7 @@ exports[`Card > renders full card composition 1`] = `
         Title here
       </div>
       <div
-        class="text-sm text-ink-3"
+        class="font-serif text-[14px] italic text-ink-3"
       >
         Description text
       </div>

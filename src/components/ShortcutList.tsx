@@ -16,7 +16,7 @@ export const ShortcutList = ({ heading, items }: ShortcutListProps) => {
         {items.map(({ keys, label }) => (
           <li
             key={keys}
-            className="flex items-center justify-between text-[14px] text-ink-2"
+            className="flex items-center justify-between font-sans text-[14px] text-ink-2"
           >
             <span>{label}</span>
             <Kbd

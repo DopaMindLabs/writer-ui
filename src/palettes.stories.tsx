@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { InlineBanner } from '@/components/InlineBanner.js';
+import { StatusGlyph } from '@/components/StatusGlyph.js';
 import { palettes, themeNames, type ColourToken } from './palettes.js';
 
 const meta = {
@@ -46,6 +48,22 @@ export const Palettes: StoryObj<typeof meta> = {
           ))}
         </tbody>
       </table>
+    </div>
+  ),
+};
+
+/** The four roles as words on the page and as a box, to compare across the themes. */
+export const StatusRoles: StoryObj<typeof meta> = {
+  render: () => (
+    <div className="grid w-96 gap-3">
+      {(['error', 'warning', 'success', 'info'] as const).map((kind) => (
+        <div key={kind} className="grid gap-1.5">
+          <StatusGlyph kind={kind}>On the page</StatusGlyph>
+          <InlineBanner kind={kind} title="In a box" action="Undo" dismissible>
+            The words and the icon change with the box.
+          </InlineBanner>
+        </div>
+      ))}
     </div>
   ),
 };

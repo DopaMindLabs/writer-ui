@@ -17,8 +17,8 @@ const textAreaRecipe = cva(
       },
     },
     compoundVariants: [
-      { variant: 'framed', tone: 'rest', class: 'border-rule focus:border-ink' },
-      { variant: 'framed', tone: 'error', class: 'border-danger-base' },
+      { variant: 'framed', tone: 'rest', class: 'border-rule focus:border-ink focus-visible:outline-none' },
+      { variant: 'framed', tone: 'error', class: 'border-danger-base focus:border-ink focus-visible:outline-none' },
       { variant: 'framed', tone: 'disabled', class: 'border-rule' },
     ],
     defaultVariants: { variant: 'framed', tone: 'rest' },

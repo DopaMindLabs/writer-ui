@@ -12,11 +12,11 @@ export const PopoverMenuItemContent = ({
 }: Omit<PopoverMenuItemProps, 'href' | 'onClick'>) => (
   <span
     className={cn(
-      'flex w-full items-center gap-2 px-3.5 py-1.5 text-[13px]',
+      'flex w-full items-center gap-2 px-3.5 py-1.5 font-sans text-[13px]',
       danger ? 'text-ink' : 'text-ink-2',
-      muted && 'text-ink-4',
+      muted && 'text-ink-3',
       disabled
-        ? 'cursor-not-allowed'
+        ? 'cursor-not-allowed text-ink-4'
         : 'cursor-pointer hover:bg-paper-2 hover:text-ink',
     )}
   >

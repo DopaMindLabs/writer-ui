@@ -29,7 +29,7 @@ export const DeleteConfirmField = ({
         onChange(e.target.value);
       }}
       aria-label={label}
-      className="w-full border border-rule bg-paper px-3 py-2 text-[14px] text-ink outline-none focus:border-ink"
+      className="w-full border-0 border-b border-rule bg-transparent px-0 py-1.5 font-sans text-[13px] text-ink outline-none transition-colors focus:border-ink"
     />
   </Label>
 );

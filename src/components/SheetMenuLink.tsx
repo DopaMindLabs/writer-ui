@@ -8,7 +8,7 @@ export const SheetMenuLink = ({ label, ...destination }: Destination & { label: 
     <DialogPrimitiveClose asChild>
       <Link
         {...destination}
-        className="flex w-full items-center border-b border-rule/60 px-1 py-3 text-[14px] text-ink hover:bg-paper-2"
+        className="flex w-full items-center border-b border-rule-s px-1 py-3 font-sans text-[14px] text-ink hover:bg-paper-2"
       >
         {label}
       </Link>

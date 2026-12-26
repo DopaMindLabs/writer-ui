@@ -9,10 +9,10 @@ const statusBadgeRecipe = cva(
   {
     variants: {
       kind: {
-        error: 'border-danger-base/26 bg-danger-bg text-danger-bg-ink',
-        warning: 'border-warning-base/26 bg-warning-bg text-warning-bg-ink',
-        success: 'border-success-base/26 bg-success-bg text-success-bg-ink',
-        info: 'border-info-base/26 bg-info-bg text-info-bg-ink',
+        error: 'border-danger-base/20 bg-danger-bg text-danger-bg-ink',
+        warning: 'border-warning-base/20 bg-warning-bg text-warning-bg-ink',
+        success: 'border-success-base/20 bg-success-bg text-success-bg-ink',
+        info: 'border-info-base/20 bg-info-bg text-info-bg-ink',
       },
       size: {
         sm: 'px-1.5 py-1',

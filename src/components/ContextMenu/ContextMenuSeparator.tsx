@@ -8,7 +8,7 @@ export const ContextMenuSeparator = forwardRef<
 >(({ className, ...props }, ref) => (
   <ContextMenuPrimitiveSeparator
     ref={ref}
-    className={cn('-mx-1 my-1 h-px bg-rule', className)}
+    className={cn('my-1.5 h-px bg-rule', className)}
     {...props}
   />
 ));

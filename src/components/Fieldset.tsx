@@ -24,7 +24,7 @@ export const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(
         <legend
           data-testid={legendTestId}
           className={cn(
-            eyebrowRecipe({ tone: 'ink' }),
+            eyebrowRecipe(),
             'mb-2 block w-full border-b border-ink pb-1',
             labelClassName,
           )}

@@ -18,9 +18,9 @@ The `/palettes` entry exports `palettes`, `themeNames` and the types `ThemeName`
 
 | Role | Guidance |
 | --- | --- |
-| Surfaces and text | Use `paper` and `paper-2` for surfaces, `ink` for primary copy and `ink-2` for secondary text. Reserve lighter tones for low-emphasis details. |
+| Surfaces and text | Use `paper` and `paper-2` for surfaces, `ink` for primary copy, `ink-2` for secondary text and `ink-3` for captions. Use `ink-4` only for disabled controls and placeholders. |
 | Structure | Use square corners and one-pixel `rule` or `rule-s` dividers. Reserve overlay shadows and scrims for floating surfaces. |
-| Feedback | Pair each of `success`, `info`, `warning` and `danger` with its background, a label and a meaningful symbol. Each role has a plain name for words on the page, `-base` for icons and borders on the page, and `-bg` for a coloured box. Inside the box use `-bg-ink` for words and `-bg-icon` for the symbol, because one colour cannot stay readable in both places. The error status uses the danger palette. |
+| Feedback | Pair each of `success`, `info`, `warning` and `danger` with its background, a label and a meaningful symbol. On the page, use the plain name for words and `-base` for icons, field lines and a banner's edge. For a coloured box, use `-bg` with `-bg-ink` for its words and `-bg-icon` for its icon. Never put `ink-*` or the plain name on a coloured box, because the box is dark in some themes. The error status uses the danger palette. See **Foundations → Colours** in Storybook. |
 | Content | Reserve `hl-*` for annotations and `presence-*` for collaborator indicators. Words on a highlight are dark in every theme. |
 | Type | Geist for controls and captions, Source Serif 4 for prose and editorial headings, Geist Mono for code and file names only. The host can load those fonts or use the system fallbacks. |
 | Captions | Labels, dates, counts and shortcuts are Geist 12 px in `ink-3`, in sentence case, with no added letter-spacing. |
@@ -34,8 +34,10 @@ Set `data-theme` on the document element so menus, dialogs and tooltips mounted 
 - `FileInputTrigger` supplies the click handler and resets the input so the user can choose the same file again. Pass the selected files to the app through `onPick`. Give the input an `aria-label` to make it available to assistive technology alongside the trigger.
 
 - Use a primary button for the main action. Choose a secondary or ghost button for supporting actions. Give every icon-only button an accessible name. Keep a visible focus indicator and check disabled states.
+- Text fields and selects have a line underneath and no box. An error turns the line to `danger-base`.
 - Pair every field with a label. Use a fieldset and legend for related choices. Provide a visible error message and connect it to the field.
 - Give dialogs a title and description. Put focus on the first useful control, support Escape to dismiss, and return focus to the trigger. Keep the trigger mounted until focus returns.
+- Put a notice that must be seen from any screen in `NoticeDock`. It sits top right on tablet and desktop, and across the full width above the bottom tabs on phones. Set `--notice-top` or `--notice-bottom` when the app's bars have a different height.
 - Use menus for actions and popovers for small panels. Test arrow keys and dismissal. Tooltip content supplements the control's accessible name.
 - Respect the system motion preference. The host can explicitly set `data-motion="reduced"` or `data-motion="full"` on the document element. Check reduced motion and keyboard operation under each theme.
 

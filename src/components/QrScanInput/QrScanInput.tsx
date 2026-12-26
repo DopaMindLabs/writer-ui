@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { QrScanner } from './QrScanner.js';
 import { cn } from '@/lib/cn.js';
+import { StatusGlyph } from '@/components/StatusGlyph.js';
 import { QrScanCameraField } from './QrScanCameraField.js';
 import { QrScanFileField } from './QrScanFileField.js';
 import { QrScanPasteField } from './QrScanPasteField.js';
@@ -83,9 +84,9 @@ export const QrScanInput = ({
       />
       <QrScanPasteField label={pasteLabel} submitLabel={submitLabel} onScan={onScan} />
       {problem !== null && (
-        <p role="status" aria-live="polite" className="text-caption text-danger">
+        <StatusGlyph kind="error" role="status" aria-live="polite">
           {problem}
-        </p>
+        </StatusGlyph>
       )}
     </div>
   );

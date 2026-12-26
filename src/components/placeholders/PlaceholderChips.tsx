@@ -15,10 +15,10 @@ export const PlaceholderChips = ({ options, active = 0 }: PlaceholderChipsProps)
           <span
             key={i}
             className={cn(
-              'inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em]',
+              'inline-flex items-center justify-center border px-3.5 py-1.5 font-sans text-[12px] tracking-[0.01em]',
               on
                 ? 'border-ink bg-ink font-medium text-paper'
-                : 'border-rule bg-paper text-ink',
+                : 'border-rule bg-transparent text-ink-2',
             )}
           >
             {label}

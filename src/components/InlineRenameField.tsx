@@ -1,4 +1,5 @@
 import { useId, type KeyboardEvent } from 'react';
+import { StatusGlyph } from './StatusGlyph.js';
 import { TextField } from './TextField.js';
 import { cn } from '@/lib/cn.js';
 import { eyebrowRecipe } from './recipes.js';
@@ -34,17 +35,21 @@ export const InlineRenameField = ({
         aria-invalid={error !== null || undefined}
         aria-describedby={error !== null ? errorId : undefined}
         data-testid={testId && `${testId}-input`}
-        className={heading ? cn(eyebrowRecipe({ tone: 'inherit' }), 'flex-1') : 'flex-1 py-1.5 text-[13px]'}
+        className={cn(
+          'flex-1 border-b border-ink focus-visible:outline-none',
+          heading ? eyebrowRecipe({ tone: 'inherit' }) : 'py-1.5 text-[13px]',
+        )}
       />
       {error !== null && (
-        <span
+        <StatusGlyph
+          kind="error"
           id={errorId}
           role="alert"
           data-testid={testId && errorId}
-          className={heading ? 'pt-0.5 font-sans text-[12px] text-danger' : 'pb-1 text-[12px] text-danger'}
+          className={heading ? 'pt-0.5' : 'pb-1'}
         >
           {error}
-        </span>
+        </StatusGlyph>
       )}
     </div>
   );

@@ -41,7 +41,7 @@ export const TabLink = ({ icon, desktopOnly, to, active, compact, label }: TabLi
     <Link
       to={to}
       className={cn(
-        'pb-0.5 transition-colors',
+        'pb-0.5 font-sans transition-colors',
         active
           ? 'border-b border-ink font-medium text-ink'
           : 'text-ink-3 hover:text-ink',

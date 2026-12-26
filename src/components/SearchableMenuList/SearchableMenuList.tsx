@@ -43,7 +43,7 @@ export const SearchableMenuList = ({
         onClear={() => { menu.setQuery(''); }}
         onKeyDown={menu.onKeyDown}
         data-testid={testId ? `${testId}-search` : undefined}
-        className="mb-1 px-1"
+        className="mb-1 px-3.5"
       />
       <SearchableMenuOptions
         items={menu.filtered}
