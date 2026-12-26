@@ -98,7 +98,7 @@ export default tseslint.config(
     files: [
       'src/**/*.test.{ts,tsx}',
       'src/**/*.stories.{ts,tsx}',
-      'test/**/*.{ts,tsx}',
+      'vitest.setup.ts',
       '.storybook/**/*.{ts,tsx}',
     ],
     rules: {
@@ -127,14 +127,30 @@ export default tseslint.config(
   },
 
   {
-    files: ['src/**/*.{ts,tsx}'],
-    ignores: ['src/icons/index.ts'],
+    files: ['src/**/*.{ts,tsx}', '.storybook/**/*.{ts,tsx}'],
+    ignores: ['src/libs/icons.ts'],
     rules: {
       'no-restricted-imports': ['error', {
-        patterns: [{
-          group: ['lucide-react', 'lucide-react/*'],
-          message: 'Import shared and custom icons from src/icons/index.ts.',
-        }],
+        patterns: [
+          {
+            regex: '^\\.\\./|^\\./[^/]+/',
+            message: 'Use @/ for imports across folders.',
+          },
+          {
+            group: ['lucide-react', 'lucide-react/*'],
+            message: 'Import shared and custom icons from @/icons/index.js.',
+          },
+        ],
+      }],
+    },
+  },
+
+  {
+    files: ['src/libs/icons.ts'],
+    rules: {
+      'no-restricted-syntax': ['error', {
+        selector: 'ExportAllDeclaration',
+        message: 'List the Lucide icons used by Writer, Paper and Writer UI explicitly.',
       }],
     },
   },

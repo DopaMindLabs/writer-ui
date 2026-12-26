@@ -1,0 +1,127 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
+import { Button } from '@dopamindlabs/writer-ui/Button';
+import { Glyph } from '@dopamindlabs/writer-ui/Glyph';
+import { Icon, IconButton } from '@dopamindlabs/writer-ui/icon';
+import { AlignLeft, Bookmark, MessageSquarePlus, Pipette, Search, StrokeSample } from '@dopamindlabs/writer-ui/icons';
+import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from '@dopamindlabs/writer-ui/dialog';
+import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
+import { SearchField } from '@dopamindlabs/writer-ui/SearchField';
+import { expectDecorativeIcon } from '@/icons/expectIcon.fixture.js';
+
+it('composes a keyboard-operable search dialog using only the public package', async () => {
+  const user = userEvent.setup();
+  const input = createRef<HTMLInputElement>();
+  render(
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button>Find</Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogTitle>Search</DialogTitle>
+        <DialogDescription>Enter a title</DialogDescription>
+        <SearchField ref={input} aria-label="Title" />
+      </DialogContent>
+    </Dialog>,
+  );
+
+  const trigger = screen.getByRole('button', { name: 'Find' });
+  await user.tab();
+  expect(trigger).toHaveFocus();
+  await user.keyboard('{Enter}');
+  expect(await screen.findByRole('dialog', { name: 'Search' })).toHaveAccessibleDescription(
+    'Enter a title',
+  );
+  expect(input.current).toBe(screen.getByRole('searchbox', { name: 'Title' }));
+  expect(input.current).toHaveFocus();
+  await user.keyboard('{Escape}');
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  expect(trigger).toHaveFocus();
+});
+
+it('allows tabbing through invalid fields and announces each error', async () => {
+  const user = userEvent.setup();
+  render(
+    <>
+      <TextField aria-label="Title" error />
+      <TextArea aria-label="Abstract" error />
+    </>,
+  );
+
+  for (const name of ['Title', 'Abstract']) {
+    await user.tab();
+    const field = screen.getByRole('textbox', { name });
+    expect(field).toHaveFocus();
+    expect(field).toHaveAttribute('aria-invalid', 'true');
+  }
+});
+
+it('accepts a catalogue icon and a named action through the public icon entry', async () => {
+  const user = userEvent.setup();
+  const onClick = vi.fn();
+  const { rerender } = render(<IconButton icon={Search} label="Find" onClick={onClick} />);
+  expectDecorativeIcon(screen.getByRole('button', { name: 'Find' }), Search);
+  await user.tab();
+  await user.keyboard('{Enter}');
+  rerender(<IconButton icon="search" label="Find" onClick={onClick} />);
+  expectDecorativeIcon(screen.getByRole('button', { name: 'Find' }), Search);
+  await user.click(screen.getByRole('button', { name: 'Find' }));
+  expect(onClick).toHaveBeenCalledTimes(2);
+});
+
+it('renders Writer and Paper tools alongside the custom stroke preview', () => {
+  render(
+    <>
+      <IconButton icon={AlignLeft} label="Align left" />
+      <IconButton icon={Pipette} label="Pick colour" />
+      <IconButton icon={StrokeSample} label="Stroke width" strokeWidth={6} />
+    </>,
+  );
+  expectDecorativeIcon(screen.getByRole('button', { name: 'Align left' }), AlignLeft);
+  expectDecorativeIcon(screen.getByRole('button', { name: 'Pick colour' }), Pipette);
+  const preview = screen.getByRole('button', { name: 'Stroke width' });
+  expectDecorativeIcon(preview, StrokeSample);
+  expect(preview.querySelector('svg')).toHaveAttribute('stroke-width', '6');
+});
+
+it('lets keyboard users move from a bookmarked page to adding a note', async () => {
+  const user = userEvent.setup();
+  const onNote = vi.fn();
+  render(
+    <>
+      <IconButton variant="tool" icon="bookmark" label="Bookmark this page" active />
+      <IconButton variant="tool" icon={MessageSquarePlus} label="Add note" onClick={onNote} />
+    </>,
+  );
+  const bookmark = screen.getByRole('button', { name: 'Bookmark this page', pressed: true });
+  const note = screen.getByRole('button', { name: 'Add note' });
+  expectDecorativeIcon(bookmark, Bookmark);
+  expectDecorativeIcon(note, MessageSquarePlus);
+  expect(note).not.toHaveAttribute('aria-pressed');
+  await user.tab();
+  expect(bookmark).toHaveFocus();
+  await user.tab();
+  await user.keyboard('{Enter}');
+  expect(onNote).toHaveBeenCalledOnce();
+});
+
+it('composes a labelled search button and result count through the public glyph entries', () => {
+  render(
+    <>
+      <Glyph label="Search"><Icon icon="search" /></Glyph>
+      <StatusGlyph role="status">3 results</StatusGlyph>
+    </>,
+  );
+  const search = screen.getByRole('button', { name: 'Search' });
+  expectDecorativeIcon(search, Search);
+  expect(screen.getByRole('status')).toHaveTextContent('3 results');
+});

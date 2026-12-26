@@ -19,368 +19,376 @@
       "default": "./dist/index.js"
     },
     "./ActionItem": {
-      "types": "./dist/ActionItem.d.ts",
-      "default": "./dist/ActionItem.js"
+      "types": "./dist/components/ActionItem.d.ts",
+      "default": "./dist/components/ActionItem.js"
     },
     "./Button": {
-      "types": "./dist/Button.d.ts",
-      "default": "./dist/Button.js"
+      "types": "./dist/components/Button.d.ts",
+      "default": "./dist/components/Button.js"
     },
     "./Checkbox": {
-      "types": "./dist/Checkbox.d.ts",
-      "default": "./dist/Checkbox.js"
+      "types": "./dist/components/Checkbox.d.ts",
+      "default": "./dist/components/Checkbox.js"
     },
     "./Chip": {
-      "types": "./dist/Chip.d.ts",
-      "default": "./dist/Chip.js"
+      "types": "./dist/components/Chip.d.ts",
+      "default": "./dist/components/Chip.js"
     },
     "./ChipGroup": {
-      "types": "./dist/ChipGroup.d.ts",
-      "default": "./dist/ChipGroup.js"
+      "types": "./dist/components/ChipGroup.d.ts",
+      "default": "./dist/components/ChipGroup.js"
     },
     "./ComingSoonBadge": {
-      "types": "./dist/ComingSoonBadge.d.ts",
-      "default": "./dist/ComingSoonBadge.js"
+      "types": "./dist/components/ComingSoonBadge.d.ts",
+      "default": "./dist/components/ComingSoonBadge.js"
     },
     "./ComingSoonRow": {
-      "types": "./dist/ComingSoonRow.d.ts",
-      "default": "./dist/ComingSoonRow.js"
+      "types": "./dist/components/ComingSoonRow.d.ts",
+      "default": "./dist/components/ComingSoonRow.js"
     },
     "./ConfirmDialog": {
-      "types": "./dist/ConfirmDialog.d.ts",
-      "default": "./dist/ConfirmDialog.js"
+      "types": "./dist/components/ConfirmDialog.d.ts",
+      "default": "./dist/components/ConfirmDialog.js"
     },
     "./ControlRow": {
-      "types": "./dist/ControlRow.d.ts",
-      "default": "./dist/ControlRow.js"
+      "types": "./dist/components/ControlRow.d.ts",
+      "default": "./dist/components/ControlRow.js"
     },
     "./CopyButton": {
-      "types": "./dist/CopyButton.d.ts",
-      "default": "./dist/CopyButton.js"
+      "types": "./dist/components/CopyButton.d.ts",
+      "default": "./dist/components/CopyButton.js"
     },
     "./DateField": {
-      "types": "./dist/DateField.d.ts",
-      "default": "./dist/DateField.js"
+      "types": "./dist/components/DateField.d.ts",
+      "default": "./dist/components/DateField.js"
     },
     "./DeleteConfirmField": {
-      "types": "./dist/DeleteConfirmField.d.ts",
-      "default": "./dist/DeleteConfirmField.js"
+      "types": "./dist/components/DeleteConfirmField.d.ts",
+      "default": "./dist/components/DeleteConfirmField.js"
     },
     "./DiffRow": {
-      "types": "./dist/DiffRow.d.ts",
-      "default": "./dist/DiffRow.js"
+      "types": "./dist/components/DiffRow.d.ts",
+      "default": "./dist/components/DiffRow.js"
     },
     "./DrawerDeleteFooter": {
-      "types": "./dist/DrawerDeleteFooter.d.ts",
-      "default": "./dist/DrawerDeleteFooter.js"
+      "types": "./dist/components/DrawerDeleteFooter.d.ts",
+      "default": "./dist/components/DrawerDeleteFooter.js"
     },
     "./DropOverlay": {
-      "types": "./dist/DropOverlay.d.ts",
-      "default": "./dist/DropOverlay.js"
+      "types": "./dist/components/DropOverlay.d.ts",
+      "default": "./dist/components/DropOverlay.js"
     },
     "./EditTextField": {
-      "types": "./dist/EditTextField.d.ts",
-      "default": "./dist/EditTextField.js"
+      "types": "./dist/components/EditTextField.d.ts",
+      "default": "./dist/components/EditTextField.js"
     },
     "./EmptyState": {
-      "types": "./dist/EmptyState.d.ts",
-      "default": "./dist/EmptyState.js"
+      "types": "./dist/components/EmptyState.d.ts",
+      "default": "./dist/components/EmptyState.js"
     },
     "./Eyebrow": {
-      "types": "./dist/Eyebrow.d.ts",
-      "default": "./dist/Eyebrow.js"
+      "types": "./dist/components/Eyebrow.d.ts",
+      "default": "./dist/components/Eyebrow.js"
     },
     "./Fieldset": {
-      "types": "./dist/Fieldset.d.ts",
-      "default": "./dist/Fieldset.js"
+      "types": "./dist/components/Fieldset.d.ts",
+      "default": "./dist/components/Fieldset.js"
     },
     "./FileInputTrigger": {
-      "types": "./dist/FileInputTrigger.d.ts",
-      "default": "./dist/FileInputTrigger.js"
+      "types": "./dist/components/FileInputTrigger.d.ts",
+      "default": "./dist/components/FileInputTrigger.js"
     },
     "./FocusLink": {
-      "types": "./dist/FocusLink.d.ts",
-      "default": "./dist/FocusLink.js"
+      "types": "./dist/components/FocusLink.d.ts",
+      "default": "./dist/components/FocusLink.js"
     },
     "./FormRow": {
-      "types": "./dist/FormRow.d.ts",
-      "default": "./dist/FormRow.js"
+      "types": "./dist/components/FormRow.d.ts",
+      "default": "./dist/components/FormRow.js"
     },
     "./FormattingButton": {
-      "types": "./dist/FormattingButton.d.ts",
-      "default": "./dist/FormattingButton.js"
+      "types": "./dist/components/FormattingButton.d.ts",
+      "default": "./dist/components/FormattingButton.js"
     },
     "./FormattingToolbar": {
-      "types": "./dist/FormattingToolbar.d.ts",
-      "default": "./dist/FormattingToolbar.js"
+      "types": "./dist/components/FormattingToolbar.d.ts",
+      "default": "./dist/components/FormattingToolbar.js"
     },
     "./Glyph": {
-      "types": "./dist/icons/Glyph.d.ts",
-      "default": "./dist/icons/Glyph.js"
+      "types": "./dist/components/Glyph.d.ts",
+      "default": "./dist/components/Glyph.js"
     },
     "./ImageLightbox": {
-      "types": "./dist/ImageLightbox.d.ts",
-      "default": "./dist/ImageLightbox.js"
+      "types": "./dist/components/ImageLightbox.d.ts",
+      "default": "./dist/components/ImageLightbox.js"
     },
     "./ImageStrip": {
-      "types": "./dist/ImageStrip.d.ts",
-      "default": "./dist/ImageStrip.js"
+      "types": "./dist/components/ImageStrip.d.ts",
+      "default": "./dist/components/ImageStrip.js"
     },
     "./ImageThumb": {
-      "types": "./dist/ImageThumb.d.ts",
-      "default": "./dist/ImageThumb.js"
+      "types": "./dist/components/ImageThumb.d.ts",
+      "default": "./dist/components/ImageThumb.js"
     },
     "./InfoLabel": {
-      "types": "./dist/InfoLabel.d.ts",
-      "default": "./dist/InfoLabel.js"
+      "types": "./dist/components/InfoLabel.d.ts",
+      "default": "./dist/components/InfoLabel.js"
     },
     "./InlineBanner": {
-      "types": "./dist/InlineBanner.d.ts",
-      "default": "./dist/InlineBanner.js"
+      "types": "./dist/components/InlineBanner.d.ts",
+      "default": "./dist/components/InlineBanner.js"
     },
     "./InlineRenameField": {
-      "types": "./dist/InlineRenameField.d.ts",
-      "default": "./dist/InlineRenameField.js"
+      "types": "./dist/components/InlineRenameField.d.ts",
+      "default": "./dist/components/InlineRenameField.js"
     },
     "./InspectorRail": {
-      "types": "./dist/InspectorRail.d.ts",
-      "default": "./dist/InspectorRail.js"
+      "types": "./dist/components/InspectorRail.d.ts",
+      "default": "./dist/components/InspectorRail.js"
     },
     "./Kbd": {
-      "types": "./dist/Kbd.d.ts",
-      "default": "./dist/Kbd.js"
+      "types": "./dist/components/Kbd.d.ts",
+      "default": "./dist/components/Kbd.js"
     },
     "./Label": {
-      "types": "./dist/Label.d.ts",
-      "default": "./dist/Label.js"
+      "types": "./dist/components/Label.d.ts",
+      "default": "./dist/components/Label.js"
     },
     "./LanguagePicker": {
-      "types": "./dist/LanguagePicker.d.ts",
-      "default": "./dist/LanguagePicker.js"
+      "types": "./dist/components/LanguagePicker.d.ts",
+      "default": "./dist/components/LanguagePicker.js"
     },
     "./Link": {
-      "types": "./dist/Link.d.ts",
-      "default": "./dist/Link.js"
+      "types": "./dist/components/Link.d.ts",
+      "default": "./dist/components/Link.js"
     },
     "./MenuDivider": {
-      "types": "./dist/MenuDivider.d.ts",
-      "default": "./dist/MenuDivider.js"
+      "types": "./dist/components/MenuDivider.d.ts",
+      "default": "./dist/components/MenuDivider.js"
     },
     "./MenuItem": {
-      "types": "./dist/MenuItem.d.ts",
-      "default": "./dist/MenuItem.js"
+      "types": "./dist/components/MenuItem.d.ts",
+      "default": "./dist/components/MenuItem.js"
     },
     "./MetaRow": {
-      "types": "./dist/MetaRow.d.ts",
-      "default": "./dist/MetaRow.js"
+      "types": "./dist/components/MetaRow.d.ts",
+      "default": "./dist/components/MetaRow.js"
     },
     "./MobileTabBar": {
-      "types": "./dist/MobileTabBar.d.ts",
-      "default": "./dist/MobileTabBar.js"
+      "types": "./dist/components/MobileTabBar.d.ts",
+      "default": "./dist/components/MobileTabBar.js"
     },
     "./NavTabs": {
-      "types": "./dist/NavTabs.d.ts",
-      "default": "./dist/NavTabs.js"
+      "types": "./dist/components/NavTabs.d.ts",
+      "default": "./dist/components/NavTabs.js"
     },
     "./NoticeDock": {
-      "types": "./dist/NoticeDock.d.ts",
-      "default": "./dist/NoticeDock.js"
+      "types": "./dist/components/NoticeDock.d.ts",
+      "default": "./dist/components/NoticeDock.js"
     },
     "./PageControls": {
-      "types": "./dist/PageControls.d.ts",
-      "default": "./dist/PageControls.js"
+      "types": "./dist/components/PageControls.d.ts",
+      "default": "./dist/components/PageControls.js"
     },
     "./PageHeader": {
-      "types": "./dist/PageHeader.d.ts",
-      "default": "./dist/PageHeader.js"
+      "types": "./dist/components/PageHeader.d.ts",
+      "default": "./dist/components/PageHeader.js"
     },
     "./PageThumbnail": {
-      "types": "./dist/PageThumbnail.d.ts",
-      "default": "./dist/PageThumbnail.js"
+      "types": "./dist/components/PageThumbnail.d.ts",
+      "default": "./dist/components/PageThumbnail.js"
     },
     "./Pagination": {
-      "types": "./dist/Pagination.d.ts",
-      "default": "./dist/Pagination.js"
+      "types": "./dist/components/Pagination.d.ts",
+      "default": "./dist/components/Pagination.js"
     },
     "./PillToggle": {
-      "types": "./dist/PillToggle.d.ts",
-      "default": "./dist/PillToggle.js"
+      "types": "./dist/components/PillToggle.d.ts",
+      "default": "./dist/components/PillToggle.js"
     },
     "./PlaceholderPrimitives": {
-      "types": "./dist/PlaceholderPrimitives.d.ts",
-      "default": "./dist/PlaceholderPrimitives.js"
+      "types": "./dist/components/PlaceholderPrimitives.d.ts",
+      "default": "./dist/components/PlaceholderPrimitives.js"
     },
     "./PopoverMenuItem": {
-      "types": "./dist/PopoverMenuItem.d.ts",
-      "default": "./dist/PopoverMenuItem.js"
+      "types": "./dist/components/PopoverMenuItem.d.ts",
+      "default": "./dist/components/PopoverMenuItem.js"
     },
     "./QrCode": {
-      "types": "./dist/QrCode.d.ts",
-      "default": "./dist/QrCode.js"
+      "types": "./dist/components/QrCode.d.ts",
+      "default": "./dist/components/QrCode.js"
     },
     "./QrScanInput": {
-      "types": "./dist/QrScanInput/QrScanInput.d.ts",
-      "default": "./dist/QrScanInput/QrScanInput.js"
+      "types": "./dist/components/QrScanInput/QrScanInput.d.ts",
+      "default": "./dist/components/QrScanInput/QrScanInput.js"
     },
     "./QuickLink": {
-      "types": "./dist/QuickLink.d.ts",
-      "default": "./dist/QuickLink.js"
+      "types": "./dist/components/QuickLink.d.ts",
+      "default": "./dist/components/QuickLink.js"
     },
     "./QuickSettingRow": {
-      "types": "./dist/QuickSettingRow.d.ts",
-      "default": "./dist/QuickSettingRow.js"
+      "types": "./dist/components/QuickSettingRow.d.ts",
+      "default": "./dist/components/QuickSettingRow.js"
     },
     "./QuickSettingsLabel": {
-      "types": "./dist/QuickSettingsLabel.d.ts",
-      "default": "./dist/QuickSettingsLabel.js"
+      "types": "./dist/components/QuickSettingsLabel.d.ts",
+      "default": "./dist/components/QuickSettingsLabel.js"
     },
     "./RadioRow": {
-      "types": "./dist/RadioRow.d.ts",
-      "default": "./dist/RadioRow.js"
+      "types": "./dist/components/RadioRow.d.ts",
+      "default": "./dist/components/RadioRow.js"
     },
     "./ReaderPanel": {
-      "types": "./dist/ReaderPanel.d.ts",
-      "default": "./dist/ReaderPanel.js"
+      "types": "./dist/components/ReaderPanel.d.ts",
+      "default": "./dist/components/ReaderPanel.js"
     },
     "./SearchField": {
-      "types": "./dist/SearchField.d.ts",
-      "default": "./dist/SearchField.js"
+      "types": "./dist/components/SearchField.d.ts",
+      "default": "./dist/components/SearchField.js"
     },
     "./SearchableMenuList": {
-      "types": "./dist/SearchableMenuList/index.d.ts",
-      "default": "./dist/SearchableMenuList/index.js"
+      "types": "./dist/components/SearchableMenuList/index.d.ts",
+      "default": "./dist/components/SearchableMenuList/index.js"
     },
     "./SecretField": {
-      "types": "./dist/SecretField.d.ts",
-      "default": "./dist/SecretField.js"
+      "types": "./dist/components/SecretField.d.ts",
+      "default": "./dist/components/SecretField.js"
     },
     "./SectionLabel": {
-      "types": "./dist/SectionLabel.d.ts",
-      "default": "./dist/SectionLabel.js"
+      "types": "./dist/components/SectionLabel.d.ts",
+      "default": "./dist/components/SectionLabel.js"
     },
     "./Select": {
-      "types": "./dist/Select.d.ts",
-      "default": "./dist/Select.js"
+      "types": "./dist/components/Select.d.ts",
+      "default": "./dist/components/Select.js"
     },
     "./SettingRow": {
-      "types": "./dist/SettingRow.d.ts",
-      "default": "./dist/SettingRow.js"
+      "types": "./dist/components/SettingRow.d.ts",
+      "default": "./dist/components/SettingRow.js"
     },
     "./SheetMenuGroup": {
-      "types": "./dist/SheetMenuGroup.d.ts",
-      "default": "./dist/SheetMenuGroup.js"
+      "types": "./dist/components/SheetMenuGroup.d.ts",
+      "default": "./dist/components/SheetMenuGroup.js"
     },
     "./SheetMenuLink": {
-      "types": "./dist/SheetMenuLink.d.ts",
-      "default": "./dist/SheetMenuLink.js"
+      "types": "./dist/components/SheetMenuLink.d.ts",
+      "default": "./dist/components/SheetMenuLink.js"
     },
     "./ShortcutList": {
-      "types": "./dist/ShortcutList.d.ts",
-      "default": "./dist/ShortcutList.js"
+      "types": "./dist/components/ShortcutList.d.ts",
+      "default": "./dist/components/ShortcutList.js"
     },
     "./SidebarAddButton": {
-      "types": "./dist/SidebarAddButton.d.ts",
-      "default": "./dist/SidebarAddButton.js"
+      "types": "./dist/components/SidebarAddButton.d.ts",
+      "default": "./dist/components/SidebarAddButton.js"
     },
     "./SidebarEmpty": {
-      "types": "./dist/SidebarEmpty.d.ts",
-      "default": "./dist/SidebarEmpty.js"
+      "types": "./dist/components/SidebarEmpty.d.ts",
+      "default": "./dist/components/SidebarEmpty.js"
     },
     "./SidebarInput": {
-      "types": "./dist/SidebarInput.d.ts",
-      "default": "./dist/SidebarInput.js"
+      "types": "./dist/components/SidebarInput.d.ts",
+      "default": "./dist/components/SidebarInput.js"
     },
     "./SkipLink": {
-      "types": "./dist/SkipLink.d.ts",
-      "default": "./dist/SkipLink.js"
+      "types": "./dist/components/SkipLink.d.ts",
+      "default": "./dist/components/SkipLink.js"
     },
     "./SplitPanes": {
-      "types": "./dist/SplitPanes.d.ts",
-      "default": "./dist/SplitPanes.js"
+      "types": "./dist/components/SplitPanes.d.ts",
+      "default": "./dist/components/SplitPanes.js"
     },
     "./StatusBadge": {
-      "types": "./dist/StatusBadge.d.ts",
-      "default": "./dist/StatusBadge.js"
+      "types": "./dist/components/StatusBadge.d.ts",
+      "default": "./dist/components/StatusBadge.js"
     },
     "./StatusGlyph": {
-      "types": "./dist/icons/StatusGlyph.d.ts",
-      "default": "./dist/icons/StatusGlyph.js"
+      "types": "./dist/components/StatusGlyph.d.ts",
+      "default": "./dist/components/StatusGlyph.js"
     },
     "./StepNavigation": {
-      "types": "./dist/StepNavigation.d.ts",
-      "default": "./dist/StepNavigation.js"
+      "types": "./dist/components/StepNavigation.d.ts",
+      "default": "./dist/components/StepNavigation.js"
+    },
+    "./Swatch": {
+      "types": "./dist/components/Swatch.d.ts",
+      "default": "./dist/components/Swatch.js"
+    },
+    "./SwitchRow": {
+      "types": "./dist/components/SwitchRow.d.ts",
+      "default": "./dist/components/SwitchRow.js"
     },
     "./TabLink": {
-      "types": "./dist/TabLink.d.ts",
-      "default": "./dist/TabLink.js"
+      "types": "./dist/components/TabLink.d.ts",
+      "default": "./dist/components/TabLink.js"
     },
     "./TextArea": {
-      "types": "./dist/TextArea.d.ts",
-      "default": "./dist/TextArea.js"
+      "types": "./dist/components/TextArea.d.ts",
+      "default": "./dist/components/TextArea.js"
     },
     "./TextField": {
-      "types": "./dist/TextField.d.ts",
-      "default": "./dist/TextField.js"
+      "types": "./dist/components/TextField.d.ts",
+      "default": "./dist/components/TextField.js"
     },
     "./TextSetting": {
-      "types": "./dist/TextSetting.d.ts",
-      "default": "./dist/TextSetting.js"
+      "types": "./dist/components/TextSetting.d.ts",
+      "default": "./dist/components/TextSetting.js"
     },
     "./ToolbarSeparator": {
-      "types": "./dist/ToolbarSeparator.d.ts",
-      "default": "./dist/ToolbarSeparator.js"
+      "types": "./dist/components/ToolbarSeparator.d.ts",
+      "default": "./dist/components/ToolbarSeparator.js"
     },
     "./VisuallyHidden": {
-      "types": "./dist/VisuallyHidden.d.ts",
-      "default": "./dist/VisuallyHidden.js"
+      "types": "./dist/components/VisuallyHidden.d.ts",
+      "default": "./dist/components/VisuallyHidden.js"
     },
     "./ZoomControls": {
-      "types": "./dist/ZoomControls.d.ts",
-      "default": "./dist/ZoomControls.js"
+      "types": "./dist/components/ZoomControls.d.ts",
+      "default": "./dist/components/ZoomControls.js"
     },
     "./block-quote": {
-      "types": "./dist/block-quote.d.ts",
-      "default": "./dist/block-quote.js"
+      "types": "./dist/components/block-quote.d.ts",
+      "default": "./dist/components/block-quote.js"
     },
     "./card": {
-      "types": "./dist/card.d.ts",
-      "default": "./dist/card.js"
+      "types": "./dist/components/card.d.ts",
+      "default": "./dist/components/card.js"
     },
     "./cn": {
-      "types": "./dist/cn.d.ts",
-      "default": "./dist/cn.js"
+      "types": "./dist/lib/cn.d.ts",
+      "default": "./dist/lib/cn.js"
     },
     "./context-menu": {
-      "types": "./dist/context-menu.d.ts",
-      "default": "./dist/context-menu.js"
+      "types": "./dist/components/context-menu.d.ts",
+      "default": "./dist/components/context-menu.js"
     },
     "./dialog": {
-      "types": "./dist/dialog.d.ts",
-      "default": "./dist/dialog.js"
+      "types": "./dist/components/dialog.d.ts",
+      "default": "./dist/components/dialog.js"
     },
     "./dialog-parts": {
-      "types": "./dist/dialog.primitives.d.ts",
-      "default": "./dist/dialog.primitives.js"
+      "types": "./dist/components/dialog.primitives.d.ts",
+      "default": "./dist/components/dialog.primitives.js"
     },
     "./dnd": {
-      "types": "./dist/dnd.d.ts",
-      "default": "./dist/dnd.js"
+      "types": "./dist/lib/dnd.d.ts",
+      "default": "./dist/lib/dnd.js"
     },
     "./dropdown-menu": {
-      "types": "./dist/dropdown-menu.d.ts",
-      "default": "./dist/dropdown-menu.js"
+      "types": "./dist/components/dropdown-menu.d.ts",
+      "default": "./dist/components/dropdown-menu.js"
     },
     "./editFieldStyles": {
-      "types": "./dist/editFieldStyles.d.ts",
-      "default": "./dist/editFieldStyles.js"
+      "types": "./dist/components/editFieldStyles.d.ts",
+      "default": "./dist/components/editFieldStyles.js"
     },
     "./formatChord": {
-      "types": "./dist/formatChord.d.ts",
-      "default": "./dist/formatChord.js"
+      "types": "./dist/lib/formatChord.d.ts",
+      "default": "./dist/lib/formatChord.js"
     },
     "./icon": {
-      "types": "./dist/icons/icon.d.ts",
-      "default": "./dist/icons/icon.js"
+      "types": "./dist/components/icon.d.ts",
+      "default": "./dist/components/icon.js"
     },
     "./icons/*": "./icons/*",
     "./icons": {
@@ -388,32 +396,32 @@
       "default": "./dist/icons/index.js"
     },
     "./input": {
-      "types": "./dist/input.d.ts",
-      "default": "./dist/input.js"
+      "types": "./dist/components/input.d.ts",
+      "default": "./dist/components/input.js"
     },
     "./palettes": {
       "types": "./dist/palettes.d.ts",
       "default": "./dist/palettes.js"
     },
     "./platform": {
-      "types": "./dist/platform.d.ts",
-      "default": "./dist/platform.js"
+      "types": "./dist/lib/platform.d.ts",
+      "default": "./dist/lib/platform.js"
     },
     "./popover": {
-      "types": "./dist/popover.d.ts",
-      "default": "./dist/popover.js"
+      "types": "./dist/components/popover.d.ts",
+      "default": "./dist/components/popover.js"
     },
     "./recipes": {
-      "types": "./dist/recipes.d.ts",
-      "default": "./dist/recipes.js"
+      "types": "./dist/components/recipes.d.ts",
+      "default": "./dist/components/recipes.js"
     },
     "./scroll-area": {
-      "types": "./dist/scroll-area.d.ts",
-      "default": "./dist/scroll-area.js"
+      "types": "./dist/components/scroll-area.d.ts",
+      "default": "./dist/components/scroll-area.js"
     },
     "./separator": {
-      "types": "./dist/separator.d.ts",
-      "default": "./dist/separator.js"
+      "types": "./dist/components/separator.d.ts",
+      "default": "./dist/components/separator.js"
     },
     "./statusRole": {
       "types": "./dist/icons/statusRole.d.ts",
@@ -421,47 +429,47 @@
     },
     "./styles.css": "./dist/styles.css",
     "./tabs": {
-      "types": "./dist/tabs.d.ts",
-      "default": "./dist/tabs.js"
+      "types": "./dist/components/tabs.d.ts",
+      "default": "./dist/components/tabs.js"
     },
     "./tailwind.css": "./styles/tailwind.css",
     "./tokens.css": "./dist/tokens.css",
     "./tooltip": {
-      "types": "./dist/tooltip.d.ts",
-      "default": "./dist/tooltip.js"
+      "types": "./dist/components/tooltip.d.ts",
+      "default": "./dist/components/tooltip.js"
     },
     "./typography": {
-      "types": "./dist/typography/index.d.ts",
-      "default": "./dist/typography/index.js"
+      "types": "./dist/components/typography/index.d.ts",
+      "default": "./dist/components/typography/index.js"
     },
     "./useCoarsePointer": {
-      "types": "./dist/useCoarsePointer.d.ts",
-      "default": "./dist/useCoarsePointer.js"
+      "types": "./dist/hooks/useCoarsePointer.d.ts",
+      "default": "./dist/hooks/useCoarsePointer.js"
     },
     "./useMediaQuery": {
-      "types": "./dist/useMediaQuery.d.ts",
-      "default": "./dist/useMediaQuery.js"
+      "types": "./dist/hooks/useMediaQuery.d.ts",
+      "default": "./dist/hooks/useMediaQuery.js"
     },
     "./useObjectUrl": {
-      "types": "./dist/useObjectUrl.d.ts",
-      "default": "./dist/useObjectUrl.js"
+      "types": "./dist/hooks/useObjectUrl.d.ts",
+      "default": "./dist/hooks/useObjectUrl.js"
     },
     "./variants": {
-      "types": "./dist/variants.d.ts",
-      "default": "./dist/variants.js"
+      "types": "./dist/lib/variants.d.ts",
+      "default": "./dist/lib/variants.js"
     }
   },
   "scripts": {
     "prepare": "npm run build",
     "build:palettes": "node scripts/build-palettes.mjs",
-    "build": "tsc -p tsconfig.build.json && npm run build:palettes && node scripts/build-assets.mjs",
+    "build": "tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json && npm run build:palettes && node scripts/build-assets.mjs",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src test scripts .storybook",
+    "lint": "eslint src scripts .storybook vitest.setup.ts",
     "test": "vitest run",
-    "test:package": "npm run build && node --test test/local-package.test.mjs",
+    "test:package": "npm run build && vitest run src/index.test.tsx src/palettes.test.ts",
     "storybook": "npm run build:palettes && storybook dev -p 6006",
     "build-storybook": "npm run build:palettes && storybook build",
-    "check": "npm run test:package && npm run lint && npm run typecheck && npm test && npm run build-storybook"
+    "check": "npm run build && npm run lint && npm run typecheck && npm test && npm run build-storybook"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -521,6 +529,7 @@
     "storybook": "11.0.5",
     "tailwindcss": "4.3.5",
     "tailwindcss-animate": "1.0.7",
+    "tsc-alias": "1.9.12",
     "typescript": "6.0.3",
     "typescript-eslint": "8.75.0",
     "uqr": "0.1.3",

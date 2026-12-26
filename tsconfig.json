@@ -4,6 +4,10 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "moduleResolution": "bundler",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@/styles/*": ["./styles/*"]
+    },
     "types": ["node", "vitest/globals", "@testing-library/jest-dom/vitest"],
     "jsx": "react-jsx",
     "skipLibCheck": true,
@@ -16,5 +20,5 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "test", ".storybook", "vitest.config.ts"]
+  "include": ["src", ".storybook", "vitest.config.ts", "vitest.setup.ts"]
 }

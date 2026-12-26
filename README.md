@@ -63,7 +63,9 @@ Compare the palettes in Storybook under **Foundations → Colours**. See [the de
 
 ## Icons
 
-All icon sources, stories and launcher artwork live in [src/icons](src/icons/). The build copies the platform folders to `icons/` for tools that read files directly from the installed package. Edit the sources under `src/icons/`.
+[src/libs/icons.ts](src/libs/icons.ts) lists the Lucide icons used by Writer, Paper, PDF and Writer UI. [src/icons/index.ts](src/icons/index.ts) exports that list and custom icons such as [StrokeSample](src/icons/StrokeSample.tsx) through `@dopamindlabs/writer-ui/icons`.
+
+The `Icon` renderer and launcher artwork live in [src/icons](src/icons/). Keep controls that use icons, such as `IconButton` and `StatusGlyph`, in [src/components](src/components/). The build copies the platform folders to `icons/` for tools that read files directly from the installed package. Edit the artwork under `src/icons/`.
 
 Pass an action name, a translated label and a callback. Writer UI chooses the artwork, styles the control and handles keyboard activation. The same names work across apps.
 
@@ -83,6 +85,10 @@ export function Actions({ onSearch, onSettings }: { onSearch: () => void, onSett
 See [the full set of action names](src/icons/iconNames.ts) and [the design guide](docs/design-system.md#interface-icons). Lucide and custom SVGs live in Writer UI. Existing consumers can still pass a component from `@dopamindlabs/writer-ui/icons`.
 
 [Launcher artwork](docs/design-system.md#app-icons) is grouped by platform. Any app can use the monogram, journal, brush or page mark. For example, use `@dopamindlabs/writer-ui/icons/web/brush-icon.svg` for the brush and `@dopamindlabs/writer-ui/icons/desktop/monogram.icns` for the desktop monogram.
+
+For the page mark, use `@dopamindlabs/writer-ui/icons/web/page-icon.svg` and the matching `page-32x32.png`, `page-128x128.png`, `page-128x128@2x.png`, `page.png`, `page.icns` and `page.ico` in `icons/desktop/`.
+
+Native builds can use the brush artwork under `@dopamindlabs/writer-ui/icons/android` and `@dopamindlabs/writer-ui/icons/ios/brush-1024.png`.
 
 ## Use with Tailwind CSS 4
 
@@ -104,9 +110,13 @@ npm ci
 npm run storybook
 ```
 
-Storybook serves the component catalogue on port 6006. Run `npm run check` to build and test the public package, lint, type-check, run the component tests and build Storybook. Run `npm run build` to refresh `dist/`.
+Storybook serves the component catalogue on port 6006. Run `npm run check` to build and test the public package, lint, type-check, run the component tests and build Storybook. Run `npm run build` to refresh `dist/`. Snapshots of the rendered markup sit in `__snapshots__` folders beside the tests. After an intended markup or class change, run `npx vitest run --update` and review the snapshot diff before committing it.
 
-Keep each component, its tests and its stories together in `src/`. Use relative ESM imports with a `.js` extension inside the package. Give each public subpath a `types` and a `default` entry in `package.json`. Add shared exports to `src/index.ts` where appropriate. Keep optional dependencies outside that root entry.
+Keep each component, its tests, snapshots and stories together in [src/components](src/components/). Shared hooks live in [src/hooks](src/hooks/) and utilities in [src/lib](src/lib/). Keep component-specific hooks and helpers with their component.
+
+Use `@/` for imports across folders, such as `@/icons/icon.js`. Keep sibling imports relative, such as `./Button.recipe.js`. The alias points to `src/`, with `@/styles/` pointing to the top-level `styles/` folder. Vitest reads the mappings from `tsconfig.json`. Keep the Vite aliases in `.storybook/main.ts` in sync. The build rewrites aliases to relative ESM paths in JavaScript and type declarations, so consumers need no alias configuration.
+
+Keep the `.js` extension on module paths. Give each public subpath a `types` and a `default` entry in `package.json`. Add shared exports to `src/index.ts` where appropriate. Keep optional dependencies outside that root entry.
 
 ## Origin and licence
 

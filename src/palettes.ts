@@ -159,6 +159,9 @@ export const palettes = {
 export type ThemeName = keyof typeof palettes;
 export const themeNames = Object.keys(palettes) as readonly ThemeName[];
 
+// The transparency pattern stays visible regardless of the surrounding theme.
+export const checkerboard = { light: white, dark: '#ececec' } as const;
+
 // Fixed samples in the settings previews, independent of the active UI theme.
 export const accentSwatches = [ink, '#7a6a55', '#5a6f55', '#6a5a7a', '#7a5a5a'] as const;
 export const themeSwatches = {
