@@ -1,5 +1,5 @@
 import { IconButton } from './IconButton.js';
-import { Check, Copy } from '../icons/index.js';
+import { Check, Copy } from '@/icons/index.js';
 import { useState, useRef, useEffect } from 'react';
 
 export const CopyButton = ({

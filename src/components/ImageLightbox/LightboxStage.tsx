@@ -1,5 +1,5 @@
-import { ChevronLeft, ChevronRight } from '../../icons/index.js';
-import { IconButton } from '../IconButton.js';
+import { ChevronLeft, ChevronRight } from '@/icons/index.js';
+import { IconButton } from '@/components/IconButton.js';
 
 export const LightboxStage = ({
   url,

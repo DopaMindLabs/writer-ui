@@ -1,4 +1,4 @@
-import { SearchField } from '../SearchField.js';
+import { SearchField } from '@/components/SearchField.js';
 import { SearchableMenuOptions } from './SearchableMenuOptions.js';
 import { useSearchableMenu } from './useSearchableMenu.js';
 import type { SearchableMenuListProps } from './SearchableMenuList.types.js';

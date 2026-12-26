@@ -1,5 +1,5 @@
 import type { QrScanner } from './QrScanner.js';
-import { Button } from '../Button.js';
+import { Button } from '@/components/Button.js';
 import { useCameraScan, type CameraScanState } from './useCameraScan.js';
 
 /**

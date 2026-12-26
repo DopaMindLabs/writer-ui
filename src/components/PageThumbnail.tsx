@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { useObjectUrl } from '../hooks/useObjectUrl.js';
-import { cn } from '../lib/cn.js';
+import { useObjectUrl } from '@/hooks/useObjectUrl.js';
+import { cn } from '@/lib/cn.js';
 
 interface PageThumbnailProps {
   readonly label: string;

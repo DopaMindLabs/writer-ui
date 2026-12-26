@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { ButtonBase } from './Button.js';
-import { cn } from '../lib/cn.js';
+import { cn } from '@/lib/cn.js';
 import { IconButton } from './IconButton.js';
 import { eyebrowRecipe } from './recipes.js';
 

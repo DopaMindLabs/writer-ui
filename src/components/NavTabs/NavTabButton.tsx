@@ -1,4 +1,4 @@
-import { cn } from '../../lib/cn.js';
+import { cn } from '@/lib/cn.js';
 import type { NavTabDef } from './NavTabs.types.js';
 
 export const NavTabButton = ({

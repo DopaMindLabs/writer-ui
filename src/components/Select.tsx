@@ -1,8 +1,8 @@
 import { forwardRef, type SelectHTMLAttributes } from 'react';
-import { ChevronDown } from '../icons/index.js';
-import { cva, type VariantProps } from '../lib/variants.js';
+import { ChevronDown } from '@/icons/index.js';
+import { cva, type VariantProps } from '@/lib/variants.js';
 import { editInputClass } from './editFieldStyles.js';
-import { cn } from '../lib/cn.js';
+import { cn } from '@/lib/cn.js';
 
 export interface SelectOption {
   value: string;

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { Check } from '../../icons/index.js';
-import { cn } from '../../lib/cn.js';
-import { menuItemRecipe } from '../MenuItem.recipe.js';
+import { Check } from '@/icons/index.js';
+import { cn } from '@/lib/cn.js';
+import { menuItemRecipe } from '@/components/MenuItem.recipe.js';
 
 export interface SearchableMenuOptionProps {
   /** The item's stable id, passed back on selection. */

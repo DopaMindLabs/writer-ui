@@ -1,4 +1,4 @@
-import { Plus } from '../icons/index.js';
+import { Plus } from '@/icons/index.js';
 import { Button } from './Button.js';
 
 interface SidebarAddButtonProps {

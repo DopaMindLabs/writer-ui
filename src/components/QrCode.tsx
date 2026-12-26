@@ -1,5 +1,5 @@
 import { useMemo, type SVGAttributes } from 'react';
-import { cn } from '../lib/cn.js';
+import { cn } from '@/lib/cn.js';
 
 export type QrEccLevel = 'L' | 'M' | 'Q' | 'H';
 export type QrEncoder = (

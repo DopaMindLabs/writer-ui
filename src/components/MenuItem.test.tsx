@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Pencil } from '../icons/index.js';
+import { Pencil } from '@/icons/index.js';
 import { MenuItem } from './MenuItem';
 import { Popover, PopoverContent, PopoverTrigger, PopoverClose } from './popover';
 import {

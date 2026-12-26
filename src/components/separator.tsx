@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import { cn } from '../lib/cn.js';
+import { cn } from '@/lib/cn.js';
 import { SeparatorPrimitiveRoot } from './separator.primitives.js';
 
 type SeparatorPrimitiveProps = React.ComponentPropsWithoutRef<

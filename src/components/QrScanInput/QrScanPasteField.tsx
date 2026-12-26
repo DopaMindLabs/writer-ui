@@ -1,7 +1,7 @@
 import { useId, useState, type SyntheticEvent } from 'react';
-import { Button } from '../Button.js';
-import { Label } from '../Label.js';
-import { TextField } from '../TextField.js';
+import { Button } from '@/components/Button.js';
+import { Label } from '@/components/Label.js';
+import { TextField } from '@/components/TextField.js';
 
 /**
  * Enter a pairing code by hand.

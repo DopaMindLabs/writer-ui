@@ -5,9 +5,9 @@ import {
   MoreHorizontal,
   MoreVertical,
   Search,
-} from '../icons/index.js';
+} from '@/icons/index.js';
 import { Glyph } from './Glyph.js';
-import { Icon } from '../icons/icon.js';
+import { Icon } from '@/icons/icon.js';
 
 const ICONS = [
   { name: 'More', icon: MoreHorizontal },

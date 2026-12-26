@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
-import { cn } from '../../lib/cn.js';
-import { DialogPrimitiveTitle } from '../dialog.primitives.js';
+import { cn } from '@/lib/cn.js';
+import { DialogPrimitiveTitle } from '@/components/dialog.primitives.js';
 
 export const DialogTitle = forwardRef<
   React.ComponentRef<typeof DialogPrimitiveTitle>,

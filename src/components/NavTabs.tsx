@@ -1,8 +1,8 @@
 import { SectionLabel } from './SectionLabel.js';
-import type { NavTabDef } from './NavTabs/NavTabs.types.js';
-import { NavTabButton } from './NavTabs/NavTabButton.js';
+import type { NavTabDef } from '@/components/NavTabs/NavTabs.types.js';
+import { NavTabButton } from '@/components/NavTabs/NavTabButton.js';
 
-export type { NavTabDef } from './NavTabs/NavTabs.types.js';
+export type { NavTabDef } from '@/components/NavTabs/NavTabs.types.js';
 
 export interface NavTabGroup {
   label: string;

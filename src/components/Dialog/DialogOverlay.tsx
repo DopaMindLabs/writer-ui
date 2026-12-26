@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
-import { cn } from '../../lib/cn.js';
-import { DialogPrimitiveOverlay } from '../dialog.primitives.js';
+import { cn } from '@/lib/cn.js';
+import { DialogPrimitiveOverlay } from '@/components/dialog.primitives.js';
 
 export const DialogOverlay = forwardRef<
   React.ComponentRef<typeof DialogPrimitiveOverlay>,

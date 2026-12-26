@@ -1,4 +1,4 @@
-import { Eyebrow } from '../Eyebrow.js';
+import { Eyebrow } from '@/components/Eyebrow.js';
 
 export const PlaceholderThemeCards = () => {
   const cards: [string, string, string, boolean][] = [

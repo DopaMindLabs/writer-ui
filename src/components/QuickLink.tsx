@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { PopoverClose } from './popover.js';
 import { Link } from './Link.js';
-import { useCoarsePointer } from '../hooks/useCoarsePointer.js';
+import { useCoarsePointer } from '@/hooks/useCoarsePointer.js';
 
 export interface QuickLinkProps {
   to: string;

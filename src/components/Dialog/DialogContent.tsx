@@ -1,11 +1,11 @@
 import { forwardRef } from 'react';
-import { X } from '../../icons/index.js';
-import { cn } from '../../lib/cn.js';
+import { X } from '@/icons/index.js';
+import { cn } from '@/lib/cn.js';
 import {
   DialogPrimitiveClose,
   DialogPrimitiveContent,
   DialogPrimitivePortal,
-} from '../dialog.primitives.js';
+} from '@/components/dialog.primitives.js';
 import { DialogOverlay } from './DialogOverlay.js';
 
 export const DialogContent = forwardRef<

@@ -1,8 +1,8 @@
 import { forwardRef, type HTMLAttributes } from 'react';
-import { cva, type VariantProps } from '../lib/variants.js';
-import { cn } from '../lib/cn.js';
-import { X } from '../icons/index.js';
-import { useObjectUrl } from '../hooks/useObjectUrl.js';
+import { cva, type VariantProps } from '@/lib/variants.js';
+import { cn } from '@/lib/cn.js';
+import { X } from '@/icons/index.js';
+import { useObjectUrl } from '@/hooks/useObjectUrl.js';
 import { IconButton } from './IconButton.js';
 
 const imageThumbRecipe = cva(

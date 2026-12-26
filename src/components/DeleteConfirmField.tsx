@@ -1,6 +1,6 @@
 import { Label } from './Label.js';
 import { eyebrowRecipe } from './recipes.js';
-import { cn } from '../lib/cn.js';
+import { cn } from '@/lib/cn.js';
 
 interface DeleteConfirmFieldProps {
   label: string;

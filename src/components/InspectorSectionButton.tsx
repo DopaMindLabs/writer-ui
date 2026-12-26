@@ -1,5 +1,5 @@
-import { Icon, type IconSource } from '../icons/icon.js';
-import { cn } from '../lib/cn.js';
+import { Icon, type IconSource } from '@/icons/icon.js';
+import { cn } from '@/lib/cn.js';
 
 interface InspectorSectionButtonProps {
   label: string;

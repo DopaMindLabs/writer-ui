@@ -1,5 +1,5 @@
 import { forwardRef, type FieldsetHTMLAttributes, type ReactNode } from 'react';
-import { cn } from '../lib/cn.js';
+import { cn } from '@/lib/cn.js';
 import { eyebrowRecipe } from './Eyebrow.recipe.js';
 
 export interface FieldsetProps

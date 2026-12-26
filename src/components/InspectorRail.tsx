@@ -1,5 +1,5 @@
-import { ChevronLeft, X } from '../icons/index.js';
-import type { IconName, IconSource } from '../icons/icon.js';
+import { ChevronLeft, X } from '@/icons/index.js';
+import type { IconName, IconSource } from '@/icons/icon.js';
 import { IconButton } from './IconButton.js';
 import { InspectorSectionButton } from './InspectorSectionButton.js';
 

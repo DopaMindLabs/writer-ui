@@ -1,6 +1,6 @@
 import { forwardRef, type KeyboardEvent } from 'react';
 import { TextField } from './TextField.js';
-import { cn } from '../lib/cn.js';
+import { cn } from '@/lib/cn.js';
 
 interface SidebarInputProps {
   label: string;

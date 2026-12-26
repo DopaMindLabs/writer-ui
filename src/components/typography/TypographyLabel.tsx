@@ -1,6 +1,6 @@
 import { forwardRef, type HTMLAttributes } from 'react';
-import { cn } from '../../lib/cn.js';
-import { SlotPrimitive } from '../slot.primitives.js';
+import { cn } from '@/lib/cn.js';
+import { SlotPrimitive } from '@/components/slot.primitives.js';
 
 const LABEL_CLASS = 'font-sans text-[12px] text-ink-3';
 

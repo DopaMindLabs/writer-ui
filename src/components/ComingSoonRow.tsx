@@ -1,4 +1,4 @@
-import { HelpCircle } from '../icons/index.js';
+import { HelpCircle } from '@/icons/index.js';
 import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip.js';
 import { Checkbox } from './Checkbox.js';
 import { IconButton } from './IconButton.js';

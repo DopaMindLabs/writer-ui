@@ -4,8 +4,8 @@ import {
   type InputHTMLAttributes,
   type ReactNode,
 } from 'react';
-import { Check } from '../icons/index.js';
-import { cn } from '../lib/cn.js';
+import { Check } from '@/icons/index.js';
+import { cn } from '@/lib/cn.js';
 
 export interface CheckboxProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {

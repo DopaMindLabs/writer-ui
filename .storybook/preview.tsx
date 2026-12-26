@@ -1,14 +1,14 @@
 import type { Decorator, Preview } from '@storybook/react-vite';
 import { useLayoutEffect } from 'react';
 import { MemoryRouter } from 'react-router-dom';
-import { TooltipProvider } from '../src/components/tooltip.js';
+import { TooltipProvider } from '@/components/tooltip.js';
 import '@fontsource/geist/400.css';
 import '@fontsource/geist/500.css';
 import '@fontsource/geist/600.css';
 import '@fontsource/geist-mono/400.css';
 import '@fontsource/source-serif-4/400.css';
 import '@fontsource/source-serif-4/400-italic.css';
-import '../styles/index.css';
+import '@/styles/index.css';
 import './preview.css';
 
 const themes = ['light', 'dark', 'hc-light', 'hc-dark'];

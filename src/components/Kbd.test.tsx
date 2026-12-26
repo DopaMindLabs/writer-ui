@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { Kbd } from './Kbd';
-import * as platform from '../lib/platform';
+import * as platform from '@/lib/platform.js';
 
 const mockApple = (apple: boolean) =>
   vi.spyOn(platform, 'isApplePlatform').mockReturnValue(apple);

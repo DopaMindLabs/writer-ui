@@ -1,6 +1,6 @@
 import type { LucideProps } from './index.js';
 import { resolveIcon, type IconSource } from './iconNames.js';
-import { cn } from '../lib/cn.js';
+import { cn } from '@/lib/cn.js';
 
 export type { IconName, IconSource } from './iconNames.js';
 export type IconSize = 'xs' | 'sm' | 'md' | 'lg';

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
-import { BookOpen, List } from '../icons/index.js';
+import { BookOpen, List } from '@/icons/index.js';
 import { Dialog } from './dialog.js';
 import { Popover } from './popover.js';
 import { TooltipProvider } from './tooltip.js';

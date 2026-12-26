@@ -1,5 +1,5 @@
 import { IconButton } from './IconButton.js';
-import { ChevronLeft, ChevronRight } from '../icons/index.js';
+import { ChevronLeft, ChevronRight } from '@/icons/index.js';
 import type { Dispatch, SetStateAction } from 'react';
 
 interface PaginationProps {

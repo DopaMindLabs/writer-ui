@@ -127,14 +127,20 @@ export default tseslint.config(
   },
 
   {
-    files: ['src/**/*.{ts,tsx}'],
+    files: ['src/**/*.{ts,tsx}', '.storybook/**/*.{ts,tsx}'],
     ignores: ['src/libs/icons.ts'],
     rules: {
       'no-restricted-imports': ['error', {
-        patterns: [{
-          group: ['lucide-react', 'lucide-react/*'],
-          message: 'Import shared and custom icons from src/icons/index.ts.',
-        }],
+        patterns: [
+          {
+            regex: '^\\.\\./|^\\./[^/]+/',
+            message: 'Use @/ for imports across folders.',
+          },
+          {
+            group: ['lucide-react', 'lucide-react/*'],
+            message: 'Import shared and custom icons from @/icons/index.js.',
+          },
+        ],
       }],
     },
   },

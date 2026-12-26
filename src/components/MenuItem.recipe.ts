@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from '../lib/variants.js';
+import { cva, type VariantProps } from '@/lib/variants.js';
 
 /**
  * A menu row is a list item, not a card: no background at rest, a faint

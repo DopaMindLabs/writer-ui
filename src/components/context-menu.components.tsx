@@ -1,5 +1,5 @@
-export { ContextMenuContent } from './ContextMenu/ContextMenuContent.js';
-export { ContextMenuItem } from './ContextMenu/ContextMenuItem.js';
-export { ContextMenuRadioItem } from './ContextMenu/ContextMenuRadioItem.js';
-export { ContextMenuLabel } from './ContextMenu/ContextMenuLabel.js';
-export { ContextMenuSeparator } from './ContextMenu/ContextMenuSeparator.js';
+export { ContextMenuContent } from '@/components/ContextMenu/ContextMenuContent.js';
+export { ContextMenuItem } from '@/components/ContextMenu/ContextMenuItem.js';
+export { ContextMenuRadioItem } from '@/components/ContextMenu/ContextMenuRadioItem.js';
+export { ContextMenuLabel } from '@/components/ContextMenu/ContextMenuLabel.js';
+export { ContextMenuSeparator } from '@/components/ContextMenu/ContextMenuSeparator.js';

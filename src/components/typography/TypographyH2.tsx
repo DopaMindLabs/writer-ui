@@ -1,6 +1,6 @@
 import { forwardRef, type HTMLAttributes } from 'react';
-import { cva, type VariantProps } from '../../lib/variants.js';
-import { cn } from '../../lib/cn.js';
+import { cva, type VariantProps } from '@/lib/variants.js';
+import { cn } from '@/lib/cn.js';
 
 const typographyH2Variants = cva('font-serif tracking-tight text-ink', {
   variants: {

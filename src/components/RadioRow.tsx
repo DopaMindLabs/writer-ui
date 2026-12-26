@@ -1,9 +1,9 @@
 import { forwardRef, useId, type HTMLAttributes } from 'react';
-import { cn } from '../lib/cn.js';
-import type { RadioOption } from './RadioRow/RadioRow.types.js';
-import { RadioRowOption } from './RadioRow/RadioRowOption.js';
+import { cn } from '@/lib/cn.js';
+import type { RadioOption } from '@/components/RadioRow/RadioRow.types.js';
+import { RadioRowOption } from '@/components/RadioRow/RadioRowOption.js';
 
-export type { RadioOption } from './RadioRow/RadioRow.types.js';
+export type { RadioOption } from '@/components/RadioRow/RadioRow.types.js';
 
 export interface RadioRowProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {

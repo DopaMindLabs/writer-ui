@@ -1,11 +1,11 @@
 import { forwardRef } from 'react';
-import { cn } from '../../lib/cn.js';
-import { Check } from '../../icons/index.js';
-import { Icon } from '../../icons/icon.js';
+import { cn } from '@/lib/cn.js';
+import { Check } from '@/icons/index.js';
+import { Icon } from '@/icons/icon.js';
 import {
   ContextMenuPrimitiveItemIndicator,
   ContextMenuPrimitiveRadioItem,
-} from '../context-menu.primitives.js';
+} from '@/components/context-menu.primitives.js';
 import { ITEM_CLASS } from './menuStyles.js';
 
 export const ContextMenuRadioItem = forwardRef<

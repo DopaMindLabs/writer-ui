@@ -1,4 +1,4 @@
-import { cn } from '../../lib/cn.js';
+import { cn } from '@/lib/cn.js';
 import type { RadioOption } from './RadioRow.types.js';
 
 interface RadioRowOptionProps {

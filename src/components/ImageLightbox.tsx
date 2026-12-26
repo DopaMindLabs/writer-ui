@@ -7,10 +7,10 @@ import {
   DialogPrimitiveRoot,
   DialogPrimitiveTitle,
 } from './dialog.primitives.js';
-import { useObjectUrl } from '../hooks/useObjectUrl.js';
-import { cn } from '../lib/cn.js';
-import { LightboxHeader } from './ImageLightbox/LightboxHeader.js';
-import { LightboxStage } from './ImageLightbox/LightboxStage.js';
+import { useObjectUrl } from '@/hooks/useObjectUrl.js';
+import { cn } from '@/lib/cn.js';
+import { LightboxHeader } from '@/components/ImageLightbox/LightboxHeader.js';
+import { LightboxStage } from '@/components/ImageLightbox/LightboxStage.js';
 
 export interface LightboxImage {
   blob: Blob;

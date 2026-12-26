@@ -1,6 +1,6 @@
-import { cva, type VariantProps } from '../lib/variants.js';
-import { cn } from '../lib/cn.js';
-import { formatChord } from '../lib/formatChord.js';
+import { cva, type VariantProps } from '@/lib/variants.js';
+import { cn } from '@/lib/cn.js';
+import { formatChord } from '@/lib/formatChord.js';
 
 const kbdRecipe = cva('', {
   variants: {

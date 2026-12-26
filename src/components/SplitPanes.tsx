@@ -1,4 +1,4 @@
-import { cn } from '../lib/cn.js';
+import { cn } from '@/lib/cn.js';
 import { eyebrowRecipe } from './recipes.js';
 import { useDividerControls } from './useDividerControls.js';
 import { SplitDivider } from './SplitDivider.js';

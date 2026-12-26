@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
-import { cn } from '../../lib/cn.js';
-import { ContextMenuPrimitiveSeparator } from '../context-menu.primitives.js';
+import { cn } from '@/lib/cn.js';
+import { ContextMenuPrimitiveSeparator } from '@/components/context-menu.primitives.js';
 
 export const ContextMenuSeparator = forwardRef<
   React.ComponentRef<typeof ContextMenuPrimitiveSeparator>,

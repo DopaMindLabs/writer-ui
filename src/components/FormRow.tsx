@@ -6,9 +6,9 @@ import {
   type HTMLAttributes,
   type ReactNode,
 } from 'react';
-import { cn } from '../lib/cn.js';
+import { cn } from '@/lib/cn.js';
 import { StatusGlyph } from './StatusGlyph.js';
-import { FormRowLabel } from './FormRow/FormRowLabel.js';
+import { FormRowLabel } from '@/components/FormRow/FormRowLabel.js';
 
 export interface FormRowProps extends HTMLAttributes<HTMLDivElement> {
   label: ReactNode;

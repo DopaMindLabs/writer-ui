@@ -6,7 +6,7 @@ import {
   type KeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
-import { useMediaQuery } from '../hooks/useMediaQuery.js';
+import { useMediaQuery } from '@/hooks/useMediaQuery.js';
 import { MAX_PCT, MIN_PCT, SNAP_PCT } from './splitPaneConfig.js';
 import type { SplitDividerControls } from './Split.types.js';
 

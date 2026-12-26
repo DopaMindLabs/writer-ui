@@ -1,6 +1,6 @@
-import { Icon } from '../icons/icon.js';
+import { Icon } from '@/icons/icon.js';
 import { Link } from './Link.js';
-import { cn } from '../lib/cn.js';
+import { cn } from '@/lib/cn.js';
 import type { MobileTabItem } from './MobileTabBar.js';
 import { Eyebrow } from './Eyebrow.js';
 

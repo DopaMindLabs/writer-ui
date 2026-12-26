@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Brush, Eraser, Plus, Settings, StrokeSample, Trash2 } from '../icons/index.js';
+import { Brush, Eraser, Plus, Settings, StrokeSample, Trash2 } from '@/icons/index.js';
 import { IconButton } from './IconButton.js';
 
 const meta = {

@@ -1,4 +1,4 @@
-import { cn } from '../lib/cn.js';
+import { cn } from '@/lib/cn.js';
 import { eyebrowRecipe } from './recipes.js';
 
 export const editInputClass =

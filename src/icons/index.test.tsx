@@ -4,9 +4,9 @@ import { expect, it } from 'vitest';
 import { Bold, Brush, RotateCcw, Settings, StrokeSample } from './index.js';
 import { expectDecorativeIcon } from './expectIcon.fixture.js';
 import { Icon } from './icon.js';
-import { IconButton } from '../components/IconButton.js';
-import { MenuItem } from '../components/MenuItem.js';
-import { FormattingButton } from '../components/FormattingButton.js';
+import { IconButton } from '@/components/IconButton.js';
+import { MenuItem } from '@/components/MenuItem.js';
+import { FormattingButton } from '@/components/FormattingButton.js';
 
 it('draws the correct action icon without changing the accessible label', () => {
   render(<>

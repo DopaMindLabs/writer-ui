@@ -1,6 +1,6 @@
 import { forwardRef, type ButtonHTMLAttributes } from 'react';
-import { Icon, type IconSize, type IconSource } from '../icons/icon.js';
-import { cn } from '../lib/cn.js';
+import { Icon, type IconSize, type IconSource } from '@/icons/icon.js';
+import { cn } from '@/lib/cn.js';
 
 export type IconButtonSize = 'sm' | 'md';
 

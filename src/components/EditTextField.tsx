@@ -1,4 +1,4 @@
-import { cn } from '../lib/cn.js';
+import { cn } from '@/lib/cn.js';
 import { Label } from './Label.js';
 import { editLabelClass, editInputClass } from './editFieldStyles.js';
 

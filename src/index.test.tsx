@@ -16,7 +16,7 @@ import {
 import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { SearchField } from '@dopamindlabs/writer-ui/SearchField';
-import { expectDecorativeIcon } from './icons/expectIcon.fixture.js';
+import { expectDecorativeIcon } from '@/icons/expectIcon.fixture.js';
 
 it('composes a keyboard-operable search dialog using only the public package', async () => {
   const user = userEvent.setup();

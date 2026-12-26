@@ -1,4 +1,4 @@
-import { cn } from '../lib/cn.js';
+import { cn } from '@/lib/cn.js';
 import type { SplitDividerControls } from './Split.types.js';
 import { MIN_PCT, MAX_PCT, SNAP_PCT } from './splitPaneConfig.js';
 

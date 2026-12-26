@@ -1,4 +1,4 @@
-import { createLucideIcon, type LucideIcon } from '../libs/icons.js';
+import { createLucideIcon, type LucideIcon } from '@/libs/icons.js';
 
 /** A variable-width stroke for pen and brush controls. */
 export const StrokeSample: LucideIcon = createLucideIcon({

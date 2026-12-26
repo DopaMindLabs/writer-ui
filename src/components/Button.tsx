@@ -1,6 +1,6 @@
 import { forwardRef, type ButtonHTMLAttributes } from 'react';
-import { type VariantProps } from '../lib/variants.js';
-import { cn } from '../lib/cn.js';
+import { type VariantProps } from '@/lib/variants.js';
+import { cn } from '@/lib/cn.js';
 import { buttonRecipe } from './Button.recipe.js';
 import { SlotPrimitive } from './slot.primitives.js';
 
