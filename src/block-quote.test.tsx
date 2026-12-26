@@ -24,4 +24,16 @@ describe('BlockQuote', () => {
     );
     expect(ref.current).toBe(screen.getByText('hi'));
   });
+
+  describe('snapshot', () => {
+    it('should match the snapshot with and without a cite footer', () => {
+      const { container } = render(
+        <div>
+          <BlockQuote>The unexamined life is not worth living.</BlockQuote>
+          <BlockQuote cite="— Hamlet">To be, or not to be.</BlockQuote>
+        </div>,
+      );
+      expect(container).toMatchSnapshot();
+    });
+  });
 });

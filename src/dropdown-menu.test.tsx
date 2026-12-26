@@ -77,4 +77,13 @@ describe('DropdownMenu primitives', () => {
     );
     expect(onSelect).toHaveBeenCalledOnce();
   });
+
+  describe('snapshot', () => {
+    it('should match the snapshot of the open menu with label, separator, and items', async () => {
+      const { baseElement } = render(<Harness />);
+      await userEvent.click(screen.getByRole('button', { name: 'open' }));
+      expect(await screen.findByText('Actions')).toBeInTheDocument();
+      expect(baseElement).toMatchSnapshot();
+    });
+  });
 });

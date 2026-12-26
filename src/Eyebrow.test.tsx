@@ -16,4 +16,18 @@ describe('Eyebrow', () => {
     );
     expect(screen.getByRole('columnheader', { name: 'when' })).toBeVisible();
   });
+
+  it('renders each tone', () => {
+    const { container } = render(
+      <div>
+        <Eyebrow>filed · serial fiction</Eyebrow>
+        <Eyebrow>ch. 7 of 14</Eyebrow>
+        <Eyebrow tone="ink2">
+          micro-meta
+        </Eyebrow>
+        <Eyebrow tone="ink4">faint count</Eyebrow>
+      </div>,
+    );
+    expect(container).toMatchSnapshot();
+  });
 });

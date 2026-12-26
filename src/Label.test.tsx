@@ -19,4 +19,21 @@ describe('Label', () => {
       expect(getByTestId('lbl-for')).toHaveAttribute('for', 'doc-name');
     });
   });
+
+  describe('snapshot', () => {
+    it('should match the snapshot across all variants', () => {
+      const { container } = render(
+        <div>
+          <Label data-testid="lbl-snap-ink">ink medium</Label>
+          <Label data-testid="lbl-snap-ink2" tone="ink2" weight="regular">
+            ink2 regular
+          </Label>
+          <Label data-testid="lbl-snap-ink3" tone="ink3">
+            ink3 medium
+          </Label>
+        </div>,
+      );
+      expect(container).toMatchSnapshot();
+    });
+  });
 });

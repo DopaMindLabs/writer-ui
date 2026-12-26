@@ -57,4 +57,28 @@ describe('TextField', () => {
       expect(el).toHaveAttribute('aria-invalid', 'true');
     });
   });
+
+  describe('snapshot', () => {
+    it('should match the snapshot across all variants', () => {
+      const { container } = render(
+        <div>
+          <TextField data-testid="tf-snap-rest" placeholder="rest" />
+          <TextField data-testid="tf-snap-filled" defaultValue="filled" />
+          <TextField data-testid="tf-snap-disabled" disabled placeholder="off" />
+          <TextField data-testid="tf-snap-error" defaultValue="bad" error />
+          <TextField
+            data-testid="tf-snap-bare"
+            variant="bare"
+            defaultValue="bare"
+          />
+          <TextField
+            data-testid="tf-snap-bare-disabled"
+            variant="bare"
+            disabled
+          />
+        </div>,
+      );
+      expect(container).toMatchSnapshot();
+    });
+  });
 });

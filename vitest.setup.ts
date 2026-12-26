@@ -1,4 +1,18 @@
 import '@testing-library/jest-dom/vitest';
+import { expect } from 'vitest';
+
+const REACT_ID_TOKEN = /^(?:(?:radix-)?_r_[a-z0-9]+_(?:-[\w-]+)?(?: |$))+$/i;
+expect.addSnapshotSerializer({
+  test: (val) => typeof val === 'string' && REACT_ID_TOKEN.test(val),
+  serialize: (val, config, indentation, depth, refs, printer) =>
+    printer(
+      (val as string).replace(/_r_[a-z0-9]+_/gi, '_r_*_'),
+      config,
+      indentation,
+      depth,
+      refs,
+    ),
+});
 
 if (typeof Element !== 'undefined') {
   type WithPointerCapture = Element & {

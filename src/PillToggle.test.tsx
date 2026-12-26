@@ -16,4 +16,14 @@ describe('PillToggle', () => {
     const toggle = screen.getByRole('switch', { name: 'Floating toolbar' });
     expect(toggle).toHaveAttribute('aria-checked', 'true');
   });
+
+  it('renders off and on states', () => {
+    const { container } = render(
+      <div>
+        <PillToggle on={false} onToggle={() => {}} label="Focus mode" />
+        <PillToggle on onToggle={() => {}} label="Floating toolbar" />
+      </div>,
+    );
+    expect(container).toMatchSnapshot();
+  });
 });

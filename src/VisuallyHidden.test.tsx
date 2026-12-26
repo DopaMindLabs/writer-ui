@@ -10,4 +10,9 @@ describe('VisuallyHidden', () => {
     const el = screen.getByText('saving');
     expect(el).toHaveAttribute('aria-live', 'polite');
   });
+
+  it('matches the snapshot', () => {
+    const { container } = render(<VisuallyHidden>screen-reader text</VisuallyHidden>);
+    expect(container).toMatchSnapshot();
+  });
 });

@@ -16,4 +16,18 @@ describe('TypographyLabel', () => {
     render(<TypographyLabel ref={ref}>Ref</TypographyLabel>);
     expect(ref.current).toBe(screen.getByText('Ref'));
   });
+
+  describe('snapshot', () => {
+    it('should match the snapshot with and without asChild', () => {
+      const { container } = render(
+        <div>
+          <TypographyLabel>Default</TypographyLabel>
+          <TypographyLabel asChild>
+            <h3>As child</h3>
+          </TypographyLabel>
+        </div>,
+      );
+      expect(container).toMatchSnapshot();
+    });
+  });
 });

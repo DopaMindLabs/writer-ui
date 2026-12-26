@@ -17,4 +17,16 @@ describe('EmptyState', () => {
     render(<EmptyState caption="Nothing here." />);
     expect(screen.queryByRole('heading')).not.toBeInTheDocument();
   });
+
+  describe('snapshot', () => {
+    it('should match the snapshot with and without a title', () => {
+      const { container } = render(
+        <div>
+          <EmptyState caption="No syncs yet." />
+          <EmptyState title="Not supported" caption="Use a Chromium browser." />
+        </div>,
+      );
+      expect(container).toMatchSnapshot();
+    });
+  });
 });

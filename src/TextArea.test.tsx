@@ -50,4 +50,19 @@ describe('TextArea', () => {
       expect(el).toHaveAttribute('aria-invalid', 'true');
     });
   });
+
+  describe('snapshot', () => {
+    it('should match the snapshot across all variants', () => {
+      const { container } = render(
+        <div>
+          <TextArea data-testid="ta-snap-rest" placeholder="rest" />
+          <TextArea data-testid="ta-snap-filled" defaultValue="filled" />
+          <TextArea data-testid="ta-snap-disabled" disabled />
+          <TextArea data-testid="ta-snap-error" defaultValue="bad" error />
+          <TextArea data-testid="ta-snap-bare" variant="bare" defaultValue="bare" />
+        </div>,
+      );
+      expect(container).toMatchSnapshot();
+    });
+  });
 });

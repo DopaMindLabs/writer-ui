@@ -27,4 +27,23 @@ describe('Link', () => {
     expect(el.getAttribute('target')).toBe('_blank');
     expect(el.getAttribute('rel')).toBe('noopener noreferrer');
   });
+
+  it('renders internal and external variants', () => {
+    const { container } = render(
+      <div>
+        <Link to="/">internal default unstyled</Link>
+        <Link to="/space" kind="primary" size="md">
+          internal primary
+        </Link>
+        <Link to="/about" kind="ghost">
+          internal ghost
+        </Link>
+        <Link href="https://example.com" kind="secondary">
+          external secondary
+        </Link>
+        <Link href="mailto:hi@example.com">mailto unstyled</Link>
+      </div>,
+    );
+    expect(container).toMatchSnapshot();
+  });
 });

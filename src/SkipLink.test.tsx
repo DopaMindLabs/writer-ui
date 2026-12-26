@@ -16,4 +16,9 @@ describe('SkipLink', () => {
     const link = screen.getByRole('link', { name: 'Skip to editor' });
     expect(link).toHaveAttribute('href', '#editor');
   });
+
+  it('matches the snapshot', () => {
+    const { container } = render(<SkipLink />);
+    expect(container).toMatchSnapshot();
+  });
 });

@@ -136,4 +136,17 @@ describe('SearchField', () => {
       expect(getByLabelText('Reset filter')).toBeInTheDocument();
     });
   });
+
+  describe('snapshot', () => {
+    it('should match the snapshot across all variants', () => {
+      const { container } = render(
+        <div>
+          <SearchField data-testid="sf-snap-empty" />
+          <SearchField data-testid="sf-snap-filled" defaultValue="seed" />
+          <SearchField data-testid="sf-snap-disabled" disabled />
+        </div>,
+      );
+      expect(container).toMatchSnapshot();
+    });
+  });
 });

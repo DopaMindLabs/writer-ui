@@ -76,6 +76,13 @@ describe('IconButton', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Disabled' }));
     expect(onClick).not.toHaveBeenCalled();
   });
+
+  it('renders default sm/sm variant', () => {
+    const { container } = render(
+      <IconButton icon={ChevronLeft} label="Test" />,
+    );
+    expect(container).toMatchSnapshot();
+  });
 });
 
 it('distinguishes an active tool from a disabled command', () => {

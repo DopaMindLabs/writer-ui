@@ -12,4 +12,15 @@ describe('TypographyH2', () => {
     render(<TypographyH2 ref={ref}>Ref</TypographyH2>);
     expect(ref.current).toBe(screen.getByText('Ref'));
   });
+
+  describe('snapshot', () => {
+    it('should match the snapshot of the default variant', () => {
+      const { container } = render(
+        <div>
+          <TypographyH2 variant="default">Default</TypographyH2>
+        </div>,
+      );
+      expect(container).toMatchSnapshot();
+    });
+  });
 });

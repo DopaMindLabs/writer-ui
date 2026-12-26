@@ -18,3 +18,19 @@ it('describes the focused control and dismisses its tooltip with Escape', async 
   expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Save' })).toHaveFocus();
 });
+
+describe('Tooltip', () => {
+  it('renders closed trigger inside provider', () => {
+    const { container } = render(
+      <TooltipProvider>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button type="button">hover me</button>
+          </TooltipTrigger>
+          <TooltipContent>tooltip text</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>,
+    );
+    expect(container).toMatchSnapshot();
+  });
+});

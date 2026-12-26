@@ -70,4 +70,13 @@ describe('NavTabs', () => {
       expect(onSelect).toHaveBeenCalledWith('sync');
     });
   });
+
+  describe('snapshot', () => {
+    it('should match the snapshot across all variants', () => {
+      const { container } = render(
+        <NavTabs groups={groups} active="editor" onSelect={() => {}} />,
+      );
+      expect(container).toMatchSnapshot('active=editor');
+    });
+  });
 });

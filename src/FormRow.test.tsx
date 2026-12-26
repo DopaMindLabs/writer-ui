@@ -121,4 +121,31 @@ describe('FormRow', () => {
       expect(getByTestId('fr-input')).not.toHaveAttribute('aria-describedby');
     });
   });
+
+  describe('snapshot', () => {
+    it('should match the snapshot across all variants', () => {
+      const { container } = render(
+        <div>
+          <FormRow data-testid="fr-snap-min" label="Name">
+            <TextField />
+          </FormRow>
+          <FormRow data-testid="fr-snap-hint" label="Name" hint="Visible">
+            <TextField />
+          </FormRow>
+          <FormRow data-testid="fr-snap-err" label="Name" error="Required">
+            <TextField error />
+          </FormRow>
+          <FormRow
+            data-testid="fr-snap-full"
+            label="Name"
+            hint="Visible"
+            error="Required"
+          >
+            <TextField error />
+          </FormRow>
+        </div>,
+      );
+      expect(container).toMatchSnapshot();
+    });
+  });
 });

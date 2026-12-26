@@ -64,4 +64,26 @@ describe('Glyph', () => {
       );
     });
   });
+
+  describe('snapshot', () => {
+    it('should match the snapshot across all variants', () => {
+      const { container } = render(
+        <div>
+          <Glyph data-testid="g-snap-off" label="more">
+            ⋯
+          </Glyph>
+          <Glyph data-testid="g-snap-on" label="more on" on>
+            ⋯
+          </Glyph>
+          <Glyph data-testid="g-snap-italic" label="help" italic>
+            ?
+          </Glyph>
+          <Glyph data-testid="g-snap-size" label="big" size={22}>
+            ⋯
+          </Glyph>
+        </div>,
+      );
+      expect(container).toMatchSnapshot();
+    });
+  });
 });

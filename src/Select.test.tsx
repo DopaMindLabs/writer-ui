@@ -84,6 +84,24 @@ describe('Select', () => {
       expect(onChange).toHaveBeenCalledTimes(1);
     });
   });
+
+  describe('snapshot', () => {
+    it('should match the snapshot across all variants', () => {
+      const { container } = render(
+        <div>
+          <Select data-testid="sel-snap-rest" options={THEMES} />
+          <Select
+            data-testid="sel-snap-filled"
+            options={THEMES}
+            defaultValue="dark"
+          />
+          <Select data-testid="sel-snap-disabled" options={THEMES} disabled />
+          <Select data-testid="sel-snap-error" options={THEMES} error />
+        </div>,
+      );
+      expect(container).toMatchSnapshot();
+    });
+  });
 });
 
 it('keeps the placeholder disabled and reports the chosen value without a DOM event', () => {

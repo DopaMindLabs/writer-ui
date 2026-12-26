@@ -35,4 +35,20 @@ describe('Chip', () => {
     expect(btn).toHaveAttribute('type', 'submit');
     expect(btn).toBeDisabled();
   });
+
+  describe('snapshot', () => {
+    it('should match the snapshot across active and disabled states', () => {
+      const { container } = render(
+        <div>
+          <Chip>rest</Chip>
+          <Chip active>active</Chip>
+          <Chip disabled>disabled</Chip>
+          <Chip active disabled>
+            active disabled
+          </Chip>
+        </div>,
+      );
+      expect(container).toMatchSnapshot();
+    });
+  });
 });

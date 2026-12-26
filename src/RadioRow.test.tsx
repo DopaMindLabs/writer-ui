@@ -120,4 +120,36 @@ describe('RadioRow', () => {
       );
     });
   });
+
+  describe('snapshot', () => {
+    it('should match the snapshot across all variants', () => {
+      const { container } = render(
+        <div>
+          <RadioRow
+            data-testid="rr-snap-rest"
+            name="theme1"
+            options={THEMES}
+            value="light"
+            onChange={() => {}}
+          />
+          <RadioRow
+            data-testid="rr-snap-active-dark"
+            name="theme2"
+            options={THEMES}
+            value="dark"
+            onChange={() => {}}
+          />
+          <RadioRow
+            data-testid="rr-snap-disabled"
+            name="theme3"
+            options={THEMES}
+            value="light"
+            onChange={() => {}}
+            disabled
+          />
+        </div>,
+      );
+      expect(container).toMatchSnapshot();
+    });
+  });
 });
