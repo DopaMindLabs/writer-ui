@@ -4,8 +4,8 @@ import { palettes } from '@/palettes.js';
 import { Swatch } from './Swatch';
 
 const colours = {
-  Rust: palettes.light['presence-1'],
-  Moss: palettes.light['presence-3'],
+  Orange: palettes.light['presence-1'],
+  Emerald: palettes.light['presence-3'],
   Clear: 'transparent',
 };
 
@@ -13,7 +13,7 @@ export default { title: 'Forms/Swatch', component: Swatch } satisfies Meta<typeo
 
 export const Palette: StoryObj<typeof Swatch> = {
   render: function Palette() {
-    const [selected, choose] = useState('Rust');
+    const [selected, choose] = useState('Orange');
     return (
       <div role="group" aria-label="Ink" className="flex gap-3">
         {Object.entries(colours).map(([label, colour]) => (

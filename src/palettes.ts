@@ -7,6 +7,12 @@ const mist = '#e5e5e5';
 const chalk = '#f5f5f5';
 const coral = '#ff8a7a';
 const cobalt = '#0033cc';
+const orange = '#e65c00';
+const crimson = '#a60321';
+const emerald = '#1b9a52';
+const viridis = '#17695a';
+const blue = '#1f86d6';
+const deepBlue = '#14568f';
 
 const highlights = {
   'hl-yellow': '#fff3a8',
@@ -43,24 +49,24 @@ const light = {
   'rule-s': '#f0f0f0',
   accent: ink,
   ...highlights,
-  'presence-1': '#a85c44',
-  'presence-2': '#566a8c',
-  'presence-3': '#5f7347',
-  'presence-4': '#855074',
-  'presence-5': '#8a6a34',
+  'presence-1': orange,
+  'presence-2': blue,
+  'presence-3': emerald,
+  'presence-4': crimson,
+  'presence-5': deepBlue,
 
   // Status text, icon/border base and background tint. Orange is too light for small text.
   warning: ink,
-  'warning-base': '#e65c00',
+  'warning-base': orange,
   'warning-bg': '#ffebd6',
-  danger: '#a11808',
-  'danger-base': '#e8341a',
+  danger: crimson,
+  'danger-base': '#e11d2e',
   'danger-bg': '#fbebe7',
-  success: '#17695a',
-  'success-base': '#1b9a52',
+  success: viridis,
+  'success-base': emerald,
   'success-bg': '#e8efe6',
-  info: '#14568f',
-  'info-base': '#1f86d6',
+  info: deepBlue,
+  'info-base': blue,
   'info-bg': '#e7ecf4',
   ...scrims,
 } as const;
@@ -91,11 +97,12 @@ export const palettes = {
     'rule-s': '#1f1f1f',
     accent: chalk,
     ...highlights,
-    'presence-1': '#d59680',
-    'presence-2': '#93a6c6',
-    'presence-3': '#9fb283',
-    'presence-4': '#c294b0',
-    'presence-5': '#c6a874',
+    'presence-1': orange,
+    'presence-2': blue,
+    'presence-3': emerald,
+    // Crimson and deep blue are too dim on a dark page, so their pale highlights stand in.
+    'presence-4': highlights['hl-pink'],
+    'presence-5': highlights['hl-blue'],
 
     ...status({ warning: coral, danger: '#e8987a', success: '#9cc47e', info: '#8ab6e6' }),
     'warning-bg': '#3a1e1a',
@@ -163,7 +170,7 @@ export const themeNames = Object.keys(palettes) as readonly ThemeName[];
 export const checkerboard = { light: white, dark: '#ececec' } as const;
 
 // Fixed samples in the settings previews, independent of the active UI theme.
-export const accentSwatches = [ink, '#7a6a55', '#5a6f55', '#6a5a7a', '#7a5a5a'] as const;
+export const accentSwatches = [ink, orange, viridis, deepBlue, crimson] as const;
 export const themeSwatches = {
   Linen: { paper: '#fafaf6', ink },
   Studio: { paper: '#f3f3f0', ink },
