@@ -37,7 +37,12 @@ it('shows confirmation only after writing to the clipboard', async () => {
 });
 
 it('keeps the image index for viewing and the attachment ID for removal', () => {
-  const actions = { onRemove: vi.fn(), onOpenImage: vi.fn() };
+  const actions = {
+    onRemove: vi.fn(),
+    onOpenImage: vi.fn(),
+    openLabel: (name: string) => `View ${name}`,
+    removeLabel: (name: string) => `Remove ${name}`,
+  };
   const blob = new Blob(['image']);
   const attachments = [{ id: 'a', name: 'One', blob }, { id: 'b', name: 'Two', blob }];
   const { rerender } = render(<ImageStrip attachments={attachments} {...actions} />);

@@ -15,6 +15,8 @@ export interface ConfirmDialogProps {
   description?: string;
   confirmLabel: string;
   cancelLabel: string;
+  /** Read out for the close button in the corner. */
+  closeLabel: string;
   confirmKind?: ButtonKind;
   onConfirm: () => void;
 }
@@ -26,6 +28,7 @@ export const ConfirmDialog = ({
   description,
   confirmLabel,
   cancelLabel,
+  closeLabel,
   confirmKind = 'primary',
   onConfirm,
 }: ConfirmDialogProps) => {
@@ -37,6 +40,7 @@ export const ConfirmDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         data-testid="confirm-dialog"
+        closeLabel={closeLabel}
         className="max-w-[400px]"
         {...(description ? {} : { 'aria-describedby': undefined })}
       >

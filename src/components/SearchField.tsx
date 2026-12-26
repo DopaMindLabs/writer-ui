@@ -12,7 +12,8 @@ import { cn } from '@/lib/cn.js';
 export interface SearchFieldProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
   onClear?: () => void;
-  clearLabel?: string;
+  /** Read out for the button that empties the field. */
+  clearLabel: string;
   'data-testid'?: string;
 }
 
@@ -109,9 +110,9 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
       defaultValue,
       onChange,
       onClear,
-      clearLabel = 'Clear search',
+      clearLabel,
       disabled,
-      placeholder = 'search…',
+      placeholder,
       ...rest
     },
     ref,

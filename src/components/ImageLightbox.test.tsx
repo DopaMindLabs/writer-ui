@@ -7,10 +7,18 @@ const makeImages = (n: number): LightboxImage[] =>
     name: `image-${i}.png`,
   }));
 
+const labels = {
+  description: 'Full-size picture',
+  closeLabel: 'Close picture',
+  previousLabel: 'Previous picture',
+  nextLabel: 'Next picture',
+};
+
 describe('ImageLightbox', () => {
   it('renders the current image full size when open', () => {
     render(
       <ImageLightbox
+        {...labels}
         images={makeImages(1)}
         index={0}
         open
@@ -26,6 +34,7 @@ describe('ImageLightbox', () => {
   it('exposes a dialog labelled by the image name', () => {
     render(
       <ImageLightbox
+        {...labels}
         images={makeImages(1)}
         index={0}
         open
@@ -41,6 +50,7 @@ describe('ImageLightbox', () => {
   it('does not render the image when closed', () => {
     render(
       <ImageLightbox
+        {...labels}
         images={makeImages(1)}
         index={0}
         open={false}
@@ -54,6 +64,7 @@ describe('ImageLightbox', () => {
     const onOpenChange = vi.fn();
     render(
       <ImageLightbox
+        {...labels}
         images={makeImages(1)}
         index={0}
         open
@@ -68,6 +79,7 @@ describe('ImageLightbox', () => {
     const onIndexChange = vi.fn();
     render(
       <ImageLightbox
+        {...labels}
         images={makeImages(3)}
         index={1}
         open
@@ -86,6 +98,7 @@ describe('ImageLightbox', () => {
     const onIndexChange = vi.fn();
     render(
       <ImageLightbox
+        {...labels}
         images={makeImages(2)}
         index={0}
         open
@@ -100,6 +113,7 @@ describe('ImageLightbox', () => {
   it('hides paging controls for a single image', () => {
     render(
       <ImageLightbox
+        {...labels}
         images={makeImages(1)}
         index={0}
         open

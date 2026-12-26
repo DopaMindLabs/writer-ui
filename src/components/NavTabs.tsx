@@ -13,10 +13,11 @@ interface NavTabsProps {
   groups: NavTabGroup[];
   active: string;
   onSelect: (id: string) => void;
-  label?: string;
+  /** Read out for the whole list. */
+  label: string;
 }
 
-export const NavTabs = ({ groups, active, onSelect, label = 'Settings sections' }: NavTabsProps) => {
+export const NavTabs = ({ groups, active, onSelect, label }: NavTabsProps) => {
   return (
     <nav
       data-testid="settings-tabs"

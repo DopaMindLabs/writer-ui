@@ -12,7 +12,7 @@ describe('Dialog', () => {
   it('renders content via portal when open', () => {
     const { getByText, getByRole } = render(
       <Dialog open>
-        <DialogContent>
+        <DialogContent closeLabel="Close">
           <DialogHeader>
             <DialogTitle>Confirm</DialogTitle>
             <DialogDescription>desc body</DialogDescription>
@@ -31,7 +31,7 @@ describe('Dialog', () => {
         <DialogTrigger asChild>
           <button type="button">open</button>
         </DialogTrigger>
-        <DialogContent>
+        <DialogContent closeLabel="Close">
           <DialogHeader>
             <DialogTitle>Title</DialogTitle>
             <DialogDescription>desc</DialogDescription>

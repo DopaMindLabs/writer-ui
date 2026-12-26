@@ -3,11 +3,11 @@ import { cn } from '@/lib/cn.js';
 
 export const SkipLink = ({
   targetId = 'main-content',
-  children = 'Skip to content',
+  children,
   className,
 }: {
   targetId?: string;
-  children?: ReactNode;
+  children: ReactNode;
   className?: string;
 }) => (
   <a

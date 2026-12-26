@@ -29,7 +29,7 @@ describe('InlineBanner', () => {
     const user = userEvent.setup();
     const onDismiss = vi.fn();
     render(
-      <InlineBanner kind="info" dismissible onDismiss={onDismiss}>
+      <InlineBanner kind="info" dismissible dismissLabel="Dismiss" onDismiss={onDismiss}>
         body
       </InlineBanner>,
     );
@@ -63,7 +63,7 @@ describe('InlineBanner', () => {
           <InlineBanner kind="info" action="Reconnect">
             Body copy.
           </InlineBanner>
-          <InlineBanner kind="info" dismissible>
+          <InlineBanner kind="info" dismissible dismissLabel="Dismiss">
             Dismissible body.
           </InlineBanner>
         </div>,

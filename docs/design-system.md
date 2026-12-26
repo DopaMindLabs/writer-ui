@@ -44,7 +44,7 @@ Set `data-theme` on the document element so menus, dialogs and tooltips mounted 
 
 ## Host inputs
 
-The application supplies translated labels, navigation destinations and any domain data. Keep application stores, persistence and device configuration in the host.
+The application supplies translated labels, navigation destinations and any domain data. Writer UI holds no words of its own: every label is a prop, those for screen readers included, and [ownText.test.ts](../src/components/ownText.test.ts) checks it. Keep application stores, persistence and device configuration in the host.
 
 - `QrCode` requires `value`, `label` and an `encode` function. The `QrEncoder` contract accepts the text and an object containing `ecc`, and returns SVG `viewBox` and `path` strings. Provide `unencodableLabel` for values beyond the encoder's limits.
 - `QrScanInput` accepts a `scanner` implementing [QrScanner](../src/components/QrScanInput/QrScanner.ts), `onScan` and labels. The host supplies the decoder and any WASM assets.

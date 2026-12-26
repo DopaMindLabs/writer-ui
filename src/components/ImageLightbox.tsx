@@ -23,6 +23,11 @@ export interface ImageLightboxProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onIndexChange?: (index: number) => void;
+  /** Read out when the viewer opens, and names it when there is no picture. */
+  description: string;
+  closeLabel: string;
+  previousLabel: string;
+  nextLabel: string;
 }
 
 const useArrowKeyPaging = (
@@ -41,11 +46,8 @@ const useArrowKeyPaging = (
 };
 
 export const ImageLightbox = ({
-  images,
-  index,
-  open,
-  onOpenChange,
-  onIndexChange,
+  images, index, open, onOpenChange, onIndexChange,
+  description, closeLabel, previousLabel, nextLabel,
 }: ImageLightboxProps) => {
   const current = images.at(index);
   const url = useObjectUrl(current?.blob ?? null);
@@ -74,14 +76,25 @@ export const ImageLightbox = ({
           )}
         >
           <DialogPrimitiveTitle className="sr-only">
-            {current?.name ?? 'Image'}
+            {current?.name ?? description}
           </DialogPrimitiveTitle>
           <DialogPrimitiveDescription className="sr-only">
-            Full-size image preview.
+            {description}
           </DialogPrimitiveDescription>
 
-          <LightboxHeader name={current?.name} onClose={() => { onOpenChange(false); }} />
-          <LightboxStage url={url} name={current?.name} canPage={canPage} onPage={go} />
+          <LightboxHeader
+            name={current?.name}
+            closeLabel={closeLabel}
+            onClose={() => { onOpenChange(false); }}
+          />
+          <LightboxStage
+            url={url}
+            name={current?.name}
+            canPage={canPage}
+            previousLabel={previousLabel}
+            nextLabel={nextLabel}
+            onPage={go}
+          />
 
           {count > 1 && (
             <div

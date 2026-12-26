@@ -18,20 +18,31 @@ const imageThumbRecipe = cva(
   },
 );
 
-export interface ImageThumbProps
+interface ImageThumbBaseProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'children'>,
     VariantProps<typeof imageThumbRecipe> {
   blob: Blob;
   name: string;
-  onRemove?: () => void;
   removeTestId?: string;
-  onOpen?: () => void;
   openTestId?: string;
 }
 
+/** Each button comes with the words a screen reader says for it. */
+type OpenProps =
+  | { onOpen: () => void; openLabel: string }
+  | { onOpen?: undefined; openLabel?: undefined };
+type RemoveProps =
+  | { onRemove: () => void; removeLabel: string }
+  | { onRemove?: undefined; removeLabel?: undefined };
+
+export type ImageThumbProps = ImageThumbBaseProps & OpenProps & RemoveProps;
+
 export const ImageThumb = forwardRef<HTMLDivElement, ImageThumbProps>(
   (
-    { blob, name, size, onRemove, removeTestId, onOpen, openTestId, className, ...props },
+    {
+      blob, name, size, onRemove, removeLabel, removeTestId, onOpen, openLabel, openTestId,
+      className, ...props
+    },
     ref,
   ) => {
     const url = useObjectUrl(blob);
@@ -41,7 +52,7 @@ export const ImageThumb = forwardRef<HTMLDivElement, ImageThumbProps>(
           <button
             type="button"
             onClick={onOpen}
-            aria-label={`View ${name}`}
+            aria-label={openLabel}
             data-testid={openTestId}
             className="h-full w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
           >
@@ -53,7 +64,7 @@ export const ImageThumb = forwardRef<HTMLDivElement, ImageThumbProps>(
         {onRemove ? (
           <IconButton
             icon={X}
-            label={`Remove ${name}`}
+            label={removeLabel}
             buttonSize="sm"
             iconSize="xs"
             onClick={onRemove}
