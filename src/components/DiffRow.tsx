@@ -11,7 +11,7 @@ export const DiffRow = ({
       className={cn(
         'min-h-[1.5em] whitespace-pre-wrap bg-paper px-2 py-0.5 text-ink',
         (row.kind === 'removed' || row.kind === 'changed') &&
-          'bg-danger-bg text-danger',
+          'bg-danger-bg text-danger-bg-ink',
       )}
     >
       {row.left}
@@ -21,7 +21,7 @@ export const DiffRow = ({
       className={cn(
         'min-h-[1.5em] whitespace-pre-wrap bg-paper px-2 py-0.5 text-ink',
         (row.kind === 'added' || row.kind === 'changed') &&
-          'bg-success-bg text-success',
+          'bg-success-bg text-success-bg-ink',
       )}
     >
       {row.right}

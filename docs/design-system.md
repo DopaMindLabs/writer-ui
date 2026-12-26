@@ -18,8 +18,8 @@ The `/palettes` entry exports `palettes`, `themeNames` and the types `ThemeName`
 | --- | --- |
 | Surfaces and text | Use `paper` and `paper-2` for surfaces, `ink` for primary copy and `ink-2` for secondary text. Reserve lighter tones for low-emphasis details. |
 | Structure | Use square corners and one-pixel `rule` or `rule-s` dividers. Reserve overlay shadows and scrims for floating surfaces. |
-| Feedback | Pair each of `success`, `info`, `warning` and `danger` with its background, a label and a meaningful symbol. Each role has three steps: text, `-base` for icons and borders, and `-bg` for the tint. The error status uses the danger palette. |
-| Content | Reserve `hl-*` for annotations and `presence-*` for collaborator indicators. |
+| Feedback | Pair each of `success`, `info`, `warning` and `danger` with its background, a label and a meaningful symbol. Each role has a plain name for words on the page, `-base` for icons and borders on the page, and `-bg` for a coloured box. Inside the box use `-bg-ink` for words and `-bg-icon` for the symbol, because one colour cannot stay readable in both places. The error status uses the danger palette. |
+| Content | Reserve `hl-*` for annotations and `presence-*` for collaborator indicators. Words on a highlight are dark in every theme. |
 | Type | Geist for controls and captions, Source Serif 4 for prose and editorial headings, Geist Mono for code and file names only. The host can load those fonts or use the system fallbacks. |
 | Captions | Labels, dates, counts and shortcuts are Geist 12 px in `ink-3`, in sentence case, with no added letter-spacing. |
 

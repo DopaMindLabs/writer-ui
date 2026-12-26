@@ -5,14 +5,19 @@ const ink = '#111111';
 const charcoal = '#1a1a1a';
 const mist = '#e5e5e5';
 const chalk = '#f5f5f5';
-const coral = '#ff8a7a';
-const cobalt = '#0033cc';
+const saffron = '#f4b41a';
 const orange = '#e65c00';
+const red = '#e11d2e';
 const crimson = '#a60321';
 const emerald = '#1b9a52';
 const viridis = '#17695a';
 const blue = '#1f86d6';
 const deepBlue = '#14568f';
+
+// High-contrast steps: viridis taken darker, the ash hue, and the hue between ash and pink.
+const deepGreen = '#0f5f50';
+const violet = '#5b2e91';
+const magenta = '#9b0a8a';
 
 const highlights = {
   'hl-yellow': '#fff3a8',
@@ -22,11 +27,26 @@ const highlights = {
   'hl-ash': '#e0cff0',
 };
 
-const contrastHighlights = {
-  'hl-yellow': '#f0e442',
-  'hl-pink': '#cc79a7',
-  'hl-blue': '#56b4e9',
-  'hl-green': '#009e73',
+// The same five hues, strong enough to stand out on white and still hold black words at 7:1.
+const strongHighlights = {
+  'hl-yellow': saffron,
+  'hl-pink': '#ff8fab',
+  'hl-blue': '#7db8f5',
+  'hl-green': '#8fd07a',
+  'hl-ash': '#c29fe6',
+};
+
+// The design guide's tint and base steps. Orange stands in for the base warning on a light page.
+const tints = {
+  'warning-bg': '#ffebd6',
+  'danger-bg': '#fbebe7',
+  'success-bg': '#e8efe6',
+  'info-bg': '#e7ecf4',
+};
+const bases = {
+  'danger-base': red,
+  'success-base': emerald,
+  'info-base': blue,
 };
 
 // Scrims always dim the page, even when the foreground ink is light.
@@ -55,32 +75,48 @@ const light = {
   'presence-4': crimson,
   'presence-5': deepBlue,
 
-  // Status text, icon/border base and background tint. Orange is too light for small text.
+  // Status words on the page, `-base` for icons, lines and edges, and `-bg` for a coloured box
+  // with its own `-bg-ink` words and `-bg-icon` symbol. Orange is too light for small text.
   warning: ink,
-  'warning-base': orange,
-  'warning-bg': '#ffebd6',
   danger: crimson,
-  'danger-base': '#e11d2e',
-  'danger-bg': '#fbebe7',
   success: viridis,
-  'success-base': emerald,
-  'success-bg': '#e8efe6',
   info: deepBlue,
-  'info-base': blue,
-  'info-bg': '#e7ecf4',
+  'warning-base': orange,
+  ...bases,
+  ...tints,
+  'warning-bg-ink': ink,
+  'danger-bg-ink': crimson,
+  'success-bg-ink': viridis,
+  'info-bg-ink': deepBlue,
+  'warning-bg-icon': orange,
+  'danger-bg-icon': red,
+  'success-bg-icon': emerald,
+  'info-bg-icon': blue,
   ...scrims,
 } as const;
 
 export type ColourToken = keyof typeof light;
 export type Palette = Readonly<Record<ColourToken, string>>;
 
-// On dark and high-contrast surfaces the text and icon use the same colour.
-const status = (text: Pick<Palette, 'warning' | 'danger' | 'success' | 'info'>) => ({
-  ...text,
-  'warning-base': text.warning,
-  'danger-base': text.danger,
-  'success-base': text.success,
-  'info-base': text.info,
+// The deep steps are too dim to read on a dark page and miss 7:1 on a tint, so the other themes
+// use one plain text colour for status words and keep the hue in the icon, line or box.
+const statusOnPage = (text: string, warningBase: string) => ({
+  warning: text,
+  danger: text,
+  success: text,
+  info: text,
+  'warning-base': warningBase,
+  ...bases,
+});
+const statusInBox = (text: string) => ({
+  'warning-bg-ink': text,
+  'danger-bg-ink': text,
+  'success-bg-ink': text,
+  'info-bg-ink': text,
+  'warning-bg-icon': text,
+  'danger-bg-icon': text,
+  'success-bg-icon': text,
+  'info-bg-icon': text,
 });
 
 /** Built-in colours keyed by data-theme, then CSS property name without the leading "--". */
@@ -104,11 +140,14 @@ export const palettes = {
     'presence-4': highlights['hl-pink'],
     'presence-5': highlights['hl-blue'],
 
-    ...status({ warning: coral, danger: '#e8987a', success: '#9cc47e', info: '#8ab6e6' }),
-    'warning-bg': '#3a1e1a',
-    'danger-bg': '#3d2218',
-    'success-bg': '#1c2a16',
-    'info-bg': '#16222f',
+    ...statusOnPage(chalk, saffron),
+    'warning-bg': orange,
+    'danger-bg': crimson,
+    'success-bg': viridis,
+    'info-bg': deepBlue,
+    ...statusInBox(chalk),
+    'warning-bg-ink': ink,
+    'warning-bg-icon': ink,
     ...scrims,
   },
   'hc-light': {
@@ -120,20 +159,18 @@ export const palettes = {
     'ink-4': '#3d3d3d',
     rule: black,
     'rule-s': charcoal,
-    accent: cobalt,
-    ...contrastHighlights,
-    'hl-ash': '#b39ddb',
-    'presence-1': '#8f3f28',
-    'presence-2': '#33507f',
-    'presence-3': '#3a5a24',
-    'presence-4': '#743c60',
-    'presence-5': '#6e5320',
+    accent: deepBlue,
+    ...strongHighlights,
+    // Orange, blue and emerald miss 7:1 on white, so deeper steps stand in.
+    'presence-1': violet,
+    'presence-2': deepBlue,
+    'presence-3': deepGreen,
+    'presence-4': crimson,
+    'presence-5': magenta,
 
-    ...status({ warning: '#a00000', danger: '#8a2400', success: '#0a5a00', info: cobalt }),
-    'warning-bg': '#ffe5e5',
-    'danger-bg': '#ffe7dc',
-    'success-bg': '#e5ffe5',
-    'info-bg': '#e5ecff',
+    ...statusOnPage(black, orange),
+    ...tints,
+    ...statusInBox(black),
     ...scrims,
   },
   'hc-dark': {
@@ -145,20 +182,17 @@ export const palettes = {
     'ink-4': '#bfbfbf',
     rule: white,
     'rule-s': mist,
-    accent: '#66aaff',
-    ...contrastHighlights,
-    'hl-ash': '#9575cd',
-    'presence-1': '#ff9c7a',
-    'presence-2': '#7ab0ff',
-    'presence-3': '#86d46a',
-    'presence-4': '#e59ccb',
-    'presence-5': '#e0b95a',
+    accent: highlights['hl-blue'],
+    ...highlights,
+    'presence-1': saffron,
+    'presence-2': highlights['hl-blue'],
+    'presence-3': highlights['hl-green'],
+    'presence-4': highlights['hl-pink'],
+    'presence-5': highlights['hl-ash'],
 
-    ...status({ warning: coral, danger: '#ffb38a', success: '#7aff7a', info: '#99ccff' }),
-    'warning-bg': '#330000',
-    'danger-bg': '#3d1808',
-    'success-bg': '#003300',
-    'info-bg': '#001a33',
+    ...statusOnPage(white, orange),
+    ...tints,
+    ...statusInBox(black),
     ...scrims,
   },
 } as const satisfies Record<string, Palette>;

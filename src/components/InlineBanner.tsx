@@ -3,17 +3,17 @@ import { cva, type VariantProps } from '@/lib/variants.js';
 import { cn } from '@/lib/cn.js';
 import { X } from '@/icons/index.js';
 import { Icon } from '@/icons/icon.js';
-import { STATUS_ICON, STATUS_ICON_TONE, type StatusKind } from '@/icons/statusRole.js';
+import { STATUS_ICON, STATUS_ICON_TONE_ON_BG, type StatusKind } from '@/icons/statusRole.js';
 
 const inlineBannerRecipe = cva(
   'flex items-start gap-3 border-l-[3px] px-4 py-3',
   {
     variants: {
       kind: {
-        error: 'border-danger-base bg-danger-bg text-danger',
-        warning: 'border-warning-base bg-warning-bg text-warning',
-        success: 'border-success-base bg-success-bg text-success',
-        info: 'border-info-base bg-info-bg text-info',
+        error: 'border-danger-base bg-danger-bg text-danger-bg-ink',
+        warning: 'border-warning-base bg-warning-bg text-warning-bg-ink',
+        success: 'border-success-base bg-success-bg text-success-bg-ink',
+        info: 'border-info-base bg-info-bg text-info-bg-ink',
       },
     },
     defaultVariants: { kind: 'info' },
@@ -55,14 +55,14 @@ export const InlineBanner = forwardRef<HTMLDivElement, InlineBannerProps>(
       <Icon
         icon={STATUS_ICON[kind]}
         size="sm"
-        className={cn('mt-0.5 shrink-0', STATUS_ICON_TONE[kind])}
+        className={cn('mt-0.5 shrink-0', STATUS_ICON_TONE_ON_BG[kind])}
       />
       <div className="flex-1">
         {title ? (
-          <p className="font-sans text-[13px] font-semibold text-ink">{title}</p>
+          <p className="font-sans text-[13px] font-semibold">{title}</p>
         ) : null}
         {children ? (
-          <div className="font-serif text-[13px] leading-relaxed text-ink-2">
+          <div className="font-serif text-[13px] leading-relaxed">
             {children}
           </div>
         ) : null}
@@ -70,7 +70,7 @@ export const InlineBanner = forwardRef<HTMLDivElement, InlineBannerProps>(
           <button
             type="button"
             onClick={onAction}
-            className="mt-1 font-sans text-[12px] font-medium text-ink underline underline-offset-2"
+            className="mt-1 font-sans text-[12px] font-medium underline underline-offset-2 focus-visible:outline-current"
           >
             {action}
           </button>
@@ -81,7 +81,7 @@ export const InlineBanner = forwardRef<HTMLDivElement, InlineBannerProps>(
           type="button"
           aria-label="Dismiss"
           onClick={onDismiss}
-          className="-m-3 grid size-11 shrink-0 place-items-center text-ink-3 hover:text-ink"
+          className="-m-3 grid size-11 shrink-0 place-items-center focus-visible:outline-current"
         >
           <Icon icon={X} size="xs" />
         </button>

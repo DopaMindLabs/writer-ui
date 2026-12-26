@@ -49,3 +49,37 @@ it('keeps literal colours out of component implementations', () => {
   const literal = /#[\da-f]{3,8}\b|\b(?:rgba?|hsla?|oklch)\(\s*[\d.]/i;
   expect(files.filter(file => literal.test(readFileSync(join(source, file), 'utf8')))).toEqual([]);
 });
+
+const luminance = (hex: string): number => {
+  const [r, g, b] = [1, 3, 5].map(at => {
+    const channel = parseInt(hex.slice(at, at + 2), 16) / 255;
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+const contrast = (a: string, b: string): number => {
+  const [low, high] = [luminance(a), luminance(b)].sort((x, y) => x - y);
+  return (high + 0.05) / (low + 0.05);
+};
+
+describe.each(themeNames)('contrast in the %s palette', theme => {
+  const palette = palettes[theme];
+  const highContrast = theme.startsWith('hc');
+  const text = highContrast ? 7 : 4.5;
+
+  it.each(['danger', 'warning', 'success', 'info'] as const)('keeps %s readable on the page and in its box', role => {
+    expect(contrast(palette[role], palette.paper)).toBeGreaterThanOrEqual(text);
+    expect(contrast(palette[`${role}-base`], palette.paper)).toBeGreaterThanOrEqual(3);
+    expect(contrast(palette[`${role}-bg-ink`], palette[`${role}-bg`])).toBeGreaterThanOrEqual(text);
+    expect(contrast(palette[`${role}-bg-icon`], palette[`${role}-bg`])).toBeGreaterThanOrEqual(3);
+  });
+
+  it.each([1, 2, 3, 4, 5] as const)('keeps presence %i visible on the page', n => {
+    expect(contrast(palette[`presence-${n}`], palette.paper)).toBeGreaterThanOrEqual(highContrast ? 7 : 3);
+  });
+
+  it.each(['yellow', 'pink', 'blue', 'green', 'ash'] as const)('keeps dark words readable on the %s highlight', name => {
+    expect(contrast('#111111', palette[`hl-${name}`])).toBeGreaterThanOrEqual(7);
+  });
+});
