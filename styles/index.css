@@ -1,4 +1,4 @@
-@layer writer-theme, writer-base, writer-utilities;
+@layer writer-theme, writer-base, base, writer-utilities;
 @import 'tailwindcss/theme.css' layer(writer-theme);
 @import 'tailwindcss/utilities.css' layer(writer-utilities) source(none);
 @import '../dist/tokens.css' layer(writer-theme);
