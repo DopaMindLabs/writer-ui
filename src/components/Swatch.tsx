@@ -1,4 +1,8 @@
 import { cn } from '@/lib/cn.js';
+import { checkerboard } from '@/palettes.js';
+
+const { light, dark } = checkerboard;
+const check = `conic-gradient(${dark} 25%, ${light} 0 50%, ${dark} 0 75%, ${light} 0) 0 0 / 8px 8px`;
 
 export interface SwatchProps {
   colour: string;
@@ -19,7 +23,7 @@ export const Swatch = ({ colour, label, selected, onSelect, disabled, className 
     disabled={disabled}
     onClick={onSelect}
     style={colour === 'transparent'
-      ? { background: 'var(--check, conic-gradient(#ececec 25%, #fff 0 50%, #ececec 0 75%, #fff 0) 0 0 / 8px 8px)' }
+      ? { background: `var(--check, ${check})` }
       : { backgroundColor: colour }}
     className={cn(
       'size-6 flex-none border border-ink/15 disabled:opacity-40',

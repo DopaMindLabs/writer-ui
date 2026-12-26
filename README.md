@@ -45,6 +45,33 @@ The root entry exports common controls and hooks. Import drag and drop and recip
 
 For routing, install the optional React Router DOM 7 peer and provide a router. Import `Link`, `TabLink`, `FocusLink`, `MobileTabBar`, `QuickLink`, `SheetMenuLink` and `PopoverMenuItem` individually, for example from `@dopamindlabs/writer-ui/TabLink`. The root entry works without a router.
 
+## Colour palettes
+
+[The Sass palettes](src/palettes.scss) define the colours for `light`, `dark`, `hc-light` and `hc-dark`. Set `data-theme` on the document element. Use CSS variables such as `var(--paper)` and `var(--ink)` in controls so they follow theme changes and host overrides.
+
+For SCSS, use the public module with Vite. Its `token` function checks the name at compile time and returns a CSS variable. The module emits no CSS until you include the `themes` mixin. Skip the mixin if you already load Writer UI styles, tokens or Tailwind.
+
+```scss
+@use '@dopamindlabs/writer-ui/palettes.scss' as ui;
+
+.page {
+  background: ui.token(paper);
+  color: ui.token(ink);
+}
+```
+
+For a canvas, export or other consumer that needs the built-in values, use the standalone entry.
+
+```ts
+import { palettes, type ThemeName } from '@dopamindlabs/writer-ui/palettes';
+
+function setPen(context: CanvasRenderingContext2D, theme: ThemeName) {
+  context.strokeStyle = palettes[theme].ink;
+}
+```
+
+Compare the palettes in Storybook under **Foundations → Colours**. See [the design guide](docs/design-system.md#colour-palettes) for how to add or change a colour.
+
 ## Icons
 
 [src/libs/icons.ts](src/libs/icons.ts) lists the Lucide icons used by Writer, Paper, PDF and Writer UI. [src/icons/index.ts](src/icons/index.ts) exports that list and custom icons such as [StrokeSample](src/icons/StrokeSample.tsx) through `@dopamindlabs/writer-ui/icons`.

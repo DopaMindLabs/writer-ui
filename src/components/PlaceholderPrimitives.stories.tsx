@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { themeSwatches } from '@/palettes.js';
 import {
   PlaceholderAccentDots,
   PlaceholderChips,
@@ -25,7 +26,7 @@ const Gallery = () => (
     <PlaceholderThemeCards />
     <PlaceholderSwatchRow
       name="Bone"
-      color="#fafaf6"
+      color={themeSwatches.Linen.paper}
       rename="Rename"
       tune="Tune"
     />

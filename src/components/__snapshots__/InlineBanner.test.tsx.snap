@@ -4,12 +4,12 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
 <div>
   <div>
     <div
-      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-danger-base bg-danger-bg text-danger"
+      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-danger-base bg-danger-bg text-danger-bg-ink"
       role="status"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-x h-3.5 w-3.5 mt-0.5 shrink-0 text-danger-base"
+        class="lucide lucide-x h-3.5 w-3.5 mt-0.5 shrink-0 text-danger-bg-icon"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -31,24 +31,24 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
         class="flex-1"
       >
         <p
-          class="font-sans text-[13px] font-semibold text-ink"
+          class="font-sans text-[13px] font-semibold"
         >
           Sync failed
         </p>
         <div
-          class="font-serif text-[13px] leading-relaxed text-ink-2"
+          class="font-serif text-[13px] leading-relaxed"
         >
           The remote rejected the last push.
         </div>
       </div>
     </div>
     <div
-      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-warning-base bg-warning-bg text-warning"
+      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-warning-base bg-warning-bg text-warning-bg-ink"
       role="status"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert h-3.5 w-3.5 mt-0.5 shrink-0 text-warning-base"
+        class="lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert h-3.5 w-3.5 mt-0.5 shrink-0 text-warning-bg-icon"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -73,24 +73,24 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
         class="flex-1"
       >
         <p
-          class="font-sans text-[13px] font-semibold text-ink"
+          class="font-sans text-[13px] font-semibold"
         >
           Permission lapsed
         </p>
         <div
-          class="font-serif text-[13px] leading-relaxed text-ink-2"
+          class="font-serif text-[13px] leading-relaxed"
         >
           Reconnect to resume syncing.
         </div>
       </div>
     </div>
     <div
-      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-success-base bg-success-bg text-success"
+      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-success-base bg-success-bg text-success-bg-ink"
       role="status"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-check h-3.5 w-3.5 mt-0.5 shrink-0 text-success-base"
+        class="lucide lucide-check h-3.5 w-3.5 mt-0.5 shrink-0 text-success-bg-icon"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -109,19 +109,19 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
         class="flex-1"
       >
         <p
-          class="font-sans text-[13px] font-semibold text-ink"
+          class="font-sans text-[13px] font-semibold"
         >
           Imported
         </p>
       </div>
     </div>
     <div
-      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-info-base bg-info-bg text-info"
+      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-info-base bg-info-bg text-info-bg-ink"
       role="status"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-info h-3.5 w-3.5 mt-0.5 shrink-0 text-info-base"
+        class="lucide lucide-info h-3.5 w-3.5 mt-0.5 shrink-0 text-info-bg-icon"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -148,12 +148,12 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
         class="flex-1"
       >
         <div
-          class="font-serif text-[13px] leading-relaxed text-ink-2"
+          class="font-serif text-[13px] leading-relaxed"
         >
           Body copy.
         </div>
         <button
-          class="mt-1 font-sans text-[12px] font-medium text-ink underline underline-offset-2"
+          class="mt-1 font-sans text-[12px] font-medium underline underline-offset-2 focus-visible:outline-current"
           type="button"
         >
           Reconnect
@@ -161,12 +161,12 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
       </div>
     </div>
     <div
-      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-info-base bg-info-bg text-info"
+      class="flex items-start gap-3 border-l-[3px] px-4 py-3 border-info-base bg-info-bg text-info-bg-ink"
       role="status"
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-info h-3.5 w-3.5 mt-0.5 shrink-0 text-info-base"
+        class="lucide lucide-info h-3.5 w-3.5 mt-0.5 shrink-0 text-info-bg-icon"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -193,14 +193,14 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
         class="flex-1"
       >
         <div
-          class="font-serif text-[13px] leading-relaxed text-ink-2"
+          class="font-serif text-[13px] leading-relaxed"
         >
           Dismissible body.
         </div>
       </div>
       <button
         aria-label="Dismiss"
-        class="-m-3 grid size-11 shrink-0 place-items-center text-ink-3 hover:text-ink"
+        class="-m-3 grid size-11 shrink-0 place-items-center focus-visible:outline-current"
         type="button"
       >
         <svg

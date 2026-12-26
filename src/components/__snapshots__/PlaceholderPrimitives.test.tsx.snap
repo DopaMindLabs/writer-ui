@@ -112,22 +112,22 @@ exports[`PlaceholderPrimitives > snapshot > should match the snapshot across eve
       <span
         aria-hidden="true"
         class="inline-flex h-[22px] w-[22px] items-center justify-center rounded-full text-paper"
-        style="background: rgb(122, 106, 85);"
+        style="background: rgb(230, 92, 0);"
       />
       <span
         aria-hidden="true"
         class="inline-flex h-[22px] w-[22px] items-center justify-center rounded-full text-paper"
-        style="background: rgb(90, 111, 85);"
+        style="background: rgb(23, 105, 90);"
       />
       <span
         aria-hidden="true"
         class="inline-flex h-[22px] w-[22px] items-center justify-center rounded-full text-paper"
-        style="background: rgb(106, 90, 122);"
+        style="background: rgb(20, 86, 143);"
       />
       <span
         aria-hidden="true"
         class="inline-flex h-[22px] w-[22px] items-center justify-center rounded-full text-paper"
-        style="background: rgb(122, 90, 90);"
+        style="background: rgb(166, 3, 33);"
       />
     </div>
     <div

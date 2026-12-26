@@ -95,3 +95,4 @@ export * from '@/components/typography/index.js';
 export * from '@/hooks/useCoarsePointer.js';
 export * from '@/hooks/useMediaQuery.js';
 export * from '@/hooks/useObjectUrl.js';
+export * from './palettes.js';
