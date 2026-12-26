@@ -6,9 +6,9 @@ import {
 } from 'react';
 import { Check, X } from '@/icons/index.js';
 import { cn } from '@/lib/cn.js';
-import { Icon, type IconSource } from '@/icons/icon.js';
+import { Icon, type IconSource } from '@/icons/Icon.js';
 import { menuItemRecipe } from './MenuItem.recipe.js';
-import { SlotPrimitive } from './slot.primitives.js';
+import { SlotPrimitive } from './Slot.primitives.js';
 
 export interface MenuItemProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'disabled'> {

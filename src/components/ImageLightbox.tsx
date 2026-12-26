@@ -6,7 +6,7 @@ import {
   DialogPrimitivePortal,
   DialogPrimitiveRoot,
   DialogPrimitiveTitle,
-} from './dialog.primitives.js';
+} from '@/components/Dialog/Dialog.primitives.js';
 import { useObjectUrl } from '@/hooks/useObjectUrl.js';
 import { cn } from '@/lib/cn.js';
 import { LightboxHeader } from '@/components/ImageLightbox/LightboxHeader.js';

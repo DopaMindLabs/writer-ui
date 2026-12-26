@@ -1,7 +1,7 @@
 import { forwardRef, type HTMLAttributes } from 'react';
 import { cva, type VariantProps } from '@/lib/variants.js';
 import { cn } from '@/lib/cn.js';
-import { Icon } from '@/icons/icon.js';
+import { Icon } from '@/icons/Icon.js';
 import { STATUS_ICON, STATUS_ICON_TONE_ON_BG, type StatusKind } from '@/icons/statusRole.js';
 
 const statusBadgeRecipe = cva(

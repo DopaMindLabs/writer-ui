@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
 import { eyebrowRecipe } from '@/components/Eyebrow.recipe.js';
-import { ContextMenuPrimitiveLabel } from '@/components/context-menu.primitives.js';
+import { ContextMenuPrimitiveLabel } from './ContextMenu.primitives.js';
 
 export const ContextMenuLabel = forwardRef<
   React.ComponentRef<typeof ContextMenuPrimitiveLabel>,

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from './dialog.js';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/Dialog/index.js';
 import { SheetMenuGroup } from './SheetMenuGroup.js';
 import { SheetMenuLink } from './SheetMenuLink.js';
 

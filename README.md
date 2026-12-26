@@ -123,9 +123,9 @@ npm run storybook
 
 Storybook serves the component catalogue on port 6006. Run `npm run check` to build and test the public package, lint, type-check, run the component tests and build Storybook. Run `npm run build` to refresh `dist/`. Snapshots of the rendered markup sit in `__snapshots__` folders beside the tests. After an intended markup or class change, run `npx vitest run --update` and review the snapshot diff before committing it.
 
-Keep each component, its tests, snapshots and stories together in [src/components](src/components/). Shared hooks live in [src/hooks](src/hooks/) and utilities in [src/lib](src/lib/). Keep component-specific hooks and helpers with their component.
+Keep each component, its tests, snapshots and stories together in [src/components](src/components/). Name a file after the component, hook or class it exports, such as `TooltipContent.tsx`, and give each one its own file. Put the parts of a larger component in a folder with an `index.ts`, such as `Tooltip/`. Shared hooks live in [src/hooks](src/hooks/) and utilities in [src/lib](src/lib/). Keep component-specific hooks and helpers with their component.
 
-Use `@/` for imports across folders, such as `@/icons/icon.js`. Keep sibling imports relative, such as `./Button.recipe.js`. The alias points to `src/`, with `@/styles/` pointing to the top-level `styles/` folder. Vitest reads the mappings from `tsconfig.json`. Keep the Vite aliases in `.storybook/main.ts` in sync. The build rewrites aliases to relative ESM paths in JavaScript and type declarations, so consumers need no alias configuration.
+Use `@/` for imports across folders, such as `@/icons/Icon.js`. Keep sibling imports relative, such as `./Button.recipe.js`. The alias points to `src/`, with `@/styles/` pointing to the top-level `styles/` folder. Vitest reads the mappings from `tsconfig.json`. Keep the Vite aliases in `.storybook/main.ts` in sync. The build rewrites aliases to relative ESM paths in JavaScript and type declarations, so consumers need no alias configuration.
 
 Keep the `.js` extension on module paths. Give each public subpath a `types` and a `default` entry in `package.json`. Add shared exports to `src/index.ts` where appropriate. Keep optional dependencies outside that root entry.
 

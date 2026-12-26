@@ -1,5 +1,5 @@
 import { Button } from './Button.js';
-import { Icon } from '@/icons/icon.js';
+import { Icon } from '@/icons/Icon.js';
 import { ArrowLeft, ArrowRight } from '@/icons/index.js';
 
 interface StepNavigationProps {

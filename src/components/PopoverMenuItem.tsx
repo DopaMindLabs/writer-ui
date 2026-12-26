@@ -1,4 +1,4 @@
-import { PopoverClose } from './popover.js';
+import { PopoverClose } from '@/components/Popover/index.js';
 import { Link } from './Link.js';
 import type { PopoverMenuItemProps } from './PopoverMenuItem.types.js';
 import { PopoverMenuItemContent } from './PopoverMenuItemContent.js';

@@ -1,5 +1,5 @@
 import { cn } from '@/lib/cn.js';
-import { Icon, type IconSource } from '@/icons/icon.js';
+import { Icon, type IconSource } from '@/icons/Icon.js';
 
 export type FormattingButtonProps = {
   active?: boolean;

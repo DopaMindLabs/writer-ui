@@ -208,8 +208,8 @@
       "default": "./dist/components/PillToggle.js"
     },
     "./PlaceholderPrimitives": {
-      "types": "./dist/components/PlaceholderPrimitives.d.ts",
-      "default": "./dist/components/PlaceholderPrimitives.js"
+      "types": "./dist/components/placeholders/index.d.ts",
+      "default": "./dist/components/placeholders/index.js"
     },
     "./PopoverMenuItem": {
       "types": "./dist/components/PopoverMenuItem.d.ts",
@@ -348,36 +348,36 @@
       "default": "./dist/components/ZoomControls.js"
     },
     "./block-quote": {
-      "types": "./dist/components/block-quote.d.ts",
-      "default": "./dist/components/block-quote.js"
+      "types": "./dist/components/BlockQuote.d.ts",
+      "default": "./dist/components/BlockQuote.js"
     },
     "./card": {
-      "types": "./dist/components/card.d.ts",
-      "default": "./dist/components/card.js"
+      "types": "./dist/components/Card/index.d.ts",
+      "default": "./dist/components/Card/index.js"
     },
     "./cn": {
       "types": "./dist/lib/cn.d.ts",
       "default": "./dist/lib/cn.js"
     },
     "./context-menu": {
-      "types": "./dist/components/context-menu.d.ts",
-      "default": "./dist/components/context-menu.js"
+      "types": "./dist/components/ContextMenu/index.d.ts",
+      "default": "./dist/components/ContextMenu/index.js"
     },
     "./dialog": {
-      "types": "./dist/components/dialog.d.ts",
-      "default": "./dist/components/dialog.js"
+      "types": "./dist/components/Dialog/index.d.ts",
+      "default": "./dist/components/Dialog/index.js"
     },
     "./dialog-parts": {
-      "types": "./dist/components/dialog.primitives.d.ts",
-      "default": "./dist/components/dialog.primitives.js"
+      "types": "./dist/components/Dialog/Dialog.primitives.d.ts",
+      "default": "./dist/components/Dialog/Dialog.primitives.js"
     },
     "./dnd": {
       "types": "./dist/lib/dnd.d.ts",
       "default": "./dist/lib/dnd.js"
     },
     "./dropdown-menu": {
-      "types": "./dist/components/dropdown-menu.d.ts",
-      "default": "./dist/components/dropdown-menu.js"
+      "types": "./dist/components/DropdownMenu/index.d.ts",
+      "default": "./dist/components/DropdownMenu/index.js"
     },
     "./editFieldStyles": {
       "types": "./dist/components/editFieldStyles.d.ts",
@@ -397,8 +397,8 @@
       "default": "./dist/icons/index.js"
     },
     "./input": {
-      "types": "./dist/components/input.d.ts",
-      "default": "./dist/components/input.js"
+      "types": "./dist/components/Input.d.ts",
+      "default": "./dist/components/Input.js"
     },
     "./palettes.scss": "./src/palettes.scss",
     "./palettes": {
@@ -410,20 +410,20 @@
       "default": "./dist/lib/platform.js"
     },
     "./popover": {
-      "types": "./dist/components/popover.d.ts",
-      "default": "./dist/components/popover.js"
+      "types": "./dist/components/Popover/index.d.ts",
+      "default": "./dist/components/Popover/index.js"
     },
     "./recipes": {
       "types": "./dist/components/recipes.d.ts",
       "default": "./dist/components/recipes.js"
     },
     "./scroll-area": {
-      "types": "./dist/components/scroll-area.d.ts",
-      "default": "./dist/components/scroll-area.js"
+      "types": "./dist/components/ScrollArea/index.d.ts",
+      "default": "./dist/components/ScrollArea/index.js"
     },
     "./separator": {
-      "types": "./dist/components/separator.d.ts",
-      "default": "./dist/components/separator.js"
+      "types": "./dist/components/Separator.d.ts",
+      "default": "./dist/components/Separator.js"
     },
     "./statusRole": {
       "types": "./dist/icons/statusRole.d.ts",
@@ -431,14 +431,14 @@
     },
     "./styles.css": "./dist/styles.css",
     "./tabs": {
-      "types": "./dist/components/tabs.d.ts",
-      "default": "./dist/components/tabs.js"
+      "types": "./dist/components/Tabs/index.d.ts",
+      "default": "./dist/components/Tabs/index.js"
     },
     "./tailwind.css": "./styles/tailwind.css",
     "./tokens.css": "./dist/tokens.css",
     "./tooltip": {
-      "types": "./dist/components/tooltip.d.ts",
-      "default": "./dist/components/tooltip.js"
+      "types": "./dist/components/Tooltip/index.d.ts",
+      "default": "./dist/components/Tooltip/index.js"
     },
     "./typography": {
       "types": "./dist/components/typography/index.d.ts",

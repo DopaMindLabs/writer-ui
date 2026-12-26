@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { PopoverClose } from './popover.js';
+import { PopoverClose } from '@/components/Popover/index.js';
 import { Link } from './Link.js';
 import { useCoarsePointer } from '@/hooks/useCoarsePointer.js';
 

@@ -2,7 +2,7 @@ import type { Decorator, Preview } from '@storybook/react-vite';
 import { useLayoutEffect } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { themeNames } from '@/palettes.js';
-import { TooltipProvider } from '@/components/tooltip.js';
+import { TooltipProvider } from '@/components/Tooltip/index.js';
 import '@fontsource/geist/400.css';
 import '@fontsource/geist/500.css';
 import '@fontsource/geist/600.css';

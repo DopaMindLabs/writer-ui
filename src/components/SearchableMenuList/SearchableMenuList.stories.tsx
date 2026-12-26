@@ -10,7 +10,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from '@/components/dropdown-menu.js';
+} from '@/components/DropdownMenu/index.js';
 import { Button } from '@/components/Button.js';
 
 const SECTIONS: SearchableMenuItem[] = [
