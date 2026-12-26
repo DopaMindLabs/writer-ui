@@ -69,13 +69,15 @@ it.each([true, false])('adapts keyboard hints to coarse pointer = %s', (matches)
     <MemoryRouter>
       <Popover defaultOpen onOpenChange={onOpenChange}>
         <QuickSettingRow label="Zoom" hint="Plus"><button>100%</button></QuickSettingRow>
-        <QuickLink to="/prefs" label="Settings" kbd="Comma" />
+        <QuickLink to="/prefs" label="Settings" icon="forward" kbd="Comma" />
       </Popover>
     </MemoryRouter>,
   );
   expect(Boolean(screen.queryByText('Plus'))).toBe(!matches);
   expect(Boolean(screen.queryByText('Comma'))).toBe(!matches);
-  fireEvent.click(screen.getByRole('link', { name: 'Settings' }));
+  const settings = screen.getByRole('link', { name: 'Settings' });
+  expect(settings.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+  fireEvent.click(settings);
   expect(onOpenChange).toHaveBeenCalledWith(false);
 });
 
