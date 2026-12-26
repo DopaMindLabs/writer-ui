@@ -44,6 +44,14 @@ it('sets Geist for the page and its controls with the published stylesheet alone
   expect(getComputedStyle(screen.getByRole('button')).fontFamily).toMatch(/^Geist/);
 });
 
+it('orders the page font before the utilities, so a class on the body can change it', () => {
+  const css = readFileSync(createRequire(import.meta.url).resolve('@dopamindlabs/writer-ui/styles.css'), 'utf8');
+  // jsdom ignores layer order, so read it from where each layer first appears.
+  const page = css.search(/@layer base\b/);
+  expect(page).toBeGreaterThan(-1);
+  expect(page).toBeLessThan(css.search(/@layer writer-utilities\b/));
+});
+
 it('composes a keyboard-operable search dialog using only the public package', async () => {
   const user = userEvent.setup();
   const input = createRef<HTMLInputElement>();
