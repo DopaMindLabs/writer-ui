@@ -1,14 +1,17 @@
 import {
-  ALargeSmall, ArrowLeft, ArrowRight, ArrowUpDown, ArrowUpRight, Bold, Book, BookCheck,
-  Bookmark, BookOpen, Brain, Brush, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp,
-  CircleCheck, Coffee, Columns2, Copy, Database, Eraser, Expand, ExternalLink, Files, FileText,
-  Focus, Folder, FolderPlus, Globe, GripVertical, Heading1, Heading2, Heading3, Heading4,
-  HelpCircle, Highlighter, History, ImagePlus, Info, Italic, Keyboard, Library, Lightbulb,
-  Link2, List, ListChecks, ListOrdered, Maximize2, Menu, MessageSquarePlus, Minus,
-  MoreHorizontal, MoreVertical, MoveHorizontal, PanelBottom, PanelLeft, PanelRight, Pencil,
-  PenLine, Pilcrow, Pin, Plus, Quote, Redo2, RotateCcw, Search, Settings, Share, Smartphone,
-  Smile, Sparkles, SquareDashed, Strikethrough, StrokeSample, SunMoon, Tag, TextCursor, Trash2,
-  Underline, Undo2, X, type LucideIcon,
+  ALargeSmall, ArrowLeft, ArrowLeftRight, ArrowRight, ArrowUpDown, ArrowUpRight, Bold, Book,
+  BookCheck, Bookmark, BookmarkPlus, BookOpen, Brain, Brush, Check, ChevronDown, ChevronLeft,
+  ChevronRight, ChevronUp, Circle, CircleAlert, CircleCheck, ClipboardPaste, Clock, CloudOff,
+  CloudUpload, Coffee, Columns2, Copy, CornerUpLeft, Database, Download, Eraser, Expand,
+  ExternalLink, Eye, Files, FileText, Focus, Folder, FolderPlus, Globe, GripVertical, Heading1,
+  Heading2, Heading3, Heading4, HelpCircle, Highlighter, History, ImagePlus, Info, Italic,
+  Keyboard, Library, Lightbulb, Link2, List, ListChecks, ListOrdered, Lock, Maximize2, Menu,
+  MessageSquare, MessageSquarePlus, Minus, Monitor, MoreHorizontal, MoreVertical,
+  MoveHorizontal, PanelBottom, PanelLeft, PanelRight, Pencil, PenLine, Pilcrow, Pin, Plus,
+  Printer, Quote, Redo2, RefreshCw, RotateCcw, RotateCw, Search, Settings, Share, Shrink,
+  Smartphone, Smile, Sparkles, SquareDashed, SquareLibrary, Strikethrough, StrokeSample,
+  SunMoon, Tag, TextCursor, TextSearch, Trash2, TriangleAlert, Underline, Undo2, X,
+  type LucideIcon,
 } from './index.js';
 
 // Apps describe the action or destination. The same names work in every control.
@@ -96,6 +99,28 @@ const icons = {
   zoomIn: Plus,
   zoomOut: Minus,
 
+  backToPage: CornerUpLeft,
+  download: Download,
+  failed: CircleAlert,
+  leaveFullScreen: Shrink,
+  notDone: Circle,
+  note: MessageSquare,
+  offline: CloudOff,
+  paste: ClipboardPaste,
+  print: Printer,
+  readOnly: Lock,
+  refresh: RefreshCw,
+  saveSearch: BookmarkPlus,
+  searchInside: TextSearch,
+  sending: CloudUpload,
+  showPassword: Eye,
+  swapSides: ArrowLeftRight,
+  thisComputer: Monitor,
+  turnPage: RotateCw,
+  waiting: Clock,
+  warning: TriangleAlert,
+  zotero: SquareLibrary,
+
   brush: Brush,
   strokeWidth: StrokeSample,
   redo: Redo2,
@@ -123,6 +148,9 @@ const icons = {
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof icons;
+/** Every action name, for a catalogue. */
+export const iconNames = Object.keys(icons) as readonly IconName[];
+
 export type IconSource = IconName | LucideIcon;
 
 export const resolveIcon = (icon: IconSource): LucideIcon =>
