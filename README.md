@@ -95,11 +95,11 @@ export function Actions({ onSearch, onSettings }: { onSearch: () => void, onSett
 
 See [the full set of action names](src/icons/iconNames.ts) and [the design guide](docs/design-system.md#interface-icons). Lucide and custom SVGs live in Writer UI. Existing consumers can still pass a component from `@dopamindlabs/writer-ui/icons`.
 
-[Launcher artwork](docs/design-system.md#app-icons) is grouped by platform. Any app can use the monogram, journal, brush or page mark. For example, use `@dopamindlabs/writer-ui/icons/web/brush-icon.svg` for the brush and `@dopamindlabs/writer-ui/icons/desktop/monogram.icns` for the desktop monogram.
+[Launcher artwork](docs/design-system.md#app-icons) is grouped by platform. Any app can use the monogram, journal, pencil or page mark. For example, use `@dopamindlabs/writer-ui/icons/web/brush-icon.svg` for the pencil and `@dopamindlabs/writer-ui/icons/desktop/monogram.icns` for the desktop monogram.
 
 For the page mark, use `@dopamindlabs/writer-ui/icons/web/page-icon.svg` and the matching `page-32x32.png`, `page-128x128.png`, `page-128x128@2x.png`, `page.png`, `page.icns` and `page.ico` in `icons/desktop/`.
 
-Native builds can use the brush artwork under `@dopamindlabs/writer-ui/icons/android` and `@dopamindlabs/writer-ui/icons/ios/brush-1024.png`.
+Native builds can use the pencil artwork under `@dopamindlabs/writer-ui/icons/android` and `@dopamindlabs/writer-ui/icons/ios/brush-1024.png`.
 
 ## Use with Tailwind CSS 4
 
