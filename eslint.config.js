@@ -128,13 +128,23 @@ export default tseslint.config(
 
   {
     files: ['src/**/*.{ts,tsx}'],
-    ignores: ['src/icons/index.ts'],
+    ignores: ['src/libs/icons.ts'],
     rules: {
       'no-restricted-imports': ['error', {
         patterns: [{
           group: ['lucide-react', 'lucide-react/*'],
           message: 'Import shared and custom icons from src/icons/index.ts.',
         }],
+      }],
+    },
+  },
+
+  {
+    files: ['src/libs/icons.ts'],
+    rules: {
+      'no-restricted-syntax': ['error', {
+        selector: 'ExportAllDeclaration',
+        message: 'List the Lucide icons used by Writer, Paper and Writer UI explicitly.',
       }],
     },
   },

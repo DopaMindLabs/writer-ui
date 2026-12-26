@@ -49,9 +49,9 @@ Pass an [action or destination name](../src/icons/iconNames.ts) to `IconButton`,
 
 Use `InspectorRail` and `InspectorPanel` from the `/InspectorRail` entry for the collapsed and expanded inspector. Share the same list of `{ id, label }` items, active ID and selection handler between them. The rail recognises `outline`, `info`, `history` and `actions`. For a custom section ID, supply an explicit `icon`. The host supplies the panel contents.
 
-Writer UI owns the Lucide dependency. Register new action names here so they work in all apps. Controls also accept component references from `@dopamindlabs/writer-ui/icons` for compatibility.
+Writer UI owns the Lucide dependency. Add each Lucide icon used by Writer, Paper or Writer UI to the alphabetical list in [src/libs/icons.ts](../src/libs/icons.ts). Apps can import these components from `@dopamindlabs/writer-ui/icons`. Register shared actions in [iconNames.ts](../src/icons/iconNames.ts).
 
-Define a new symbol once in [the icon catalogue](../src/icons/index.ts) with `createLucideIcon` on a 24 × 24 grid. Inherit colour, size and stroke width from the control. Check it in Storybook under **Foundations → InterfaceIcons**.
+Give each custom symbol its own file under `src/icons/` and re-export it from [the icon catalogue](../src/icons/index.ts). Follow [StrokeSample](../src/icons/StrokeSample.tsx) to define the artwork with `createLucideIcon` on a 24 × 24 grid. Inherit colour, size and stroke width from the control. Check it in Storybook under **Foundations → InterfaceIcons**.
 
 ## App icons
 

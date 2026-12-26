@@ -4,7 +4,7 @@ import { createRef } from 'react';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { Glyph } from '@dopamindlabs/writer-ui/Glyph';
 import { Icon, IconButton } from '@dopamindlabs/writer-ui/icon';
-import { Search } from '@dopamindlabs/writer-ui/icons';
+import { AlignLeft, Pipette, Search, StrokeSample } from '@dopamindlabs/writer-ui/icons';
 import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
 import {
   Dialog,
@@ -73,6 +73,22 @@ it('accepts a catalogue icon and a named action through the public icon entry', 
   rerender(<IconButton icon="search" label="Find" onClick={onClick} />);
   await user.click(screen.getByRole('button', { name: 'Find' }));
   expect(onClick).toHaveBeenCalledTimes(2);
+});
+
+it('renders Writer and Paper tools alongside the custom stroke preview', () => {
+  render(
+    <>
+      <IconButton icon={AlignLeft} label="Align left" />
+      <IconButton icon={Pipette} label="Pick colour" />
+      <IconButton icon={StrokeSample} label="Stroke width" strokeWidth={6} />
+    </>,
+  );
+  for (const name of ['Align left', 'Pick colour', 'Stroke width']) {
+    const svg = screen.getByRole('button', { name }).querySelector('svg');
+    expect(svg).toHaveAttribute('aria-hidden', 'true');
+  }
+  const preview = screen.getByRole('button', { name: 'Stroke width' });
+  expect(preview.querySelector('svg')).toHaveAttribute('stroke-width', '6');
 });
 
 it('composes a labelled search button and result count through the public glyph entries', () => {
