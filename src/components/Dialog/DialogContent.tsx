@@ -8,10 +8,16 @@ import {
 } from '@/components/dialog.primitives.js';
 import { DialogOverlay } from './DialogOverlay.js';
 
+export interface DialogContentProps
+  extends React.ComponentPropsWithoutRef<typeof DialogPrimitiveContent> {
+  /** Read out for the close button in the corner. */
+  closeLabel: string;
+}
+
 export const DialogContent = forwardRef<
   React.ComponentRef<typeof DialogPrimitiveContent>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitiveContent>
->(({ className, children, ...props }, ref) => (
+  DialogContentProps
+>(({ className, closeLabel, children, ...props }, ref) => (
   <DialogPrimitivePortal>
     <DialogOverlay />
     <DialogPrimitiveContent
@@ -25,7 +31,7 @@ export const DialogContent = forwardRef<
       {children}
       <DialogPrimitiveClose className="absolute right-2.5 top-2.5 inline-flex h-7 w-7 items-center justify-center text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink">
         <X className="h-3.5 w-3.5" aria-hidden />
-        <span className="sr-only">Close</span>
+        <span className="sr-only">{closeLabel}</span>
       </DialogPrimitiveClose>
     </DialogPrimitiveContent>
   </DialogPrimitivePortal>

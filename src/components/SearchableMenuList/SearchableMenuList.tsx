@@ -21,6 +21,7 @@ export const SearchableMenuList = ({
   onSelect,
   label,
   placeholder,
+  clearLabel,
   emptyLabel,
   autoFocus = true,
   'data-testid': testId,
@@ -38,6 +39,7 @@ export const SearchableMenuList = ({
         aria-label={label}
         autoFocus={autoFocus}
         placeholder={placeholder}
+        clearLabel={clearLabel}
         value={menu.query}
         onChange={(e) => { menu.setQuery(e.target.value); }}
         onClear={() => { menu.setQuery(''); }}

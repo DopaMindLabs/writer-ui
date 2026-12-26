@@ -31,7 +31,6 @@ exports[`SearchField > snapshot > should match the snapshot across all variants 
       <input
         class="block w-full border-0 bg-transparent px-0 py-1.5 text-field leading-tight text-ink outline-none placeholder:text-ink-4 disabled:cursor-not-allowed disabled:text-ink-4 [&::-webkit-search-cancel-button]:appearance-none"
         data-testid="sf-snap-empty"
-        placeholder="search…"
         type="search"
       />
     </div>
@@ -63,7 +62,6 @@ exports[`SearchField > snapshot > should match the snapshot across all variants 
       <input
         class="block w-full border-0 bg-transparent px-0 py-1.5 text-field leading-tight text-ink outline-none placeholder:text-ink-4 disabled:cursor-not-allowed disabled:text-ink-4 [&::-webkit-search-cancel-button]:appearance-none"
         data-testid="sf-snap-filled"
-        placeholder="search…"
         type="search"
         value="seed"
       />
@@ -124,7 +122,6 @@ exports[`SearchField > snapshot > should match the snapshot across all variants 
         class="block w-full border-0 bg-transparent px-0 py-1.5 text-field leading-tight text-ink outline-none placeholder:text-ink-4 disabled:cursor-not-allowed disabled:text-ink-4 [&::-webkit-search-cancel-button]:appearance-none"
         data-testid="sf-snap-disabled"
         disabled=""
-        placeholder="search…"
         type="search"
       />
     </div>

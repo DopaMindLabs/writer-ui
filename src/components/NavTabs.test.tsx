@@ -20,7 +20,7 @@ describe('NavTabs', () => {
   describe('rendering', () => {
     it('renders desktop group headers and the same tabs in both strips', () => {
       render(
-        <NavTabs groups={groups} active="editor" onSelect={() => {}} />,
+        <NavTabs label="Settings sections" groups={groups} active="editor" onSelect={() => {}} />,
       );
       expect(screen.getByTestId('settings-tabs-group-0')).toHaveTextContent(
         'Preferences',
@@ -41,7 +41,7 @@ describe('NavTabs', () => {
   describe('active state', () => {
     it('marks only the selected tab as current on desktop and mobile', () => {
       render(
-        <NavTabs groups={groups} active="editor" onSelect={() => {}} />,
+        <NavTabs label="Settings sections" groups={groups} active="editor" onSelect={() => {}} />,
       );
       for (const prefix of ['settings-tab-', 'settings-tab-mobile-']) {
         expect(screen.getByTestId(prefix + 'editor')).toHaveAttribute('aria-current', 'page');
@@ -55,7 +55,7 @@ describe('NavTabs', () => {
     it('should call onSelect with the tab id when a desktop tab is clicked', async () => {
       const onSelect = vi.fn();
       render(
-        <NavTabs groups={groups} active="general" onSelect={onSelect} />,
+        <NavTabs label="Settings sections" groups={groups} active="general" onSelect={onSelect} />,
       );
       await userEvent.click(screen.getByTestId('settings-tab-sync'));
       expect(onSelect).toHaveBeenCalledWith('sync');
@@ -64,7 +64,7 @@ describe('NavTabs', () => {
     it('should call onSelect with the tab id when a mobile tab is clicked', async () => {
       const onSelect = vi.fn();
       render(
-        <NavTabs groups={groups} active="general" onSelect={onSelect} />,
+        <NavTabs label="Settings sections" groups={groups} active="general" onSelect={onSelect} />,
       );
       await userEvent.click(screen.getByTestId('settings-tab-mobile-sync'));
       expect(onSelect).toHaveBeenCalledWith('sync');
@@ -74,7 +74,7 @@ describe('NavTabs', () => {
   describe('snapshot', () => {
     it('should match the snapshot across all variants', () => {
       const { container } = render(
-        <NavTabs groups={groups} active="editor" onSelect={() => {}} />,
+        <NavTabs label="Settings sections" groups={groups} active="editor" onSelect={() => {}} />,
       );
       expect(container).toMatchSnapshot('active=editor');
     });

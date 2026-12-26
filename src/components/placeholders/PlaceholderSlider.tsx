@@ -1,12 +1,12 @@
 export const PlaceholderSlider = ({
   pct = 50,
-  a = 'S',
-  b = 'L',
+  a,
+  b,
   v,
 }: {
   pct?: number;
-  a?: string;
-  b?: string;
+  a: string;
+  b: string;
   v?: string;
 }) => {
   return (

@@ -22,7 +22,7 @@ describe('ImageThumb', () => {
   it('fires onRemove when the remove control is clicked', async () => {
     const user = userEvent.setup();
     const onRemove = vi.fn();
-    render(<ImageThumb blob={makeBlob()} name="a.png" onRemove={onRemove} />);
+    render(<ImageThumb blob={makeBlob()} name="a.png" onRemove={onRemove} removeLabel="Remove a.png" />);
     await user.click(screen.getByRole('button', { name: 'Remove a.png' }));
     expect(onRemove).toHaveBeenCalledOnce();
   });
@@ -37,7 +37,7 @@ describe('ImageThumb', () => {
   it('fires onOpen when the image button is clicked', async () => {
     const user = userEvent.setup();
     const onOpen = vi.fn();
-    render(<ImageThumb blob={makeBlob()} name="a.png" onOpen={onOpen} />);
+    render(<ImageThumb blob={makeBlob()} name="a.png" onOpen={onOpen} openLabel="View a.png" />);
     await user.click(screen.getByRole('button', { name: 'View a.png' }));
     expect(onOpen).toHaveBeenCalledOnce();
   });

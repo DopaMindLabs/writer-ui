@@ -60,10 +60,10 @@ it('composes a keyboard-operable search dialog using only the public package', a
       <DialogTrigger asChild>
         <Button>Find</Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent closeLabel="Close">
         <DialogTitle>Search</DialogTitle>
         <DialogDescription>Enter a title</DialogDescription>
-        <SearchField ref={input} aria-label="Title" />
+        <SearchField clearLabel="Clear" ref={input} aria-label="Title" />
       </DialogContent>
     </Dialog>,
   );

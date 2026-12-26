@@ -13,6 +13,7 @@ const Harness = ({ onConfirm }: { onConfirm: () => void }) => {
       description="This cannot be undone."
       confirmLabel="Delete"
       cancelLabel="Cancel"
+      closeLabel="Close"
       confirmKind="dangerous"
       onConfirm={onConfirm}
     />

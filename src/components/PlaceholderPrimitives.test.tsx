@@ -9,9 +9,15 @@ import {
   PlaceholderThemeCards,
 } from './PlaceholderPrimitives';
 
+const themeCards = [
+  { theme: 'Linen', name: 'Linen', note: 'default' },
+  { theme: 'Studio', name: 'Studio', note: 'neutral' },
+  { theme: 'Midnight', name: 'Midnight', note: 'dark' },
+] as const;
+
 describe('PlaceholderPrimitives', () => {
   it('renders PlaceholderSlider with optional v label when supplied', () => {
-    const { container, rerender } = render(<PlaceholderSlider />);
+    const { container, rerender } = render(<PlaceholderSlider a="S" b="L" />);
     expect(container.textContent).toContain('S');
     expect(container.textContent).toContain('L');
     rerender(<PlaceholderSlider pct={25} a="A" b="Z" v="42%" />);
@@ -46,7 +52,7 @@ describe('PlaceholderPrimitives', () => {
           <PlaceholderInput value="hello" />
           <PlaceholderInput value="HELLO" mono />
           <PlaceholderAccentDots />
-          <PlaceholderThemeCards />
+          <PlaceholderThemeCards cards={themeCards} activeLabel="On" />
           <PlaceholderSwatchRow
             name="Bone"
             color="#fafaf6"

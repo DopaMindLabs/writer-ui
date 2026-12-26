@@ -5,18 +5,22 @@ export const LightboxStage = ({
   url,
   name,
   canPage,
+  previousLabel,
+  nextLabel,
   onPage,
 }: {
   url: string | null;
   name: string | undefined;
   canPage: boolean;
+  previousLabel: string;
+  nextLabel: string;
   onPage: (delta: number) => void;
 }) => (
   <div className="relative flex min-h-0 flex-1 items-center justify-center">
     {canPage && (
       <IconButton
         icon={ChevronLeft}
-        label="Previous image"
+        label={previousLabel}
         onClick={() => { onPage(-1); }}
         data-testid="image-lightbox-prev"
         className="absolute left-1 z-10 bg-paper/80 text-ink-3 hover:bg-paper hover:text-ink"
@@ -33,7 +37,7 @@ export const LightboxStage = ({
     {canPage && (
       <IconButton
         icon={ChevronRight}
-        label="Next image"
+        label={nextLabel}
         onClick={() => { onPage(1); }}
         data-testid="image-lightbox-next"
         className="absolute right-1 z-10 bg-paper/80 text-ink-3 hover:bg-paper hover:text-ink"

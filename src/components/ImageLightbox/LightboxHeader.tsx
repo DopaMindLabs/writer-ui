@@ -4,9 +4,11 @@ import { Eyebrow } from '@/components/Eyebrow.js';
 
 export const LightboxHeader = ({
   name,
+  closeLabel,
   onClose,
 }: {
   name: string | undefined;
+  closeLabel: string;
   onClose: () => void;
 }) => (
   <div className="flex items-center justify-between gap-2 pb-1.5">
@@ -15,7 +17,7 @@ export const LightboxHeader = ({
     </Eyebrow>
     <IconButton
       icon={X}
-      label="Close image"
+      label={closeLabel}
       buttonSize="sm"
       iconSize="sm"
       onClick={onClose}

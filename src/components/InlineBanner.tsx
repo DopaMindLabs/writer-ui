@@ -20,16 +20,22 @@ const inlineBannerRecipe = cva(
   },
 );
 
-export interface InlineBannerProps
+interface InlineBannerBaseProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'title'>,
     VariantProps<typeof inlineBannerRecipe> {
   kind?: StatusKind;
   title?: ReactNode;
   action?: string;
   onAction?: () => void;
-  dismissible?: boolean;
   onDismiss?: () => void;
 }
+
+/** A banner that can be closed needs words for its close button. */
+type DismissProps =
+  | { dismissible: true; dismissLabel: string }
+  | { dismissible?: false; dismissLabel?: string };
+
+export type InlineBannerProps = InlineBannerBaseProps & DismissProps;
 
 export const InlineBanner = forwardRef<HTMLDivElement, InlineBannerProps>(
   (
@@ -39,6 +45,7 @@ export const InlineBanner = forwardRef<HTMLDivElement, InlineBannerProps>(
       action,
       onAction,
       dismissible = false,
+      dismissLabel,
       onDismiss,
       className,
       children,
@@ -79,7 +86,7 @@ export const InlineBanner = forwardRef<HTMLDivElement, InlineBannerProps>(
       {dismissible ? (
         <button
           type="button"
-          aria-label="Dismiss"
+          aria-label={dismissLabel}
           onClick={onDismiss}
           className="-m-3 grid size-11 shrink-0 place-items-center focus-visible:outline-current"
         >
