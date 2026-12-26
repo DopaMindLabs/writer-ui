@@ -4,7 +4,7 @@ import { Icon } from '@/icons/icon.js';
 import { FileInputTrigger } from './FileInputTrigger';
 
 const meta = {
-  title: 'Atoms/FileInputTrigger',
+  title: 'Media/FileInputTrigger',
   component: FileInputTrigger,
 } satisfies Meta<typeof FileInputTrigger>;
 

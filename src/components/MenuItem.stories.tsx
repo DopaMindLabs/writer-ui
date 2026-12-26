@@ -4,7 +4,7 @@ import { MenuItem } from './MenuItem';
 import { Separator } from './separator';
 
 const meta = {
-  title: 'Atoms/MenuItem',
+  title: 'Menus/MenuItem',
   component: MenuItem,
   args: { label: 'Rename' },
   argTypes: {

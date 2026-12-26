@@ -19,7 +19,7 @@ export const Empty: Story = {
   render: (args) => (
     <div className="w-[640px]">
       <Fieldset {...args}>
-        <div className="py-3 italic text-ink-3">— no rows yet —</div>
+        <div className="py-3 text-note text-ink-3">No rows yet.</div>
       </Fieldset>
     </div>
   ),

@@ -38,6 +38,28 @@ const preview: Preview = {
   },
   parameters: {
     layout: 'centered',
+    // The order of the Design System page.
+    options: {
+      storySort: {
+        method: 'alphabetical',
+        order: [
+          'Foundations',
+          ['Colours', 'TextAndRules', 'InterfaceIcons', 'AppIcons'],
+          'Typography',
+          'Atoms',
+          'Forms',
+          'Status',
+          'Navigation',
+          'Menus',
+          'Overlays',
+          'Settings',
+          'Media',
+          'Layout',
+          'Editing',
+          'Accessibility',
+        ],
+      },
+    },
     a11y: { test: 'error' },
     backgrounds: { disable: true },
   },

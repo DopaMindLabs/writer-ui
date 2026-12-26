@@ -29,7 +29,7 @@ export const Default: Story = {
           <DialogTrigger asChild>
             <Button>Open dialog</Button>
           </DialogTrigger>
-          <DialogContent>
+          <DialogContent closeLabel="Close">
             <DialogHeader>
               <DialogTitle>Discard draft?</DialogTitle>
               <DialogDescription>
@@ -65,7 +65,7 @@ export const OpenByDefault: Story = {
           <DialogTrigger asChild>
             <Button>Open dialog</Button>
           </DialogTrigger>
-          <DialogContent>
+          <DialogContent closeLabel="Close">
             <DialogHeader>
               <DialogTitle>Settings saved</DialogTitle>
               <DialogDescription>

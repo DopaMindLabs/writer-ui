@@ -21,6 +21,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Rest: Story = {};
+export const Focused: Story = { args: { autoFocus: true } };
 export const Disabled: Story = { args: { disabled: true } };
 export const Error: Story = { args: { error: true, defaultValue: 'dark' } };
 

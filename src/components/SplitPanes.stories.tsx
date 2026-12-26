@@ -22,7 +22,7 @@ const Workspace = () => {
         onChange={setValue}
         dividerLabel="Resize panes"
         leftHeader="Draft"
-        leftContent={<p className="p-6">Drag the divider or use the arrow keys to resize.</p>}
+        leftContent={<p className="p-6 text-body">Drag the divider or use the arrow keys to resize.</p>}
         rightHeader="Notes"
         rightContent={mode === 'closed' && <Button onClick={() => { setMode('icons'); }}>Show inspector</Button>}
         aside={mode === 'icons' ? (
@@ -44,7 +44,7 @@ const Workspace = () => {
             collapseLabel="Collapse"
             onCollapse={() => { setMode('icons'); }}
           >
-            <p>{items.find((item) => item.id === active)?.label}</p>
+            <p className="p-4 text-body-sm text-ink-2">{items.find((item) => item.id === active)?.label}</p>
           </InspectorPanel>
         )}
       />

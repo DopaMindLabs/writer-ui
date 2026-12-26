@@ -21,10 +21,10 @@ const groups: NavTabGroup[] = [
 ];
 
 const meta = {
-  title: 'Chrome/NavTabs',
+  title: 'Navigation/NavTabs',
   component: NavTabs,
   parameters: { layout: 'padded' },
-  args: { groups, active: 'general', onSelect: () => undefined },
+  args: { label: 'Settings sections', groups, active: 'general', onSelect: () => undefined },
 } satisfies Meta<typeof NavTabs>;
 
 export default meta;
@@ -36,7 +36,7 @@ export const Default: Story = {
       const [active, setActive] = useState('general');
       return (
         <div className="flex w-[240px] flex-col border-r border-rule bg-paper-2">
-          <NavTabs groups={groups} active={active} onSelect={setActive} />
+          <NavTabs label="Settings sections" groups={groups} active={active} onSelect={setActive} />
         </div>
       );
     };

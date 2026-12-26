@@ -35,7 +35,7 @@ const Demo = () => {
 
 const meta = {
   tags: ['!autodocs'],
-  title: 'Overlays/ContextMenu',
+  title: 'Menus/ContextMenu',
   component: Demo,
   parameters: { layout: 'padded' },
 } satisfies Meta<typeof Demo>;

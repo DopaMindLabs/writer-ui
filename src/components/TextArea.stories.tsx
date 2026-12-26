@@ -20,6 +20,7 @@ export const Filled: Story = {
       'The bell-keeper rose before dawn, as she did every day, but today the rope frayed against her palm in a place it had never frayed before.',
   },
 };
+export const Focused: Story = { args: { defaultValue: 'The bell-keeper rose before dawn.', autoFocus: true } };
 export const Disabled: Story = { args: { disabled: true } };
 export const Error: Story = {
   args: { 'aria-label': 'Abstract', defaultValue: 'invalid abstract', error: true },

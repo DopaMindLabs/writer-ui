@@ -3,8 +3,9 @@ import { SkipLink } from './SkipLink';
 import { Eyebrow } from './Eyebrow';
 
 const meta = {
-  title: 'Atoms/SkipLink',
+  title: 'Accessibility/SkipLink',
   component: SkipLink,
+  args: { children: 'Skip to content' },
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof SkipLink>;
 
@@ -12,9 +13,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  render: () => (
+  render: (args) => (
     <div className="p-6">
-      <SkipLink />
+      <SkipLink {...args} />
       <Eyebrow>
         Press Tab to reveal the skip link.
       </Eyebrow>

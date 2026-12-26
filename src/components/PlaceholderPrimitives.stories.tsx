@@ -10,6 +10,12 @@ import {
   PlaceholderToggle,
 } from './PlaceholderPrimitives';
 
+const THEME_CARDS = [
+  { theme: 'Linen', name: 'Linen', note: 'Default' },
+  { theme: 'Studio', name: 'Studio', note: 'Neutral' },
+  { theme: 'Midnight', name: 'Midnight', note: 'Dark' },
+] as const;
+
 const Gallery = () => (
   <div className="flex w-[560px] flex-col gap-6">
     <div className="flex items-center gap-4">
@@ -23,7 +29,7 @@ const Gallery = () => (
       <PlaceholderInput value="ABC-123" mono />
     </div>
     <PlaceholderAccentDots />
-    <PlaceholderThemeCards />
+    <PlaceholderThemeCards cards={THEME_CARDS} activeLabel="On" />
     <PlaceholderSwatchRow
       name="Bone"
       color={themeSwatches.Linen.paper}
@@ -34,7 +40,7 @@ const Gallery = () => (
 );
 
 const meta = {
-  title: 'Settings/Placeholders/PlaceholderPrimitives',
+  title: 'Settings/PlaceholderPrimitives',
   component: Gallery,
   parameters: { layout: 'padded' },
 } satisfies Meta<typeof Gallery>;
@@ -62,7 +68,7 @@ export const Chips: Story = {
 export const ThemeCards: Story = {
   render: () => (
     <div className="w-[560px]">
-      <PlaceholderThemeCards />
+      <PlaceholderThemeCards cards={THEME_CARDS} activeLabel="On" />
     </div>
   ),
 };

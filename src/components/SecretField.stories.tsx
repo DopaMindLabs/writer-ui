@@ -3,7 +3,7 @@ import { SecretField } from './SecretField.js';
 
 const meta = {
   tags: ['!autodocs'],
-  title: 'Settings/Cloud/SecretField',
+  title: 'Settings/SecretField',
   component: SecretField,
   args: { label: 'Passphrase', value: '', onValue: () => {} },
 } satisfies Meta<typeof SecretField>;

@@ -1,18 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ImageThumb } from './ImageThumb';
-
-const PNG_BASE64 =
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M8AAAMBAQDJ/1eHAAAAAElFTkSuQmCC';
-
-const sampleBlob = (): Blob => {
-  const bytes = Uint8Array.from(atob(PNG_BASE64), (c) => c.charCodeAt(0));
-  return new Blob([bytes], { type: 'image/png' });
-};
+import { samplePicture } from './samplePicture.fixture.js';
 
 const meta = {
-  title: 'Atoms/ImageThumb',
+  title: 'Media/ImageThumb',
   component: ImageThumb,
-  args: { blob: sampleBlob(), name: 'reference.png' },
+  args: { blob: samplePicture('harbour'), name: 'harbour.png' },
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'md'] },
   },
@@ -24,5 +17,5 @@ type Story = StoryObj<typeof meta>;
 export const Medium: Story = { args: { size: 'md' } };
 export const Small: Story = { args: { size: 'sm' } };
 export const Removable: Story = {
-  args: { size: 'md', onRemove: () => {} },
+  args: { size: 'md', onRemove: () => {}, removeLabel: 'Remove harbour.png' },
 };

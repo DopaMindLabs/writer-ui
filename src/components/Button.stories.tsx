@@ -3,7 +3,7 @@ import { Eyebrow } from './Eyebrow';
 import { Button, type ButtonKind, type ButtonSize } from './Button';
 
 const meta = {
-  title: 'Atoms/Button',
+  title: 'Forms/Button',
   component: Button,
   args: { children: 'Continue reading →' },
   argTypes: {
