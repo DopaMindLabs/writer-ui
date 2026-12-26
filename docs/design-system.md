@@ -74,13 +74,13 @@ Choose a mark from the [web artwork](../src/icons/web/). All marks are available
 | --- | --- | --- | --- |
 | Monogram | `monogram-icon.svg` | `monogram-icon-maskable.svg` | `monogram-icon-monochrome.svg` |
 | Journal | `journal-icon.svg` | `journal-icon-maskable.svg` | `journal-icon-monochrome.svg` |
-| Brush | `brush-icon.svg` | `brush-icon-maskable.svg` | `brush-icon-monochrome.svg` |
+| Pencil | `brush-icon.svg` | `brush-icon-maskable.svg` | `brush-icon-monochrome.svg` |
 | Page | `page-icon.svg` | `page-icon-maskable.svg` | `page-icon-monochrome.svg` |
 
-The web folder also contains the monogram favicon, plus Apple touch icons and PWA images for the monogram and brush. The [desktop catalogue](../src/icons/desktop/) includes PNG and ICNS files for the monogram, brush and page, plus ICO for the brush and page. The brush also has [Android resources](../src/icons/android/) and a [1024 px iOS icon](../src/icons/ios/brush-1024.png).
+The web folder also contains the monogram favicon, plus Apple touch icons and PWA images for the monogram and pencil. The pencil files keep their earlier `brush` names, so existing imports still work. The [desktop catalogue](../src/icons/desktop/) includes PNG and ICNS files for the monogram, pencil and page, plus ICO for the pencil and page. The pencil also has [Android resources](../src/icons/android/) and a [1024 px iOS icon](../src/icons/ios/brush-1024.png).
 
 - **The L** uses Source Serif 4 upright regular (400) at the same size in all four marks.
-- **The symbol** sits above the foot, level with the top of the L and never touching it. Use a notebook with three rings, a brush, or a folded page with two lines. The folded page has the same width, height and right edge as the notebook page without its binding.
+- **The symbol** sits above the foot, level with the top of the L and never touching it. Use a notebook with three rings, a pencil, or a folded page with two lines. The folded page has the same width, height and right edge as the notebook page without its binding.
 - **Line:** 17 px on the 512 px master, no fill. Sharp corners and square line ends, never rounded.
 - **Outlined:** the L is a shape in the SVG, so no font is needed.
 - **Height:** the L is 73% of the square.
