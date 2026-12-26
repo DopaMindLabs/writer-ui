@@ -13,7 +13,7 @@ export const TabsList = forwardRef<
   <TabsPrimitiveList
     ref={ref}
     className={cn(
-      'inline-flex h-9 items-center justify-center bg-paper-2 p-1 text-ink-3',
+      'inline-flex h-9 items-center gap-4 text-ink-3',
       className,
     )}
     {...props}
@@ -28,7 +28,7 @@ export const TabsTrigger = forwardRef<
   <TabsPrimitiveTrigger
     ref={ref}
     className={cn(
-      'inline-flex items-center justify-center whitespace-nowrap px-3 py-1 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-paper data-[state=active]:text-ink',
+      'inline-flex items-center justify-center whitespace-nowrap border-b border-transparent pb-0.5 font-sans text-[13px] transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:pointer-events-none disabled:opacity-50 data-[state=active]:border-ink data-[state=active]:font-medium data-[state=active]:text-ink',
       className,
     )}
     {...props}

@@ -20,14 +20,14 @@ export const SettingRow = ({
     <div
       data-testid={testId}
       className={cn(
-        'flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8',
+        'flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8',
         disabled && 'cursor-not-allowed opacity-60',
       )}
     >
       <div>
         <div
           data-testid={testId ? `${testId}-label` : undefined}
-          className="text-[14px] font-medium text-ink"
+          className="font-sans text-[14px] font-medium text-ink"
         >
           {label}
         </div>

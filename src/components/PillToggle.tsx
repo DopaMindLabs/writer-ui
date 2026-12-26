@@ -29,7 +29,7 @@ export const PillToggle = forwardRef<HTMLButtonElement, PillToggleProps>(
       onClick={onToggle}
       className={cn(
         `relative inline-flex ${SIZES[size].track} shrink-0 items-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink`,
-        on ? 'border-ink bg-ink' : 'border-rule bg-paper-2',
+        on ? 'border-ink bg-ink' : 'border-ink-3 bg-paper',
         className,
       )}
       {...rest}
@@ -38,7 +38,7 @@ export const PillToggle = forwardRef<HTMLButtonElement, PillToggleProps>(
         aria-hidden
         className={cn(
           `absolute top-[1px] left-[1px] ${SIZES[size].knob} rounded-full bg-paper transition-transform`,
-          on ? SIZES[size].on : 'translate-x-0',
+          on ? SIZES[size].on : 'translate-x-0 border border-ink-3',
         )}
       />
     </button>

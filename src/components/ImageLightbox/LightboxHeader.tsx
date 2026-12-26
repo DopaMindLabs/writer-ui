@@ -20,7 +20,6 @@ export const LightboxHeader = ({
       iconSize="sm"
       onClick={onClose}
       data-testid="image-lightbox-close"
-      className="text-ink-4"
     />
   </div>
 );

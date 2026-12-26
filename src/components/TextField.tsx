@@ -20,9 +20,9 @@ const textFieldRecipe = cva(
       {
         variant: 'baseline',
         tone: 'rest',
-        class: 'border-rule focus:border-ink',
+        class: 'border-rule focus:border-ink focus-visible:outline-none',
       },
-      { variant: 'baseline', tone: 'error', class: 'border-danger-base' },
+      { variant: 'baseline', tone: 'error', class: 'border-danger-base focus:border-ink focus-visible:outline-none' },
       { variant: 'baseline', tone: 'disabled', class: 'border-rule' },
     ],
     defaultVariants: { variant: 'baseline', tone: 'rest' },

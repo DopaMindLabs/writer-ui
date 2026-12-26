@@ -35,7 +35,7 @@ export const PageControls = ({
       <Eyebrow
         aria-live="polite"
         aria-label={positionLabel}
-        className={floating ? 'px-1' : 'whitespace-nowrap px-1 tabular-nums'}
+        className="whitespace-nowrap px-1 tabular-nums"
       >
         {page} / {total}
       </Eyebrow>

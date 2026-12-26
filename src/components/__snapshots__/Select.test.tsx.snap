@@ -129,7 +129,7 @@ exports[`Select > snapshot > should match the snapshot across all variants 1`] =
       </svg>
     </div>
     <div
-      class="group relative flex w-full items-center transition-colors border-b border-ink"
+      class="group relative flex w-full items-center transition-colors border-b border-danger-base"
     >
       <select
         aria-invalid="true"

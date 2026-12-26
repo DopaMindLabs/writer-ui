@@ -26,7 +26,7 @@ export const SearchableMenuOptions = ({
 }: SearchableMenuOptionsProps) => {
   if (items.length === 0) {
     return (
-      <p role="status" className="px-3.5 py-2 text-[13px] text-ink-4">
+      <p role="status" className="px-3.5 py-2 font-sans text-[13px] text-ink-3">
         {emptyLabel}
       </p>
     );

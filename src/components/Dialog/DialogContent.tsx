@@ -23,8 +23,8 @@ export const DialogContent = forwardRef<
       {...props}
     >
       {children}
-      <DialogPrimitiveClose className="absolute right-4 top-4 opacity-70 ring-offset-paper transition-opacity hover:opacity-100 focus:outline-none focus:ring-1 focus:ring-ink">
-        <X className="h-4 w-4" />
+      <DialogPrimitiveClose className="absolute right-2.5 top-2.5 inline-flex h-7 w-7 items-center justify-center text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink">
+        <X className="h-3.5 w-3.5" aria-hidden />
         <span className="sr-only">Close</span>
       </DialogPrimitiveClose>
     </DialogPrimitiveContent>

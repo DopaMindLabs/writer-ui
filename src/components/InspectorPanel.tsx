@@ -26,7 +26,7 @@ export const InspectorPanel = <Key extends string>({
       className,
     )}
   >
-    <div className="flex items-center gap-2 border-b border-rule px-4 py-3">
+    <div className="flex items-center gap-2 border-b border-rule-s px-4 py-3">
       <span data-testid={testId && `${testId}-name`} className={cn(eyebrowRecipe(), 'flex-1 truncate')}>
         {title}
       </span>
@@ -35,10 +35,10 @@ export const InspectorPanel = <Key extends string>({
         icon="collapse"
         label={collapseLabel}
         onClick={onCollapse}
-        className="hidden h-5 w-5 md:inline-flex"
+        className="-m-1 hidden md:inline-flex"
       />
     </div>
-    <div className="flex border-b border-rule">
+    <div className="flex border-b border-rule-s">
       {items.map(({ id, label }) => (
         <ButtonBase
           key={id}
@@ -46,8 +46,8 @@ export const InspectorPanel = <Key extends string>({
           onClick={() => { onSelect(id); }}
           aria-current={active === id ? 'page' : undefined}
           className={cn(
-            'flex-1 border-b-2 px-1.5 py-2 text-center font-sans text-[12px] transition-colors',
-            active === id ? 'border-ink text-ink' : 'border-transparent text-ink-3 hover:text-ink-2',
+            '-mb-px flex-1 border-b-2 px-1.5 py-2 text-center font-sans text-[12px] transition-colors',
+            active === id ? 'border-ink font-medium text-ink' : 'border-transparent text-ink-3 hover:text-ink-2',
           )}
         >
           {label}

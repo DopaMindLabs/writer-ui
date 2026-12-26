@@ -14,10 +14,10 @@ export const ContextMenuRadioItem = forwardRef<
 >(({ className, children, ...props }, ref) => (
   <ContextMenuPrimitiveRadioItem
     ref={ref}
-    className={cn(ITEM_CLASS, 'pl-7', className)}
+    className={cn(ITEM_CLASS, 'pl-9', className)}
     {...props}
   >
-    <span className="absolute left-2 flex items-center justify-center">
+    <span className="absolute left-3.5 flex items-center justify-center">
       <ContextMenuPrimitiveItemIndicator>
         <Icon icon={Check} size="xs" />
       </ContextMenuPrimitiveItemIndicator>

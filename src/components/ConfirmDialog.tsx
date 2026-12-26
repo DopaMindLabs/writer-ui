@@ -37,14 +37,18 @@ export const ConfirmDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         data-testid="confirm-dialog"
-        className="max-w-sm"
+        className="max-w-[400px]"
         {...(description ? {} : { 'aria-describedby': undefined })}
       >
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
-          {description && <DialogDescription>{description}</DialogDescription>}
+          {description && (
+            <DialogDescription className="text-[13px] italic text-ink-3">
+              {description}
+            </DialogDescription>
+          )}
         </DialogHeader>
-        <div className="mt-2 flex justify-end gap-2">
+        <div className="-mx-6 -mb-6 mt-2 flex justify-end gap-2 border-t border-rule px-6 py-3.5">
           <DialogClose asChild>
             <Button kind="secondary" size="sm" data-testid="confirm-dialog-cancel">
               {cancelLabel}

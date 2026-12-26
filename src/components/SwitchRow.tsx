@@ -20,7 +20,7 @@ export const SwitchRow = ({
     aria-checked={checked}
     disabled={disabled}
     onClick={() => { onChange(!checked); }}
-    className="inline-flex min-h-[var(--control,2rem)] w-full items-center justify-between gap-3 text-left text-ink-2 disabled:opacity-40"
+    className="inline-flex min-h-[var(--control,2rem)] w-full items-center justify-between gap-3 text-left text-ink-2 disabled:opacity-50"
   >
     {label}
     <span

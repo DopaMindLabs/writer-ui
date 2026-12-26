@@ -14,7 +14,7 @@ export const TooltipContent = forwardRef<
       ref={ref}
       sideOffset={sideOffset}
       className={cn(
-        'z-50 overflow-hidden bg-ink px-2 py-1 text-xs text-paper shadow-overlay-tooltip animate-in fade-in-0 zoom-in-95',
+        'z-50 overflow-hidden border border-rule bg-paper px-2 py-1 font-sans text-[12px] text-ink-2 shadow-overlay-tooltip animate-in fade-in-0 zoom-in-95',
         className,
       )}
       {...props}

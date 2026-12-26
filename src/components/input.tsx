@@ -9,7 +9,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       ref={ref}
       type={type}
       className={cn(
-        'flex h-9 w-full border border-rule bg-paper px-3 py-1 text-sm placeholder:text-ink-4 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:cursor-not-allowed disabled:opacity-50',
+        'flex h-9 w-full border-0 border-b border-rule bg-transparent px-0 py-1.5 font-sans text-[14px] text-ink transition-colors placeholder:text-ink-4 focus:border-ink focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-paper-2 disabled:text-ink-4',
         className,
       )}
       {...props}

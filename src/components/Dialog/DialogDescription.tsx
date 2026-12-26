@@ -8,7 +8,7 @@ export const DialogDescription = forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitiveDescription
     ref={ref}
-    className={cn('text-sm text-ink-3', className)}
+    className={cn('font-serif text-[14px] leading-[1.55] text-ink-2', className)}
     {...props}
   />
 ));

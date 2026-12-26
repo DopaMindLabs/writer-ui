@@ -84,6 +84,11 @@ describe.each(themeNames)('contrast in the %s palette', theme => {
   const highContrast = theme.startsWith('hc');
   const text = highContrast ? 7 : 4.5;
 
+  it.each(['ink', 'ink-2', 'ink-3'] as const)('keeps %s readable on the page', ink => {
+    expect(contrast(palette[ink], palette.paper)).toBeGreaterThanOrEqual(text);
+    expect(contrast(palette[ink], palette['paper-2'])).toBeGreaterThanOrEqual(text);
+  });
+
   it.each(['danger', 'warning', 'success', 'info'] as const)('keeps %s readable on the page and in its box', role => {
     expect(contrast(palette[role], palette.paper)).toBeGreaterThanOrEqual(text);
     expect(contrast(palette[`${role}-base`], palette.paper)).toBeGreaterThanOrEqual(3);

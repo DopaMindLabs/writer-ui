@@ -10,11 +10,11 @@ export const DropdownMenuSubTrigger = forwardRef<
 >(({ className, children, ...props }, ref) => (
   <DropdownMenuPrimitiveSubTrigger
     ref={ref}
-    className={cn(itemClass, 'data-[state=open]:bg-paper-2', className)}
+    className={cn(itemClass, 'data-[state=open]:bg-paper-2 data-[state=open]:text-ink', className)}
     {...props}
   >
     {children}
-    <ChevronRight className="ml-auto h-3.5 w-3.5 shrink-0 text-ink-4" aria-hidden />
+    <ChevronRight className="ml-auto h-3.5 w-3.5 shrink-0 text-ink-3" aria-hidden />
   </DropdownMenuPrimitiveSubTrigger>
 ));
 DropdownMenuSubTrigger.displayName = DropdownMenuPrimitiveSubTrigger.displayName;

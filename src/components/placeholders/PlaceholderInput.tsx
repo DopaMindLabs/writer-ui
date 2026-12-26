@@ -14,8 +14,8 @@ export const PlaceholderInput = ({
       aria-hidden
       style={{ width }}
       className={cn(
-        'inline-block border border-rule bg-paper px-2.5 py-1.5 text-[14px] text-ink',
-        mono && 'font-mono text-[12px] tracking-wider',
+        'inline-block border-b border-rule py-1.5 font-sans text-[14px] text-ink',
+        mono && 'font-mono text-[12px]',
       )}
     >
       {value}
