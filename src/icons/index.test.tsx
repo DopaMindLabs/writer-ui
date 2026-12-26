@@ -2,9 +2,10 @@ import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { Brush, StrokeSample } from './index.js';
-import { Icon, IconButton } from './icon.js';
-import { MenuItem } from '../MenuItem.js';
-import { FormattingButton } from '../FormattingButton.js';
+import { Icon } from './icon.js';
+import { IconButton } from '../components/IconButton.js';
+import { MenuItem } from '../components/MenuItem.js';
+import { FormattingButton } from '../components/FormattingButton.js';
 
 it('keeps named action icons out of the accessible labels for controls', () => {
   render(<>

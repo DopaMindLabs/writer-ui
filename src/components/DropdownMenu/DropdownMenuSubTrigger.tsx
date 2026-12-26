@@ -1,0 +1,20 @@
+import { forwardRef } from 'react';
+import { cn } from '../../lib/cn.js';
+import { ChevronRight } from '../../icons/index.js';
+import { DropdownMenuPrimitiveSubTrigger } from '../dropdown-menu.primitives.js';
+import { itemClass } from './menuStyles.js';
+
+export const DropdownMenuSubTrigger = forwardRef<
+  React.ComponentRef<typeof DropdownMenuPrimitiveSubTrigger>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitiveSubTrigger>
+>(({ className, children, ...props }, ref) => (
+  <DropdownMenuPrimitiveSubTrigger
+    ref={ref}
+    className={cn(itemClass, 'data-[state=open]:bg-paper-2', className)}
+    {...props}
+  >
+    {children}
+    <ChevronRight className="ml-auto h-3.5 w-3.5 shrink-0 text-ink-4" aria-hidden />
+  </DropdownMenuPrimitiveSubTrigger>
+));
+DropdownMenuSubTrigger.displayName = DropdownMenuPrimitiveSubTrigger.displayName;
