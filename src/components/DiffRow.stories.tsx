@@ -7,7 +7,7 @@ const meta = {
   args: { row: { kind: 'equal', left: '', right: '' } },
   decorators: [
     (Story) => (
-      <div className="grid w-[640px] grid-cols-2 border border-rule text-body-sm">
+      <div className="grid w-[560px] grid-cols-2 border border-rule text-body-sm">
         <Story />
       </div>
     ),

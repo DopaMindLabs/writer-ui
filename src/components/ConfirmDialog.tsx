@@ -47,7 +47,7 @@ export const ConfirmDialog = ({
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           {description && (
-            <DialogDescription className="text-control italic text-ink-3">
+            <DialogDescription className="text-note text-ink-3">
               {description}
             </DialogDescription>
           )}
