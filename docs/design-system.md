@@ -85,7 +85,7 @@ The application supplies translated labels, navigation destinations and any doma
 
 ## Interface icons
 
-Pass an [action or destination name](../src/icons/iconNames.ts) to `IconButton`, `MenuItem`, `FormattingToolbar`, `TabLink` or `MobileTabBar`. Use `Icon` for standalone symbols. The control supplies the accessible name and its icon is decorative. A standalone icon that conveys information needs an `aria-label`. The `/icon` entry exports `Icon`, `IconButton` and the `IconName` type.
+Pass an [action or destination name](../src/icons/iconNames.ts) to `IconButton`, `MenuItem`, `FormattingToolbar`, `TabLink`, `MobileTabBar` or `QuickLink`. Use `Icon` for standalone symbols. The control supplies the accessible name and its icon is decorative. A standalone icon that conveys information needs an `aria-label`. The `/icon` entry exports `Icon`, `IconButton` and the `IconName` type.
 
 Use `InspectorRail` and `InspectorPanel` from the `/InspectorRail` entry for the collapsed and expanded inspector. Share the same list of `{ id, label }` items, active ID and selection handler between them. The rail recognises `outline`, `info`, `history` and `actions`. For a custom section ID, supply an explicit `icon`. The host supplies the panel contents.
 

@@ -10,7 +10,7 @@ import {
   MoveHorizontal, PanelBottom, PanelLeft, PanelRight, Pencil, PenLine, Pilcrow, Pin, Plus,
   Printer, Quote, Redo2, RefreshCw, RotateCcw, RotateCw, Search, Settings, Share, Shrink,
   Smartphone, Smile, Sparkles, SquareDashed, SquareLibrary, Strikethrough, StrokeSample,
-  SunMoon, Tag, TextCursor, TextSearch, Trash2, TriangleAlert, Underline, Undo2, X,
+  SunMoon, Tag, TextCursor, TextSearch, Trash2, TriangleAlert, Underline, Undo2, Upload, X,
   type LucideIcon,
 } from './index.js';
 
@@ -117,6 +117,7 @@ const icons = {
   swapSides: ArrowLeftRight,
   thisComputer: Monitor,
   turnPage: RotateCw,
+  upload: Upload,
   waiting: Clock,
   warning: TriangleAlert,
   zotero: SquareLibrary,
