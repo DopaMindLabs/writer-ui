@@ -7,6 +7,7 @@
   "files": [
     "dist",
     "styles/tailwind.css",
+    "src/palettes.scss",
     "docs",
     "icons"
   ],
@@ -399,6 +400,7 @@
       "types": "./dist/components/input.d.ts",
       "default": "./dist/components/input.js"
     },
+    "./palettes.scss": "./src/palettes.scss",
     "./palettes": {
       "types": "./dist/palettes.d.ts",
       "default": "./dist/palettes.js"
@@ -462,7 +464,7 @@
   "scripts": {
     "prepare": "npm run build",
     "build:palettes": "node scripts/build-palettes.mjs",
-    "build": "tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json && npm run build:palettes && node scripts/build-assets.mjs",
+    "build": "npm run build:palettes && tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json && node scripts/build-assets.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src scripts .storybook vitest.setup.ts",
     "test": "vitest run",
@@ -526,6 +528,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-router-dom": "7.18.7",
+    "sass": "1.109.0",
     "storybook": "11.0.5",
     "tailwindcss": "4.3.5",
     "tailwindcss-animate": "1.0.7",

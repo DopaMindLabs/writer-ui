@@ -47,7 +47,18 @@ For routing, install the optional React Router DOM 7 peer and provide a router. 
 
 ## Colour palettes
 
-[The palettes](src/palettes.ts) define the colours for `light`, `dark`, `hc-light` and `hc-dark`. Set `data-theme` on the document element. Use CSS variables such as `var(--paper)` and `var(--ink)` in controls so they follow theme changes and host overrides.
+[The Sass palettes](src/palettes.scss) define the colours for `light`, `dark`, `hc-light` and `hc-dark`. Set `data-theme` on the document element. Use CSS variables such as `var(--paper)` and `var(--ink)` in controls so they follow theme changes and host overrides.
+
+For SCSS, use the public module with Vite. Its `token` function checks the name at compile time and returns a CSS variable. The module emits no CSS until you include the `themes` mixin. Skip the mixin if you already load Writer UI styles, tokens or Tailwind.
+
+```scss
+@use '@dopamindlabs/writer-ui/palettes.scss' as ui;
+
+.page {
+  background: ui.token(paper);
+  color: ui.token(ink);
+}
+```
 
 For a canvas, export or other consumer that needs the built-in values, use the standalone entry.
 

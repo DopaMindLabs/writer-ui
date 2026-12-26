@@ -1,18 +1,34 @@
 // @vitest-environment node
 import { globSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import tailwind from '@tailwindcss/postcss';
 import postcss from 'postcss';
+import { compileString } from 'sass';
 import { palettes, themeNames } from '@dopamindlabs/writer-ui/palettes';
 
 const resolve = createRequire(import.meta.url).resolve;
+
+it('exposes fixed Sass colours and live theme variables without emitting duplicate themes', () => {
+  const file = resolve('@dopamindlabs/writer-ui/palettes.scss');
+  const compile = (rules: string) => compileString(`
+    @use 'sass:map';
+    @use 'palettes' as ui;
+    ${rules}
+  `, { loadPaths: [dirname(file)] }).css;
+  const css = compile('.page { color: ui.token(ink); background: map.get(ui.$palettes, light, paper); }');
+  expect(css).toContain('color: var(--ink)');
+  expect(css).toContain(`background: ${palettes.light.paper}`);
+  expect(css).not.toContain(':root');
+  expect(compile('@include ui.themes;')).toContain(':root');
+  expect(() => compile('.page { color: ui.token(missing); }')).toThrow(/Unknown colour token/);
+});
 
 it('ships the same colour tokens in the public palettes and CSS', () => {
   expect(themeNames).toEqual(['light', 'dark', 'hc-light', 'hc-dark']);
   const root = postcss.parse(readFileSync(resolve('@dopamindlabs/writer-ui/tokens.css'), 'utf8'));
   for (const theme of themeNames) {
-    const selector = theme === 'light' ? ':root' : `[data-theme='${theme}']`;
+    const selector = theme === 'light' ? ':root' : `[data-theme=${theme}]`;
     const properties = new Map<string, string>();
     root.walkRules(selector, rule => {
       rule.walkDecls(decl => { properties.set(decl.prop, decl.value); });
@@ -43,7 +59,7 @@ it('keeps literal colours out of component implementations', () => {
   const source = import.meta.dirname;
   const files = globSync('**/*.{ts,tsx}', {
     cwd: source,
-    exclude: ['palettes.ts', '**/*.{stories,fixture,test}.{ts,tsx}'],
+    exclude: ['palettes.generated.ts', '**/*.{stories,fixture,test}.{ts,tsx}'],
   });
   expect(files).toContain(join('components', 'Swatch.tsx'));
   const literal = /#[\da-f]{3,8}\b|\b(?:rgba?|hsla?|oklch)\(\s*[\d.]/i;

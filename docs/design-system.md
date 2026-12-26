@@ -8,9 +8,11 @@ The compiled `/styles.css` entry includes tokens and component utilities. Tailwi
 
 ## Colour palettes
 
-Edit [src/palettes.ts](../src/palettes.ts) to change a colour. Each key defines a CSS variable and a Tailwind colour. For example, `danger-bg` supplies both `var(--danger-bg)` and `bg-danger-bg`. Add a new key to `light` and supply it in every other palette. TypeScript checks that the themes agree. Keep the fixed settings samples in `accentSwatches` and `themeSwatches` separate from selectable document themes.
+Edit [src/palettes.scss](../src/palettes.scss) to change a colour. The [TypeScript API](../src/palettes.ts) reads the same Sass maps. Each key defines a CSS variable and a Tailwind colour. For example, `danger-bg` supplies both `var(--danger-bg)` and `bg-danger-bg`. Add a new key to `$light` and supply it in every other palette. TypeScript checks that the themes agree. Keep the fixed settings samples in `$accent-swatches` and `$theme-swatches` separate from selectable document themes.
 
-The package and Storybook builds generate the CSS variables and Tailwind mappings in `dist/`. During a Storybook session, run `npm run build:palettes` after edits to refresh the styles. Check **Foundations → Colours** and use the theme toolbar to review controls. [Other tokens](../styles/tokens.css) and [utilities](../styles/theme.css) stay in CSS.
+The package and Storybook builds generate `src/palettes.generated.ts`, CSS variables and Tailwind mappings. Only edit the source SCSS. During a Storybook session, run `npm run build:palettes` after edits to refresh the styles. Check **Foundations → Colours** and use the theme toolbar to review controls. [Other tokens](../styles/tokens.css) and [utilities](../styles/theme.css) stay in CSS.
+
+Import [the Sass module](../README.md#colour-palettes) with `@use`. Use `ui.token(ink)` for a live colour and `map.get(ui.$palettes, light, ink)` with `@use 'sass:map'` for a fixed preview. Include `@include ui.themes;` once only when the host needs colour variables without the other styles. With Dart Sass’s Node package importer, the module URL is `pkg:@dopamindlabs/writer-ui/palettes.scss`.
 
 The `/palettes` entry exports `palettes`, `themeNames` and the types `ThemeName`, `ColourToken` and `Palette`. These values describe the built-in themes. For live host overrides use CSS variables or read them with `getComputedStyle`.
 
