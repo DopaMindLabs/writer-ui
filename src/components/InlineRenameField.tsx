@@ -1,7 +1,8 @@
 import { useId, type KeyboardEvent } from 'react';
+import { StatusGlyph } from './StatusGlyph.js';
 import { TextField } from './TextField.js';
 import { cn } from '@/lib/cn.js';
-import { eyebrowRecipe } from './recipes.js';
+import { eyebrowRecipe } from './Eyebrow.recipe.js';
 
 interface InlineRenameFieldProps {
   label: string;
@@ -19,11 +20,12 @@ export const InlineRenameField = ({
 }: InlineRenameFieldProps) => {
   const id = useId();
   const errorId = `${testId ?? id}-error`;
-  const heading = variant === 'heading';
+  const hasError = error !== null;
+  const isHeading = variant === 'heading';
   return (
     <div className="flex min-w-0 flex-1 flex-col">
       <TextField
-        variant="bare"
+        error={hasError}
         autoFocus
         value={value}
         onChange={(event) => { onChange(event.target.value); }}
@@ -31,20 +33,23 @@ export const InlineRenameField = ({
         onFocus={(event) => { event.currentTarget.select(); }}
         onKeyDown={onKeyDown}
         aria-label={label}
-        aria-invalid={error !== null || undefined}
-        aria-describedby={error !== null ? errorId : undefined}
+        aria-describedby={hasError ? errorId : undefined}
         data-testid={testId && `${testId}-input`}
-        className={heading ? cn(eyebrowRecipe({ tone: 'inherit' }), 'flex-1') : 'flex-1 py-1.5 text-[13px]'}
+        className={cn(
+          'flex-1',
+          isHeading ? cn(eyebrowRecipe({ tone: 'inherit' }), 'py-0') : 'text-control',
+        )}
       />
-      {error !== null && (
-        <span
+      {hasError && (
+        <StatusGlyph
+          kind="error"
           id={errorId}
           role="alert"
           data-testid={testId && errorId}
-          className={heading ? 'pt-0.5 font-sans text-[12px] text-danger' : 'pb-1 text-[12px] text-danger'}
+          className={isHeading ? 'pt-0.5' : 'pb-1'}
         >
           {error}
-        </span>
+        </StatusGlyph>
       )}
     </div>
   );

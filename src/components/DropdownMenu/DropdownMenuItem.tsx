@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
-import { DropdownMenuPrimitiveItem } from '@/components/dropdown-menu.primitives.js';
-import { itemClass } from './menuStyles.js';
+import { DropdownMenuPrimitiveItem } from './DropdownMenu.primitives.js';
+import { menuItemClass } from '@/components/menuStyles.js';
 
 export const DropdownMenuItem = forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitiveItem>,
@@ -9,7 +9,7 @@ export const DropdownMenuItem = forwardRef<
 >(({ className, ...props }, ref) => (
   <DropdownMenuPrimitiveItem
     ref={ref}
-    className={cn(itemClass, className)}
+    className={cn(menuItemClass, className)}
     {...props}
   />
 ));

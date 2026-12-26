@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { ButtonBase } from './Button.js';
+import { ButtonBase } from './ButtonBase.js';
 import { cn } from '@/lib/cn.js';
 import { Eyebrow } from './Eyebrow.js';
-import { Icon, type IconName } from '@/icons/icon.js';
+import { Icon, type IconName } from '@/icons/Icon.js';
 
 export interface ReaderRailProps<Key extends IconName> {
   items: readonly { id: Key; label: string; count?: number; testId?: string }[];
@@ -27,14 +27,14 @@ export const ReaderRail = <Key extends IconName>({
           onClick={() => { onChange(active === id ? null : id); }}
           className={cn(
             'pointer-events-auto relative flex h-8 w-8 items-center justify-center transition-colors',
-            active === id ? 'bg-ink text-paper' : 'text-ink-3 hover:text-ink',
+            active === id ? 'writer-selected' : 'text-ink-3 hover:text-ink',
           )}
         >
           <span className="sr-only">{label}</span>
           <Icon icon={id} />
           {count > 0 && (
             <Eyebrow
-              tone={active === id ? 'paper' : 'ink3'}
+              tone={active === id ? 'inherit' : 'ink3'}
               data-testid={itemId && `${itemId}-count`}
               className="absolute right-0.5 top-0.5"
             >

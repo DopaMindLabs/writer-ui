@@ -15,7 +15,7 @@ const findsNothing: QrScanner = {
 const refusal = (name: string): Error => Object.assign(new Error('refused'), { name });
 
 const meta = {
-  title: 'Molecules/QrScanInput',
+  title: 'Media/QrScanInput',
   component: QrScanInput,
   args: {
     cameraLabel: 'Point your camera at the code',

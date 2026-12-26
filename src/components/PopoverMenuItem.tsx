@@ -1,56 +1,41 @@
-import { PopoverClose } from './popover.js';
+import { cn } from '@/lib/cn.js';
 import { Link } from './Link.js';
+import { menuItemRecipe } from './MenuItem.recipe.js';
+import { PopoverClose } from '@/components/Popover/index.js';
 import type { PopoverMenuItemProps } from './PopoverMenuItem.types.js';
-import { PopoverMenuItemContent } from './PopoverMenuItemContent.js';
 
 export const PopoverMenuItem = ({
-  children,
-  href,
-  onClick,
-  badge,
-  kbd,
-  danger,
-  muted,
-  disabled,
-  testId,
+  children, href, onClick, badge, kbd, danger, muted, disabled, testId,
 }: PopoverMenuItemProps) => {
-  const inner = (
-    <PopoverMenuItemContent
-      badge={badge}
-      kbd={kbd}
-      danger={danger}
-      muted={muted}
-      disabled={disabled}
-      testId={testId}
-    >
-      {children}
-    </PopoverMenuItemContent>
+  const className = cn(
+    menuItemRecipe({ disabled }),
+    !disabled && danger && 'writer-menu-item-danger',
+    !disabled && muted && 'writer-menu-item-muted',
   );
-  if (disabled)
-    return (
-      <span data-testid={testId} className="block w-full">
-        {inner}
-      </span>
-    );
-  if (href) {
-    return (
-      <PopoverClose asChild>
-        <Link to={href} data-testid={testId} className="block w-full">
-          {inner}
-        </Link>
-      </PopoverClose>
-    );
+  const content = (
+    <>
+      <span className="flex-1">{children}</span>
+      {badge !== undefined && (
+        <span data-testid={testId && `${testId}-badge`} className="writer-caption shrink-0">
+          {badge}
+        </span>
+      )}
+      {kbd && <span className="writer-caption shrink-0">{kbd}</span>}
+    </>
+  );
+
+  if (disabled) {
+    return <span data-testid={testId} className={className}>{content}</span>;
   }
   return (
     <PopoverClose asChild>
-      <button
-        type="button"
-        onClick={onClick}
-        data-testid={testId}
-        className="block w-full text-left"
-      >
-        {inner}
-      </button>
+      {href ? (
+        <Link to={href} data-testid={testId} className={className}>{content}</Link>
+      ) : (
+        <button type="button" onClick={onClick} data-testid={testId} className={className}>
+          {content}
+        </button>
+      )}
     </PopoverClose>
   );
 };

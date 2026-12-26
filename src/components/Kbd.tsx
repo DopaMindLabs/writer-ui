@@ -5,8 +5,8 @@ import { formatChord } from '@/lib/formatChord.js';
 const kbdRecipe = cva('', {
   variants: {
     variant: {
-      hint: 'font-sans text-[12px] text-ink-3',
-      inline: 'font-mono text-[0.85em] text-ink',
+      hint: 'writer-caption',
+      inline: 'text-code text-ink',
     },
   },
   defaultVariants: { variant: 'hint' },

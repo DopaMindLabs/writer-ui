@@ -23,7 +23,7 @@ export const SecretField = ({
   autoFocus,
   'data-testid': testId,
 }: SecretFieldProps) => (
-  <label className="flex flex-col gap-1 text-[13px] text-ink-2">
+  <label className="flex flex-col gap-1 text-control text-ink-2">
     {label}
     <TextField
       type={type}

@@ -3,16 +3,16 @@
 exports[`TextSetting > snapshot > should match the snapshot of the field with a label and hint 1`] = `
 <div>
   <div
-    class="flex flex-col gap-2 border-b border-rule/60 py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
+    class="flex flex-col gap-2 border-b border-rule-s py-4 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8"
   >
     <div>
       <div
-        class="text-[14px] font-medium text-ink"
+        class="text-field font-medium text-ink"
       >
         Space name
       </div>
       <div
-        class="mt-1 max-w-[520px] font-serif text-[13px] italic text-ink-3"
+        class="mt-1 max-w-[520px] text-note text-ink-3"
       >
         Shown in the rail and title bar.
       </div>
@@ -20,7 +20,7 @@ exports[`TextSetting > snapshot > should match the snapshot of the field with a 
     <div>
       <input
         aria-label="Space name"
-        class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 border-rule focus:border-ink"
+        class="writer-field text-field leading-tight writer-field-line writer-field-padded"
         data-testid="field"
         type="text"
         value="Novel"

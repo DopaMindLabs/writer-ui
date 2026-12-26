@@ -6,6 +6,33 @@ Use Storybook to review each control in context. Set the theme in the toolbar an
 
 The compiled `/styles.css` entry includes tokens and component utilities. Tailwind 4 hosts can [import `/tailwind.css`](../README.md#use-with-tailwind-css-4) to generate their own utilities. Use `/tokens.css` alone for access to the variables without component utilities.
 
+## Theming controls
+
+Load either stylesheet entry once. Set `data-theme` on the document element and override the shared variables after the import. This also covers menus and dialogs that render outside the app root. To try the same changes on a single panel, set the variables on that panel. Storybook’s **Foundations → Theming → Host Overrides** lets you adjust the type, spacing and action colour together.
+
+```css
+:root {
+  --writer-font-sans: system-ui, sans-serif;
+  --writer-text-control: 15px;
+  --writer-control-md: 2.5rem;
+  --writer-field-padding-y: 0.5rem;
+  --writer-menu-padding-x: 1.25rem;
+  --writer-action-bg: var(--info);
+  --writer-action-ink: var(--paper);
+  --writer-action-hover: var(--ink);
+}
+```
+
+| To change | Edit |
+| --- | --- |
+| Fonts, type scale, control heights and spacing | [styles/tokens.css](../styles/tokens.css) defines the `--writer-*` defaults. |
+| Primary buttons, selected chips, tools and switches | Set `--writer-action-bg` and `--writer-action-ink` together. Check the contrast of both colours in every theme. The preview controls use the same pair. |
+| Field states and menu highlights | Override `--writer-field-focus`, `--writer-field-error`, `--writer-menu-highlight` and `--writer-menu-highlight-ink`. High-contrast menus also show an inset outline. |
+| Shared layout or interaction states | Edit the named rules in [styles/components.css](../styles/components.css). For example, `.writer-field-line` styles both standalone inputs and wrappers with icons. The `components` layer lets a caller override a default with a utility in `className`. |
+| Typography roles | Add a `text-*` utility in [styles/theme.css](../styles/theme.css). Run `npm run build:palettes` to refresh the theme and generate the list used by [cn](../src/lib/cn.ts). |
+
+Keep state in React and style it with the existing attributes, such as `aria-pressed`, `aria-invalid` and Radix’s `data-highlighted`. Keep shared recipes in the component folder when a prop chooses between classes. Use the same class for a control and its preview.
+
 ## Colour palettes
 
 Edit [src/palettes.scss](../src/palettes.scss) to change a colour. The [TypeScript API](../src/palettes.ts) reads the same Sass maps. Each key defines a CSS variable and a Tailwind colour. For example, `danger-bg` supplies both `var(--danger-bg)` and `bg-danger-bg`. Add a new key to `$light` and supply it in every other palette. TypeScript checks that the themes agree. Keep the fixed settings samples in `$accent-swatches` and `$theme-swatches` separate from selectable document themes.
@@ -18,11 +45,12 @@ The `/palettes` entry exports `palettes`, `themeNames` and the types `ThemeName`
 
 | Role | Guidance |
 | --- | --- |
-| Surfaces and text | Use `paper` and `paper-2` for surfaces, `ink` for primary copy and `ink-2` for secondary text. Reserve lighter tones for low-emphasis details. |
+| Surfaces and text | Use `paper` and `paper-2` for surfaces, `ink` for primary copy, `ink-2` for secondary text and `ink-3` for captions. Use `ink-4` only for disabled controls and placeholders. |
 | Structure | Use square corners and one-pixel `rule` or `rule-s` dividers. Reserve overlay shadows and scrims for floating surfaces. |
-| Feedback | Pair each of `success`, `info`, `warning` and `danger` with its background, a label and a meaningful symbol. Each role has a plain name for words on the page, `-base` for icons and borders on the page, and `-bg` for a coloured box. Inside the box use `-bg-ink` for words and `-bg-icon` for the symbol, because one colour cannot stay readable in both places. The error status uses the danger palette. |
+| Feedback | Pair each of `success`, `info`, `warning` and `danger` with its background, a label and a meaningful symbol. On the page, use the plain name for words and `-base` for icons, field lines and a banner's edge. For a coloured box, use `-bg` with `-bg-ink` for its words and `-bg-icon` for its icon. Never put `ink-*` or the plain name on a coloured box, because the box is dark in some themes. The error status uses the danger palette. See **Foundations → Colours** in Storybook. |
 | Content | Reserve `hl-*` for annotations and `presence-*` for collaborator indicators. Words on a highlight are dark in every theme. |
-| Type | Geist for controls and captions, Source Serif 4 for prose and editorial headings, Geist Mono for code and file names only. The host can load those fonts or use the system fallbacks. |
+| Type | Geist for controls and captions, Source Serif 4 for prose and editorial headings, Geist Mono for code and file names only. The stylesheet sets Geist once on the page. The host can load those fonts or use the system fallbacks. |
+| Text styles | Use one named style in place of a font, size and spacing: `text-caption`, `text-control` and `text-field` for Geist at 12, 13 and 14 px; `text-body`, `text-prose`, `text-note` and `text-quote` for serif text; `text-card-title`, `text-heading`, `text-title`, `text-section-title`, `text-page-title` and `text-display` for headings; `text-code` for code. The [theme build](#theming-controls) registers these names automatically. |
 | Captions | Labels, dates, counts and shortcuts are Geist 12 px in `ink-3`, in sentence case, with no added letter-spacing. |
 
 Set `data-theme` on the document element so menus, dialogs and tooltips mounted outside the app root inherit the selected palette. The default is `light`. The other values are `dark`, `hc-light` and `hc-dark`. Applications own theme selection and persistence. To customise a palette, override the semantic variables on the same element after loading the stylesheet. The component utilities use CSS layers and omit a page-wide reset. The controls assume the host has one: load Tailwind's `preflight.css`, as Writer and this Storybook do, or an equivalent that clears list, button and fieldset styles and sets a line height of 1.5.
@@ -34,14 +62,16 @@ Set `data-theme` on the document element so menus, dialogs and tooltips mounted 
 - `FileInputTrigger` supplies the click handler and resets the input so the user can choose the same file again. Pass the selected files to the app through `onPick`. Give the input an `aria-label` to make it available to assistive technology alongside the trigger.
 
 - Use a primary button for the main action. Choose a secondary or ghost button for supporting actions. Give every icon-only button an accessible name. Keep a visible focus indicator and check disabled states.
+- Text fields and selects have a line underneath. A framed text area has a full border. Both keep the error colour during keyboard focus, with a separate outline to show focus.
 - Pair every field with a label. Use a fieldset and legend for related choices. Provide a visible error message and connect it to the field.
 - Give dialogs a title and description. Put focus on the first useful control, support Escape to dismiss, and return focus to the trigger. Keep the trigger mounted until focus returns.
+- Put a notice that must be seen from any screen in `NoticeDock`. It sits top right on tablet and desktop, and across the full width above the bottom tabs on phones. Set `--notice-top` or `--notice-bottom` when the app's bars have a different height.
 - Use menus for actions and popovers for small panels. Test arrow keys and dismissal. Tooltip content supplements the control's accessible name.
 - Respect the system motion preference. The host can explicitly set `data-motion="reduced"` or `data-motion="full"` on the document element. Check reduced motion and keyboard operation under each theme.
 
 ## Host inputs
 
-The application supplies translated labels, navigation destinations and any domain data. Keep application stores, persistence and device configuration in the host.
+The application supplies translated labels, navigation destinations and any domain data. Writer UI holds no words of its own: every label is a prop, those for screen readers included, and [ownText.test.ts](../src/components/ownText.test.ts) checks it. Keep application stores, persistence and device configuration in the host.
 
 - `QrCode` requires `value`, `label` and an `encode` function. The `QrEncoder` contract accepts the text and an object containing `ecc`, and returns SVG `viewBox` and `path` strings. Provide `unencodableLabel` for values beyond the encoder's limits.
 - `QrScanInput` accepts a `scanner` implementing [QrScanner](../src/components/QrScanInput/QrScanner.ts), `onScan` and labels. The host supplies the decoder and any WASM assets.
@@ -55,7 +85,7 @@ The application supplies translated labels, navigation destinations and any doma
 
 ## Interface icons
 
-Pass an [action or destination name](../src/icons/iconNames.ts) to `IconButton`, `MenuItem`, `FormattingToolbar`, `TabLink` or `MobileTabBar`. Use `Icon` for standalone symbols. The control supplies the accessible name and its icon is decorative. A standalone icon that conveys information needs an `aria-label`. The `/icon` entry exports `Icon`, `IconButton` and the `IconName` type.
+Pass an [action or destination name](../src/icons/iconNames.ts) to `IconButton`, `MenuItem`, `FormattingToolbar`, `TabLink`, `MobileTabBar` or `QuickLink`. Use `Icon` for standalone symbols. The control supplies the accessible name and its icon is decorative. A standalone icon that conveys information needs an `aria-label`. The `/icon` entry exports `Icon`, `IconButton` and the `IconName` type.
 
 Use `InspectorRail` and `InspectorPanel` from the `/InspectorRail` entry for the collapsed and expanded inspector. Share the same list of `{ id, label }` items, active ID and selection handler between them. The rail recognises `outline`, `info`, `history` and `actions`. For a custom section ID, supply an explicit `icon`. The host supplies the panel contents.
 
@@ -71,13 +101,13 @@ Choose a mark from the [web artwork](../src/icons/web/). All marks are available
 | --- | --- | --- | --- |
 | Monogram | `monogram-icon.svg` | `monogram-icon-maskable.svg` | `monogram-icon-monochrome.svg` |
 | Journal | `journal-icon.svg` | `journal-icon-maskable.svg` | `journal-icon-monochrome.svg` |
-| Brush | `brush-icon.svg` | `brush-icon-maskable.svg` | `brush-icon-monochrome.svg` |
+| Pencil | `brush-icon.svg` | `brush-icon-maskable.svg` | `brush-icon-monochrome.svg` |
 | Page | `page-icon.svg` | `page-icon-maskable.svg` | `page-icon-monochrome.svg` |
 
-The web folder also contains the monogram favicon, plus Apple touch icons and PWA images for the monogram and brush. The [desktop catalogue](../src/icons/desktop/) includes PNG and ICNS files for the monogram, brush and page, plus ICO for the brush and page. The brush also has [Android resources](../src/icons/android/) and a [1024 px iOS icon](../src/icons/ios/brush-1024.png).
+The web folder also contains the monogram favicon, plus Apple touch icons and PWA images for the monogram and pencil. The pencil files keep their earlier `brush` names, so existing imports still work. The [desktop catalogue](../src/icons/desktop/) includes PNG and ICNS files for the monogram, pencil and page, plus ICO for the pencil and page. The pencil also has [Android resources](../src/icons/android/) and a [1024 px iOS icon](../src/icons/ios/brush-1024.png).
 
 - **The L** uses Source Serif 4 upright regular (400) at the same size in all four marks.
-- **The symbol** sits above the foot, level with the top of the L and never touching it. Use a notebook with three rings, a brush, or a folded page with two lines. The folded page has the same width, height and right edge as the notebook page without its binding.
+- **The symbol** sits above the foot, level with the top of the L and never touching it. Use a notebook with three rings, a pencil, or a folded page with two lines. The folded page has the same width, height and right edge as the notebook page without its binding.
 - **Line:** 17 px on the 512 px master, no fill. Sharp corners and square line ends, never rounded.
 - **Outlined:** the L is a shape in the SVG, so no font is needed.
 - **Height:** the L is 73% of the square.

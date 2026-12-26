@@ -7,7 +7,7 @@ exports[`EmptyState > snapshot > should match the snapshot with and without a ti
       class="mx-auto mt-6 max-w-md border border-dashed border-rule bg-paper-2/40 p-6 text-center"
     >
       <p
-        class="font-serif italic text-[14px] text-ink-2"
+        class="text-note-lg text-ink-2"
       >
         No syncs yet.
       </p>
@@ -16,12 +16,12 @@ exports[`EmptyState > snapshot > should match the snapshot with and without a ti
       class="mx-auto mt-6 max-w-md border border-dashed border-rule bg-paper-2/40 p-6 text-center"
     >
       <h3
-        class="font-sans text-[12px] text-ink-3 mb-2"
+        class="writer-caption mb-2"
       >
         Not supported
       </h3>
       <p
-        class="font-serif italic text-[14px] text-ink-2"
+        class="text-note-lg text-ink-2"
       >
         Use a Chromium browser.
       </p>

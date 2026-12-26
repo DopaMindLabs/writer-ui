@@ -4,17 +4,14 @@ import { SearchField } from './SearchField';
 
 describe('SearchField', () => {
   describe('rendering', () => {
-    it('should render with a default placeholder', () => {
-      const { getByTestId } = render(<SearchField data-testid="sf-default" />);
-      expect(getByTestId('sf-default')).toHaveAttribute(
-        'placeholder',
-        'search…',
-      );
+    it('should leave the placeholder to the host', () => {
+      const { getByTestId } = render(<SearchField clearLabel="Clear search" data-testid="sf-default" />);
+      expect(getByTestId('sf-default')).not.toHaveAttribute('placeholder');
     });
 
     it('should render with a custom placeholder', () => {
       const { getByTestId } = render(
-        <SearchField data-testid="sf-custom" placeholder="find a citation" />,
+        <SearchField clearLabel="Clear search" data-testid="sf-custom" placeholder="find a citation" />,
       );
       expect(getByTestId('sf-custom')).toHaveAttribute(
         'placeholder',
@@ -23,7 +20,7 @@ describe('SearchField', () => {
     });
 
     it('should render with type=search', () => {
-      const { getByTestId } = render(<SearchField data-testid="sf-type" />);
+      const { getByTestId } = render(<SearchField clearLabel="Clear search" data-testid="sf-type" />);
       expect(getByTestId('sf-type')).toHaveAttribute('type', 'search');
     });
   });
@@ -31,7 +28,7 @@ describe('SearchField', () => {
   describe('clear button visibility', () => {
     it('should hide the clear button when the value is empty', () => {
       const { queryByTestId } = render(
-        <SearchField data-testid="sf-empty" value="" onChange={() => {}} />,
+        <SearchField clearLabel="Clear search" data-testid="sf-empty" value="" onChange={() => {}} />,
       );
       expect(queryByTestId('sf-empty-clear')).toBeNull();
     });
@@ -39,6 +36,7 @@ describe('SearchField', () => {
     it('should show the clear button when the controlled value is non-empty', () => {
       const { getByTestId } = render(
         <SearchField
+          clearLabel="Clear search"
           data-testid="sf-filled"
           value="bell-keeper"
           onChange={() => {}}
@@ -49,7 +47,7 @@ describe('SearchField', () => {
 
     it('should show the clear button when the uncontrolled default value is non-empty', () => {
       const { getByTestId } = render(
-        <SearchField data-testid="sf-def" defaultValue="bell-keeper" />,
+        <SearchField clearLabel="Clear search" data-testid="sf-def" defaultValue="bell-keeper" />,
       );
       expect(getByTestId('sf-def-clear')).toBeInTheDocument();
     });
@@ -57,6 +55,7 @@ describe('SearchField', () => {
     it('should hide the clear button when disabled even with a value', () => {
       const { queryByTestId } = render(
         <SearchField
+          clearLabel="Clear search"
           data-testid="sf-dis"
           defaultValue="bell-keeper"
           disabled
@@ -67,7 +66,7 @@ describe('SearchField', () => {
 
     it('should show the clear button after typing into an initially empty uncontrolled field', () => {
       const { getByTestId, queryByTestId } = render(
-        <SearchField data-testid="sf-uctl-type" />,
+        <SearchField clearLabel="Clear search" data-testid="sf-uctl-type" />,
       );
       expect(queryByTestId('sf-uctl-type-clear')).toBeNull();
       fireEvent.change(getByTestId('sf-uctl-type'), {
@@ -78,7 +77,7 @@ describe('SearchField', () => {
 
     it('should hide the clear button after the user clears an uncontrolled field by typing', () => {
       const { getByTestId, queryByTestId } = render(
-        <SearchField data-testid="sf-uctl-erase" defaultValue="seed" />,
+        <SearchField clearLabel="Clear search" data-testid="sf-uctl-erase" defaultValue="seed" />,
       );
       expect(getByTestId('sf-uctl-erase-clear')).toBeInTheDocument();
       fireEvent.change(getByTestId('sf-uctl-erase'), {
@@ -94,6 +93,7 @@ describe('SearchField', () => {
         const [v, setV] = useState('seed');
         return (
           <SearchField
+            clearLabel="Clear search"
             data-testid="sf-clear"
             value={v}
             onChange={(e) => { setV(e.target.value); }}
@@ -112,6 +112,7 @@ describe('SearchField', () => {
       const onClear = vi.fn();
       const { getByTestId, queryByTestId } = render(
         <SearchField
+          clearLabel="Clear search"
           data-testid="sf-uctl-clear"
           defaultValue="seed"
           onClear={onClear}
@@ -141,9 +142,9 @@ describe('SearchField', () => {
     it('should match the snapshot across all variants', () => {
       const { container } = render(
         <div>
-          <SearchField data-testid="sf-snap-empty" />
-          <SearchField data-testid="sf-snap-filled" defaultValue="seed" />
-          <SearchField data-testid="sf-snap-disabled" disabled />
+          <SearchField clearLabel="Clear search" data-testid="sf-snap-empty" />
+          <SearchField clearLabel="Clear search" data-testid="sf-snap-filled" defaultValue="seed" />
+          <SearchField clearLabel="Clear search" data-testid="sf-snap-disabled" disabled />
         </div>,
       );
       expect(container).toMatchSnapshot();

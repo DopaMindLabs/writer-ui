@@ -41,7 +41,7 @@ export const CopyButton = ({
       title={copied ? copiedTitle : title}
       onClick={() => { void handleCopy(); }}
       iconSize="xs"
-      className="h-5 w-5"
+      className="writer-icon-inline"
       data-testid={testId}
     />
   );

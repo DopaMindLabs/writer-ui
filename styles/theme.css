@@ -1,7 +1,160 @@
 @theme inline {
-  --font-sans: Geist, system-ui, -apple-system, sans-serif;
-  --font-serif: "Source Serif 4", Georgia, serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-sans: var(--writer-font-sans);
+  --font-serif: var(--writer-font-serif);
+  --font-mono: var(--writer-font-mono);
+  --tracking-control: var(--writer-tracking-control);
+}
+
+@layer base {
+  :where(body) {
+    @apply font-sans;
+  }
+}
+
+/* The build registers every text utility with the class merger. */
+@utility text-caption {
+  font-family: --theme(--font-sans);
+  font-size: var(--writer-text-caption);
+}
+
+@utility text-control {
+  font-family: --theme(--font-sans);
+  font-size: var(--writer-text-control);
+}
+
+@utility text-field {
+  font-family: --theme(--font-sans);
+  font-size: var(--writer-text-field);
+}
+
+@utility text-body {
+  font-family: --theme(--font-serif);
+  font-size: var(--writer-text-field);
+  line-height: 1.55;
+}
+
+@utility text-body-sm {
+  font-family: --theme(--font-serif);
+  font-size: var(--writer-text-control);
+}
+
+@utility text-body-xs {
+  font-family: --theme(--font-serif);
+  font-size: var(--writer-text-caption);
+}
+
+@utility text-description {
+  @apply font-serif text-base;
+}
+
+@utility text-prose {
+  font-family: --theme(--font-serif);
+  font-size: 1rem;
+  line-height: 1.625;
+
+  @media (width >= theme(--breakpoint-md)) {
+    font-size: var(--writer-text-heading);
+  }
+}
+
+@utility text-lead {
+  font-family: --theme(--font-serif);
+  font-size: 17px;
+  line-height: 1.625;
+}
+
+@utility text-note-sm {
+  @apply text-body-xs italic;
+}
+
+@utility text-note {
+  @apply text-body-sm italic;
+}
+
+@utility text-note-lg {
+  font-family: --theme(--font-serif);
+  font-size: var(--writer-text-field);
+  font-style: italic;
+}
+
+@utility text-quote {
+  font-family: --theme(--font-serif);
+  font-size: var(--writer-text-heading);
+  font-style: italic;
+}
+
+@utility text-quote-lg {
+  font-family: --theme(--font-serif);
+  font-size: 20px;
+  font-style: italic;
+}
+
+@utility text-card-title {
+  font-family: --theme(--font-serif);
+  font-size: 1rem;
+  line-height: 1.25;
+  font-weight: 400;
+}
+
+@utility text-heading {
+  font-family: --theme(--font-serif);
+  font-size: var(--writer-text-heading);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+@utility text-title {
+  font-family: --theme(--font-serif);
+  font-size: var(--writer-text-title);
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.4px;
+}
+
+@utility text-empty-title {
+  @apply font-serif text-2xl;
+}
+
+@utility text-simple-title {
+  @apply font-serif text-3xl font-normal tracking-tight;
+}
+
+@utility text-section-title {
+  font-family: --theme(--font-serif);
+  font-size: 32px;
+  line-height: 1.25;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+@utility text-page-title {
+  font-family: --theme(--font-serif);
+  font-size: 1.875rem;
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+
+  @media (width >= theme(--breakpoint-md)) {
+    font-size: 3rem;
+  }
+}
+
+@utility text-display {
+  font-family: --theme(--font-serif);
+  font-size: 2.25rem;
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+
+  @media (width >= theme(--breakpoint-md)) {
+    font-size: 3.75rem;
+    letter-spacing: -1.2px;
+  }
+}
+
+@utility text-code {
+  font-family: --theme(--font-mono);
+  font-size: 0.85em;
 }
 
 @utility shadow-overlay-tooltip {

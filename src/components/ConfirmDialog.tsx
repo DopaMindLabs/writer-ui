@@ -5,7 +5,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from './dialog.js';
+} from '@/components/Dialog/index.js';
 import { Button, type ButtonKind } from './Button.js';
 
 export interface ConfirmDialogProps {
@@ -15,6 +15,8 @@ export interface ConfirmDialogProps {
   description?: string;
   confirmLabel: string;
   cancelLabel: string;
+  /** Read out for the close button in the corner. */
+  closeLabel: string;
   confirmKind?: ButtonKind;
   onConfirm: () => void;
 }
@@ -26,6 +28,7 @@ export const ConfirmDialog = ({
   description,
   confirmLabel,
   cancelLabel,
+  closeLabel,
   confirmKind = 'primary',
   onConfirm,
 }: ConfirmDialogProps) => {
@@ -37,14 +40,19 @@ export const ConfirmDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         data-testid="confirm-dialog"
-        className="max-w-sm"
+        closeLabel={closeLabel}
+        className="max-w-[400px]"
         {...(description ? {} : { 'aria-describedby': undefined })}
       >
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
-          {description && <DialogDescription>{description}</DialogDescription>}
+          {description && (
+            <DialogDescription className="text-note text-ink-3">
+              {description}
+            </DialogDescription>
+          )}
         </DialogHeader>
-        <div className="mt-2 flex justify-end gap-2">
+        <div className="writer-dialog-footer">
           <DialogClose asChild>
             <Button kind="secondary" size="sm" data-testid="confirm-dialog-cancel">
               {cancelLabel}

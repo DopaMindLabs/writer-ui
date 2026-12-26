@@ -10,7 +10,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from '@/components/dropdown-menu.js';
+} from '@/components/DropdownMenu/index.js';
 import { Button } from '@/components/Button.js';
 
 const SECTIONS: SearchableMenuItem[] = [
@@ -22,7 +22,7 @@ const SECTIONS: SearchableMenuItem[] = [
 ];
 
 const meta = {
-  title: 'Overlays/SearchableMenuList',
+  title: 'Menus/SearchableMenuList',
   component: SearchableMenuList,
   parameters: { layout: 'padded' },
   // Baseline args; the stories below drive the component through local state.
@@ -31,6 +31,7 @@ const meta = {
     onSelect: () => {},
     label: 'Search sections',
     placeholder: 'Search sections…',
+    clearLabel: 'Clear search',
     emptyLabel: 'No sections found',
   },
 } satisfies Meta<typeof SearchableMenuList>;
@@ -50,6 +51,7 @@ export const Standalone: Story = {
             onSelect={setSelected}
             label="Search sections"
             placeholder="Search sections…"
+            clearLabel="Clear search"
             emptyLabel="No sections found"
           />
         </div>
@@ -85,6 +87,7 @@ export const InsideSubmenu: Story = {
                   }}
                   label="Search sections"
                   placeholder="Search sections…"
+                  clearLabel="Clear search"
                   emptyLabel="No sections found"
                 />
               </DropdownMenuSubContent>

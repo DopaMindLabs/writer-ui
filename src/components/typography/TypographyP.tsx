@@ -2,16 +2,16 @@ import { forwardRef, type HTMLAttributes } from 'react';
 import { cva, type VariantProps } from '@/lib/variants.js';
 import { cn } from '@/lib/cn.js';
 
-const typographyPVariants = cva('font-serif text-ink-2', {
+const paragraphRecipe = cva('text-ink-2', {
   variants: {
     variant: {
-      body: 'text-base leading-relaxed md:text-[18px]',
-      lead: 'text-[17px] leading-relaxed',
-      tagline: 'text-[18px] italic',
-      description: 'text-base text-ink-3',
-      caption: 'text-[13px] italic text-ink-3',
-      empty: 'text-2xl text-ink',
-      emptyHint: 'text-[20px] italic text-ink-3',
+      body: 'text-prose',
+      lead: 'text-lead',
+      tagline: 'text-quote',
+      description: 'text-description text-ink-3',
+      caption: 'text-note text-ink-3',
+      empty: 'text-empty-title text-ink',
+      emptyHint: 'text-quote-lg text-ink-3',
     },
   },
   defaultVariants: { variant: 'body' },
@@ -19,13 +19,13 @@ const typographyPVariants = cva('font-serif text-ink-2', {
 
 export interface TypographyPProps
   extends HTMLAttributes<HTMLParagraphElement>,
-    VariantProps<typeof typographyPVariants> {}
+    VariantProps<typeof paragraphRecipe> {}
 
 export const TypographyP = forwardRef<HTMLParagraphElement, TypographyPProps>(
   ({ className, variant, ...props }, ref) => (
     <p
       ref={ref}
-      className={cn(typographyPVariants({ variant }), className)}
+      className={cn(paragraphRecipe({ variant }), className)}
       {...props}
     />
   ),

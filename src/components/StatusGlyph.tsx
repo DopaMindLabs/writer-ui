@@ -1,7 +1,7 @@
 import { forwardRef, type HTMLAttributes } from 'react';
 import { cva, type VariantProps } from '@/lib/variants.js';
 import { cn } from '@/lib/cn.js';
-import { Icon } from '@/icons/icon.js';
+import { Icon } from '@/icons/Icon.js';
 import { STATUS_ICON, STATUS_ICON_TONE, type StatusKind } from '@/icons/statusRole.js';
 
 const statusGlyphRecipe = cva('inline-flex items-center gap-1.5', {
@@ -13,8 +13,8 @@ const statusGlyphRecipe = cva('inline-flex items-center gap-1.5', {
       info: 'text-info',
     },
     size: {
-      caption: 'font-sans text-[12px]',
-      label: 'font-sans text-[13px] font-medium',
+      caption: 'text-caption',
+      label: 'text-control font-medium',
     },
   },
   defaultVariants: { kind: 'info', size: 'caption' },

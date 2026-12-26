@@ -1,8 +1,6 @@
 import { forwardRef, type HTMLAttributes } from 'react';
 import { cn } from '@/lib/cn.js';
-import { SlotPrimitive } from '@/components/slot.primitives.js';
-
-const LABEL_CLASS = 'font-sans text-[12px] text-ink-3';
+import { SlotPrimitive } from '@/components/Slot.primitives.js';
 
 export interface TypographyLabelProps
   extends HTMLAttributes<HTMLElement> {
@@ -18,7 +16,7 @@ export const TypographyLabel = forwardRef<
     return (
       <Comp
         ref={ref}
-        className={cn(LABEL_CLASS, className)}
+        className={cn('writer-caption', className)}
         {...props}
       />
     );

@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from './Button';
-import { Icon } from '@/icons/icon.js';
+import { Icon } from '@/icons/Icon.js';
 import { FileInputTrigger } from './FileInputTrigger';
 
 const meta = {
-  title: 'Atoms/FileInputTrigger',
+  title: 'Media/FileInputTrigger',
   component: FileInputTrigger,
 } satisfies Meta<typeof FileInputTrigger>;
 

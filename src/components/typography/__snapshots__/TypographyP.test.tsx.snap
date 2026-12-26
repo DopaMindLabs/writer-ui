@@ -4,37 +4,37 @@ exports[`TypographyP > snapshot > should match the snapshot across all variants 
 <div>
   <div>
     <p
-      class="font-serif text-ink-2 text-base leading-relaxed md:text-[18px]"
+      class="text-ink-2 text-prose"
     >
       Body
     </p>
     <p
-      class="font-serif text-ink-2 text-[17px] leading-relaxed"
+      class="text-ink-2 text-lead"
     >
       Lead
     </p>
     <p
-      class="font-serif text-ink-2 text-[18px] italic"
+      class="text-ink-2 text-quote"
     >
       Tagline
     </p>
     <p
-      class="font-serif text-base text-ink-3"
+      class="text-description text-ink-3"
     >
       Description
     </p>
     <p
-      class="font-serif text-[13px] italic text-ink-3"
+      class="text-note text-ink-3"
     >
       Caption
     </p>
     <p
-      class="font-serif text-2xl text-ink"
+      class="text-empty-title text-ink"
     >
       Empty
     </p>
     <p
-      class="font-serif text-[20px] italic text-ink-3"
+      class="text-quote-lg text-ink-3"
     >
       Empty hint
     </p>

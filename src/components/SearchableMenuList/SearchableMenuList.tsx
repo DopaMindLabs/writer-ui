@@ -21,6 +21,7 @@ export const SearchableMenuList = ({
   onSelect,
   label,
   placeholder,
+  clearLabel,
   emptyLabel,
   autoFocus = true,
   'data-testid': testId,
@@ -38,12 +39,13 @@ export const SearchableMenuList = ({
         aria-label={label}
         autoFocus={autoFocus}
         placeholder={placeholder}
+        clearLabel={clearLabel}
         value={menu.query}
-        onChange={(e) => { menu.setQuery(e.target.value); }}
+        onChange={(event) => { menu.setQuery(event.target.value); }}
         onClear={() => { menu.setQuery(''); }}
         onKeyDown={menu.onKeyDown}
         data-testid={testId ? `${testId}-search` : undefined}
-        className="mb-1 px-1"
+        className="mb-1 writer-menu-inset"
       />
       <SearchableMenuOptions
         items={menu.filtered}

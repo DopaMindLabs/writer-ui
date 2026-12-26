@@ -2,20 +2,26 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ImageLightbox, type LightboxImage } from './ImageLightbox';
 import { Button } from './Button';
+import { samplePicture } from './samplePicture.fixture.js';
 
-const PNG_BASE64 =
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M8AAAMBAQDJ/1eHAAAAAElFTkSuQmCC';
+const PICTURES: LightboxImage[] = ['harbour', 'bell tower', 'market square'].map((name) => ({
+  blob: samplePicture(name),
+  name: `${name}.png`,
+}));
 
-const sampleImages = (n: number): LightboxImage[] =>
-  Array.from({ length: n }, (_, i) => {
-    const bytes = Uint8Array.from(atob(PNG_BASE64), (c) => c.charCodeAt(0));
-    return { blob: new Blob([bytes], { type: 'image/png' }), name: `image-${i}.png` };
-  });
+const LABELS = {
+  description: 'Full-size picture',
+  closeLabel: 'Close picture',
+  previousLabel: 'Previous picture',
+  nextLabel: 'Next picture',
+};
 
 const meta = {
-  title: 'Molecules/ImageLightbox',
+  tags: ['!autodocs'],
+  title: 'Media/ImageLightbox',
   component: ImageLightbox,
   args: {
+    ...LABELS,
     images: [],
     index: 0,
     open: false,
@@ -26,13 +32,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const Demo = ({ count }: { count: number }) => {
-  const [index, setIndex] = useState<number | null>(null);
-  const images = sampleImages(count);
+const Demo = ({ count, startOpen = false }: { count: number; startOpen?: boolean }) => {
+  const [index, setIndex] = useState<number | null>(startOpen ? 0 : null);
+  const images = PICTURES.slice(0, count);
   return (
     <>
       <Button onClick={() => { setIndex(0); }}>Open viewer</Button>
       <ImageLightbox
+        {...LABELS}
         images={images}
         index={index ?? 0}
         open={index !== null}
@@ -49,4 +56,8 @@ export const Single: Story = {
 
 export const Multiple: Story = {
   render: () => <Demo count={3} />,
+};
+
+export const OpenByDefault: Story = {
+  render: () => <Demo count={3} startOpen />,
 };

@@ -1,5 +1,5 @@
 import { HelpCircle } from '@/icons/index.js';
-import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip.js';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/Tooltip/index.js';
 import { Checkbox } from './Checkbox.js';
 import { IconButton } from './IconButton.js';
 import { SettingRow } from './SettingRow.js';
@@ -40,7 +40,7 @@ export const ComingSoonRow = ({
               data-testid="coming-soon-row-help"
               icon={HelpCircle}
               label={helpLabel}
-              className="h-5 w-5"
+              className="writer-icon-inline"
             />
           </TooltipTrigger>
           <TooltipContent

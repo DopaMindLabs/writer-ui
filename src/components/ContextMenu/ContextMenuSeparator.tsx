@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
-import { ContextMenuPrimitiveSeparator } from '@/components/context-menu.primitives.js';
+import { ContextMenuPrimitiveSeparator } from './ContextMenu.primitives.js';
 
 export const ContextMenuSeparator = forwardRef<
   React.ComponentRef<typeof ContextMenuPrimitiveSeparator>,
@@ -8,7 +8,7 @@ export const ContextMenuSeparator = forwardRef<
 >(({ className, ...props }, ref) => (
   <ContextMenuPrimitiveSeparator
     ref={ref}
-    className={cn('-mx-1 my-1 h-px bg-rule', className)}
+    className={cn('writer-menu-separator', className)}
     {...props}
   />
 ));

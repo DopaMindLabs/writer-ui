@@ -50,6 +50,7 @@ export const QrScanFileField = ({
         id={fieldId}
         type="file"
         accept="image/*"
+        className="text-control text-ink-3 file:mr-3 file:border file:border-ink file:bg-transparent file:px-3 file:py-1 file:text-caption file:font-medium file:text-ink"
         onChange={(event) => {
           void read(event.target.files?.[0]);
         }}

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Button } from './Button.js';
+import { Eyebrow } from './Eyebrow.js';
 import { InspectorPanel, InspectorRail } from './InspectorRail.js';
 import { SplitPanes } from './SplitPanes.js';
 
@@ -22,8 +23,8 @@ const Workspace = () => {
         onChange={setValue}
         dividerLabel="Resize panes"
         leftHeader="Draft"
-        leftContent={<p className="p-6">Drag the divider or use the arrow keys to resize.</p>}
-        rightHeader="Notes"
+        leftContent={<p className="p-6 text-body">Drag the divider or use the arrow keys to resize.</p>}
+        rightHeader={<Eyebrow>Notes</Eyebrow>}
         rightContent={mode === 'closed' && <Button onClick={() => { setMode('icons'); }}>Show inspector</Button>}
         aside={mode === 'icons' ? (
           <InspectorRail
@@ -44,7 +45,7 @@ const Workspace = () => {
             collapseLabel="Collapse"
             onCollapse={() => { setMode('icons'); }}
           >
-            <p>{items.find((item) => item.id === active)?.label}</p>
+            <p className="p-4 text-body-sm text-ink-2">{items.find((item) => item.id === active)?.label}</p>
           </InspectorPanel>
         )}
       />

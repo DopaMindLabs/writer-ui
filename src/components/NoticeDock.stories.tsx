@@ -3,7 +3,7 @@ import { InlineBanner } from './InlineBanner';
 import { NoticeDock } from './NoticeDock';
 
 const meta = {
-  title: 'Overlays/NoticeDock',
+  title: 'Status/NoticeDock',
   component: NoticeDock,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof NoticeDock>;
@@ -25,5 +25,13 @@ export const WithABanner: Story = {
   },
 };
 
-/** Plain text, to show the dock's own footprint rather than a banner's. */
-export const Bare: Story = { args: { children: 'A quiet notice.' } };
+/** A failure, in the same place. */
+export const WithAnError: Story = {
+  args: {
+    children: (
+      <InlineBanner kind="error" title="Backup failed" action="Try again">
+        The folder could not be reached.
+      </InlineBanner>
+    ),
+  },
+};

@@ -4,12 +4,12 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
 <div>
   <div>
     <div
-      class="inline-flex items-center gap-4 font-sans"
+      class="inline-flex items-center gap-4"
       data-testid="rr-snap-rest"
       role="radiogroup"
     >
       <label
-        class="inline-flex cursor-pointer items-center gap-2 text-[13px] text-ink-2"
+        class="inline-flex cursor-pointer items-center gap-2 text-control text-ink-2"
         data-testid="rr-snap-rest-light-label"
         for="_r_*_-light"
       >
@@ -24,10 +24,10 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors border-ink peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border transition-colors border-(--writer-action-bg) peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
         >
           <span
-            class="h-[6px] w-[6px] rounded-full bg-ink"
+            class="size-1.5 rounded-full bg-(--writer-action-bg)"
           />
         </span>
         <span>
@@ -35,7 +35,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         </span>
       </label>
       <label
-        class="inline-flex cursor-pointer items-center gap-2 text-[13px] text-ink-2"
+        class="inline-flex cursor-pointer items-center gap-2 text-control text-ink-2"
         data-testid="rr-snap-rest-dark-label"
         for="_r_*_-dark"
       >
@@ -49,14 +49,14 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
         />
         <span>
           Dark
         </span>
       </label>
       <label
-        class="inline-flex cursor-pointer items-center gap-2 text-[13px] text-ink-2"
+        class="inline-flex cursor-pointer items-center gap-2 text-control text-ink-2"
         data-testid="rr-snap-rest-system-label"
         for="_r_*_-system"
       >
@@ -70,7 +70,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
         />
         <span>
           Match system
@@ -78,12 +78,12 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
       </label>
     </div>
     <div
-      class="inline-flex items-center gap-4 font-sans"
+      class="inline-flex items-center gap-4"
       data-testid="rr-snap-active-dark"
       role="radiogroup"
     >
       <label
-        class="inline-flex cursor-pointer items-center gap-2 text-[13px] text-ink-2"
+        class="inline-flex cursor-pointer items-center gap-2 text-control text-ink-2"
         data-testid="rr-snap-active-dark-light-label"
         for="_r_*_-light"
       >
@@ -97,14 +97,14 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
         />
         <span>
           Light
         </span>
       </label>
       <label
-        class="inline-flex cursor-pointer items-center gap-2 text-[13px] text-ink-2"
+        class="inline-flex cursor-pointer items-center gap-2 text-control text-ink-2"
         data-testid="rr-snap-active-dark-dark-label"
         for="_r_*_-dark"
       >
@@ -119,10 +119,10 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors border-ink peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border transition-colors border-(--writer-action-bg) peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
         >
           <span
-            class="h-[6px] w-[6px] rounded-full bg-ink"
+            class="size-1.5 rounded-full bg-(--writer-action-bg)"
           />
         </span>
         <span>
@@ -130,7 +130,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         </span>
       </label>
       <label
-        class="inline-flex cursor-pointer items-center gap-2 text-[13px] text-ink-2"
+        class="inline-flex cursor-pointer items-center gap-2 text-control text-ink-2"
         data-testid="rr-snap-active-dark-system-label"
         for="_r_*_-system"
       >
@@ -144,7 +144,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
         />
         <span>
           Match system
@@ -153,12 +153,12 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
     </div>
     <div
       aria-disabled="true"
-      class="inline-flex items-center gap-4 font-sans opacity-50"
+      class="inline-flex items-center gap-4 opacity-50"
       data-testid="rr-snap-disabled"
       role="radiogroup"
     >
       <label
-        class="inline-flex items-center gap-2 text-[13px] text-ink-2 cursor-not-allowed"
+        class="inline-flex items-center gap-2 text-control text-ink-2 cursor-not-allowed"
         data-testid="rr-snap-disabled-light-label"
         for="_r_*_-light"
       >
@@ -174,10 +174,10 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors border-ink peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border transition-colors border-(--writer-action-bg) peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
         >
           <span
-            class="h-[6px] w-[6px] rounded-full bg-ink"
+            class="size-1.5 rounded-full bg-(--writer-action-bg)"
           />
         </span>
         <span>
@@ -185,7 +185,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         </span>
       </label>
       <label
-        class="inline-flex items-center gap-2 text-[13px] text-ink-2 cursor-not-allowed"
+        class="inline-flex items-center gap-2 text-control text-ink-2 cursor-not-allowed"
         data-testid="rr-snap-disabled-dark-label"
         for="_r_*_-dark"
       >
@@ -200,14 +200,14 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
         />
         <span>
           Dark
         </span>
       </label>
       <label
-        class="inline-flex items-center gap-2 text-[13px] text-ink-2 cursor-not-allowed"
+        class="inline-flex items-center gap-2 text-control text-ink-2 cursor-not-allowed"
         data-testid="rr-snap-disabled-system-label"
         for="_r_*_-system"
       >
@@ -222,7 +222,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
         />
         <span>
           Match system

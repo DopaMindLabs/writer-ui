@@ -1,20 +1,26 @@
 import { Eyebrow } from '@/components/Eyebrow.js';
 import { palettes, themeSwatches } from '@/palettes.js';
 
-const cards = [
-  ['Linen', 'default', true],
-  ['Studio', 'neutral', false],
-  ['Midnight', 'dark', false],
-] as const;
+export interface PlaceholderThemeCard {
+  theme: keyof typeof themeSwatches;
+  name: string;
+  note: string;
+}
 
-export const PlaceholderThemeCards = () => {
+export interface PlaceholderThemeCardsProps {
+  /** The first card is the one in use. */
+  cards: readonly PlaceholderThemeCard[];
+  activeLabel: string;
+}
+
+export const PlaceholderThemeCards = ({ cards, activeLabel }: PlaceholderThemeCardsProps) => {
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-      {cards.map(([name, sub, on]) => {
-        const { paper, ink } = themeSwatches[name];
+      {cards.map(({ theme, name, note }, index) => {
+        const { paper, ink } = themeSwatches[theme];
         return (
           <div
-            key={name}
+            key={theme}
             className="relative border border-rule p-3.5"
             style={{ background: paper, color: ink }}
           >
@@ -24,20 +30,20 @@ export const PlaceholderThemeCards = () => {
               <div className="h-[2px] w-[60%] bg-current opacity-25" />
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="font-serif text-[15px] tracking-tight">
+              <span className="text-description tracking-tight">
                 {name}
               </span>
               <span className="flex-1" />
               <Eyebrow asChild tone="inherit">
-                <span className="opacity-60">{sub}</span>
+                <span className="opacity-60">{note}</span>
               </Eyebrow>
             </div>
-            {on && (
+            {index === 0 && (
               <span
-                className="absolute right-2.5 top-2.5 px-1.5 font-sans text-[12px]"
+                className="absolute right-2.5 top-2.5 px-1.5 text-caption"
                 style={{ background: ink, color: palettes.light.paper }}
               >
-                On
+                {activeLabel}
               </span>
             )}
           </div>

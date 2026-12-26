@@ -3,11 +3,11 @@ import { cn } from '@/lib/cn.js';
 
 export const SkipLink = ({
   targetId = 'main-content',
-  children = 'Skip to content',
+  children,
   className,
 }: {
   targetId?: string;
-  children?: ReactNode;
+  children: ReactNode;
   className?: string;
 }) => (
   <a
@@ -15,7 +15,7 @@ export const SkipLink = ({
     className={cn(
       'sr-only',
       'focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100]',
-      'focus:bg-ink focus:px-4 focus:py-2 focus:font-sans focus:text-[13px]',
+      'focus:bg-ink focus:px-4 focus:py-2 focus:text-control',
       'focus:text-paper focus:no-underline',
       'focus:outline-none focus:ring-1 focus:ring-ink focus:ring-offset-2',
       className,

@@ -3,8 +3,8 @@ import { cn } from '@/lib/cn.js';
 import {
   DropdownMenuPrimitivePortal,
   DropdownMenuPrimitiveSubContent,
-} from '@/components/dropdown-menu.primitives.js';
-import { panelClass } from './menuStyles.js';
+} from './DropdownMenu.primitives.js';
+import { menuPanelClass } from '@/components/menuStyles.js';
 
 export const DropdownMenuSubContent = forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitiveSubContent>,
@@ -14,7 +14,7 @@ export const DropdownMenuSubContent = forwardRef<
     <DropdownMenuPrimitiveSubContent
       ref={ref}
       sideOffset={sideOffset}
-      className={cn(panelClass, className)}
+      className={cn(menuPanelClass, className)}
       {...props}
     />
   </DropdownMenuPrimitivePortal>

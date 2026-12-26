@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { cn } from '@/lib/cn.js';
+import { Label } from '@/components/Label.js';
 
 interface FormRowLabelProps {
   label: ReactNode;
@@ -8,9 +8,6 @@ interface FormRowLabelProps {
   labelClassName?: string;
   labelTestId?: string;
   hintTestId?: string;
-}
-
-interface FormRowLabelExtra {
   hintId?: string;
 }
 
@@ -22,23 +19,20 @@ export const FormRowLabel = ({
   labelTestId,
   hintTestId,
   hintId,
-}: FormRowLabelProps & FormRowLabelExtra) => (
+}: FormRowLabelProps) => (
   <div className="flex flex-col gap-1">
-    <label
+    <Label
       htmlFor={htmlFor}
       data-testid={labelTestId}
-      className={cn(
-        'font-sans text-[13px] font-medium leading-tight text-ink',
-        labelClassName,
-      )}
+      className={labelClassName}
     >
       {label}
-    </label>
+    </Label>
     {hint ? (
       <div
         id={hintId}
         data-testid={hintTestId}
-        className="font-serif text-[12px] italic leading-snug text-ink-3"
+        className="text-note-sm leading-snug text-ink-3"
       >
         {hint}
       </div>

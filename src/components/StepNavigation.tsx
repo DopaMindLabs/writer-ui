@@ -1,5 +1,5 @@
 import { Button } from './Button.js';
-import { Icon } from '@/icons/icon.js';
+import { Icon } from '@/icons/Icon.js';
 import { ArrowLeft, ArrowRight } from '@/icons/index.js';
 
 interface StepNavigationProps {
@@ -30,7 +30,7 @@ export const StepNavigation = ({
         {arrows ? <Icon icon={ArrowLeft} /> : previousLabel}
       </Button>
       {arrows ? (
-        <span className="font-sans text-[12px] text-ink-3">{positionLabel}</span>
+        <span className="writer-caption">{positionLabel}</span>
       ) : (
         <p role="status" aria-live="polite" className="text-caption text-ink-2">{positionLabel}</p>
       )}

@@ -1,8 +1,9 @@
-@layer writer-theme, writer-base, writer-utilities;
+@layer writer-theme, writer-base, base, components, writer-utilities;
 @import 'tailwindcss/theme.css' layer(writer-theme);
 @import 'tailwindcss/utilities.css' layer(writer-utilities) source(none);
 @import '../dist/tokens.css' layer(writer-theme);
 @import '../dist/theme.css';
+@import './components.css' layer(components);
 @source '../src';
 @source not '../src/**/*.test.{ts,tsx}';
 @source not '../src/**/__snapshots__';
@@ -10,28 +11,34 @@
 
 /* Supply the sizing and border defaults used by the controls without a page reset. */
 @layer writer-base {
-  :where(.font-sans, .font-serif, .font-mono, .border-rule, .bg-paper, .bg-ink, .ring-ink) {
-    box-sizing: border-box;
-    border-width: 0;
-    border-style: solid;
-  }
-
-  :where(button, input, select, textarea):where(.font-sans, .inline-flex, .border-rule, .bg-paper) {
-    background-color: transparent;
-    color: inherit;
-    border: 0 solid;
-    padding: 0;
+  :where(button, input, select, textarea) {
     font: inherit;
   }
 
-  /* One thin ink line for keyboard focus, in place of the browser's own ring.
-     Controls with their own focus style opt out; "Enhanced focus" thickens it. */
-  :focus-visible {
-    outline: var(--focus-ring-width) solid var(--ink);
+  :where(
+    .writer-field, .writer-field-line, .writer-button, .writer-icon-button, .writer-tool-button,
+    .writer-banner, .writer-badge, .writer-menu-item, .writer-menu-panel, .writer-dialog, .writer-dialog-footer, .writer-info-row,
+    .writer-chip, .writer-toggle, .writer-toggle-thumb, .writer-tab, .writer-checkbox, .writer-caption,
+    [class*='text-ink'], [class*='text-caption'], [class*='text-control'], [class*='text-field'],
+    .font-serif, .font-mono, .border-rule, .bg-paper, .bg-ink, .ring-ink, :where(button, input, select, textarea).inline-flex
+  ) {
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+
+    &:where(p, h1, h2, label) {
+      margin: 0;
+    }
+
+    &:where(button, input, select, textarea) {
+      background-color: transparent;
+      color: inherit;
+      padding: 0;
+    }
   }
 
-  :where(p, h1, h2, label):where(.font-serif, .font-sans, .font-mono) {
-    margin: 0;
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--ink);
   }
 }
 

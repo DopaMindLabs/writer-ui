@@ -10,7 +10,7 @@ const meta = {
   args: {
     title: 'Highlights & notes',
     count: 6,
-    children: <div className="p-5 font-serif text-[13px] text-ink-2">Panel body</div>,
+    children: <div className="p-5 text-body-sm text-ink-2">Panel body</div>,
   },
   parameters: { layout: 'fullscreen' },
   decorators: [
@@ -46,7 +46,7 @@ const Reader = () => {
   const panel = items.find(({ id }) => id === active);
   return (
     <>
-      {panel && <ReaderPanel title={panel.label}><p className="p-5">Panel body</p></ReaderPanel>}
+      {panel && <ReaderPanel title={panel.label}><p className="p-5 text-body-sm text-ink-2">Panel body</p></ReaderPanel>}
       <ReaderRail active={active} onChange={setActive} items={items} />
     </>
   );

@@ -1,3 +1,4 @@
+import { cn } from '@/lib/cn.js';
 
 export const SidebarEmpty = ({
   label, testId,
@@ -10,11 +11,7 @@ export const SidebarEmpty = ({
   return (
     <div
       data-testid={testId}
-      className={
-        indented
-          ? 'px-5 pl-7 py-1 text-[12px] italic text-ink-3'
-          : 'px-5 py-1.5 text-xs italic text-ink-3'
-      }
+      className={cn('text-note-sm text-ink-3', indented ? 'pl-7 pr-5 py-1' : 'px-5 py-1.5')}
     >
       {label}
     </div>

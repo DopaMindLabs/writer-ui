@@ -16,6 +16,7 @@ const renderList = (overrides: Partial<Parameters<typeof SearchableMenuList>[0]>
       onSelect={onSelect}
       label="Search sections"
       placeholder="Search sections…"
+      clearLabel="Clear search"
       emptyLabel="No sections found"
       data-testid="picker"
       {...overrides}

@@ -9,7 +9,7 @@ interface ActionItemProps {
 }
 
 export const ActionItem = ({ text, keys, badge }: ActionItemProps) => (
-  <div className="flex items-center gap-2 px-4 py-1.5 text-[13px] text-ink-2 hover:bg-paper hover:text-ink">
+  <div className="writer-action-item">
     <span className="flex-1">{text}</span>
     {badge && (
       <Eyebrow asChild tone="ink3">

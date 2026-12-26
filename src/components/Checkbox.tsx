@@ -35,12 +35,12 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     return (
       <span
         className={cn(
-          'inline-flex items-center gap-2 font-sans',
+          'inline-flex items-center gap-2',
           disabled && 'opacity-50',
           className,
         )}
       >
-        <span className="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center">
+        <span className="relative inline-flex size-3.5 shrink-0 items-center justify-center">
           <input
             ref={ref}
             id={inputId}
@@ -48,12 +48,12 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
             checked={checked}
             defaultChecked={defaultChecked}
             disabled={disabled}
-            className="peer h-[14px] w-[14px] cursor-pointer appearance-none border border-ink-3 bg-paper transition-colors checked:border-ink checked:bg-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:cursor-not-allowed"
+            className="peer writer-checkbox writer-focus-ring"
             {...rest}
           />
           <Check
             data-testid={boxTestId}
-            className="pointer-events-none absolute h-[10px] w-[10px] text-paper opacity-0 peer-checked:opacity-100"
+            className="writer-checkmark"
             aria-hidden
           />
         </span>
@@ -61,7 +61,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           <label
             htmlFor={inputId}
             className={cn(
-              'cursor-pointer text-[13px] text-ink-2',
+              'cursor-pointer text-control text-ink-2',
               disabled && 'cursor-not-allowed',
               labelClassName,
             )}

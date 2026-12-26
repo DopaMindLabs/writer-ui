@@ -1,5 +1,6 @@
 import { type ReactNode } from 'react';
-import { cn } from '@/lib/cn.js';
+import { Icon } from '@/icons/Icon.js';
+import { STATUS_ICON, STATUS_ICON_TONE } from '@/icons/statusRole.js';
 import { InfoLabel } from './InfoLabel.js';
 
 export const MetaRow = ({
@@ -15,12 +16,13 @@ export const MetaRow = ({
 }) => (
   <div
     data-testid={testId}
-    className="grid grid-cols-[88px_1fr] items-center gap-2.5 border-b border-rule/60 py-1.5"
+    className="writer-info-row"
   >
     <InfoLabel>{label}</InfoLabel>
-    <span
-      className={cn('font-serif text-[13px]', warning ? 'text-warning' : 'text-ink')}
-    >
+    <span className="inline-flex items-center gap-1.5 text-body-sm text-ink">
+      {warning ? (
+        <Icon icon={STATUS_ICON.warning} size="xs" className={STATUS_ICON_TONE.warning} />
+      ) : null}
       {value}
     </span>
   </div>

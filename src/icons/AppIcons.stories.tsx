@@ -2,10 +2,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Eyebrow } from '@/components/Eyebrow.js';
 
 const MARKS = [
-  { file: 'monogram', name: 'Monogram' },
-  { file: 'journal', name: 'Journal' },
-  { file: 'brush', name: 'Brush' },
-  { file: 'page', name: 'Page' },
+  { file: 'monogram', name: 'LIpsum Writer' },
+  { file: 'journal', name: 'LIpsum Notebook' },
+  { file: 'brush', name: 'LIpsum Paper' },
+  { file: 'page', name: 'LIpsum PDF' },
 ] as const;
 
 const SIZES = [128, 64, 48, 32] as const;

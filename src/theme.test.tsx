@@ -1,0 +1,100 @@
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { Button } from '@dopamindlabs/writer-ui/Button';
+import { Chip } from '@dopamindlabs/writer-ui/Chip';
+import { MenuItem } from '@dopamindlabs/writer-ui/MenuItem';
+import { PillToggle } from '@dopamindlabs/writer-ui/PillToggle';
+import { PlaceholderChips, PlaceholderToggle } from '@dopamindlabs/writer-ui/PlaceholderPrimitives';
+import { Select } from '@dopamindlabs/writer-ui/Select';
+import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
+
+const resolve = createRequire(import.meta.url).resolve;
+const styles = readFileSync(resolve('@dopamindlabs/writer-ui/styles.css'), 'utf8');
+
+it('applies host typography to controls, menu items and previews', () => {
+  render(
+    <>
+      <style>{styles}</style>
+      <style>{`:root {
+        --writer-font-sans: Arial;
+        --writer-text-control: 17px;
+        --writer-text-caption: 15px;
+      }`}</style>
+      <Button>Save</Button>
+      <MenuItem label="Open" />
+      <Chip>Draft</Chip>
+      <PlaceholderChips options={['Preview']} />
+    </>,
+  );
+
+  const controls = [
+    [screen.getByRole('button', { name: 'Save' }), '17px'],
+    [screen.getByRole('button', { name: 'Open' }), '17px'],
+    [screen.getByRole('button', { name: 'Draft' }), '15px'],
+    [screen.getByText('Preview'), '15px'],
+  ] as const;
+  for (const [control, size] of controls) {
+    const style = getComputedStyle(control);
+    expect(style.fontFamily).toBe('Arial');
+    expect(style.fontSize).toBe(size);
+  }
+});
+
+it('shares the action colour between selected controls and their previews', () => {
+  const { container } = render(
+    <div>
+      <style>{styles}</style>
+      <style>{':root { --writer-action-bg: purple; }'}</style>
+      <Button>Save</Button>
+      <Chip active>Draft</Chip>
+      <PillToggle label="Enabled" on onToggle={vi.fn()} />
+      <PlaceholderChips options={['Preview']} />
+      <PlaceholderToggle on />
+    </div>,
+  );
+  const controls = [
+    ...screen.getAllByRole('button'),
+    screen.getByRole('switch'),
+    screen.getByText('Preview'),
+    container.querySelector('span.writer-toggle')!,
+  ];
+  for (const control of controls) {
+    expect(getComputedStyle(control).backgroundColor).toBe('rgb(128, 0, 128)');
+  }
+});
+
+it('keeps the error colour when keyboard focus moves through invalid controls', async () => {
+  const user = userEvent.setup();
+  render(
+    <>
+      <style>{styles}</style>
+      <style>{':root { --danger-base: red; --ink: blue; }'}</style>
+      <TextField aria-label="Title" error />
+      <TextArea aria-label="Summary" error />
+      <Select aria-label="Category" options={[]} error />
+    </>,
+  );
+  for (const label of ['Title', 'Summary', 'Category']) {
+    await user.tab();
+    const control = screen.getByLabelText(label);
+    expect(control).toHaveFocus();
+    expect(getComputedStyle(control).outlineStyle).toBe('solid');
+    const surface = control.closest('.writer-field-line, .writer-field-frame')!;
+    expect(getComputedStyle(surface).borderBottomColor).toBe('rgb(255, 0, 0)');
+  }
+});
+
+it.each(['hc-light', 'hc-dark'])('marks a highlighted menu item in %s even on a flat palette', theme => {
+  render(
+    <div data-theme={theme}>
+      <style>{styles}</style>
+      <MenuItem label="Open" data-highlighted="" />
+      <MenuItem label="Save" />
+    </div>,
+  );
+  expect(getComputedStyle(screen.getByRole('button', { name: 'Open' })).outlineStyle).toBe('solid');
+  expect(getComputedStyle(screen.getByRole('button', { name: 'Save' })).outlineStyle).not.toBe('solid');
+});

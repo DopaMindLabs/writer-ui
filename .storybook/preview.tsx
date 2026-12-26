@@ -2,7 +2,7 @@ import type { Decorator, Preview } from '@storybook/react-vite';
 import { useLayoutEffect } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { themeNames } from '@/palettes.js';
-import { TooltipProvider } from '@/components/tooltip.js';
+import { TooltipProvider } from '@/components/Tooltip/index.js';
 import '@fontsource/geist/400.css';
 import '@fontsource/geist/500.css';
 import '@fontsource/geist/600.css';
@@ -38,6 +38,28 @@ const preview: Preview = {
   },
   parameters: {
     layout: 'centered',
+    // The order of the Design System page.
+    options: {
+      storySort: {
+        method: 'alphabetical',
+        order: [
+          'Foundations',
+          ['Colours', 'TextAndRules', 'InterfaceIcons', 'AppIcons'],
+          'Typography',
+          'Atoms',
+          'Forms',
+          'Status',
+          'Navigation',
+          'Menus',
+          'Overlays',
+          'Settings',
+          'Media',
+          'Layout',
+          'Editing',
+          'Accessibility',
+        ],
+      },
+    },
     a11y: { test: 'error' },
     backgrounds: { disable: true },
   },

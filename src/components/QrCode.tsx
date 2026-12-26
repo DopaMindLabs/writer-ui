@@ -30,7 +30,7 @@ export interface QrCodeProps extends Omit<SVGAttributes<SVGSVGElement>, 'childre
   /** Higher correction survives damage at the cost of a denser symbol. */
   ecc?: QrEccLevel;
   /** Shown instead of the symbol when `value` cannot be encoded. */
-  unencodableLabel?: string;
+  unencodableLabel: string;
 }
 
 export const QrCode = ({
@@ -38,7 +38,7 @@ export const QrCode = ({
   value,
   label,
   ecc = 'L',
-  unencodableLabel = 'This code is too large to display.',
+  unencodableLabel,
   className,
   ...rest
 }: QrCodeProps) => {
@@ -54,7 +54,7 @@ export const QrCode = ({
 
   if (geometry === null) {
     return (
-      <p role="status" className={cn('text-caption text-ink-3', className)}>
+      <p role="status" className={cn('writer-caption', className)}>
         {unencodableLabel}
       </p>
     );

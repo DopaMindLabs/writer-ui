@@ -40,12 +40,16 @@ it('ships the same colour tokens in the public palettes and CSS', () => {
   }
 });
 
-it('maps each Tailwind colour to its CSS variable', async () => {
+it('ships the component classes and palette mappings through the Tailwind entry', async () => {
   const from = resolve('@dopamindlabs/writer-ui/tailwind.css');
   const colours = Object.keys(palettes.light);
   const input = '@import "tailwindcss" source(none);\n' + readFileSync(from, 'utf8')
     + `@source inline("bg-{${colours.join(',')}}");`;
   const { root } = await postcss([tailwind()]).process(input, { from });
+  const componentClasses = (css: string) => new Set(css.match(/\.writer-[\w-]+/g));
+  const compiled = readFileSync(resolve('@dopamindlabs/writer-ui/styles.css'), 'utf8');
+  expect(componentClasses(root.toString())).toEqual(componentClasses(compiled));
+
   const backgrounds = new Map<string, string>();
   root.walkRules(rule => {
     rule.walkDecls('background-color', decl => { backgrounds.set(rule.selector, decl.value); });
@@ -83,6 +87,11 @@ describe.each(themeNames)('contrast in the %s palette', theme => {
   const palette = palettes[theme];
   const highContrast = theme.startsWith('hc');
   const text = highContrast ? 7 : 4.5;
+
+  it.each(['ink', 'ink-2', 'ink-3'] as const)('keeps %s readable on the page', ink => {
+    expect(contrast(palette[ink], palette.paper)).toBeGreaterThanOrEqual(text);
+    expect(contrast(palette[ink], palette['paper-2'])).toBeGreaterThanOrEqual(text);
+  });
 
   it.each(['danger', 'warning', 'success', 'info'] as const)('keeps %s readable on the page and in its box', role => {
     expect(contrast(palette[role], palette.paper)).toBeGreaterThanOrEqual(text);

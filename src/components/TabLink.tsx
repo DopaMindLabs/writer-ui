@@ -1,6 +1,6 @@
-import { Icon, type IconSource } from '@/icons/icon.js';
+import { Icon, type IconSource } from '@/icons/Icon.js';
 import { cn } from '@/lib/cn.js';
-import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip.js';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/Tooltip/index.js';
 import { Link } from './Link.js';
 
 interface TabLinkProps {
@@ -22,10 +22,7 @@ export const TabLink = ({ icon, desktopOnly, to, active, compact, label }: TabLi
             aria-label={label}
             aria-current={active ? 'page' : undefined}
             className={cn(
-              'inline-flex h-7 w-7 items-center justify-center transition-colors',
-              active
-                ? 'text-ink'
-                : 'text-ink-3 hover:bg-paper-2 hover:text-ink',
+              'writer-icon-button writer-focus-ring',
               desktopOnly && 'hidden md:inline-flex',
             )}
           >
@@ -40,13 +37,8 @@ export const TabLink = ({ icon, desktopOnly, to, active, compact, label }: TabLi
   return (
     <Link
       to={to}
-      className={cn(
-        'pb-0.5 transition-colors',
-        active
-          ? 'border-b border-ink font-medium text-ink'
-          : 'text-ink-3 hover:text-ink',
-        desktopOnly && 'hidden md:inline',
-      )}
+      aria-current={active ? 'page' : undefined}
+      className={cn('writer-tab pb-0.5', desktopOnly && 'hidden md:inline')}
     >
       {label}
     </Link>

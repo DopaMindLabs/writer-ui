@@ -1,35 +1,24 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
-import { cva, type VariantProps } from '@/lib/variants.js';
 import { cn } from '@/lib/cn.js';
 import { X } from '@/icons/index.js';
-import { Icon } from '@/icons/icon.js';
+import { Icon } from '@/icons/Icon.js';
 import { STATUS_ICON, STATUS_ICON_TONE_ON_BG, type StatusKind } from '@/icons/statusRole.js';
+import { statusSurfaceClass } from './statusStyles.js';
 
-const inlineBannerRecipe = cva(
-  'flex items-start gap-3 border-l-[3px] px-4 py-3',
-  {
-    variants: {
-      kind: {
-        error: 'border-danger-base bg-danger-bg text-danger-bg-ink',
-        warning: 'border-warning-base bg-warning-bg text-warning-bg-ink',
-        success: 'border-success-base bg-success-bg text-success-bg-ink',
-        info: 'border-info-base bg-info-bg text-info-bg-ink',
-      },
-    },
-    defaultVariants: { kind: 'info' },
-  },
-);
-
-export interface InlineBannerProps
-  extends Omit<HTMLAttributes<HTMLDivElement>, 'title'>,
-    VariantProps<typeof inlineBannerRecipe> {
+interface InlineBannerBaseProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   kind?: StatusKind;
   title?: ReactNode;
   action?: string;
   onAction?: () => void;
-  dismissible?: boolean;
   onDismiss?: () => void;
 }
+
+/** A banner that can be closed needs words for its close button. */
+type DismissProps =
+  | { dismissible: true; dismissLabel: string }
+  | { dismissible?: false; dismissLabel?: string };
+
+export type InlineBannerProps = InlineBannerBaseProps & DismissProps;
 
 export const InlineBanner = forwardRef<HTMLDivElement, InlineBannerProps>(
   (
@@ -39,6 +28,7 @@ export const InlineBanner = forwardRef<HTMLDivElement, InlineBannerProps>(
       action,
       onAction,
       dismissible = false,
+      dismissLabel,
       onDismiss,
       className,
       children,
@@ -49,7 +39,7 @@ export const InlineBanner = forwardRef<HTMLDivElement, InlineBannerProps>(
     <div
       ref={ref}
       role="status"
-      className={cn(inlineBannerRecipe({ kind }), className)}
+      className={cn('writer-banner', statusSurfaceClass[kind], className)}
       {...props}
     >
       <Icon
@@ -59,10 +49,10 @@ export const InlineBanner = forwardRef<HTMLDivElement, InlineBannerProps>(
       />
       <div className="flex-1">
         {title ? (
-          <p className="font-sans text-[13px] font-semibold">{title}</p>
+          <p className="text-control font-semibold">{title}</p>
         ) : null}
         {children ? (
-          <div className="font-serif text-[13px] leading-relaxed">
+          <div className="text-body-sm leading-relaxed">
             {children}
           </div>
         ) : null}
@@ -70,7 +60,7 @@ export const InlineBanner = forwardRef<HTMLDivElement, InlineBannerProps>(
           <button
             type="button"
             onClick={onAction}
-            className="mt-1 font-sans text-[12px] font-medium underline underline-offset-2 focus-visible:outline-current"
+            className="mt-1 text-caption font-medium underline underline-offset-2 focus-visible:outline-current"
           >
             {action}
           </button>
@@ -79,7 +69,7 @@ export const InlineBanner = forwardRef<HTMLDivElement, InlineBannerProps>(
       {dismissible ? (
         <button
           type="button"
-          aria-label="Dismiss"
+          aria-label={dismissLabel}
           onClick={onDismiss}
           className="-m-3 grid size-11 shrink-0 place-items-center focus-visible:outline-current"
         >

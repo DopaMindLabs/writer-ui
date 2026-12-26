@@ -22,7 +22,7 @@ export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
           <h3 className="mb-2">{title}</h3>
         </TypographyLabel>
       ) : null}
-      <TypographyP variant="caption" className="text-[14px] text-ink-2">
+      <TypographyP variant="caption" className="text-note-lg text-ink-2">
         {caption}
       </TypographyP>
     </div>

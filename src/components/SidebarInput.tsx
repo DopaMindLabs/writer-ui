@@ -34,7 +34,7 @@ export const SidebarInput = forwardRef<HTMLInputElement, SidebarInputProps>(
           placeholder={placeholder}
           aria-label={label}
           data-testid={testId}
-          className="flex-1 text-[13px]"
+          className="flex-1 text-control"
         />
       </div>
     );

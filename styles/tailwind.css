@@ -1,3 +1,4 @@
 @import '../dist/tokens.css';
 @import '../dist/theme.css';
+@import './components.css' layer(components);
 @source '../dist/**/*.js';

@@ -6,9 +6,9 @@ import { QrCode } from './QrCode';
 const PAIRING_PAYLOAD = `W1:ICEiIyQlJicoKSorLC0uLw:1/1:${'eJwrSS0uUS9KLEjNyclXKMlIVUjOSC0qUShJLS7RS87PLShKLS4pSy0qBgB'.repeat(4)}`;
 
 const meta = {
-  title: 'Atoms/QrCode',
+  title: 'Media/QrCode',
   component: QrCode,
-  args: { encode: exampleEncoder, value: 'https://example.test/hello', label: 'Example code' },
+  args: { encode: exampleEncoder, value: 'https://example.test/hello', label: 'Example code', unencodableLabel: 'This code is too large to display.' },
   argTypes: {
     ecc: { control: 'inline-radio', options: ['L', 'M', 'Q', 'H'] },
   },

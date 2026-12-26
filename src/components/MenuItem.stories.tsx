@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Copy, Pencil, Save } from '@/icons/index.js';
 import { MenuItem } from './MenuItem';
-import { Separator } from './separator';
+import { Separator } from './Separator';
 
 const meta = {
-  title: 'Atoms/MenuItem',
+  title: 'Menus/MenuItem',
   component: MenuItem,
   args: { label: 'Rename' },
   argTypes: {

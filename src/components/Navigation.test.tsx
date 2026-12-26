@@ -2,9 +2,9 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
 import { BookOpen, List } from '@/icons/index.js';
-import { Dialog } from './dialog.js';
-import { Popover } from './popover.js';
-import { TooltipProvider } from './tooltip.js';
+import { Dialog } from '@/components/Dialog/index.js';
+import { Popover } from '@/components/Popover/index.js';
+import { TooltipProvider } from '@/components/Tooltip/index.js';
 import { SheetMenuGroup } from './SheetMenuGroup.js';
 import { SheetMenuLink } from './SheetMenuLink.js';
 import { FocusLink } from './FocusLink.js';
@@ -69,13 +69,15 @@ it.each([true, false])('adapts keyboard hints to coarse pointer = %s', (matches)
     <MemoryRouter>
       <Popover defaultOpen onOpenChange={onOpenChange}>
         <QuickSettingRow label="Zoom" hint="Plus"><button>100%</button></QuickSettingRow>
-        <QuickLink to="/prefs" label="Settings" kbd="Comma" />
+        <QuickLink to="/prefs" label="Settings" icon="forward" kbd="Comma" />
       </Popover>
     </MemoryRouter>,
   );
   expect(Boolean(screen.queryByText('Plus'))).toBe(!matches);
   expect(Boolean(screen.queryByText('Comma'))).toBe(!matches);
-  fireEvent.click(screen.getByRole('link', { name: 'Settings' }));
+  const settings = screen.getByRole('link', { name: 'Settings' });
+  expect(settings.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+  fireEvent.click(settings);
   expect(onOpenChange).toHaveBeenCalledWith(false);
 });
 

@@ -37,6 +37,21 @@ it('resets the switch button with the published stylesheet alone', () => {
   expect(style.fontSize).toBe('18px');
 });
 
+it('sets Geist for the page and its controls with the published stylesheet alone', () => {
+  const css = createRequire(import.meta.url).resolve('@dopamindlabs/writer-ui/styles.css');
+  render(<><style>{readFileSync(css, 'utf8')}</style><p>Text</p><button>Plain</button></>);
+  expect(getComputedStyle(screen.getByText('Text')).fontFamily).toMatch(/^Geist/);
+  expect(getComputedStyle(screen.getByRole('button')).fontFamily).toMatch(/^Geist/);
+});
+
+it('orders the page font before the utilities, so a class on the body can change it', () => {
+  const css = readFileSync(createRequire(import.meta.url).resolve('@dopamindlabs/writer-ui/styles.css'), 'utf8');
+  // jsdom ignores layer order, so read it from where each layer first appears.
+  const page = css.search(/@layer base\b/);
+  expect(page).toBeGreaterThan(-1);
+  expect(page).toBeLessThan(css.search(/@layer writer-utilities\b/));
+});
+
 it('composes a keyboard-operable search dialog using only the public package', async () => {
   const user = userEvent.setup();
   const input = createRef<HTMLInputElement>();
@@ -45,10 +60,10 @@ it('composes a keyboard-operable search dialog using only the public package', a
       <DialogTrigger asChild>
         <Button>Find</Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent closeLabel="Close">
         <DialogTitle>Search</DialogTitle>
         <DialogDescription>Enter a title</DialogDescription>
-        <SearchField ref={input} aria-label="Title" />
+        <SearchField clearLabel="Clear" ref={input} aria-label="Title" />
       </DialogContent>
     </Dialog>,
   );

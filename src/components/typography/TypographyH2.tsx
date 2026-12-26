@@ -2,10 +2,10 @@ import { forwardRef, type HTMLAttributes } from 'react';
 import { cva, type VariantProps } from '@/lib/variants.js';
 import { cn } from '@/lib/cn.js';
 
-const typographyH2Variants = cva('font-serif tracking-tight text-ink', {
+const heading2Recipe = cva('text-ink', {
   variants: {
     variant: {
-      default: 'text-[18px] font-normal',
+      default: 'text-heading',
     },
   },
   defaultVariants: { variant: 'default' },
@@ -13,13 +13,13 @@ const typographyH2Variants = cva('font-serif tracking-tight text-ink', {
 
 export interface TypographyH2Props
   extends HTMLAttributes<HTMLHeadingElement>,
-    VariantProps<typeof typographyH2Variants> {}
+    VariantProps<typeof heading2Recipe> {}
 
 export const TypographyH2 = forwardRef<HTMLHeadingElement, TypographyH2Props>(
   ({ className, variant, ...props }, ref) => (
     <h2
       ref={ref}
-      className={cn(typographyH2Variants({ variant }), className)}
+      className={cn(heading2Recipe({ variant }), className)}
       {...props}
     />
   ),

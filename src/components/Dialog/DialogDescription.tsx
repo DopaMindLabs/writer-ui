@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
-import { DialogPrimitiveDescription } from '@/components/dialog.primitives.js';
+import { DialogPrimitiveDescription } from './Dialog.primitives.js';
 
 export const DialogDescription = forwardRef<
   React.ComponentRef<typeof DialogPrimitiveDescription>,
@@ -8,7 +8,7 @@ export const DialogDescription = forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitiveDescription
     ref={ref}
-    className={cn('text-sm text-ink-3', className)}
+    className={cn('text-body text-ink-2', className)}
     {...props}
   />
 ));

@@ -1,27 +1,20 @@
 import { forwardRef, type HTMLAttributes } from 'react';
 import { cva, type VariantProps } from '@/lib/variants.js';
 import { cn } from '@/lib/cn.js';
-import { Icon } from '@/icons/icon.js';
+import { Icon } from '@/icons/Icon.js';
 import { STATUS_ICON, STATUS_ICON_TONE_ON_BG, type StatusKind } from '@/icons/statusRole.js';
+import { statusSurfaceClass } from './statusStyles.js';
 
-const statusBadgeRecipe = cva(
-  'inline-flex items-center gap-1.5 border font-sans text-[12px] leading-none',
-  {
-    variants: {
-      kind: {
-        error: 'border-danger-base/26 bg-danger-bg text-danger-bg-ink',
-        warning: 'border-warning-base/26 bg-warning-bg text-warning-bg-ink',
-        success: 'border-success-base/26 bg-success-bg text-success-bg-ink',
-        info: 'border-info-base/26 bg-info-bg text-info-bg-ink',
-      },
-      size: {
-        sm: 'px-1.5 py-1',
-        md: 'px-2 py-1.5',
-      },
+const statusBadgeRecipe = cva('writer-badge', {
+  variants: {
+    kind: statusSurfaceClass,
+    size: {
+      sm: 'px-1.5 py-1',
+      md: 'px-2 py-1.5',
     },
-    defaultVariants: { kind: 'info', size: 'sm' },
   },
-);
+  defaultVariants: { size: 'sm' },
+});
 
 export interface StatusBadgeProps
   extends HTMLAttributes<HTMLSpanElement>,

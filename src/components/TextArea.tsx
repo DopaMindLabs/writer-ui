@@ -1,54 +1,20 @@
 import { forwardRef, type TextareaHTMLAttributes } from 'react';
-import { cva, type VariantProps } from '@/lib/variants.js';
 import { cn } from '@/lib/cn.js';
 
-const textAreaRecipe = cva(
-  'block w-full bg-transparent font-serif text-[14px] leading-[1.55] text-ink-2 transition-colors placeholder:text-ink-4 placeholder:font-serif placeholder:italic disabled:cursor-not-allowed',
-  {
-    variants: {
-      variant: {
-        framed: 'resize-y border px-3 py-2',
-        bare: 'border-0 p-0',
-      },
-      tone: {
-        rest: '',
-        error: '',
-        disabled: 'bg-paper-2 text-ink-4',
-      },
-    },
-    compoundVariants: [
-      { variant: 'framed', tone: 'rest', class: 'border-rule focus:border-ink' },
-      { variant: 'framed', tone: 'error', class: 'border-danger-base' },
-      { variant: 'framed', tone: 'disabled', class: 'border-rule' },
-    ],
-    defaultVariants: { variant: 'framed', tone: 'rest' },
-  },
-);
-
-type TextAreaVariants = VariantProps<typeof textAreaRecipe>;
-
-export interface TextAreaProps
-  extends TextareaHTMLAttributes<HTMLTextAreaElement>,
-    Omit<TextAreaVariants, 'tone'> {
+export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+  variant?: 'framed' | 'bare' | null;
   error?: boolean;
 }
 
 export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
-  (
-    { className, rows = 4, variant, disabled, error, ...props },
-    ref,
-  ) => {
-    const tone = disabled ? 'disabled' : error ? 'error' : 'rest';
-    return (
-      <textarea
-        ref={ref}
-        rows={rows}
-        disabled={disabled}
-        aria-invalid={error ? true : undefined}
-        className={cn(textAreaRecipe({ variant, tone }), className)}
-        {...props}
-      />
-    );
-  },
+  ({ className, rows = 4, variant = 'framed', error, ...props }, ref) => (
+    <textarea
+      ref={ref}
+      rows={rows}
+      aria-invalid={error ? true : undefined}
+      className={cn('writer-field text-body', variant === 'framed' && 'writer-field-frame', className)}
+      {...props}
+    />
+  ),
 );
 TextArea.displayName = 'TextArea';
