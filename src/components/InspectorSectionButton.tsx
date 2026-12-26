@@ -1,7 +1,7 @@
-import { Icon, type IconSource } from './icon.js';
+import { Icon, type IconSource } from '../icons/icon.js';
 import { cn } from '../lib/cn.js';
 
-interface SectionIconProps {
+interface InspectorSectionButtonProps {
   label: string;
   icon: IconSource;
   active: boolean;
@@ -9,7 +9,9 @@ interface SectionIconProps {
   testId?: string;
 }
 
-export const InspectorSectionIcon = ({ label, icon, active, onSelect, testId }: SectionIconProps) => (
+export const InspectorSectionButton = ({
+  label, icon, active, onSelect, testId,
+}: InspectorSectionButtonProps) => (
   <button
     data-testid={testId}
     type="button"

@@ -1,6 +1,7 @@
 import { ChevronLeft, X } from '../icons/index.js';
-import { IconButton, type IconName, type IconSource } from '../icons/icon.js';
-import { InspectorSectionIcon } from '../icons/InspectorSectionIcon.js';
+import type { IconName, IconSource } from '../icons/icon.js';
+import { IconButton } from './IconButton.js';
+import { InspectorSectionButton } from './InspectorSectionButton.js';
 
 export { InspectorPanel, type InspectorPanelProps } from './InspectorPanel.js';
 
@@ -35,7 +36,7 @@ export const InspectorRail = <Key extends string>({
     />
     <div className="my-1.5 h-px w-4 bg-rule" aria-hidden />
     {items.map(({ id, icon, label }) => (
-      <InspectorSectionIcon
+      <InspectorSectionButton
         key={id}
         label={label}
         icon={icon ?? id}

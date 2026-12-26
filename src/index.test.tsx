@@ -2,8 +2,10 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { Button } from '@dopamindlabs/writer-ui/Button';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { Glyph } from '@dopamindlabs/writer-ui/Glyph';
+import { Icon, IconButton } from '@dopamindlabs/writer-ui/icon';
 import { Search } from '@dopamindlabs/writer-ui/icons';
+import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
 import {
   Dialog,
   DialogContent,
@@ -71,4 +73,16 @@ it('accepts a catalogue icon and a named action through the public icon entry', 
   rerender(<IconButton icon="search" label="Find" onClick={onClick} />);
   await user.click(screen.getByRole('button', { name: 'Find' }));
   expect(onClick).toHaveBeenCalledTimes(2);
+});
+
+it('composes a labelled search button and result count through the public glyph entries', () => {
+  render(
+    <>
+      <Glyph label="Search"><Icon icon="search" /></Glyph>
+      <StatusGlyph role="status">3 results</StatusGlyph>
+    </>,
+  );
+  const search = screen.getByRole('button', { name: 'Search' });
+  expect(search.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+  expect(screen.getByRole('status')).toHaveTextContent('3 results');
 });

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { StatusGlyph } from './StatusGlyph';
+import { StatusGlyph } from './StatusGlyph.js';
 
 const meta = {
   title: 'Status/StatusGlyph',

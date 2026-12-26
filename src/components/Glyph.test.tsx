@@ -1,5 +1,5 @@
 import { render } from '@testing-library/react';
-import { Glyph } from './Glyph';
+import { Glyph } from './Glyph.js';
 
 describe('Glyph', () => {
   describe('rendering', () => {

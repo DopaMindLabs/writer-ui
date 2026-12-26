@@ -47,7 +47,7 @@ For routing, install the optional React Router DOM 7 peer and provide a router. 
 
 ## Icons
 
-All icon sources, stories and launcher artwork live in [src/icons](src/icons/). The build copies the platform folders to `icons/` for tools that read files directly from the installed package. Edit the sources under `src/icons/`.
+The icon catalogue, `Icon` renderer and launcher artwork live in [src/icons](src/icons/). Keep controls that use icons, such as `IconButton` and `StatusGlyph`, in [src/components](src/components/). The build copies the platform folders to `icons/` for tools that read files directly from the installed package. Edit the sources under `src/icons/`.
 
 Pass an action name, a translated label and a callback. Writer UI chooses the artwork, styles the control and handles keyboard activation. The same names work across apps.
 

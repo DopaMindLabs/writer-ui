@@ -117,8 +117,8 @@
       "default": "./dist/components/FormattingToolbar.js"
     },
     "./Glyph": {
-      "types": "./dist/icons/Glyph.d.ts",
-      "default": "./dist/icons/Glyph.js"
+      "types": "./dist/components/Glyph.d.ts",
+      "default": "./dist/components/Glyph.js"
     },
     "./ImageLightbox": {
       "types": "./dist/components/ImageLightbox.d.ts",
@@ -305,8 +305,8 @@
       "default": "./dist/components/StatusBadge.js"
     },
     "./StatusGlyph": {
-      "types": "./dist/icons/StatusGlyph.d.ts",
-      "default": "./dist/icons/StatusGlyph.js"
+      "types": "./dist/components/StatusGlyph.d.ts",
+      "default": "./dist/components/StatusGlyph.js"
     },
     "./StepNavigation": {
       "types": "./dist/components/StepNavigation.d.ts",
@@ -389,8 +389,8 @@
       "default": "./dist/lib/formatChord.js"
     },
     "./icon": {
-      "types": "./dist/icons/icon.d.ts",
-      "default": "./dist/icons/icon.js"
+      "types": "./dist/components/icon.d.ts",
+      "default": "./dist/components/icon.js"
     },
     "./icons/*": "./icons/*",
     "./icons": {

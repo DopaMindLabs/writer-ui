@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { StatusGlyph } from './StatusGlyph';
+import { StatusGlyph } from './StatusGlyph.js';
 
 describe('StatusGlyph', () => {
   it('shows the supplied status message', () => {

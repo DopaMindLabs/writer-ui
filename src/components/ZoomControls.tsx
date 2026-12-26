@@ -1,5 +1,5 @@
 import { cn } from '../lib/cn.js';
-import { IconButton } from '../icons/icon.js';
+import { IconButton } from './IconButton.js';
 import { Eyebrow } from './Eyebrow.js';
 import { ZoomIn, ZoomOut } from '../icons/index.js';
 

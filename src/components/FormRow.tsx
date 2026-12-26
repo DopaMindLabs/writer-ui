@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from 'react';
 import { cn } from '../lib/cn.js';
-import { StatusGlyph } from '../icons/StatusGlyph.js';
+import { StatusGlyph } from './StatusGlyph.js';
 import { FormRowLabel } from './FormRow/FormRowLabel.js';
 
 export interface FormRowProps extends HTMLAttributes<HTMLDivElement> {

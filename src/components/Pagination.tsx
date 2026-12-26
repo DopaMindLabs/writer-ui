@@ -1,4 +1,4 @@
-import { IconButton } from '../icons/icon.js';
+import { IconButton } from './IconButton.js';
 import { ChevronLeft, ChevronRight } from '../icons/index.js';
 import type { Dispatch, SetStateAction } from 'react';
 

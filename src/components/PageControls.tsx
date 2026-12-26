@@ -1,4 +1,4 @@
-import { IconButton } from '../icons/icon.js';
+import { IconButton } from './IconButton.js';
 import { Eyebrow } from './Eyebrow.js';
 import { ChevronLeft, ChevronRight } from '../icons/index.js';
 
