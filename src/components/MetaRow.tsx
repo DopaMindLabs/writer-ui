@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react';
-import { Icon } from '@/icons/icon.js';
+import { Icon } from '@/icons/Icon.js';
 import { STATUS_ICON, STATUS_ICON_TONE } from '@/icons/statusRole.js';
 import { InfoLabel } from './InfoLabel.js';
 

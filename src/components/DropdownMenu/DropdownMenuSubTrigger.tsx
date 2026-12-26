@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
 import { ChevronRight } from '@/icons/index.js';
-import { DropdownMenuPrimitiveSubTrigger } from '@/components/dropdown-menu.primitives.js';
+import { DropdownMenuPrimitiveSubTrigger } from './DropdownMenu.primitives.js';
 import { itemClass } from './menuStyles.js';
 
 export const DropdownMenuSubTrigger = forwardRef<

@@ -1,7 +1,8 @@
 import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Button, ButtonBase } from './Button';
+import { Button } from './Button';
+import { ButtonBase } from './ButtonBase';
 
 describe('Button', () => {
   it('runs the action without submitting a form by default', async () => {

@@ -3,7 +3,7 @@ import { cn } from '@/lib/cn.js';
 import {
   ContextMenuPrimitiveContent,
   ContextMenuPrimitivePortal,
-} from '@/components/context-menu.primitives.js';
+} from './ContextMenu.primitives.js';
 
 const CONTENT_CLASS =
   'z-50 min-w-[11rem] overflow-hidden border border-rule bg-paper py-1.5 text-ink shadow-overlay-popover data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95';

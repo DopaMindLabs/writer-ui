@@ -3,7 +3,7 @@ import { cn } from '@/lib/cn.js';
 import {
   DropdownMenuPrimitivePortal,
   DropdownMenuPrimitiveSubContent,
-} from '@/components/dropdown-menu.primitives.js';
+} from './DropdownMenu.primitives.js';
 import { panelClass } from './menuStyles.js';
 
 export const DropdownMenuSubContent = forwardRef<

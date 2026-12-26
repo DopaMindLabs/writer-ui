@@ -5,7 +5,7 @@ import {
   DialogPrimitiveClose,
   DialogPrimitiveContent,
   DialogPrimitivePortal,
-} from '@/components/dialog.primitives.js';
+} from './Dialog.primitives.js';
 import { DialogOverlay } from './DialogOverlay.js';
 
 export interface DialogContentProps

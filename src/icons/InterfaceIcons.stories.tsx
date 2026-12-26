@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { IconButton } from '@/components/IconButton.js';
 import { MenuItem } from '@/components/MenuItem.js';
-import { Icon } from './icon.js';
+import { Icon } from './Icon.js';
 import { iconNames } from './iconNames.js';
 import * as artwork from './index.js';
 

@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ComingSoonRow } from './ComingSoonRow';
-import { TooltipProvider } from './tooltip';
+import { TooltipProvider } from './Tooltip';
 
 it('uses the supplied badge and accessible help text for a disabled setting', async () => {
   render(

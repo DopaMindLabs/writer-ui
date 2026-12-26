@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { Bold, Brush, RotateCcw, Settings, StrokeSample } from './index.js';
 import { expectDecorativeIcon } from './expectIcon.fixture.js';
-import { Icon } from './icon.js';
+import { Icon } from './Icon.js';
 import { IconButton } from '@/components/IconButton.js';
 import { MenuItem } from '@/components/MenuItem.js';
 import { FormattingButton } from '@/components/FormattingButton.js';

@@ -1,6 +1,6 @@
-import { Icon, type IconSource } from '@/icons/icon.js';
+import { Icon, type IconSource } from '@/icons/Icon.js';
 import { cn } from '@/lib/cn.js';
-import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip.js';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/Tooltip/index.js';
 import { Link } from './Link.js';
 
 interface TabLinkProps {

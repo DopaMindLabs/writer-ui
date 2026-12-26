@@ -1,4 +1,4 @@
-import { DialogPrimitiveClose } from './dialog.primitives.js';
+import { DialogPrimitiveClose } from '@/components/Dialog/Dialog.primitives.js';
 import { Link } from './Link.js';
 
 type Destination = { to: string } | { href: string };

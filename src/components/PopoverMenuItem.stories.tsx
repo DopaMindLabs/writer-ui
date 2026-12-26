@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from './Button.js';
 import { MenuDivider } from './MenuDivider.js';
-import { Popover, PopoverContent, PopoverTrigger } from './popover.js';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/Popover/index.js';
 import { PopoverMenuItem } from './PopoverMenuItem.js';
 
 const meta = {

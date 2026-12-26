@@ -5,7 +5,7 @@ import { ChipGroup } from './ChipGroup.js';
 import { Kbd } from './Kbd.js';
 import { MenuDivider } from './MenuDivider.js';
 import { PillToggle } from './PillToggle.js';
-import { Popover, PopoverContent, PopoverTrigger } from './popover.js';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/Popover/index.js';
 import { PopoverMenuItem } from './PopoverMenuItem.js';
 import { QuickLink } from './QuickLink.js';
 import { QuickSettingRow } from './QuickSettingRow.js';
