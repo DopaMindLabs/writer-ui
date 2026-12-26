@@ -49,7 +49,7 @@ Pass an [action or destination name](../src/icons/iconNames.ts) to `IconButton`,
 
 Use `InspectorRail` and `InspectorPanel` from the `/InspectorRail` entry for the collapsed and expanded inspector. Share the same list of `{ id, label }` items, active ID and selection handler between them. The rail recognises `outline`, `info`, `history` and `actions`. For a custom section ID, supply an explicit `icon`. The host supplies the panel contents.
 
-Writer UI owns the Lucide dependency. Add each Lucide icon used by Writer, Paper or Writer UI to the alphabetical list in [src/libs/icons.ts](../src/libs/icons.ts). Apps can import these components from `@dopamindlabs/writer-ui/icons`. Register shared actions in [iconNames.ts](../src/icons/iconNames.ts).
+Writer UI owns the Lucide dependency. Add each Lucide icon used by Writer, Paper, PDF or Writer UI to the alphabetical list in [src/libs/icons.ts](../src/libs/icons.ts). Apps can import these components from `@dopamindlabs/writer-ui/icons`. Register shared actions in [iconNames.ts](../src/icons/iconNames.ts).
 
 Give each custom symbol its own file under `src/icons/` and re-export it from [the icon catalogue](../src/icons/index.ts). Follow [StrokeSample](../src/icons/StrokeSample.tsx) to define the artwork with `createLucideIcon` on a 24 × 24 grid. Inherit colour, size and stroke width from the control. Check it in Storybook under **Foundations → InterfaceIcons**.
 
@@ -64,7 +64,7 @@ Choose a mark from the [web artwork](../src/icons/web/). All marks are available
 | Brush | `brush-icon.svg` | `brush-icon-maskable.svg` | `brush-icon-monochrome.svg` |
 | Page | `page-icon.svg` | `page-icon-maskable.svg` | `page-icon-monochrome.svg` |
 
-The web folder also contains the monogram favicon, plus Apple touch icons and PWA images for the monogram and brush. The [desktop catalogue](../src/icons/desktop/) includes PNG and ICNS files for both marks and ICO for the brush. The brush also has [Android resources](../src/icons/android/) and a [1024 px iOS icon](../src/icons/ios/brush-1024.png).
+The web folder also contains the monogram favicon, plus Apple touch icons and PWA images for the monogram and brush. The [desktop catalogue](../src/icons/desktop/) includes PNG and ICNS files for the monogram, brush and page, plus ICO for the brush and page. The brush also has [Android resources](../src/icons/android/) and a [1024 px iOS icon](../src/icons/ios/brush-1024.png).
 
 - **The L** uses Source Serif 4 upright regular (400) at the same size in all four marks.
 - **The symbol** sits above the foot, level with the top of the L and never touching it. Use a notebook with three rings, a brush, or a folded page with two lines. The folded page has the same width, height and right edge as the notebook page without its binding.

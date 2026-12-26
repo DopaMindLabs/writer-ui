@@ -4,7 +4,7 @@ import { createRef } from 'react';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { Glyph } from '@dopamindlabs/writer-ui/Glyph';
 import { Icon, IconButton } from '@dopamindlabs/writer-ui/icon';
-import { AlignLeft, Pipette, Search, StrokeSample } from '@dopamindlabs/writer-ui/icons';
+import { AlignLeft, MessageSquarePlus, Pipette, Search, StrokeSample } from '@dopamindlabs/writer-ui/icons';
 import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
 import {
   Dialog,
@@ -89,6 +89,27 @@ it('renders Writer and Paper tools alongside the custom stroke preview', () => {
   }
   const preview = screen.getByRole('button', { name: 'Stroke width' });
   expect(preview.querySelector('svg')).toHaveAttribute('stroke-width', '6');
+});
+
+it('lets keyboard users move from a bookmarked page to adding a note', async () => {
+  const user = userEvent.setup();
+  const onNote = vi.fn();
+  render(
+    <>
+      <IconButton variant="tool" icon="bookmark" label="Bookmark this page" active />
+      <IconButton variant="tool" icon={MessageSquarePlus} label="Add note" onClick={onNote} />
+    </>,
+  );
+  const bookmark = screen.getByRole('button', { name: 'Bookmark this page', pressed: true });
+  const note = screen.getByRole('button', { name: 'Add note' });
+  expect(bookmark.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+  expect(note.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+  expect(note).not.toHaveAttribute('aria-pressed');
+  await user.tab();
+  expect(bookmark).toHaveFocus();
+  await user.tab();
+  await user.keyboard('{Enter}');
+  expect(onNote).toHaveBeenCalledOnce();
 });
 
 it('composes a labelled search button and result count through the public glyph entries', () => {

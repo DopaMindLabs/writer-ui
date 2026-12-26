@@ -26,3 +26,16 @@ export const ToolbarAndMenu: StoryObj<typeof meta> = {
     </div>
   ),
 };
+
+export const ReadingTools: StoryObj<typeof meta> = {
+  render: () => (
+    <div role="group" aria-label="Reading tools" className="flex gap-1">
+      <IconButton variant="tool" icon="selectText" label="Select text" active />
+      <IconButton variant="tool" icon="highlight" label="Highlight" active={false} />
+      <IconButton variant="tool" icon="addNote" label="Add note" />
+      <IconButton variant="tool" icon="bookmark" label="Bookmark this page" active={false} />
+      <IconButton variant="tool" icon="readingLook" label="Reading look" />
+      <IconButton variant="tool" icon="fitWidth" label="Fit width" />
+    </div>
+  ),
+};
