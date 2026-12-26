@@ -16,6 +16,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Rest: Story = {};
 export const Filled: Story = { args: { defaultValue: 'On reading slowly' } };
+export const Focused: Story = { args: { defaultValue: 'On reading slowly', autoFocus: true } };
 export const Disabled: Story = { args: { disabled: true } };
 export const Error: Story = {
   args: { 'aria-label': 'Title', defaultValue: 'invalid value', error: true },
@@ -25,7 +26,7 @@ export const Bare: Story = {
   args: {
     variant: 'bare',
     defaultValue: 'borderless inline edit',
-    className: 'font-serif text-[18px] font-medium',
+    className: 'text-heading font-medium',
   },
 };
 
@@ -38,7 +39,7 @@ export const InlineEdit: Story = {
       <TextField
         variant="bare"
         defaultValue="On reading slowly"
-        className="font-serif text-lg font-medium leading-tight tracking-tight"
+        className="text-heading font-medium"
       />
       <Eyebrow className="pt-4">
         Topbar doc name

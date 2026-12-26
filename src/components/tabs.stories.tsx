@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './tabs';
 
 const meta = {
-  title: 'Atoms/Tabs',
+  title: 'Navigation/Tabs',
   component: Tabs,
   parameters: { layout: 'padded' },
 } satisfies Meta<typeof Tabs>;

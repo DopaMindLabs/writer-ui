@@ -46,7 +46,7 @@ const Reader = () => {
   const panel = items.find(({ id }) => id === active);
   return (
     <>
-      {panel && <ReaderPanel title={panel.label}><p className="p-5">Panel body</p></ReaderPanel>}
+      {panel && <ReaderPanel title={panel.label}><p className="p-5 text-body-sm text-ink-2">Panel body</p></ReaderPanel>}
       <ReaderRail active={active} onChange={setActive} items={items} />
     </>
   );

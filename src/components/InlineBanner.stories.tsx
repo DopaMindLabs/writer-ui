@@ -33,5 +33,33 @@ export const Reconnect: Story = {
 };
 
 export const Dismissible: Story = {
-  args: { kind: 'success', title: 'Imported', children: '12 files imported.', dismissible: true },
+  args: { kind: 'success', title: 'Imported', children: '12 files imported.', dismissible: true, dismissLabel: 'Dismiss' },
+};
+
+export const Error: Story = {
+  args: {
+    kind: 'error',
+    title: 'Backup failed',
+    children: 'The folder could not be reached.',
+    action: 'Try again',
+  },
+};
+
+export const AllKinds: Story = {
+  render: () => (
+    <div className="grid w-[480px] gap-3">
+      <InlineBanner kind="error" title="Backup failed" action="Try again">
+        The folder could not be reached.
+      </InlineBanner>
+      <InlineBanner kind="warning" title="Unsaved changes in 2 documents" action="Save now">
+        They are only on this device.
+      </InlineBanner>
+      <InlineBanner kind="success" title="Imported" dismissible dismissLabel="Dismiss">
+        12 files imported.
+      </InlineBanner>
+      <InlineBanner kind="info" title="Heads up" dismissible dismissLabel="Dismiss">
+        A new version is ready to install.
+      </InlineBanner>
+    </div>
+  ),
 };

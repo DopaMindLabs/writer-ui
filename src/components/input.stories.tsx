@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Input } from './input';
 
 const meta = {
-  title: 'Atoms/Input',
+  title: 'Forms/Input',
   component: Input,
   parameters: { layout: 'padded' },
   args: { placeholder: 'Type here…' },

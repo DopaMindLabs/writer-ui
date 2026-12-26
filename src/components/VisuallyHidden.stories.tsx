@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { VisuallyHidden } from './VisuallyHidden';
 
 const meta = {
-  title: 'Atoms/VisuallyHidden',
+  title: 'Accessibility/VisuallyHidden',
   component: VisuallyHidden,
   parameters: { layout: 'centered' },
   args: { children: null },

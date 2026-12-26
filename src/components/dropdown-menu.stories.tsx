@@ -14,7 +14,7 @@ import {
 import { Button } from './Button';
 
 const meta = {
-  title: 'Overlays/DropdownMenu',
+  title: 'Menus/DropdownMenu',
   component: DropdownMenu,
   parameters: { layout: 'padded' },
 } satisfies Meta<typeof DropdownMenu>;

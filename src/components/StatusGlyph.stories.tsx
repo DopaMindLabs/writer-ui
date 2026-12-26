@@ -24,3 +24,14 @@ export const Info: Story = {};
 export const Label: Story = {
   args: { kind: 'success', size: 'label', children: 'Following' },
 };
+
+export const AllKinds: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-6">
+      <StatusGlyph kind="error">Failed</StatusGlyph>
+      <StatusGlyph kind="warning">Unsaved</StatusGlyph>
+      <StatusGlyph kind="success">Saved</StatusGlyph>
+      <StatusGlyph kind="info">Noticed · 22:14</StatusGlyph>
+    </div>
+  ),
+};
