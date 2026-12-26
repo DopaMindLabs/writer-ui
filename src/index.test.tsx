@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
@@ -16,7 +18,24 @@ import {
 import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { SearchField } from '@dopamindlabs/writer-ui/SearchField';
+import { SwitchRow } from '@dopamindlabs/writer-ui/SwitchRow';
 import { expectDecorativeIcon } from '@/icons/expectIcon.fixture.js';
+
+it('resets the switch button with the published stylesheet alone', () => {
+  const css = createRequire(import.meta.url).resolve('@dopamindlabs/writer-ui/styles.css');
+  render(
+    <div style={{ fontFamily: 'Georgia', fontSize: '18px' }}>
+      <style>{readFileSync(css, 'utf8')}</style>
+      <SwitchRow label="Show guides" checked={false} onChange={vi.fn()} />
+    </div>,
+  );
+  const style = getComputedStyle(screen.getByRole('switch', { name: 'Show guides' }));
+  expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+  expect(style.borderTopWidth).toBe('0px');
+  expect(style.paddingLeft).toBe('0px');
+  expect(style.fontFamily).toBe('Georgia');
+  expect(style.fontSize).toBe('18px');
+});
 
 it('composes a keyboard-operable search dialog using only the public package', async () => {
   const user = userEvent.setup();
