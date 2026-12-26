@@ -46,7 +46,7 @@ const Panel = () => {
       </PopoverTrigger>
       <PopoverContent className="w-72 p-0">
         <QuickSettingRow label="Theme">
-          <ChipGroup label="Theme" options={['Light', 'Dark']} active={theme} onChange={setTheme} />
+          <ChipGroup label="Theme" options={['Light', 'Dark', 'HC light', 'HC dark']} active={theme} onChange={setTheme} />
         </QuickSettingRow>
         <QuickSettingRow label="Focus mode" hint={<Kbd keys="mod+." />}>
           <PillToggle on={focus} label="Focus mode" onToggle={() => { setFocus(!focus); }} />
@@ -59,7 +59,7 @@ const Panel = () => {
         <PopoverMenuItem>What’s new</PopoverMenuItem>
         <PopoverMenuItem>About</PopoverMenuItem>
         <MenuDivider />
-        <QuickLink to="/" label="Full settings" kbd={<Kbd keys="mod+," />} />
+        <QuickLink to="/" label="Full settings" icon="forward" kbd={<Kbd keys="mod+," />} />
       </PopoverContent>
     </Popover>
   );

@@ -32,7 +32,7 @@ export const QuickSettingRow = ({
         divider && 'border-b border-rule-s',
       )}
     >
-      <div className="min-w-0 pt-px">
+      <div className="pt-px">
         <div className="text-caption font-medium text-ink">{label}</div>
         {showHint && (
           <Eyebrow className="mt-0.5">
