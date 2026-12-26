@@ -6,7 +6,7 @@ import {
   ContextMenuPrimitiveItemIndicator,
   ContextMenuPrimitiveRadioItem,
 } from './ContextMenu.primitives.js';
-import { ITEM_CLASS } from './menuStyles.js';
+import { menuItemClass } from '@/components/menuStyles.js';
 
 export const ContextMenuRadioItem = forwardRef<
   React.ComponentRef<typeof ContextMenuPrimitiveRadioItem>,
@@ -14,10 +14,10 @@ export const ContextMenuRadioItem = forwardRef<
 >(({ className, children, ...props }, ref) => (
   <ContextMenuPrimitiveRadioItem
     ref={ref}
-    className={cn(ITEM_CLASS, 'pl-9', className)}
+    className={cn(menuItemClass, 'writer-menu-radio', className)}
     {...props}
   >
-    <span className="absolute left-3.5 flex items-center justify-center">
+    <span className="absolute left-(--writer-menu-padding-x) flex items-center justify-center">
       <ContextMenuPrimitiveItemIndicator>
         <Icon icon={Check} size="xs" />
       </ContextMenuPrimitiveItemIndicator>

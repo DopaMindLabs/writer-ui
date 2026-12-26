@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import postcss from 'postcss';
 import * as sass from 'sass';
 
 // Read Sass values directly so the JS package needs neither a CSS loader nor a DOM.
@@ -42,7 +43,20 @@ const colours = Object.keys(data.palettes.light).map(key => `  --color-${key}: v
 const mappings = ['@theme inline {', ...colours, '}'].join('\n');
 const dist = new URL('../dist/', import.meta.url);
 await mkdir(dist, { recursive: true });
-for (const [file, rules] of [['tokens.css', css], ['theme.css', mappings]]) {
-  const base = await readFile(new URL(`../styles/${file}`, import.meta.url), 'utf8');
-  await writeFile(new URL(file, dist), `${rules}\n\n${base}`);
-}
+const readStyle = file => readFile(new URL(`../styles/${file}`, import.meta.url), 'utf8');
+const theme = await readStyle('theme.css');
+const tokens = await readStyle('tokens.css');
+await writeFile(new URL('tokens.css', dist), `${css}\n\n${tokens}`);
+
+// tailwind-merge must distinguish named typography from text colours.
+const textStyles = [];
+postcss.parse(theme).walkAtRules('utility', rule => {
+  if (rule.params.startsWith('text-')) textStyles.push(rule.params.slice('text-'.length));
+});
+// Include all named styles, even when only the Storybook catalogue uses one.
+const textClasses = textStyles.map(name => `text-${name}`).join(' ');
+await writeFile(new URL('theme.css', dist), `${mappings}\n\n${theme}\n@source inline("${textClasses}");\n`);
+await writeFile(
+  new URL('lib/textStyles.generated.ts', src),
+  `// Generated from styles/theme.css by npm run build:palettes.\nexport const TEXT_STYLES = ${JSON.stringify(textStyles, null, 2)} as const;\n`,
+);

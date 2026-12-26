@@ -7,6 +7,7 @@
   "files": [
     "dist",
     "styles/tailwind.css",
+    "styles/components.css",
     "src/palettes.scss",
     "docs",
     "icons"

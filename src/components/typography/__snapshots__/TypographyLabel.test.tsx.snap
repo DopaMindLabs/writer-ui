@@ -4,12 +4,12 @@ exports[`TypographyLabel > snapshot > should match the snapshot with and without
 <div>
   <div>
     <p
-      class="text-caption text-ink-3"
+      class="writer-caption"
     >
       Default
     </p>
     <h3
-      class="text-caption text-ink-3"
+      class="writer-caption"
     >
       As child
     </h3>

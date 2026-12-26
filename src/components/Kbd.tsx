@@ -5,7 +5,7 @@ import { formatChord } from '@/lib/formatChord.js';
 const kbdRecipe = cva('', {
   variants: {
     variant: {
-      hint: 'text-caption text-ink-3',
+      hint: 'writer-caption',
       inline: 'text-code text-ink',
     },
   },

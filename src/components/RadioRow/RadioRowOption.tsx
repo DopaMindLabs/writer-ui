@@ -36,8 +36,8 @@ export const RadioRowOption = ({
         value={option.value}
         checked={active}
         disabled={disabled}
-        onChange={(e) => {
-          if (e.target.checked) onChange(option.value);
+        onChange={(event) => {
+          if (event.target.checked) onChange(option.value);
         }}
         data-testid={optionTestId}
         className="peer sr-only"
@@ -45,12 +45,12 @@ export const RadioRowOption = ({
       <span
         aria-hidden
         className={cn(
-          'relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border transition-colors',
-          active ? 'border-ink' : 'border-ink-3',
+          'relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border transition-colors',
+          active ? 'border-(--writer-action-bg)' : 'border-ink-3',
           'peer-focus-visible:ring-1 peer-focus-visible:ring-ink',
         )}
       >
-        {active && <span className="h-[6px] w-[6px] rounded-full bg-ink" />}
+        {active && <span className="size-1.5 rounded-full bg-(--writer-action-bg)" />}
       </span>
       <span>{option.label}</span>
     </label>

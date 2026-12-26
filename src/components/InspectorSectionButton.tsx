@@ -1,5 +1,5 @@
-import { Icon, type IconSource } from '@/icons/Icon.js';
-import { cn } from '@/lib/cn.js';
+import type { IconSource } from '@/icons/Icon.js';
+import { IconButton } from './IconButton.js';
 
 interface InspectorSectionButtonProps {
   label: string;
@@ -12,18 +12,13 @@ interface InspectorSectionButtonProps {
 export const InspectorSectionButton = ({
   label, icon, active, onSelect, testId,
 }: InspectorSectionButtonProps) => (
-  <button
+  <IconButton
     data-testid={testId}
-    type="button"
+    icon={icon}
     onClick={onSelect}
-    aria-label={label}
+    label={label}
     title={label}
     aria-current={active ? 'page' : undefined}
-    className={cn(
-      'inline-flex h-7 w-7 items-center justify-center transition-colors',
-      active ? 'text-ink' : 'text-ink-3 hover:bg-paper hover:text-ink',
-    )}
-  >
-    <Icon icon={icon} />
-  </button>
+    className="hover:bg-paper"
+  />
 );

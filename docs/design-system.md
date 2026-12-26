@@ -6,6 +6,33 @@ Use Storybook to review each control in context. Set the theme in the toolbar an
 
 The compiled `/styles.css` entry includes tokens and component utilities. Tailwind 4 hosts can [import `/tailwind.css`](../README.md#use-with-tailwind-css-4) to generate their own utilities. Use `/tokens.css` alone for access to the variables without component utilities.
 
+## Theming controls
+
+Load either stylesheet entry once. Set `data-theme` on the document element and override the shared variables after the import. This also covers menus and dialogs that render outside the app root. To try the same changes on a single panel, set the variables on that panel. Storybook’s **Foundations → Theming → Host Overrides** lets you adjust the type, spacing and action colour together.
+
+```css
+:root {
+  --writer-font-sans: system-ui, sans-serif;
+  --writer-text-control: 15px;
+  --writer-control-md: 2.5rem;
+  --writer-field-padding-y: 0.5rem;
+  --writer-menu-padding-x: 1.25rem;
+  --writer-action-bg: var(--info);
+  --writer-action-ink: var(--paper);
+  --writer-action-hover: var(--ink);
+}
+```
+
+| To change | Edit |
+| --- | --- |
+| Fonts, type scale, control heights and spacing | [styles/tokens.css](../styles/tokens.css) defines the `--writer-*` defaults. |
+| Primary buttons, selected chips, tools and switches | Set `--writer-action-bg` and `--writer-action-ink` together. Check the contrast of both colours in every theme. The preview controls use the same pair. |
+| Field states and menu highlights | Override `--writer-field-focus`, `--writer-field-error`, `--writer-menu-highlight` and `--writer-menu-highlight-ink`. High-contrast menus also show an inset outline. |
+| Shared layout or interaction states | Edit the named rules in [styles/components.css](../styles/components.css). For example, `.writer-field-line` styles both standalone inputs and wrappers with icons. The `components` layer lets a caller override a default with a utility in `className`. |
+| Typography roles | Add a `text-*` utility in [styles/theme.css](../styles/theme.css). Run `npm run build:palettes` to refresh the theme and generate the list used by [cn](../src/lib/cn.ts). |
+
+Keep state in React and style it with the existing attributes, such as `aria-pressed`, `aria-invalid` and Radix’s `data-highlighted`. Keep shared recipes in the component folder when a prop chooses between classes. Use the same class for a control and its preview.
+
 ## Colour palettes
 
 Edit [src/palettes.scss](../src/palettes.scss) to change a colour. The [TypeScript API](../src/palettes.ts) reads the same Sass maps. Each key defines a CSS variable and a Tailwind colour. For example, `danger-bg` supplies both `var(--danger-bg)` and `bg-danger-bg`. Add a new key to `$light` and supply it in every other palette. TypeScript checks that the themes agree. Keep the fixed settings samples in `$accent-swatches` and `$theme-swatches` separate from selectable document themes.
@@ -23,7 +50,7 @@ The `/palettes` entry exports `palettes`, `themeNames` and the types `ThemeName`
 | Feedback | Pair each of `success`, `info`, `warning` and `danger` with its background, a label and a meaningful symbol. On the page, use the plain name for words and `-base` for icons, field lines and a banner's edge. For a coloured box, use `-bg` with `-bg-ink` for its words and `-bg-icon` for its icon. Never put `ink-*` or the plain name on a coloured box, because the box is dark in some themes. The error status uses the danger palette. See **Foundations → Colours** in Storybook. |
 | Content | Reserve `hl-*` for annotations and `presence-*` for collaborator indicators. Words on a highlight are dark in every theme. |
 | Type | Geist for controls and captions, Source Serif 4 for prose and editorial headings, Geist Mono for code and file names only. The stylesheet sets Geist once on the page. The host can load those fonts or use the system fallbacks. |
-| Text styles | Use one named style in place of a font, size and spacing: `text-caption`, `text-control` and `text-field` for Geist at 12, 13 and 14 px; `text-body`, `text-prose`, `text-note` and `text-quote` for serif text; `text-card-title`, `text-heading`, `text-title`, `text-section-title`, `text-page-title` and `text-display` for headings; `text-code` for code. They live in `styles/theme.css`. Add a new name there, and to `TEXT_STYLES` in `src/lib/cn.ts`, instead of writing a size such as `text-[13px]` in a part. |
+| Text styles | Use one named style in place of a font, size and spacing: `text-caption`, `text-control` and `text-field` for Geist at 12, 13 and 14 px; `text-body`, `text-prose`, `text-note` and `text-quote` for serif text; `text-card-title`, `text-heading`, `text-title`, `text-section-title`, `text-page-title` and `text-display` for headings; `text-code` for code. The [theme build](#theming-controls) registers these names automatically. |
 | Captions | Labels, dates, counts and shortcuts are Geist 12 px in `ink-3`, in sentence case, with no added letter-spacing. |
 
 Set `data-theme` on the document element so menus, dialogs and tooltips mounted outside the app root inherit the selected palette. The default is `light`. The other values are `dark`, `hc-light` and `hc-dark`. Applications own theme selection and persistence. To customise a palette, override the semantic variables on the same element after loading the stylesheet. The component utilities use CSS layers and omit a page-wide reset. The controls assume the host has one: load Tailwind's `preflight.css`, as Writer and this Storybook do, or an equivalent that clears list, button and fieldset styles and sets a line height of 1.5.
@@ -35,7 +62,7 @@ Set `data-theme` on the document element so menus, dialogs and tooltips mounted 
 - `FileInputTrigger` supplies the click handler and resets the input so the user can choose the same file again. Pass the selected files to the app through `onPick`. Give the input an `aria-label` to make it available to assistive technology alongside the trigger.
 
 - Use a primary button for the main action. Choose a secondary or ghost button for supporting actions. Give every icon-only button an accessible name. Keep a visible focus indicator and check disabled states.
-- Text fields and selects have a line underneath and no box. An error turns the line to `danger-base`.
+- Text fields and selects have a line underneath. A framed text area has a full border. Both keep the error colour during keyboard focus, with a separate outline to show focus.
 - Pair every field with a label. Use a fieldset and legend for related choices. Provide a visible error message and connect it to the field.
 - Give dialogs a title and description. Put focus on the first useful control, support Escape to dismiss, and return focus to the trigger. Keep the trigger mounted until focus returns.
 - Put a notice that must be seen from any screen in `NoticeDock`. It sits top right on tablet and desktop, and across the full width above the bottom tabs on phones. Set `--notice-top` or `--notice-bottom` when the app's bars have a different height.

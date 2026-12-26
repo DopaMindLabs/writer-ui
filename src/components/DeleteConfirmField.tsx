@@ -1,5 +1,6 @@
 import { Label } from './Label.js';
-import { eyebrowRecipe } from './recipes.js';
+import { editLabelClass } from './editFieldStyles.js';
+import { TextField } from './TextField.js';
 import { cn } from '@/lib/cn.js';
 
 interface DeleteConfirmFieldProps {
@@ -18,18 +19,15 @@ export const DeleteConfirmField = ({
   <Label
     tone="ink3"
     weight="regular"
-    className={cn(eyebrowRecipe({ tone: 'inherit' }), 'flex flex-col gap-2')}
+    className={cn(editLabelClass, 'gap-2')}
   >
     {label}
-    <input
+    <TextField
       data-testid={testId}
-      type="text"
       value={value}
-      onChange={(e) => {
-        onChange(e.target.value);
-      }}
+      onChange={(event) => { onChange(event.target.value); }}
       aria-label={label}
-      className="w-full border-0 border-b border-rule bg-transparent px-0 py-1.5 text-control text-ink outline-none transition-colors focus:border-ink"
+      className="text-control"
     />
   </Label>
 );

@@ -1,0 +1,300 @@
+/* Shared component rules sit below utilities so a host's className can override them. */
+.writer-button,
+.writer-icon-button,
+.writer-tool-button,
+.writer-checkbox,
+.writer-chip,
+.writer-toggle,
+.writer-field,
+.writer-field-line,
+.writer-menu-item,
+.writer-tab {
+  @apply transition-colors;
+  transition-duration: var(--motion-duration);
+}
+
+.writer-focus-ring:focus-visible,
+.writer-button:focus-visible {
+  @apply outline-none ring-1 ring-ink;
+}
+
+.writer-caption {
+  @apply text-caption text-ink-3;
+}
+
+.writer-button {
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-medium tracking-control disabled:pointer-events-none disabled:opacity-50;
+}
+
+.writer-button-filled,
+.writer-selected,
+.writer-tool-button[aria-pressed='true'],
+.writer-chip:is([aria-pressed='true'], [data-active]),
+.writer-toggle:is([aria-checked='true'], [data-checked]),
+.writer-checkbox:checked {
+  background-color: var(--writer-action-bg);
+  border-color: var(--writer-action-bg);
+  color: var(--writer-action-ink);
+}
+
+.writer-button-filled:not(:disabled):hover {
+  background-color: var(--writer-action-hover);
+}
+
+.writer-button-outline {
+  @apply border border-ink bg-transparent text-ink hover:bg-paper-2;
+}
+
+.writer-button-ghost {
+  @apply border-b border-ink bg-transparent text-ink hover:text-ink-2;
+}
+
+.writer-tool-button {
+  @apply inline-flex size-[var(--hit,var(--writer-control-sm))] flex-none items-center justify-center disabled:pointer-events-none disabled:opacity-50;
+}
+
+.writer-tool-button:not([aria-pressed='true']) {
+  @apply text-ink-3 enabled:hover:text-ink;
+}
+
+.writer-icon-button {
+  @apply inline-flex items-center justify-center text-ink-3;
+  width: var(--writer-control-sm);
+  height: var(--writer-control-sm);
+}
+
+.writer-icon-button:is(:hover, [data-state='open']) {
+  @apply bg-paper-2 text-ink;
+}
+
+.writer-icon-button:is([aria-current='page'], [aria-pressed='true']) {
+  @apply text-ink;
+}
+
+.writer-checkbox {
+  @apply size-3.5 cursor-pointer appearance-none border border-ink-3 bg-paper disabled:cursor-not-allowed;
+}
+
+.writer-checkmark {
+  @apply pointer-events-none absolute size-2.5 opacity-0 peer-checked:opacity-100;
+  color: var(--writer-action-ink);
+}
+
+/* Keep the hit area when the icon sits in a tighter row. */
+.writer-icon-inline {
+  margin: calc((1.25rem - var(--writer-control-sm)) / 2);
+}
+
+/* The line belongs to the wrapper for fields containing a leading or trailing icon. */
+.writer-field {
+  @apply block w-full border-0 bg-transparent p-0 text-ink placeholder:text-ink-4;
+}
+
+textarea.writer-field {
+  @apply text-ink-2 placeholder:italic;
+}
+
+.writer-field:disabled {
+  @apply cursor-not-allowed bg-paper-2 text-ink-4;
+}
+
+.writer-field-line {
+  @apply border-b border-rule;
+}
+
+.writer-field-frame {
+  @apply resize-y border border-rule px-3 py-2;
+}
+
+.writer-field-padded {
+  padding-block: var(--writer-field-padding-y);
+}
+
+.writer-field-line:has(> .writer-field:disabled) {
+  @apply bg-paper-2;
+}
+
+:is(.writer-field-line, .writer-field-frame):focus-within {
+  border-color: var(--writer-field-focus);
+}
+
+/* Keep the error visible alongside the keyboard outline. */
+:is(.writer-field-line, .writer-field-frame):is([aria-invalid='true'], :has(> [aria-invalid='true'])) {
+  border-color: var(--writer-field-error);
+}
+
+.writer-field:focus-visible {
+  outline: var(--focus-ring-width) solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Dropdown menus, context menus, popovers and searchable lists. */
+.writer-menu-panel {
+  @apply z-50 min-w-40 overflow-hidden border border-rule bg-paper text-ink shadow-overlay-popover;
+  padding-block: var(--writer-menu-padding-y);
+}
+
+.writer-menu-inset,
+.writer-menu-item,
+.writer-action-item {
+  padding-inline: var(--writer-menu-padding-x);
+}
+
+.writer-menu-item,
+.writer-action-item {
+  @apply flex items-center gap-2.5 text-control text-ink-2;
+  padding-block: var(--writer-menu-padding-y);
+}
+
+.writer-menu-item {
+  @apply relative w-full cursor-pointer select-none text-left font-normal outline-none;
+}
+
+.writer-action-item:hover {
+  @apply bg-paper text-ink;
+}
+
+.writer-menu-radio {
+  padding-left: calc(var(--writer-menu-padding-x) + 1.375rem);
+}
+
+.writer-menu-item-danger {
+  @apply text-ink;
+}
+
+.writer-menu-item-muted {
+  @apply text-ink-3;
+}
+
+.writer-menu-item:is(:hover, :focus-visible, [data-highlighted], [data-state='open']) {
+  background-color: var(--writer-menu-highlight);
+  color: var(--writer-menu-highlight-ink);
+  outline: var(--writer-menu-outline, none);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+/* Both paper steps are identical in high contrast. */
+:is([data-theme='hc-light'], [data-theme='hc-dark']) {
+  --writer-menu-outline: var(--focus-ring-width) solid var(--ink);
+}
+
+@media (forced-colors: active) {
+  :root {
+    --writer-menu-outline: var(--focus-ring-width) solid Highlight;
+  }
+}
+
+.writer-menu-item:is(.writer-menu-item-disabled, [data-disabled]) {
+  @apply pointer-events-none cursor-not-allowed bg-transparent text-ink-4 outline-none;
+}
+
+.writer-menu-separator {
+  @apply h-px bg-rule;
+  margin-block: var(--writer-menu-padding-y);
+}
+
+/* The same states apply to controls and their non-interactive previews. */
+.writer-chip {
+  @apply inline-flex items-center justify-center border border-rule bg-transparent px-3.5 py-1.5 text-caption tracking-control text-ink-2;
+}
+
+.writer-chip[aria-pressed='false']:enabled:hover {
+  @apply border-ink text-ink;
+}
+
+.writer-chip:is([aria-pressed='true'], [data-active]) {
+  @apply font-medium;
+}
+
+.writer-toggle {
+  @apply relative inline-flex h-4 w-7 shrink-0 items-center rounded-full border bg-paper;
+  border-color: var(--edge, var(--ink-3));
+}
+
+.writer-toggle-thumb {
+  @apply absolute left-px top-px size-3 rounded-full border bg-paper transition-transform;
+  transition-duration: var(--motion-duration);
+  border-color: inherit;
+}
+
+.writer-toggle-md {
+  @apply h-6 w-11;
+}
+
+.writer-toggle-md > .writer-toggle-thumb {
+  @apply size-5;
+}
+
+.writer-toggle:is([aria-checked='true'], [data-checked]) > .writer-toggle-thumb {
+  @apply translate-x-full border-0;
+  background-color: var(--writer-action-ink);
+}
+
+.writer-tab {
+  @apply border-b border-transparent text-ink-3 hover:text-ink;
+}
+
+.writer-tab:is([aria-current='page'], [data-state='active']) {
+  @apply font-medium text-ink;
+  border-color: var(--writer-action-bg);
+}
+
+.writer-info-row {
+  @apply grid items-center gap-2.5 border-b border-rule-s py-1.5;
+  grid-template-columns: var(--writer-info-label-width) 1fr;
+}
+
+.writer-dialog {
+  @apply fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 border border-rule bg-paper shadow-overlay-dialog;
+  padding: var(--writer-dialog-padding);
+}
+
+.writer-dialog-footer {
+  @apply mt-2 flex justify-end gap-2 border-t border-rule py-3.5;
+  padding-inline: var(--writer-dialog-padding);
+  margin-inline: calc(-1 * var(--writer-dialog-padding));
+  margin-bottom: calc(-1 * var(--writer-dialog-padding));
+}
+
+/* Badges and banners share a surface. Only the strength of the edge differs. */
+.writer-status-error {
+  @apply bg-danger-bg text-danger-bg-ink;
+  --writer-status-edge: var(--danger-base);
+}
+
+.writer-status-warning {
+  @apply bg-warning-bg text-warning-bg-ink;
+  --writer-status-edge: var(--warning-base);
+}
+
+.writer-status-success {
+  @apply bg-success-bg text-success-bg-ink;
+  --writer-status-edge: var(--success-base);
+}
+
+.writer-status-info {
+  @apply bg-info-bg text-info-bg-ink;
+  --writer-status-edge: var(--info-base);
+}
+
+.writer-banner {
+  @apply flex items-start gap-3 border-l-[3px] px-4 py-3;
+  border-color: var(--writer-status-edge);
+}
+
+.writer-badge {
+  @apply inline-flex items-center gap-1.5 border text-caption leading-none;
+  border-color: color-mix(in oklab, var(--writer-status-edge) 20%, transparent);
+}
+
+.writer-notice-dock {
+  @apply pointer-events-none fixed inset-x-2 z-40 flex flex-col gap-2;
+  bottom: var(--notice-bottom, calc(4rem + env(safe-area-inset-bottom)));
+}
+
+@media (width >= theme(--breakpoint-md)) {
+  .writer-notice-dock {
+    @apply bottom-auto left-auto right-4 max-w-96;
+    top: var(--notice-top, 3rem);
+  }
+}

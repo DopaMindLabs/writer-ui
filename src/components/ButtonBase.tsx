@@ -9,7 +9,7 @@ export const ButtonBase = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTM
       <button
         ref={ref}
         type={type}
-        className={cn('focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink', className)}
+        className={cn('writer-focus-ring', className)}
         onClick={disabled ? (event) => { event.preventDefault(); event.stopPropagation(); } : onClick}
         {...props}
       />

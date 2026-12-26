@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
-import { eyebrowRecipe } from '@/components/Eyebrow.recipe.js';
+import { menuLabelClass } from '@/components/menuStyles.js';
 import { ContextMenuPrimitiveLabel } from './ContextMenu.primitives.js';
 
 export const ContextMenuLabel = forwardRef<
@@ -9,7 +9,7 @@ export const ContextMenuLabel = forwardRef<
 >(({ className, ...props }, ref) => (
   <ContextMenuPrimitiveLabel
     ref={ref}
-    className={cn(eyebrowRecipe(), 'px-3.5 pb-1 pt-2', className)}
+    className={cn(menuLabelClass, className)}
     {...props}
   />
 ));

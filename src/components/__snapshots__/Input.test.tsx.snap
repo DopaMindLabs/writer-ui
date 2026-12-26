@@ -4,14 +4,14 @@ exports[`Input > renders default, placeholder, and disabled variants 1`] = `
 <div>
   <div>
     <input
-      class="flex h-9 w-full border-0 border-b border-rule bg-transparent px-0 py-1.5 text-field text-ink transition-colors placeholder:text-ink-4 focus:border-ink focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-paper-2 disabled:text-ink-4"
+      class="writer-field writer-field-line writer-field-padded flex h-(--writer-control-md) text-field"
     />
     <input
-      class="flex h-9 w-full border-0 border-b border-rule bg-transparent px-0 py-1.5 text-field text-ink transition-colors placeholder:text-ink-4 focus:border-ink focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-paper-2 disabled:text-ink-4"
+      class="writer-field writer-field-line writer-field-padded flex h-(--writer-control-md) text-field"
       placeholder="enter text…"
     />
     <input
-      class="flex h-9 w-full border-0 border-b border-rule bg-transparent px-0 py-1.5 text-field text-ink transition-colors placeholder:text-ink-4 focus:border-ink focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-paper-2 disabled:text-ink-4"
+      class="writer-field writer-field-line writer-field-padded flex h-(--writer-control-md) text-field"
       disabled=""
       value="readonly"
     />

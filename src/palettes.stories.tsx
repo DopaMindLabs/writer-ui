@@ -15,7 +15,7 @@ const tokens = Object.keys(palettes.light) as ColourToken[];
 export const Palettes: StoryObj<typeof meta> = {
   render: () => (
     <div className="overflow-x-auto">
-      <table className="w-full text-left text-sm">
+      <table className="w-full text-left text-field">
         <caption className="sr-only">Colour tokens by theme</caption>
         <thead>
           <tr>
@@ -83,7 +83,7 @@ export const Inks: StoryObj<typeof meta> = {
     <dl className="grid w-[520px] max-w-full grid-cols-[72px_1fr] items-baseline gap-y-3">
       {INKS.map(([name, className, use]) => (
         <div key={name} className="contents">
-          <dt className="text-caption text-ink-3">{name}</dt>
+          <dt className="writer-caption">{name}</dt>
           <dd className={`text-lead ${className}`}>{use}</dd>
         </div>
       ))}
@@ -105,7 +105,7 @@ export const Highlights: StoryObj<typeof meta> = {
     <div className="grid gap-3">
       {HIGHLIGHTS.map(([name, className]) => (
         <div key={name} className="flex items-baseline gap-4">
-          <span className="w-16 text-caption text-ink-3">{name}</span>
+          <span className="w-16 writer-caption">{name}</span>
           <span className={`px-1 text-lead ${className}`} style={{ color: palettes.light.ink }}>
             The bell-keeper rang early.
           </span>
@@ -123,7 +123,7 @@ export const Presence: StoryObj<typeof meta> = {
     <div className="grid gap-3">
       {PRESENCE.map((person) => (
         <div key={person} className="flex items-center gap-4">
-          <span className="w-16 text-caption text-ink-3">Person {person}</span>
+          <span className="w-16 writer-caption">Person {person}</span>
           <span className="h-5 w-24" style={{ backgroundColor: `var(--presence-${String(person)})` }} />
         </div>
       ))}

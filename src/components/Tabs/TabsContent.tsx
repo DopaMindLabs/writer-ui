@@ -9,7 +9,7 @@ export const TabsContent = forwardRef<
   <TabsPrimitiveContent
     ref={ref}
     className={cn(
-      'mt-2 ring-offset-paper focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink',
+      'mt-2 ring-offset-paper writer-focus-ring',
       className,
     )}
     {...props}

@@ -19,7 +19,7 @@ exports[`TypographyP > snapshot > should match the snapshot across all variants 
       Tagline
     </p>
     <p
-      class="font-serif text-base text-ink-3"
+      class="text-description text-ink-3"
     >
       Description
     </p>
@@ -29,7 +29,7 @@ exports[`TypographyP > snapshot > should match the snapshot across all variants 
       Caption
     </p>
     <p
-      class="font-serif text-2xl text-ink"
+      class="text-empty-title text-ink"
     >
       Empty
     </p>

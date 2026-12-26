@@ -10,7 +10,7 @@ export const ComingSoonBadge = ({ label, className }: ComingSoonBadgeProps) => {
     <span
       data-testid="coming-soon-badge"
       className={cn(
-        'inline-block bg-paper-2 px-1.5 py-0.5 text-caption text-ink-3',
+        'inline-block bg-paper-2 px-1.5 py-0.5 writer-caption',
         className,
       )}
     >

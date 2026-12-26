@@ -2,11 +2,11 @@ import { forwardRef, type HTMLAttributes } from 'react';
 import { cva, type VariantProps } from '@/lib/variants.js';
 import { cn } from '@/lib/cn.js';
 
-const typographyMutedVariants = cva('text-ink-3', {
+const mutedTextRecipe = cva('text-ink-3', {
   variants: {
     variant: {
-      default: 'text-sm',
-      xs: 'text-xs',
+      default: 'text-field',
+      xs: 'text-caption',
     },
   },
   defaultVariants: { variant: 'default' },
@@ -14,7 +14,7 @@ const typographyMutedVariants = cva('text-ink-3', {
 
 export interface TypographyMutedProps
   extends HTMLAttributes<HTMLParagraphElement>,
-    VariantProps<typeof typographyMutedVariants> {}
+    VariantProps<typeof mutedTextRecipe> {}
 
 export const TypographyMuted = forwardRef<
   HTMLParagraphElement,
@@ -22,7 +22,7 @@ export const TypographyMuted = forwardRef<
 >(({ className, variant, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn(typographyMutedVariants({ variant }), className)}
+    className={cn(mutedTextRecipe({ variant }), className)}
     {...props}
   />
 ));

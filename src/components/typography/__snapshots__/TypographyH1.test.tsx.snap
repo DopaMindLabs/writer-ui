@@ -24,7 +24,7 @@ exports[`TypographyH1 > snapshot > should match the snapshot across all variants
       Compact
     </h1>
     <h1
-      class="text-ink font-serif text-3xl font-normal tracking-tight"
+      class="text-ink text-simple-title"
     >
       Simple
     </h1>

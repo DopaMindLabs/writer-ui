@@ -1,8 +1,7 @@
 import { cn } from '@/lib/cn.js';
-import { eyebrowRecipe } from './recipes.js';
+import { eyebrowRecipe } from './Eyebrow.recipe.js';
 
-export const editInputClass =
-  'w-full border-0 border-b border-rule bg-transparent px-0 py-1 text-control text-ink outline-none transition-colors focus:border-ink';
+export const editInputClass = 'writer-field writer-field-line py-1 text-control';
 
 export const editLabelClass = cn(
   eyebrowRecipe({ tone: 'inherit' }),

@@ -21,7 +21,7 @@ export const ShortcutList = ({ heading, items }: ShortcutListProps) => {
             <span>{label}</span>
             <Kbd
               keys={keys}
-              className="border border-rule bg-paper-2 px-1.5 py-0.5 text-caption text-ink-3"
+              className="border border-rule bg-paper-2 px-1.5 py-0.5 writer-caption"
             />
           </li>
         ))}

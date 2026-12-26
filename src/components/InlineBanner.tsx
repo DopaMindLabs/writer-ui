@@ -1,28 +1,11 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
-import { cva, type VariantProps } from '@/lib/variants.js';
 import { cn } from '@/lib/cn.js';
 import { X } from '@/icons/index.js';
 import { Icon } from '@/icons/Icon.js';
 import { STATUS_ICON, STATUS_ICON_TONE_ON_BG, type StatusKind } from '@/icons/statusRole.js';
+import { statusSurfaceClass } from './statusStyles.js';
 
-const inlineBannerRecipe = cva(
-  'flex items-start gap-3 border-l-[3px] px-4 py-3',
-  {
-    variants: {
-      kind: {
-        error: 'border-danger-base bg-danger-bg text-danger-bg-ink',
-        warning: 'border-warning-base bg-warning-bg text-warning-bg-ink',
-        success: 'border-success-base bg-success-bg text-success-bg-ink',
-        info: 'border-info-base bg-info-bg text-info-bg-ink',
-      },
-    },
-    defaultVariants: { kind: 'info' },
-  },
-);
-
-interface InlineBannerBaseProps
-  extends Omit<HTMLAttributes<HTMLDivElement>, 'title'>,
-    VariantProps<typeof inlineBannerRecipe> {
+interface InlineBannerBaseProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   kind?: StatusKind;
   title?: ReactNode;
   action?: string;
@@ -56,7 +39,7 @@ export const InlineBanner = forwardRef<HTMLDivElement, InlineBannerProps>(
     <div
       ref={ref}
       role="status"
-      className={cn(inlineBannerRecipe({ kind }), className)}
+      className={cn('writer-banner', statusSurfaceClass[kind], className)}
       {...props}
     >
       <Icon
