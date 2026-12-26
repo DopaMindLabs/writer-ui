@@ -129,6 +129,12 @@ Use `@/` for imports across folders, such as `@/icons/icon.js`. Keep sibling imp
 
 Keep the `.js` extension on module paths. Give each public subpath a `types` and a `default` entry in `package.json`. Add shared exports to `src/index.ts` where appropriate. Keep optional dependencies outside that root entry.
 
+## Host Storybook on Vercel
+
+Import `DopaMindLabs/writer-ui` as a Vercel project. Keep the repository root as the project root and use Node.js 24. Use `develop` as the production branch to publish the latest merged components and get a preview for each pull request.
+
+[vercel.json](vercel.json) selects the Storybook preset, runs `npm ci` and `npm run build-storybook`, and serves `storybook-static/` at `/`. Keep npm lifecycle scripts enabled to build the library during installation. Storybook uses its own `iframe.html` and `index.json` files, so leave those paths free of redirects.
+
 ## Origin and licence
 
 Extracted from [DopaMindLabs/writer at a081310](https://github.com/DopaMindLabs/writer/tree/a08131068d98c905fa36fb0503d3548909078479/packages/writer-ui). See [LICENSE](LICENSE) for copyright and PolyForm Noncommercial 1.0.0 terms.
