@@ -4,14 +4,24 @@ Use Storybook to review each control in context. Set the theme in the toolbar an
 
 ## Foundations
 
-[Token values](../styles/tokens.css) and [Tailwind mappings](../styles/theme.css) are shared by the standalone build and Writer. The compiled `/styles.css` entry includes both. Tailwind 4 hosts can [import `/tailwind.css`](../README.md#use-with-tailwind-css-4) to generate their own utilities. Use `/tokens.css` alone for access to the variables without component utilities.
+The compiled `/styles.css` entry includes tokens and component utilities. Tailwind 4 hosts can [import `/tailwind.css`](../README.md#use-with-tailwind-css-4) to generate their own utilities. Use `/tokens.css` alone for access to the variables without component utilities.
+
+## Colour palettes
+
+Edit [src/palettes.scss](../src/palettes.scss) to change a colour. The [TypeScript API](../src/palettes.ts) reads the same Sass maps. Each key defines a CSS variable and a Tailwind colour. For example, `danger-bg` supplies both `var(--danger-bg)` and `bg-danger-bg`. Add a new key to `$light` and supply it in every other palette. TypeScript checks that the themes agree. Keep the fixed settings samples in `$accent-swatches` and `$theme-swatches` separate from selectable document themes.
+
+The package and Storybook builds generate `src/palettes.generated.ts`, CSS variables and Tailwind mappings. Only edit the source SCSS. During a Storybook session, run `npm run build:palettes` after edits to refresh the styles. Check **Foundations → Colours** and use the theme toolbar to review controls. [Other tokens](../styles/tokens.css) and [utilities](../styles/theme.css) stay in CSS.
+
+Import [the Sass module](../README.md#colour-palettes) with `@use`. Use `ui.token(ink)` for a live colour and `map.get(ui.$palettes, light, ink)` with `@use 'sass:map'` for a fixed preview. Include `@include ui.themes;` once only when the host needs colour variables without the other styles. With Dart Sass’s Node package importer, the module URL is `pkg:@dopamindlabs/writer-ui/palettes.scss`.
+
+The `/palettes` entry exports `palettes`, `themeNames` and the types `ThemeName`, `ColourToken` and `Palette`. These values describe the built-in themes. For live host overrides use CSS variables or read them with `getComputedStyle`.
 
 | Role | Guidance |
 | --- | --- |
 | Surfaces and text | Use `paper` and `paper-2` for surfaces, `ink` for primary copy and `ink-2` for secondary text. Reserve lighter tones for low-emphasis details. |
 | Structure | Use square corners and one-pixel `rule` or `rule-s` dividers. Reserve overlay shadows and scrims for floating surfaces. |
-| Feedback | Pair each of `success`, `info`, `warning` and `danger` with its background, a label and a meaningful symbol. Each role has three steps: text, `-base` for icons and borders, and `-bg` for the tint. The error status uses the danger palette. |
-| Content | Reserve `hl-*` for annotations and `presence-*` for collaborator indicators. |
+| Feedback | Pair each of `success`, `info`, `warning` and `danger` with its background, a label and a meaningful symbol. Each role has a plain name for words on the page, `-base` for icons and borders on the page, and `-bg` for a coloured box. Inside the box use `-bg-ink` for words and `-bg-icon` for the symbol, because one colour cannot stay readable in both places. The error status uses the danger palette. |
+| Content | Reserve `hl-*` for annotations and `presence-*` for collaborator indicators. Words on a highlight are dark in every theme. |
 | Type | Geist for controls and captions, Source Serif 4 for prose and editorial headings, Geist Mono for code and file names only. The host can load those fonts or use the system fallbacks. |
 | Captions | Labels, dates, counts and shortcuts are Geist 12 px in `ink-3`, in sentence case, with no added letter-spacing. |
 
@@ -34,7 +44,7 @@ Set `data-theme` on the document element so menus, dialogs and tooltips mounted 
 The application supplies translated labels, navigation destinations and any domain data. Keep application stores, persistence and device configuration in the host.
 
 - `QrCode` requires `value`, `label` and an `encode` function. The `QrEncoder` contract accepts the text and an object containing `ecc`, and returns SVG `viewBox` and `path` strings. Provide `unencodableLabel` for values beyond the encoder's limits.
-- `QrScanInput` accepts a `scanner` implementing [QrScanner](../src/QrScanInput/QrScanner.ts), `onScan` and labels. The host supplies the decoder and any WASM assets.
+- `QrScanInput` accepts a `scanner` implementing [QrScanner](../src/components/QrScanInput/QrScanner.ts), `onScan` and labels. The host supplies the decoder and any WASM assets.
 - `LanguagePicker` receives the host's available languages and selection handler. The host applies and stores the preference.
 - `SplitPanes` accepts a percentage and reports changes to the host. Pass headers, pane contents and an optional `InspectorRail` as slots. The host chooses how to store the divider position and active section.
 - Pass a count to `SidebarCount` from the root entry. Use `marked` for a trailing circle. The component aligns empty and populated counts across rows.
@@ -49,9 +59,9 @@ Pass an [action or destination name](../src/icons/iconNames.ts) to `IconButton`,
 
 Use `InspectorRail` and `InspectorPanel` from the `/InspectorRail` entry for the collapsed and expanded inspector. Share the same list of `{ id, label }` items, active ID and selection handler between them. The rail recognises `outline`, `info`, `history` and `actions`. For a custom section ID, supply an explicit `icon`. The host supplies the panel contents.
 
-Writer UI owns the Lucide dependency. Register new action names here so they work in all apps. Controls also accept component references from `@dopamindlabs/writer-ui/icons` for compatibility.
+Writer UI owns the Lucide dependency. Add each Lucide icon used by Writer, Paper, PDF or Writer UI to the alphabetical list in [src/libs/icons.ts](../src/libs/icons.ts). Apps can import these components from `@dopamindlabs/writer-ui/icons`. Register shared actions in [iconNames.ts](../src/icons/iconNames.ts).
 
-Define a new symbol once in [the icon catalogue](../src/icons/index.ts) with `createLucideIcon` on a 24 × 24 grid. Inherit colour, size and stroke width from the control. Check it in Storybook under **Foundations → InterfaceIcons**.
+Give each custom symbol its own file under `src/icons/` and re-export it from [the icon catalogue](../src/icons/index.ts). Follow [StrokeSample](../src/icons/StrokeSample.tsx) to define the artwork with `createLucideIcon` on a 24 × 24 grid. Inherit colour, size and stroke width from the control. Check it in Storybook under **Foundations → InterfaceIcons**.
 
 ## App icons
 
@@ -64,7 +74,7 @@ Choose a mark from the [web artwork](../src/icons/web/). All marks are available
 | Brush | `brush-icon.svg` | `brush-icon-maskable.svg` | `brush-icon-monochrome.svg` |
 | Page | `page-icon.svg` | `page-icon-maskable.svg` | `page-icon-monochrome.svg` |
 
-The web folder also contains the monogram favicon, Apple touch icon and PWA images. The [desktop artwork](../src/icons/desktop/) includes `monogram.icns` and `monogram.png`.
+The web folder also contains the monogram favicon, plus Apple touch icons and PWA images for the monogram and brush. The [desktop catalogue](../src/icons/desktop/) includes PNG and ICNS files for the monogram, brush and page, plus ICO for the brush and page. The brush also has [Android resources](../src/icons/android/) and a [1024 px iOS icon](../src/icons/ios/brush-1024.png).
 
 - **The L** uses Source Serif 4 upright regular (400) at the same size in all four marks.
 - **The symbol** sits above the foot, level with the top of the L and never touching it. Use a notebook with three rings, a brush, or a folded page with two lines. The folded page has the same width, height and right edge as the notebook page without its binding.
@@ -75,3 +85,14 @@ The web folder also contains the monogram favicon, Apple touch icon and PWA imag
 - **Shape:** a plain white square, no rounding or border in the file. The device rounds it.
 - **Colour:** `#111111` on `#ffffff`. Reserve colour for status.
 - **Size:** the L reads at 16 px. Use 32 px or bigger where the symbol has to distinguish the marks.
+
+## Drawing controls
+
+Import glyphs from `@dopamindlabs/writer-ui/icons` and `IconButton` from
+`@dopamindlabs/writer-ui/icon`. Use `variant="tool"` for a toolbar with a
+filled selection. Supply `active` for toggles and omit it for commands.
+The host can set `--hit` and `--glyph` to enlarge buttons and icons together.
+Use `StrokeSample` inside a labelled control to preview a line weight.
+
+Use `Swatch` for named colour choices and `SwitchRow` when the entire
+labelled setting toggles. The row height follows `--control` when set.

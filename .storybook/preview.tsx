@@ -1,20 +1,19 @@
 import type { Decorator, Preview } from '@storybook/react-vite';
 import { useLayoutEffect } from 'react';
 import { MemoryRouter } from 'react-router-dom';
-import { TooltipProvider } from '../src/tooltip';
+import { themeNames } from '@/palettes.js';
+import { TooltipProvider } from '@/components/tooltip.js';
 import '@fontsource/geist/400.css';
 import '@fontsource/geist/500.css';
 import '@fontsource/geist/600.css';
 import '@fontsource/geist-mono/400.css';
 import '@fontsource/source-serif-4/400.css';
 import '@fontsource/source-serif-4/400-italic.css';
-import '../styles/index.css';
+import '@/styles/index.css';
 import './preview.css';
 
-const themes = ['light', 'dark', 'hc-light', 'hc-dark'];
-
 const WithTheme: Decorator = (Story, { globals }) => {
-  const theme = themes.find((value) => value === globals.theme) ?? 'light';
+  const theme = themeNames.find((value) => value === globals.theme) ?? 'light';
   // Portalled dialogs and menus inherit from the document, outside the story root.
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -34,7 +33,7 @@ const preview: Preview = {
   globalTypes: {
     theme: {
       description: 'Writer UI theme',
-      toolbar: { title: 'Theme', icon: 'paintbrush', items: themes, dynamicTitle: true },
+      toolbar: { title: 'Theme', icon: 'paintbrush', items: [...themeNames], dynamicTitle: true },
     },
   },
   parameters: {
