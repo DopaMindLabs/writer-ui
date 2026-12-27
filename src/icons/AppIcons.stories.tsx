@@ -4,7 +4,7 @@ import { Eyebrow } from '@/components/Eyebrow.js';
 const MARKS = [
   { file: 'monogram', name: 'LIpsum Writer' },
   { file: 'journal', name: 'LIpsum Notebook' },
-  { file: 'brush', name: 'LIpsum Paper' },
+  { file: 'pencil', name: 'LIpsum Paper' },
   { file: 'page', name: 'LIpsum PDF' },
 ] as const;
 

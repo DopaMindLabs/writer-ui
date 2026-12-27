@@ -6,7 +6,7 @@ import { Button } from '@dopamindlabs/writer-ui/Button';
 import { Chip } from '@dopamindlabs/writer-ui/Chip';
 import { MenuItem } from '@dopamindlabs/writer-ui/MenuItem';
 import { PillToggle } from '@dopamindlabs/writer-ui/PillToggle';
-import { PlaceholderChips, PlaceholderToggle } from '@dopamindlabs/writer-ui/PlaceholderPrimitives';
+import { PlaceholderChips, PlaceholderToggle } from '@dopamindlabs/writer-ui/placeholders';
 import { Select } from '@dopamindlabs/writer-ui/Select';
 import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';

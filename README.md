@@ -26,7 +26,7 @@ import '@dopamindlabs/writer-ui/styles.css';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import {
   Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger,
-} from '@dopamindlabs/writer-ui/dialog';
+} from '@dopamindlabs/writer-ui/Dialog';
 
 export function Details() {
   return (
@@ -41,7 +41,7 @@ export function Details() {
 }
 ```
 
-The root entry exports common controls and hooks. Import drag and drop and recipes through their respective subpaths. Use `TooltipProvider` from the `/tooltip` entry for tooltips.
+The root entry exports common controls and hooks. Import drag and drop and recipes through their respective subpaths. Use `TooltipProvider` from the `/Tooltip` entry for tooltips.
 
 For routing, install the optional React Router DOM 7 peer and provide a router. Import `Link`, `TabLink`, `FocusLink`, `MobileTabBar`, `QuickLink`, `SheetMenuLink` and `PopoverMenuItem` individually, for example from `@dopamindlabs/writer-ui/TabLink`. The root entry works without a router.
 
@@ -93,13 +93,13 @@ export function Actions({ onSearch, onSettings }: { onSearch: () => void, onSett
 }
 ```
 
-See [the full set of action names](src/icons/iconNames.ts) and [the design guide](docs/design-system.md#interface-icons). Lucide and custom SVGs live in Writer UI. Existing consumers can still pass a component from `@dopamindlabs/writer-ui/icons`.
+See [the full set of action names](src/icons/iconNames.ts) and [the design guide](docs/design-system.md#interface-icons). Lucide and custom SVGs live in Writer UI. For an icon without an action name, pass a component from `@dopamindlabs/writer-ui/icons`.
 
-[Launcher artwork](docs/design-system.md#app-icons) is grouped by platform. Any app can use the monogram, journal, pencil or page mark. For example, use `@dopamindlabs/writer-ui/icons/web/brush-icon.svg` for the pencil and `@dopamindlabs/writer-ui/icons/desktop/monogram.icns` for the desktop monogram.
+[Launcher artwork](docs/design-system.md#app-icons) is grouped by platform. Any app can use the monogram, journal, pencil or page mark. For example, use `@dopamindlabs/writer-ui/icons/web/pencil-icon.svg` for the pencil and `@dopamindlabs/writer-ui/icons/desktop/monogram.icns` for the desktop monogram.
 
 For the page mark, use `@dopamindlabs/writer-ui/icons/web/page-icon.svg` and the matching `page-32x32.png`, `page-128x128.png`, `page-128x128@2x.png`, `page.png`, `page.icns` and `page.ico` in `icons/desktop/`.
 
-Native builds can use the pencil artwork under `@dopamindlabs/writer-ui/icons/android` and `@dopamindlabs/writer-ui/icons/ios/brush-1024.png`.
+Native builds can use the pencil artwork under `@dopamindlabs/writer-ui/icons/android` and `@dopamindlabs/writer-ui/icons/ios/pencil-1024.png`.
 
 ## Use with Tailwind CSS 4
 
@@ -129,7 +129,7 @@ Keep each component, its tests, snapshots and stories together in [src/component
 
 Use `@/` for imports across folders, such as `@/icons/Icon.js`. Keep sibling imports relative, such as `./Button.recipe.js`. The alias points to `src/`, with `@/styles/` pointing to the top-level `styles/` folder. Vitest reads the mappings from `tsconfig.json`. Keep the Vite aliases in `.storybook/main.ts` in sync. The build rewrites aliases to relative ESM paths in JavaScript and type declarations, so consumers need no alias configuration.
 
-Keep the `.js` extension on module paths. Give each public subpath a `types` and a `default` entry in `package.json`. Add shared exports to `src/index.ts` where appropriate. Keep optional dependencies outside that root entry.
+Keep the `.js` extension on module paths. Give each public subpath a `types` and a `default` entry in `package.json`. Name the subpath after its file or folder, such as `./Tooltip`. Add shared exports to `src/index.ts` where appropriate. Keep optional dependencies outside that root entry.
 
 ## Host Storybook on Vercel
 

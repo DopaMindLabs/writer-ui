@@ -15,7 +15,7 @@ const themeCards = [
   { theme: 'Midnight', name: 'Midnight', note: 'dark' },
 ] as const;
 
-describe('PlaceholderPrimitives', () => {
+describe('placeholders', () => {
   it('renders PlaceholderSlider with optional v label when supplied', () => {
     const { container, rerender } = render(<PlaceholderSlider a="S" b="L" />);
     expect(container.textContent).toContain('S');

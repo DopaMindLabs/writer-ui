@@ -3,8 +3,6 @@ import { ChevronDown } from '@/icons/index.js';
 import { cn } from '@/lib/cn.js';
 import { NativeSelect, type SelectOption } from './NativeSelect.js';
 
-export { NativeSelect, type SelectOption } from './NativeSelect.js';
-
 export type SelectVariant = 'baseline' | 'bare';
 
 export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> {

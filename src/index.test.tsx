@@ -5,8 +5,9 @@ import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { Glyph } from '@dopamindlabs/writer-ui/Glyph';
-import { Icon, IconButton } from '@dopamindlabs/writer-ui/icon';
-import { AlignLeft, Bookmark, MessageSquarePlus, Pipette, Search, StrokeSample } from '@dopamindlabs/writer-ui/icons';
+import { Icon } from '@dopamindlabs/writer-ui/Icon';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
+import { Bookmark, MessageSquarePlus, Pipette, Search, StrokeSample, TextAlignStart } from '@dopamindlabs/writer-ui/icons';
 import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
 import {
   Dialog,
@@ -14,7 +15,7 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from '@dopamindlabs/writer-ui/dialog';
+} from '@dopamindlabs/writer-ui/Dialog';
 import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { SearchField } from '@dopamindlabs/writer-ui/SearchField';
@@ -115,12 +116,12 @@ it('accepts a catalogue icon and a named action through the public icon entry', 
 it('renders Writer and Paper tools alongside the custom stroke preview', () => {
   render(
     <>
-      <IconButton icon={AlignLeft} label="Align left" />
+      <IconButton icon={TextAlignStart} label="Align left" />
       <IconButton icon={Pipette} label="Pick colour" />
       <IconButton icon={StrokeSample} label="Stroke width" strokeWidth={6} />
     </>,
   );
-  expectDecorativeIcon(screen.getByRole('button', { name: 'Align left' }), AlignLeft);
+  expectDecorativeIcon(screen.getByRole('button', { name: 'Align left' }), TextAlignStart);
   expectDecorativeIcon(screen.getByRole('button', { name: 'Pick colour' }), Pipette);
   const preview = screen.getByRole('button', { name: 'Stroke width' });
   expectDecorativeIcon(preview, StrokeSample);

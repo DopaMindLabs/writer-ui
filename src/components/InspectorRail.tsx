@@ -3,8 +3,6 @@ import type { IconName, IconSource } from '@/icons/Icon.js';
 import { IconButton } from './IconButton.js';
 import { InspectorSectionButton } from './InspectorSectionButton.js';
 
-export { InspectorPanel, type InspectorPanelProps } from './InspectorPanel.js';
-
 type InspectorItem<Key extends string> =
   | { id: Key & IconName; label: string; icon?: never }
   | { id: Key; label: string; icon: IconSource };

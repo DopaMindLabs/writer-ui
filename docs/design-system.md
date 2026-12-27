@@ -58,7 +58,7 @@ Set `data-theme` on the document element so menus, dialogs and tooltips mounted 
 ## Controls and keyboard behaviour
 
 - Use `ButtonBase` from `/Button` for a clickable card or canvas control with its own layout. It provides visible keyboard focus, defaults to a non-submitting button and blocks activation for `aria-disabled` controls.
-- `NativeSelect` from `/Select` accepts options, reports the selected value via `onValueChange` and keeps the browser's picker. Use the edit or compact variant. For a repeatable command, pass a placeholder and control the value with an empty string.
+- `NativeSelect` accepts options, reports the selected value via `onValueChange` and keeps the browser's picker. Use the edit or compact variant. For a repeatable command, pass a placeholder and control the value with an empty string.
 - `FileInputTrigger` supplies the click handler and resets the input so the user can choose the same file again. Pass the selected files to the app through `onPick`. Give the input an `aria-label` to make it available to assistive technology alongside the trigger.
 
 - Use a primary button for the main action. Choose a secondary or ghost button for supporting actions. Give every icon-only button an accessible name. Keep a visible focus indicator and check disabled states.
@@ -78,18 +78,18 @@ The application supplies translated labels, navigation destinations and any doma
 - `LanguagePicker` receives the host's available languages and selection handler. The host applies and stores the preference.
 - `SplitPanes` accepts a percentage and reports changes to the host. Pass headers, pane contents and an optional `InspectorRail` as slots. The host chooses how to store the divider position and active section.
 - Pass a count to `SidebarCount` from the root entry. Use `marked` for a trailing circle. The component aligns empty and populated counts across rows.
-- `ReaderRail` from `/ReaderPanel` accepts labelled destinations and optional counts. Selecting the active panel closes it and reports `null`. The app can supply page markers as an overlay while the rail is closed.
+- `ReaderRail` accepts labelled destinations and optional counts. Selecting the active panel closes it and reports `null`. The app can supply page markers as an overlay while the rail is closed.
 - `PageControls`, `StepNavigation` and `PageThumbnail` use one-based page numbers. `Pagination` accepts a zero-based list index. Pass labels in the current locale. Use `ZoomControls` with a scale of 1 for 100%.
 - `SidebarInput` and `InlineRenameField` take a draft value and report edits. The host handles validation, keyboard commands and saving. The rename field connects the error to the input.
 - Render `QuickLink` and `PopoverMenuItem` inside a popover, and `SheetMenuLink` inside a dialog. Each closes its parent when activated.
 
 ## Interface icons
 
-Pass an [action or destination name](../src/icons/iconNames.ts) to `IconButton`, `MenuItem`, `FormattingToolbar`, `TabLink`, `MobileTabBar` or `QuickLink`. Use `Icon` for standalone symbols. The control supplies the accessible name and its icon is decorative. A standalone icon that conveys information needs an `aria-label`. The `/icon` entry exports `Icon`, `IconButton` and the `IconName` type.
+Pass an [action or destination name](../src/icons/iconNames.ts) to `IconButton`, `MenuItem`, `FormattingToolbar`, `TabLink`, `MobileTabBar` or `QuickLink`. Use `Icon` for standalone symbols. The control supplies the accessible name and its icon is decorative. A standalone icon that conveys information needs an `aria-label`. The `/Icon` entry exports `Icon` and the `IconName` type, and `/IconButton` exports the button.
 
-Use `InspectorRail` and `InspectorPanel` from the `/InspectorRail` entry for the collapsed and expanded inspector. Share the same list of `{ id, label }` items, active ID and selection handler between them. The rail recognises `outline`, `info`, `history` and `actions`. For a custom section ID, supply an explicit `icon`. The host supplies the panel contents.
+Use `InspectorRail` and `InspectorPanel` for the collapsed and expanded inspector. Share the same list of `{ id, label }` items, active ID and selection handler between them. The rail recognises `outline`, `info`, `history` and `actions`. For a custom section ID, supply an explicit `icon`. The host supplies the panel contents.
 
-Writer UI owns the Lucide dependency. Add each Lucide icon used by Writer, Paper, PDF or Writer UI to the alphabetical list in [src/libs/icons.ts](../src/libs/icons.ts). Apps can import these components from `@dopamindlabs/writer-ui/icons`. Register shared actions in [iconNames.ts](../src/icons/iconNames.ts).
+Writer UI owns the Lucide dependency. Add each Lucide icon used by Writer, Paper, PDF or Writer UI to the alphabetical list in [src/libs/icons.ts](../src/libs/icons.ts). Apps can import these components from `@dopamindlabs/writer-ui/icons`. Use Lucide's current name for each one, and list it once. Register shared actions in [iconNames.ts](../src/icons/iconNames.ts).
 
 Give each custom symbol its own file under `src/icons/` and re-export it from [the icon catalogue](../src/icons/index.ts). Follow [StrokeSample](../src/icons/StrokeSample.tsx) to define the artwork with `createLucideIcon` on a 24 × 24 grid. Inherit colour, size and stroke width from the control. Check it in Storybook under **Foundations → InterfaceIcons**.
 
@@ -101,10 +101,10 @@ Choose a mark from the [web artwork](../src/icons/web/). All marks are available
 | --- | --- | --- | --- |
 | Monogram | `monogram-icon.svg` | `monogram-icon-maskable.svg` | `monogram-icon-monochrome.svg` |
 | Journal | `journal-icon.svg` | `journal-icon-maskable.svg` | `journal-icon-monochrome.svg` |
-| Pencil | `brush-icon.svg` | `brush-icon-maskable.svg` | `brush-icon-monochrome.svg` |
+| Pencil | `pencil-icon.svg` | `pencil-icon-maskable.svg` | `pencil-icon-monochrome.svg` |
 | Page | `page-icon.svg` | `page-icon-maskable.svg` | `page-icon-monochrome.svg` |
 
-The web folder also contains the monogram favicon, plus Apple touch icons and PWA images for the monogram and pencil. The pencil files keep their earlier `brush` names, so existing imports still work. The [desktop catalogue](../src/icons/desktop/) includes PNG and ICNS files for the monogram, pencil and page, plus ICO for the pencil and page. The pencil also has [Android resources](../src/icons/android/) and a [1024 px iOS icon](../src/icons/ios/brush-1024.png).
+The web folder also contains the monogram favicon, plus Apple touch icons and PWA images for the monogram and pencil. The [desktop catalogue](../src/icons/desktop/) includes PNG and ICNS files for the monogram, pencil and page, plus ICO for the pencil and page. The pencil also has [Android resources](../src/icons/android/) and a [1024 px iOS icon](../src/icons/ios/pencil-1024.png).
 
 - **The L** uses Source Serif 4 upright regular (400) at the same size in all four marks.
 - **The symbol** sits above the foot, level with the top of the L and never touching it. Use a notebook with three rings, a pencil, or a folded page with two lines. The folded page has the same width, height and right edge as the notebook page without its binding.
@@ -119,7 +119,7 @@ The web folder also contains the monogram favicon, plus Apple touch icons and PW
 ## Drawing controls
 
 Import glyphs from `@dopamindlabs/writer-ui/icons` and `IconButton` from
-`@dopamindlabs/writer-ui/icon`. Use `variant="tool"` for a toolbar with a
+`@dopamindlabs/writer-ui/IconButton`. Use `variant="tool"` for a toolbar with a
 filled selection. Supply `active` for toggles and omit it for commands.
 The host can set `--hit` and `--glyph` to enlarge buttons and icons together.
 Use `StrokeSample` inside a labelled control to preview a line weight.

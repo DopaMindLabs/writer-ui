@@ -5,7 +5,6 @@ import { buttonRecipe } from './Button.recipe.js';
 import { SlotPrimitive } from './Slot.primitives.js';
 import { ButtonBase } from './ButtonBase.js';
 
-export { ButtonBase } from './ButtonBase.js';
 export type { ButtonKind, ButtonSize } from './Button.recipe.js';
 
 export interface ButtonProps

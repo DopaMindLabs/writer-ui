@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Brush, Eraser, Plus, Settings, StrokeSample, Trash2 } from '@/icons/index.js';
+import { Brush, Eraser, Plus, Settings, StrokeSample, Trash } from '@/icons/index.js';
 import { IconButton } from './IconButton.js';
 
 const meta = {
@@ -16,7 +16,7 @@ export const Buttons: Story = {
     <div className="flex items-center gap-2">
       <IconButton icon={Settings} label="Settings" />
       <IconButton icon={Plus} label="Add" buttonSize="md" />
-      <IconButton icon={Trash2} label="Delete" active />
+      <IconButton icon={Trash} label="Delete" active />
     </div>
   ),
 };

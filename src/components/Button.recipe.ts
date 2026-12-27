@@ -1,7 +1,5 @@
 import { cva, type VariantProps } from '@/lib/variants.js';
 
-const smallButtonClass = 'h-(--writer-control-sm) px-3 text-caption';
-
 export const buttonRecipe = cva('writer-button', {
   variants: {
     kind: {
@@ -12,15 +10,14 @@ export const buttonRecipe = cva('writer-button', {
       bare: '',
     },
     size: {
-      xs: smallButtonClass,
-      sm: smallButtonClass,
+      sm: 'h-(--writer-control-sm) px-3 text-caption',
       md: 'h-(--writer-control-md) px-4 text-control',
       lg: 'h-(--writer-control-lg) px-[22px] text-field',
       none: '',
     },
   },
   compoundVariants: [
-    { kind: 'ghost', size: ['xs', 'sm', 'md', 'lg'], class: 'h-auto px-0 pb-0.5' },
+    { kind: 'ghost', size: ['sm', 'md', 'lg'], class: 'h-auto px-0 pb-0.5' },
   ],
   defaultVariants: { kind: 'primary', size: 'md' },
 });

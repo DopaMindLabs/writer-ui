@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`PlaceholderPrimitives > snapshot > should match the snapshot across every placeholder primitive 1`] = `
+exports[`placeholders > snapshot > should match the snapshot across every placeholder primitive 1`] = `
 <div>
   <div>
     <span

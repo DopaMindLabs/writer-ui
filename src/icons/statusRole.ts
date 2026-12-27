@@ -1,7 +1,7 @@
 import {
-  AlertTriangle,
   Check,
   Info,
+  TriangleExclamationPoint,
   X,
   type LucideIcon,
 } from './index.js';
@@ -10,7 +10,7 @@ export type StatusKind = 'error' | 'warning' | 'success' | 'info';
 
 export const STATUS_ICON: Record<StatusKind, LucideIcon> = {
   error: X,
-  warning: AlertTriangle,
+  warning: TriangleExclamationPoint,
   success: Check,
   info: Info,
 };

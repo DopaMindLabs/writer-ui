@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { ReaderPanel, ReaderRail } from './ReaderPanel.js';
+import { ReaderPanel } from './ReaderPanel.js';
+import { ReaderRail } from './ReaderRail.js';
 import { Eyebrow } from './Eyebrow.js';
 
 const meta = {

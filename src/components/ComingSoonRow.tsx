@@ -1,4 +1,4 @@
-import { HelpCircle } from '@/icons/index.js';
+import { CircleQuestionMark } from '@/icons/index.js';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/Tooltip/index.js';
 import { Checkbox } from './Checkbox.js';
 import { IconButton } from './IconButton.js';
@@ -38,7 +38,7 @@ export const ComingSoonRow = ({
           <TooltipTrigger asChild>
             <IconButton
               data-testid="coming-soon-row-help"
-              icon={HelpCircle}
+              icon={CircleQuestionMark}
               label={helpLabel}
               className="writer-icon-inline"
             />

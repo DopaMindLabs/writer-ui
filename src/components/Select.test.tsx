@@ -1,6 +1,6 @@
 import { fireEvent, render } from '@testing-library/react';
-import { Select, type SelectOption } from './Select';
-import { NativeSelect } from './NativeSelect';
+import { NativeSelect, type SelectOption } from './NativeSelect';
+import { Select } from './Select';
 
 const THEMES: SelectOption[] = [
   { value: 'light', label: 'Light' },

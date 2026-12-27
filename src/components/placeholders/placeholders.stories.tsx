@@ -40,7 +40,7 @@ const Gallery = () => (
 );
 
 const meta = {
-  title: 'Settings/PlaceholderPrimitives',
+  title: 'Settings/Placeholders',
   component: Gallery,
   parameters: { layout: 'padded' },
 } satisfies Meta<typeof Gallery>;

@@ -1,7 +1,7 @@
 import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
-import { Bold, Brush, RotateCcw, Settings, StrokeSample } from './index.js';
+import { Brush, LetterB, RotateCcw, Settings, StrokeSample } from './index.js';
 import { expectDecorativeIcon } from './expectIcon.fixture.js';
 import { Icon } from './Icon.js';
 import { IconButton } from '@/components/IconButton.js';
@@ -16,7 +16,7 @@ it('draws the correct action icon without changing the accessible label', () => 
   </>);
   expectDecorativeIcon(screen.getByRole('button', { name: 'Restore' }), RotateCcw);
   expectDecorativeIcon(screen.getByRole('button', { name: 'Settings' }), Settings);
-  expectDecorativeIcon(screen.getByRole('button', { name: 'Bold' }), Bold);
+  expectDecorativeIcon(screen.getByRole('button', { name: 'Bold' }), LetterB);
 });
 
 it('keeps named standalone icons accessible and supports positioning inside a drawing', () => {

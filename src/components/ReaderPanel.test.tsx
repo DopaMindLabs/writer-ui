@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { ReaderPanel, ReaderRail } from './ReaderPanel.js';
+import { ReaderPanel } from './ReaderPanel.js';
+import { ReaderRail } from './ReaderRail.js';
 
 describe('ReaderPanel', () => {
   it('renders the title, count and body', () => {

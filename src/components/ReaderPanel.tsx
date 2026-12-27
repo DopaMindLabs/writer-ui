@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { Eyebrow } from './Eyebrow.js';
 import { TypographyP } from '@/components/typography/index.js';
 
-export { ReaderRail, type ReaderRailProps } from './ReaderRail.js';
 
 interface ReaderPanelProps {
   title: string;
