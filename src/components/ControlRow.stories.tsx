@@ -20,7 +20,15 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const WithChips: Story = {
-  args: { children: <ChipGroup label="Status" options={['Draft', 'Final']} active={0} /> },
+  args: {
+    children: (
+      <ChipGroup
+        label="Status"
+        options={[{ label: 'Draft', value: 'draft' }, { label: 'Final', value: 'final' }]}
+        value="draft"
+      />
+    ),
+  },
 };
 export const WithSwitch: Story = {
   args: { label: 'Locked', children: <PillToggle on label="Locked" onToggle={() => {}} /> },

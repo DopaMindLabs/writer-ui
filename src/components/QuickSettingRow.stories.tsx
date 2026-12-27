@@ -35,10 +35,18 @@ export const Row: Story = {
   ),
 };
 
+const THEMES = [
+  { label: 'Light', value: 'light' },
+  { label: 'Dark', value: 'dark' },
+  { label: 'HC light', value: 'hc-light' },
+  { label: 'HC dark', value: 'hc-dark' },
+];
+const WIDTHS = [{ label: 'S', value: 's' }, { label: 'M', value: 'm' }, { label: 'L', value: 'l' }];
+
 const Panel = () => {
-  const [theme, setTheme] = useState(0);
+  const [theme, setTheme] = useState('light');
   const [focus, setFocus] = useState(false);
-  const [width, setWidth] = useState(1);
+  const [width, setWidth] = useState('m');
   return (
     <Popover defaultOpen>
       <PopoverTrigger asChild>
@@ -46,13 +54,13 @@ const Panel = () => {
       </PopoverTrigger>
       <PopoverContent className="w-72 p-0">
         <QuickSettingRow label="Theme">
-          <ChipGroup label="Theme" options={['Light', 'Dark', 'HC light', 'HC dark']} active={theme} onChange={setTheme} />
+          <ChipGroup label="Theme" options={THEMES} value={theme} onChange={setTheme} />
         </QuickSettingRow>
         <QuickSettingRow label="Focus mode" hint={<Kbd keys="mod+." />}>
           <PillToggle on={focus} label="Focus mode" onToggle={() => { setFocus(!focus); }} />
         </QuickSettingRow>
         <QuickSettingRow label="Reading width">
-          <ChipGroup label="Reading width" options={['S', 'M', 'L']} active={width} onChange={setWidth} />
+          <ChipGroup label="Reading width" options={WIDTHS} value={width} onChange={setWidth} />
         </QuickSettingRow>
         <QuickSettingsLabel>More</QuickSettingsLabel>
         <PopoverMenuItem kbd="?">Help and shortcuts</PopoverMenuItem>
