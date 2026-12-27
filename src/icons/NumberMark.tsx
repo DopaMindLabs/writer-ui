@@ -1,6 +1,6 @@
 import { createLucideIcon, type LucideIcon } from '@/libs/icons.js';
 
-/** A 1 in a circle, for numbered marks on a picture. */
+/** A circled 1 for numbered marks on an image. */
 export const NumberMark: LucideIcon = createLucideIcon({
   name: 'number-mark',
   size: 24,

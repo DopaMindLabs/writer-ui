@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ImageStrip } from './ImageStrip.js';
-import { samplePicture } from './samplePicture.fixture.js';
+import { sampleImage } from './sampleImage.fixture.js';
 
 const ATTACHMENTS = ['harbour', 'bell tower', 'square'].map((name) => ({
   id: name,
   name,
-  blob: samplePicture(name),
+  blob: sampleImage(name),
 }));
 
 const meta = {

@@ -16,7 +16,6 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A section menu, open. */
 export const OpenMenu: Story = {
   render: () => (
     <Popover defaultOpen>

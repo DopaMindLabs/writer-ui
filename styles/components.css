@@ -128,7 +128,6 @@ textarea.writer-field {
   outline-offset: 2px;
 }
 
-/* Dropdown menus, context menus, popovers and searchable lists. */
 .writer-menu-panel {
   @apply z-50 min-w-40 overflow-hidden border border-rule bg-paper text-ink shadow-overlay-popover;
   padding-block: var(--writer-menu-padding-y);
@@ -193,7 +192,6 @@ textarea.writer-field {
   margin-block: var(--writer-menu-padding-y);
 }
 
-/* The same states apply to controls and their non-interactive previews. */
 .writer-chip {
   @apply inline-flex items-center justify-center border border-rule bg-transparent px-3.5 py-1.5 text-caption tracking-control text-ink-2;
 }
@@ -256,7 +254,6 @@ textarea.writer-field {
   margin-bottom: calc(-1 * var(--writer-dialog-padding));
 }
 
-/* Badges and banners share a surface. Only the strength of the edge differs. */
 .writer-status-error {
   @apply bg-danger-bg text-danger-bg-ink;
   --writer-status-edge: var(--danger-base);

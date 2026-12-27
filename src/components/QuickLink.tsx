@@ -7,7 +7,7 @@ import { useCoarsePointer } from '@/hooks/useCoarsePointer.js';
 export interface QuickLinkProps {
   to: string;
   label: string;
-  /** Shown after the label, such as `forward`. Screen readers skip it. */
+  /** Decorative, shown after the label. */
   icon?: IconSource;
   /** A keyboard hint (compose a `Kbd`). Hidden on touch, where there's no key. */
   kbd?: ReactNode;

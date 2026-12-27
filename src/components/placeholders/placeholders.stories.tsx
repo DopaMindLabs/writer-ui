@@ -8,7 +8,7 @@ import {
   PlaceholderSwatchRow,
   PlaceholderThemeCards,
   PlaceholderToggle,
-} from './';
+} from './index.js';
 
 const THEME_CARDS = [
   { theme: 'Linen', name: 'Linen', note: 'Default' },
@@ -23,7 +23,7 @@ const Gallery = () => (
       <PlaceholderToggle on />
     </div>
     <PlaceholderChips options={['Off', 'Comfortable', 'Compact']} active={1} />
-    <PlaceholderSlider pct={40} a="S" b="L" v="40%" />
+    <PlaceholderSlider percentage={40} startLabel="S" endLabel="L" valueLabel="40%" />
     <div className="flex items-center gap-3">
       <PlaceholderInput value="My space" />
       <PlaceholderInput value="ABC-123" mono />

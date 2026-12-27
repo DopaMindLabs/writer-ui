@@ -11,7 +11,6 @@ import { overlayZoomClass } from '@/components/overlayStyles.js';
 
 export interface DialogContentProps
   extends React.ComponentPropsWithoutRef<typeof DialogPrimitiveContent> {
-  /** Read out for the close button in the corner. */
   closeLabel: string;
 }
 

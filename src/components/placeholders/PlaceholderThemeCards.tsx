@@ -8,7 +8,7 @@ export interface PlaceholderThemeCard {
 }
 
 export interface PlaceholderThemeCardsProps {
-  /** The first card is the one in use. */
+  /** The first card is shown as active. */
   cards: readonly PlaceholderThemeCard[];
   activeLabel: string;
 }

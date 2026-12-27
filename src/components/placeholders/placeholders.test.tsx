@@ -7,7 +7,7 @@ import {
   PlaceholderInput,
   PlaceholderAccentDots,
   PlaceholderThemeCards,
-} from './';
+} from './index.js';
 
 const themeCards = [
   { theme: 'Linen', name: 'Linen', note: 'default' },
@@ -16,11 +16,11 @@ const themeCards = [
 ] as const;
 
 describe('placeholders', () => {
-  it('renders PlaceholderSlider with optional v label when supplied', () => {
-    const { container, rerender } = render(<PlaceholderSlider a="S" b="L" />);
+  it('renders PlaceholderSlider with its optional value label', () => {
+    const { container, rerender } = render(<PlaceholderSlider startLabel="S" endLabel="L" />);
     expect(container.textContent).toContain('S');
     expect(container.textContent).toContain('L');
-    rerender(<PlaceholderSlider pct={25} a="A" b="Z" v="42%" />);
+    rerender(<PlaceholderSlider percentage={25} startLabel="A" endLabel="Z" valueLabel="42%" />);
     expect(container.textContent).toContain('42%');
     expect(container.textContent).toContain('A');
     expect(container.textContent).toContain('Z');
@@ -48,7 +48,7 @@ describe('placeholders', () => {
           <PlaceholderToggle />
           <PlaceholderToggle on />
           <PlaceholderChips options={['A', 'B', 'C']} active={1} />
-          <PlaceholderSlider pct={40} a="S" b="L" v="40%" />
+          <PlaceholderSlider percentage={40} startLabel="S" endLabel="L" valueLabel="40%" />
           <PlaceholderInput value="hello" />
           <PlaceholderInput value="HELLO" mono />
           <PlaceholderAccentDots />

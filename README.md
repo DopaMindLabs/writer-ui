@@ -19,7 +19,7 @@ When updating the pin, run `npm ci` after refreshing the lockfile to clear any f
 
 ## Use the library
 
-Load the compiled stylesheet once in the application entry. It sets Geist for the whole page. The host can [theme controls](docs/design-system.md#theming-controls) with CSS variables for fonts, action colours, sizes and spacing.
+Load the compiled stylesheet once in the application entry. It sets Geist for the whole page. Override fonts, action colours, sizes and spacing with [CSS variables](docs/design-system.md#theming-controls).
 
 ```tsx
 import '@dopamindlabs/writer-ui/styles.css';

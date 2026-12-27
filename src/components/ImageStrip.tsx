@@ -5,7 +5,6 @@ interface ImageStripProps {
   attachments: readonly { id: string; blob: Blob; name: string }[];
   onRemove: (id: string) => void;
   onOpenImage: (index: number) => void;
-  /** Given the picture's name, the words a screen reader says for each button. */
   openLabel: (name: string) => string;
   removeLabel: (name: string) => string;
 }

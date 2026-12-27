@@ -2,10 +2,10 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ImageLightbox, type LightboxImage } from './ImageLightbox';
 import { Button } from './Button';
-import { samplePicture } from './samplePicture.fixture.js';
+import { sampleImage } from './sampleImage.fixture.js';
 
-const PICTURES: LightboxImage[] = ['harbour', 'bell tower', 'market square'].map((name) => ({
-  blob: samplePicture(name),
+const IMAGES: LightboxImage[] = ['harbour', 'bell tower', 'market square'].map((name) => ({
+  blob: sampleImage(name),
   name: `${name}.png`,
 }));
 
@@ -34,7 +34,7 @@ type Story = StoryObj<typeof meta>;
 
 const Demo = ({ count, startOpen = false }: { count: number; startOpen?: boolean }) => {
   const [index, setIndex] = useState<number | null>(startOpen ? 0 : null);
-  const images = PICTURES.slice(0, count);
+  const images = IMAGES.slice(0, count);
   return (
     <>
       <Button onClick={() => { setIndex(0); }}>Open viewer</Button>

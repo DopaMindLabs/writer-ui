@@ -20,7 +20,6 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const Warning: Story = { args: { label: 'Backup', value: '14 days ago', warning: true } };
 
-/** The Info tab of the document inspector. */
 export const DocumentInfo: Story = {
   render: () => (
     <>

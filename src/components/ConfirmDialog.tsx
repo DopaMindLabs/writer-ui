@@ -15,7 +15,6 @@ export interface ConfirmDialogProps {
   description?: string;
   confirmLabel: string;
   cancelLabel: string;
-  /** Read out for the close button in the corner. */
   closeLabel: string;
   confirmKind?: ButtonKind;
   onConfirm: () => void;

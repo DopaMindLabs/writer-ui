@@ -42,5 +42,4 @@ const SyncInterval = () => {
   );
 };
 
-/** Values can be numbers or names. Click a chip to choose it. */
 export const Interactive: Story = { render: () => <SyncInterval /> };

@@ -1,13 +1,13 @@
 export const PlaceholderSlider = ({
-  pct: percentage = 50,
-  a: startLabel,
-  b: endLabel,
-  v: valueLabel,
+  percentage = 50,
+  startLabel,
+  endLabel,
+  valueLabel,
 }: {
-  pct?: number;
-  a: string;
-  b: string;
-  v?: string;
+  percentage?: number;
+  startLabel: string;
+  endLabel: string;
+  valueLabel?: string;
 }) => {
   const position = `${String(percentage)}%`;
   return (

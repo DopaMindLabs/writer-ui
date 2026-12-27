@@ -24,7 +24,7 @@ export interface ImageLightboxProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onIndexChange?: (index: number) => void;
-  /** Read out when the viewer opens, and names it when there is no picture. */
+  /** Accessible description, and the accessible name when there is no image. */
   description: string;
   closeLabel: string;
   previousLabel: string;

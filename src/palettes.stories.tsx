@@ -52,7 +52,6 @@ export const Palettes: StoryObj<typeof meta> = {
   ),
 };
 
-/** The four roles as words on the page and as a box, to compare across the themes. */
 export const StatusRoles: StoryObj<typeof meta> = {
   render: () => (
     <div className="grid w-96 gap-3">
@@ -75,7 +74,6 @@ const INKS = [
   ['ink-4', 'text-ink-4', 'Greyed-out controls and placeholders only.'],
 ] as const;
 
-/** Which ink to use for what. */
 export const Inks: StoryObj<typeof meta> = {
   // The faintest ink is for greyed-out controls, which need no text contrast.
   parameters: { a11y: { test: 'off' } },

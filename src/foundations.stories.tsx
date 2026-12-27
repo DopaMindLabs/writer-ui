@@ -35,7 +35,7 @@ const textSamples: Partial<Record<(typeof TEXT_STYLES)[number], string>> = {
   code: 'voss1997',
 };
 
-/** Every named text style. Use one of these in place of a font and a size. */
+/** Use one of these in place of a font and a size. */
 export const TextStyles: Story = {
   render: () => (
     <dl className="grid grid-cols-[120px_1fr] items-baseline gap-y-4">

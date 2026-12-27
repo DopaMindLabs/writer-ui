@@ -13,7 +13,7 @@ interface NavTabsProps {
   groups: NavTabGroup[];
   active: string;
   onSelect: (id: string) => void;
-  /** Read out for the whole list. */
+  /** Accessible name for the navigation. */
   label: string;
 }
 

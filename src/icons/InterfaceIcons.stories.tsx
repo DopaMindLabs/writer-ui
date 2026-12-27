@@ -43,7 +43,7 @@ export const ReadingTools: StoryObj<typeof meta> = {
   ),
 };
 
-/** The names an app passes to a control, such as `icon="search"`. */
+/** Names for the `icon` prop, such as `icon="search"`. */
 export const ActionNames: StoryObj<typeof meta> = {
   parameters: { layout: 'padded' },
   render: () => (
@@ -58,7 +58,7 @@ export const ActionNames: StoryObj<typeof meta> = {
   ),
 };
 
-/** Everything `@dopamindlabs/writer-ui/icons` exports. Writer, Paper and the PDF app take their icons from here. */
+/** Every icon in `@dopamindlabs/writer-ui/icons`. */
 export const EveryIcon: StoryObj<typeof meta> = {
   parameters: { layout: 'padded' },
   render: () => (

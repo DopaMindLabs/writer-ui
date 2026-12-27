@@ -13,7 +13,6 @@ interface InlineBannerBaseProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ti
   onDismiss?: () => void;
 }
 
-/** A banner that can be closed needs words for its close button. */
 type DismissProps =
   | { dismissible: true; dismissLabel: string }
   | { dismissible?: false; dismissLabel?: string };

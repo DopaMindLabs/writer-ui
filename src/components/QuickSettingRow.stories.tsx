@@ -73,5 +73,4 @@ const Panel = () => {
   );
 };
 
-/** Every part of the quick settings panel together. */
 export const OpenPanel: Story = { render: () => <Panel /> };

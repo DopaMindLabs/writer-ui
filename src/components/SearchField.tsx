@@ -13,7 +13,6 @@ import { IconButton } from './IconButton.js';
 export interface SearchFieldProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
   onClear?: () => void;
-  /** Read out for the button that empties the field. */
   clearLabel: string;
   'data-testid'?: string;
 }

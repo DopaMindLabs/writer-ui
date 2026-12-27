@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ImageThumb } from './ImageThumb';
-import { samplePicture } from './samplePicture.fixture.js';
+import { sampleImage } from './sampleImage.fixture.js';
 
 const meta = {
   title: 'Media/ImageThumb',
   component: ImageThumb,
-  args: { blob: samplePicture('harbour'), name: 'harbour.png' },
+  args: { blob: sampleImage('harbour'), name: 'harbour.png' },
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'md'] },
   },

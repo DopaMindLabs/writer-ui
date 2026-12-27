@@ -27,7 +27,6 @@ interface ImageThumbBaseProps
   openTestId?: string;
 }
 
-/** Each button comes with the words a screen reader says for it. */
 type OpenProps =
   | { onOpen: () => void; openLabel: string }
   | { onOpen?: undefined; openLabel?: undefined };

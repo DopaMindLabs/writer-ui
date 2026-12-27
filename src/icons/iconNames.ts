@@ -150,7 +150,7 @@ const icons = {
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof icons;
-/** Every action name, for a catalogue. */
+
 export const iconNames = Object.keys(icons) as readonly IconName[];
 
 export type IconSource = IconName | LucideIcon;

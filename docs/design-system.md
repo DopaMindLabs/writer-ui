@@ -57,7 +57,7 @@ Set `data-theme` on the document element so menus, dialogs and tooltips mounted 
 
 ## Controls and keyboard behaviour
 
-- Use `ButtonBase` from `/Button` for a clickable card or canvas control with its own layout. It provides visible keyboard focus, defaults to a non-submitting button and blocks activation for `aria-disabled` controls.
+- Use `ButtonBase` for a clickable card or canvas control with its own layout. It provides visible keyboard focus, defaults to a non-submitting button and blocks activation for `aria-disabled` controls.
 - `NativeSelect` accepts options, reports the selected value via `onValueChange` and keeps the browser's picker. Use the edit or compact variant. For a repeatable command, pass a placeholder and control the value with an empty string.
 - `FileInputTrigger` supplies the click handler and resets the input so the user can choose the same file again. Pass the selected files to the app through `onPick`. Give the input an `aria-label` to make it available to assistive technology alongside the trigger.
 
@@ -71,7 +71,7 @@ Set `data-theme` on the document element so menus, dialogs and tooltips mounted 
 
 ## Host inputs
 
-The application supplies translated labels, navigation destinations and any domain data. Writer UI holds no words of its own: every label is a prop, those for screen readers included, and [ownText.test.ts](../src/components/ownText.test.ts) checks it. Keep application stores, persistence and device configuration in the host.
+The application supplies translated labels, navigation destinations and any domain data. Every label is a prop, including accessible names. [hardCodedText.test.ts](../src/components/hardCodedText.test.ts) checks that components contain no text of their own. Keep application stores, persistence and device configuration in the host.
 
 - `QrCode` requires `value`, `label` and an `encode` function. The `QrEncoder` contract accepts the text and an object containing `ecc`, and returns SVG `viewBox` and `path` strings. Provide `unencodableLabel` for values beyond the encoder's limits.
 - `QrScanInput` accepts a `scanner` implementing [QrScanner](../src/components/QrScanInput/QrScanner.ts), `onScan` and labels. The host supplies the decoder and any WASM assets.

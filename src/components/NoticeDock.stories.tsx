@@ -25,8 +25,7 @@ export const WithABanner: Story = {
   },
 };
 
-/** A failure, in the same place. */
-export const WithAnError: Story = {
+export const WithError: Story = {
   args: {
     children: (
       <InlineBanner kind="error" title="Backup failed" action="Try again">

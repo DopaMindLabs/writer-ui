@@ -38,7 +38,6 @@ const preview: Preview = {
   },
   parameters: {
     layout: 'centered',
-    // The order of the Design System page.
     options: {
       storySort: {
         method: 'alphabetical',
