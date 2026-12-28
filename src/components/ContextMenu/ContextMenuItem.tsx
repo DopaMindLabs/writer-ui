@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
-import { ContextMenuPrimitiveItem } from './ContextMenu.primitives.js';
+import { ContextMenuPrimitiveItem } from '@/primitives/ContextMenu.js';
 import { menuItemClass } from '@/components/menuStyles.js';
 
 export const ContextMenuItem = forwardRef<

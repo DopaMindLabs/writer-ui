@@ -8,7 +8,7 @@ import { cn } from '@/lib/cn.js';
 import type { IconSource } from '@/icons/Icon.js';
 import { menuItemRecipe } from './MenuItem.recipe.js';
 import { MenuItemContent } from './MenuItemContent.js';
-import { SlotPrimitive } from './Slot.primitives.js';
+import { SlotPrimitive } from '@/primitives/Slot.js';
 
 export interface MenuItemProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'disabled'> {

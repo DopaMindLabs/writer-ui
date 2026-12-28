@@ -1,6 +1,6 @@
 import { forwardRef, type HTMLAttributes } from 'react';
 import { cn } from '@/lib/cn.js';
-import { SlotPrimitive } from '@/components/Slot.primitives.js';
+import { SlotPrimitive } from '@/primitives/Slot.js';
 
 export interface TypographyLabelProps
   extends HTMLAttributes<HTMLElement> {

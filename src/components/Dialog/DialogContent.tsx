@@ -5,7 +5,7 @@ import {
   DialogPrimitiveClose,
   DialogPrimitiveContent,
   DialogPrimitivePortal,
-} from './Dialog.primitives.js';
+} from '@/primitives/Dialog.js';
 import { DialogOverlay } from './DialogOverlay.js';
 import { overlayZoomClass } from '@/components/overlayStyles.js';
 

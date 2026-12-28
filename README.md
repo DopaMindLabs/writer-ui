@@ -151,6 +151,8 @@ Storybook serves the component catalogue on port 6006. Run `npm run check` to bu
 
 Start a behaviour change with a failing test. Describe the starting state, the user’s action and the result they should see. Make the test pass, then refactor. Use Storybook to check layout, colours and focus states across themes. After an intended markup change, run `npx vitest run --update` and review the snapshot diff before committing it.
 
+Keep unstyled Radix exports in [src/primitives](src/primitives/), one module per family. Import only the parts a component needs, for example `import { DialogPrimitiveContent } from '@/primitives/Dialog.js'`. Primitives stay independent of Writer components. Apply theme classes, labels and interaction patterns in [src/components](src/components/).
+
 Keep each component, its tests, snapshots and stories together in [src/components](src/components/). Name a file after the component, hook or class it exports, such as `TooltipContent.tsx`, and give each one its own file. Put the parts of a larger component in a folder with an `index.ts`, such as `Tooltip/`. Shared hooks live in [src/hooks](src/hooks/) and utilities in [src/lib](src/lib/). Keep component-specific hooks and helpers with their component.
 
 Use `@/` for imports across folders in TypeScript and Sass, such as `@/icons/Icon.js` and `@use '@/palettes'`. Keep sibling imports relative. The `@/` alias points to `src/` and `@/styles/` points to the top-level `styles/` folder. Vitest and the Sass build read the mappings from `tsconfig.json`. Keep the Vite aliases in `.storybook/main.ts` in sync.

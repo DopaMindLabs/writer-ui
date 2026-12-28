@@ -4,7 +4,7 @@ import {
   ScrollAreaPrimitiveCorner,
   ScrollAreaPrimitiveRoot,
   ScrollAreaPrimitiveViewport,
-} from './ScrollArea.primitives.js';
+} from '@/primitives/ScrollArea.js';
 import { ScrollBar } from './ScrollBar.js';
 
 export const ScrollArea = forwardRef<

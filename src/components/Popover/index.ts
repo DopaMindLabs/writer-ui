@@ -4,5 +4,5 @@ export {
   PopoverPrimitiveAnchor as PopoverAnchor,
   PopoverPrimitiveClose as PopoverClose,
   PopoverPrimitivePortal as PopoverPortal,
-} from './Popover.primitives.js';
+} from '@/primitives/Popover.js';
 export { PopoverContent } from './PopoverContent.js';

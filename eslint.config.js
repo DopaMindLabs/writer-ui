@@ -4,6 +4,17 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
 
+const sharedImportPatterns = [
+  {
+    regex: '^\\.\\./|^\\./[^/]+/',
+    message: 'Use @/ for imports across folders.',
+  },
+  {
+    group: ['lucide-react', 'lucide-react/*'],
+    message: 'Import shared and custom icons from @/icons/index.js.',
+  },
+];
+
 export default tseslint.config(
   {
     ignores: [
@@ -128,17 +139,29 @@ export default tseslint.config(
 
   {
     files: ['src/**/*.{ts,tsx}', '.storybook/**/*.{ts,tsx}'],
-    ignores: ['src/libs/icons.ts'],
+    ignores: ['src/libs/icons.ts', 'src/primitives/**'],
     rules: {
       'no-restricted-imports': ['error', {
         patterns: [
+          ...sharedImportPatterns,
           {
-            regex: '^\\.\\./|^\\./[^/]+/',
-            message: 'Use @/ for imports across folders.',
+            group: ['@radix-ui/*'],
+            message: 'Import Radix primitives through @/primitives/.',
           },
+        ],
+      }],
+    },
+  },
+
+  {
+    files: ['src/primitives/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', {
+        patterns: [
+          ...sharedImportPatterns,
           {
-            group: ['lucide-react', 'lucide-react/*'],
-            message: 'Import shared and custom icons from @/icons/index.js.',
+            group: ['@/components/**', '@/index.js', '@dopamindlabs/writer-ui', '@dopamindlabs/writer-ui/*'],
+            message: 'Keep primitives independent of Writer components.',
           },
         ],
       }],

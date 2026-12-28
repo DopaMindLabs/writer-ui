@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
 import { menuLabelClass } from '@/components/menuStyles.js';
-import { DropdownMenuPrimitiveLabel } from './DropdownMenu.primitives.js';
+import { DropdownMenuPrimitiveLabel } from '@/primitives/DropdownMenu.js';
 
 export const DropdownMenuLabel = forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitiveLabel>,

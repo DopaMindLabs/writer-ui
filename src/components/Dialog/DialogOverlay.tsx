@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
-import { DialogPrimitiveOverlay } from './Dialog.primitives.js';
+import { DialogPrimitiveOverlay } from '@/primitives/Dialog.js';
 import { overlayFadeClass } from '@/components/overlayStyles.js';
 
 export const DialogOverlay = forwardRef<

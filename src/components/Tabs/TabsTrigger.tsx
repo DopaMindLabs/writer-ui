@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
-import { TabsPrimitiveTrigger } from './Tabs.primitives.js';
+import { TabsPrimitiveTrigger } from '@/primitives/Tabs.js';
 
 export const TabsTrigger = forwardRef<
   React.ComponentRef<typeof TabsPrimitiveTrigger>,

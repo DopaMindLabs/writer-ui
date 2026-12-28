@@ -3,7 +3,7 @@ import { cn } from '@/lib/cn.js';
 import {
   ContextMenuPrimitiveContent,
   ContextMenuPrimitivePortal,
-} from './ContextMenu.primitives.js';
+} from '@/primitives/ContextMenu.js';
 import { menuPanelClass } from '@/components/menuStyles.js';
 
 export const ContextMenuContent = forwardRef<

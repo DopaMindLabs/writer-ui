@@ -2,5 +2,5 @@ export {
   TooltipPrimitiveProvider as TooltipProvider,
   TooltipPrimitiveRoot as Tooltip,
   TooltipPrimitiveTrigger as TooltipTrigger,
-} from './Tooltip.primitives.js';
+} from '@/primitives/Tooltip.js';
 export { TooltipContent } from './TooltipContent.js';

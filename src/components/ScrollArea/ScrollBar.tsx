@@ -3,7 +3,7 @@ import { cn } from '@/lib/cn.js';
 import {
   ScrollAreaPrimitiveScrollbar,
   ScrollAreaPrimitiveThumb,
-} from './ScrollArea.primitives.js';
+} from '@/primitives/ScrollArea.js';
 
 export const ScrollBar = forwardRef<
   React.ComponentRef<typeof ScrollAreaPrimitiveScrollbar>,

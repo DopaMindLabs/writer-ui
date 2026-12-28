@@ -5,7 +5,7 @@ import { Icon } from '@/icons/Icon.js';
 import {
   ContextMenuPrimitiveItemIndicator,
   ContextMenuPrimitiveRadioItem,
-} from './ContextMenu.primitives.js';
+} from '@/primitives/ContextMenu.js';
 import { menuItemClass } from '@/components/menuStyles.js';
 
 export const ContextMenuRadioItem = forwardRef<

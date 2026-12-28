@@ -3,7 +3,7 @@ import { cn } from '@/lib/cn.js';
 import {
   PopoverPrimitiveContent,
   PopoverPrimitivePortal,
-} from './Popover.primitives.js';
+} from '@/primitives/Popover.js';
 import { overlayFadeClass } from '@/components/overlayStyles.js';
 
 export const PopoverContent = forwardRef<

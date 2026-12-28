@@ -1,5 +1,5 @@
 import { type ComponentPropsWithoutRef } from 'react';
-import { SlotPrimitive } from './Slot.primitives.js';
+import { SlotPrimitive } from '@/primitives/Slot.js';
 import { cn } from '@/lib/cn.js';
 
 type VisuallyHiddenProps = ComponentPropsWithoutRef<'span'> & {
