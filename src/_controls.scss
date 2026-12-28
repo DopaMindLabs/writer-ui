@@ -1,6 +1,6 @@
 @use 'sass:map';
 @use 'sass:meta';
-@use '../src/palettes';
+@use 'palettes';
 
 $defaults: (
   font-sans: (Geist, system-ui, -apple-system, sans-serif),

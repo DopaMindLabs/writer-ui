@@ -1,4 +1,4 @@
 // Sass consumers get the same compiled components without running Tailwind.
-@forward '../src/palettes' show token;
+@forward 'palettes' show token;
 @forward 'controls' show controls;
-@use '../dist/styles.css';
+@use 'styles.css';

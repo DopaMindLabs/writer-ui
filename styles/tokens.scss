@@ -1,5 +1,5 @@
-@use '../src/palettes';
-@use 'controls' as ui;
+@use '@/palettes';
+@use '@/controls' as ui;
 
 @include palettes.themes;
 

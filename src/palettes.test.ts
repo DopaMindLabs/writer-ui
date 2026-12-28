@@ -29,32 +29,6 @@ const compileStyles = (rules: string) => {
   return compileString(`@use 'styles.scss' as ui; ${rules}`, { loadPaths: [dirname(file)] }).css;
 };
 
-it('loads the controls once and scopes Sass overrides to the host selector', () => {
-  const css = compileStyles(`
-    .editor {
-      @include ui.controls((
-        action-bg: ui.token(info),
-        control-md: 2.5rem,
-        font-sans: ("Writer Sans", sans-serif),
-      ));
-    }
-  `);
-  const root = postcss.parse(css);
-  const buttons: string[] = [];
-  const overrides: Record<string, string> = {};
-  root.walkRules('.writer-button', rule => { buttons.push(rule.selector); });
-  root.walkRules('.editor', rule => {
-    rule.walkDecls(decl => { overrides[decl.prop] = decl.value; });
-  });
-  expect(buttons).toEqual(['.writer-button']);
-  expect(overrides).toEqual({
-    '--writer-action-bg': 'var(--info)',
-    '--writer-control-md': '2.5rem',
-    '--writer-font-sans': '"Writer Sans", sans-serif',
-  });
-  expect(css).not.toMatch(/@(apply|theme|utility|source)\b/);
-});
-
 it('catches misspelled control tokens during Sass compilation', () => {
   expect(() => compileStyles('.editor { @include ui.controls((control-mid: 2rem)); }'))
     .toThrow(/Unknown Writer control token: control-mid/);

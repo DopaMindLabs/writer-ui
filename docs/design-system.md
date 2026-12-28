@@ -27,7 +27,7 @@ With Sass, `@include ui.controls((control-md: 2.5rem))` generates `--writer-cont
 
 | To change | Edit |
 | --- | --- |
-| Fonts, type scale, control heights and spacing | [styles/_controls.scss](../styles/_controls.scss) defines the `--writer-*` defaults. |
+| Fonts, type scale, control heights and spacing | [src/_controls.scss](../src/_controls.scss) defines the `--writer-*` defaults. |
 | Primary buttons, selected chips, tools and switches | Set `--writer-action-bg` and `--writer-action-ink` together. Check the contrast of both colours in every theme. The preview controls use the same pair. |
 | Field states and menu highlights | Override `--writer-field-focus`, `--writer-field-error`, `--writer-menu-highlight` and `--writer-menu-highlight-ink`. High-contrast menus also show an inset outline. |
 | Shared layout or interaction states | Edit the named rules in [styles/components.scss](../styles/components.scss). For example, `.writer-field-line` styles both standalone inputs and wrappers with icons. The `components` layer lets a caller override a default with a utility in `className`. |

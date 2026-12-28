@@ -2,6 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import postcss from 'postcss';
 import * as sass from 'sass';
+import { sassOptions } from './sassOptions.mjs';
 
 // Read Sass values directly so the JS package needs neither a CSS loader nor a DOM.
 const toJs = value => {
@@ -18,18 +19,17 @@ const src = new URL('../src/', import.meta.url);
 const styles = new URL('../styles/', import.meta.url);
 let data;
 const { css: tailwind } = sass.compileString(`
-  @use 'palettes' as p;
-  @use 'tailwind';
+  @use '@/palettes';
+  @use '@/styles/tailwind';
   $data: capture((
-    palettes: p.$palettes,
-    shadowRgb: p.$shadow-rgb,
-    checkerboard: p.$checkerboard,
-    accentSwatches: p.$accent-swatches,
-    themeSwatches: p.$theme-swatches,
+    palettes: palettes.$palettes,
+    shadowRgb: palettes.$shadow-rgb,
+    checkerboard: palettes.$checkerboard,
+    accentSwatches: palettes.$accent-swatches,
+    themeSwatches: palettes.$theme-swatches,
   ));
 `, {
-  loadPaths: [fileURLToPath(src), fileURLToPath(styles)],
-  charset: false,
+  ...sassOptions,
   functions: {
     'capture($data)': ([value]) => {
       data = toJs(value);
@@ -43,7 +43,7 @@ await writeFile(new URL('palettes.generated.ts', src), generated);
 
 const dist = new URL('../dist/', import.meta.url);
 await mkdir(dist, { recursive: true });
-const tokens = sass.compile(fileURLToPath(new URL('tokens.scss', styles)), { charset: false });
+const tokens = sass.compile(fileURLToPath(new URL('tokens.scss', styles)), sassOptions);
 await writeFile(new URL('tokens.css', dist), tokens.css);
 await writeFile(new URL('tailwind.css', dist), tailwind);
 

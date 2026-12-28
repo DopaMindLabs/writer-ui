@@ -1,5 +1,5 @@
 @use 'sass:meta';
-@use '../src/palettes';
+@use '@/palettes';
 
 @theme inline {
   @each $name, $value in palettes.$light {

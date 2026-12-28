@@ -1,8 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { join } from 'node:path';
+import { preprocessCSS, resolveConfig } from 'vite';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Button } from '@dopamindlabs/writer-ui/Button';
+import { Checkbox } from '@dopamindlabs/writer-ui/Checkbox';
 import { Chip } from '@dopamindlabs/writer-ui/Chip';
 import { MenuItem } from '@dopamindlabs/writer-ui/MenuItem';
 import { PillToggle } from '@dopamindlabs/writer-ui/PillToggle';
@@ -13,6 +16,46 @@ import { TextField } from '@dopamindlabs/writer-ui/TextField';
 
 const resolve = createRequire(import.meta.url).resolve;
 const styles = readFileSync(resolve('@dopamindlabs/writer-ui/styles.css'), 'utf8');
+
+it('uses the editor theme when a reader selects an option and leaves the rest of the page unchanged', async () => {
+  const user = userEvent.setup();
+  const config = await resolveConfig({ configFile: false }, 'build');
+  const { code } = await preprocessCSS(`
+    @use '@dopamindlabs/writer-ui' as ui;
+    .editor {
+      @include ui.controls((
+        action-bg: ui.token(info),
+        control-md: 40px,
+        font-sans: ("Writer Sans", sans-serif),
+      ));
+    }
+  `, join(import.meta.dirname, 'editor.scss'), config);
+  render(
+    <>
+      <style>{code}</style>
+      <style>{':root { --info: purple; --ink: black; }'}</style>
+      <Button>Home</Button>
+      <section className="editor">
+        <Checkbox label="Include title" />
+        <Button>Save</Button>
+      </section>
+    </>,
+  );
+
+  const option = screen.getByRole('checkbox', { name: 'Include title' });
+  expect(option).not.toBeChecked();
+  await user.click(screen.getByText('Include title'));
+
+  expect(option).toBeChecked();
+  expect(getComputedStyle(option).backgroundColor).toBe('rgb(128, 0, 128)');
+  const save = getComputedStyle(screen.getByRole('button', { name: 'Save' }));
+  expect(save.backgroundColor).toBe('rgb(128, 0, 128)');
+  expect(save.height).toBe('40px');
+  expect(save.fontFamily).toContain('Writer Sans');
+  const home = getComputedStyle(screen.getByRole('button', { name: 'Home' }));
+  expect(home.backgroundColor).toBe('rgb(0, 0, 0)');
+  expect(home.fontFamily).toContain('Geist');
+});
 
 it('applies host typography to controls, menu items and previews', () => {
   render(

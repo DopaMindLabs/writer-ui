@@ -69,7 +69,7 @@ export default meta;
  * To apply the size and spacing settings to a panel in your app, use the Sass mixin.
  *
  * ```scss
- * @use '@dopamindlabs/writer-ui/styles.scss' as ui;
+ * @use '@dopamindlabs/writer-ui' as ui;
  *
  * .editor {
  *   @include ui.controls((

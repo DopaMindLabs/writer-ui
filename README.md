@@ -50,7 +50,7 @@ For routing, install the optional React Router DOM 7 peer and provide a router. 
 With Vite, load and theme the components in your main SCSS file. The module includes the compiled styles, so you can skip the separate CSS import.
 
 ```scss
-@use '@dopamindlabs/writer-ui/styles.scss' as ui;
+@use '@dopamindlabs/writer-ui' as ui;
 
 :root {
   @include ui.controls((
@@ -63,9 +63,9 @@ With Vite, load and theme the components in your main SCSS file. The module incl
 }
 ```
 
-With Dart Sass’s Node package importer, use `pkg:@dopamindlabs/writer-ui/styles.scss`.
+With Dart Sass’s Node package importer, use `@use 'pkg:@dopamindlabs/writer-ui' as ui`. The longer `@dopamindlabs/writer-ui/styles.scss` import loads the same module. JavaScript and TypeScript imports from the package root still load the React library.
 
-The `controls` mixin accepts [control names](styles/_controls.scss) without the `--writer-` prefix. It checks each name at build time and emits just the overrides. The colours still follow `data-theme` at runtime. Use a selector such as `.editor` to scope changes to a panel. Use `:root` for menus and dialogs rendered outside that panel.
+The `controls` mixin accepts [control names](src/_controls.scss) without the `--writer-` prefix. It checks each name at build time and emits just the overrides. The colours still follow `data-theme` at runtime. Use a selector such as `.editor` to scope changes to a panel. Use `:root` for menus and dialogs rendered outside that panel.
 
 ## Colour palettes
 
@@ -145,13 +145,17 @@ npm ci
 npm run storybook
 ```
 
-Edit [SCSS sources](styles/) for component styles, typography and theme defaults. The build runs Sass before Tailwind and writes the generated stylesheets to `dist/`. Storybook reads the SCSS directly.
+Edit [component styles and typography](styles/) and [control defaults](src/_controls.scss) in SCSS. The build runs Sass before Tailwind and writes the generated stylesheets to `dist/`. Storybook reads the SCSS directly.
 
-Storybook serves the component catalogue on port 6006. Run `npm run check` to build and test the public package, lint, type-check, run the component tests and build Storybook. Run `npm run build` to refresh `dist/`. Snapshots of the rendered markup sit in `__snapshots__` folders beside the tests. After an intended markup or class change, run `npx vitest run --update` and review the snapshot diff before committing it.
+Storybook serves the component catalogue on port 6006. Run `npm run check` to build and test the public package, lint, type-check, run the component tests and build Storybook. Run `npm run build` to refresh `dist/`.
+
+Start a behaviour change with a failing test. Describe the starting state, the user’s action and the result they should see. Make the test pass, then refactor. Use Storybook to check layout, colours and focus states across themes. After an intended markup change, run `npx vitest run --update` and review the snapshot diff before committing it.
 
 Keep each component, its tests, snapshots and stories together in [src/components](src/components/). Name a file after the component, hook or class it exports, such as `TooltipContent.tsx`, and give each one its own file. Put the parts of a larger component in a folder with an `index.ts`, such as `Tooltip/`. Shared hooks live in [src/hooks](src/hooks/) and utilities in [src/lib](src/lib/). Keep component-specific hooks and helpers with their component.
 
-Use `@/` for imports across folders, such as `@/icons/Icon.js`. Keep sibling imports relative, such as `./Button.recipe.js`. The alias points to `src/`, with `@/styles/` pointing to the top-level `styles/` folder. Vitest reads the mappings from `tsconfig.json`. Keep the Vite aliases in `.storybook/main.ts` in sync. The build rewrites aliases to relative ESM paths in JavaScript and type declarations, so consumers need no alias configuration.
+Use `@/` for imports across folders in TypeScript and Sass, such as `@/icons/Icon.js` and `@use '@/palettes'`. Keep sibling imports relative. The `@/` alias points to `src/` and `@/styles/` points to the top-level `styles/` folder. Vitest and the Sass build read the mappings from `tsconfig.json`. Keep the Vite aliases in `.storybook/main.ts` in sync.
+
+The build rewrites TypeScript aliases to relative ESM paths. It copies the public Sass modules from `src/` into `dist/` alongside the compiled CSS. Use sibling imports inside those modules so consuming apps need no alias configuration.
 
 Keep the `.js` extension on module paths. Give each public subpath a `types` and a `default` entry in `package.json`. Name the subpath after its file or folder, such as `./Tooltip`. Add shared exports to `src/index.ts` where appropriate. Keep optional dependencies outside that root entry.
 
