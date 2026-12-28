@@ -1,5 +1,5 @@
-import { forwardRef } from 'react';
-import { cn } from '@/lib/cn.js';
+import { forwardRef } from '@/libs/react.js';
+import { cn } from '@/utils/cn.js';
 import { InputBase, type InputBaseProps } from '@/elements/InputBase.js';
 import { editInputClass } from '@/elements/editFieldStyles.js';
 

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { EllipsisIcon, HistoryIcon, InfoIcon, ListIcon } from '@/elements/icons/index.js';
 import { InspectorRail } from './InspectorRail.js';
 
 const meta = {
@@ -20,10 +21,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const SECTIONS = [
-  { id: 'outline', label: 'Outline' },
-  { id: 'info', label: 'Info' },
-  { id: 'history', label: 'History' },
-  { id: 'actions', label: 'Actions' },
+  { id: 'outline', icon: ListIcon, label: 'Outline' },
+  { id: 'info', icon: InfoIcon, label: 'Info' },
+  { id: 'history', icon: HistoryIcon, label: 'History' },
+  { id: 'actions', icon: EllipsisIcon, label: 'Actions' },
 ] as const;
 
 const Rail = () => {

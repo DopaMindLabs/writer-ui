@@ -1,4 +1,5 @@
-import { cn } from '@/lib/cn.js';
+import type { ReactNode } from '@/libs/react.js';
+import { cn } from '@/utils/cn.js';
 import { eyebrowRecipe } from './recipes.js';
 import { useDividerControls } from './useDividerControls.js';
 import { SplitDivider } from './SplitDivider.js';
@@ -8,11 +9,11 @@ interface SplitPanesProps {
   onChange: (value: number) => void;
   dividerLabel: string;
   id?: string;
-  leftHeader: React.ReactNode;
-  leftContent: React.ReactNode;
-  rightHeader: React.ReactNode;
-  rightContent: React.ReactNode;
-  aside?: React.ReactNode;
+  leftHeader: ReactNode;
+  leftContent: ReactNode;
+  rightHeader: ReactNode;
+  rightContent: ReactNode;
+  aside?: ReactNode;
 }
 
 export const SplitPanes = ({

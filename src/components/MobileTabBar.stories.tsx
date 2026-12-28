@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { BrainIcon, EllipsisIcon, PencilIcon, QuoteIcon } from '@/elements/icons/index.js';
 import { MobileTabBar } from './MobileTabBar.js';
 
 const meta = {
@@ -11,10 +12,10 @@ const meta = {
   args: {
     label: 'Main',
     items: [
-      { key: 'write', label: 'Write', icon: 'write', active: true },
-      { key: 'brain', label: 'Brain', icon: 'brain', active: false },
-      { key: 'cites', label: 'Cites', icon: 'cite', active: false },
-      { key: 'more', label: 'More', icon: 'more', active: false },
+      { key: 'write', label: 'Write', icon: PencilIcon, active: true },
+      { key: 'brain', label: 'Brain', icon: BrainIcon, active: false },
+      { key: 'cites', label: 'Cites', icon: QuoteIcon, active: false },
+      { key: 'more', label: 'More', icon: EllipsisIcon, active: false },
     ],
   },
   decorators: [

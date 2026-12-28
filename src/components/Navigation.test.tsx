@@ -1,10 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
-import { BookOpen, List } from '@/icons/index.js';
 import { Dialog } from '@/components/Dialog/index.js';
-import { Popover } from '@/components/Popover/index.js';
-import { TooltipProvider } from '@/components/Tooltip/index.js';
+import { Popover } from '@/elements/Popover/index.js';
+import { TooltipProvider } from '@/elements/Tooltip/index.js';
 import { SheetMenuGroup } from './SheetMenuGroup.js';
 import { SheetMenuLink } from './SheetMenuLink.js';
 import { FocusLink } from './FocusLink.js';
@@ -12,6 +11,7 @@ import { MobileTabBar } from './MobileTabBar.js';
 import { PopoverMenuItem } from './PopoverMenuItem.js';
 import { QuickLink } from './QuickLink.js';
 import { QuickSettingRow } from './QuickSettingRow.js';
+import { ArrowRightIcon, BookOpenIcon, EllipsisIcon, ListIcon } from '@/elements/icons/index.js';
 import { TabLink } from './TabLink.js';
 
 afterEach(() => { vi.unstubAllGlobals(); });
@@ -21,8 +21,8 @@ it('distinguishes destinations from actions in the phone tab bar', () => {
   render(
     <MemoryRouter>
       <MobileTabBar label="Browse" items={[
-        { key: 'read', label: 'Read', icon: BookOpen, active: true, href: '/read' },
-        { key: 'more', label: 'More', icon: List, active: false, onClick },
+        { key: 'read', label: 'Read', icon: BookOpenIcon, active: true, href: '/read' },
+        { key: 'more', label: 'More', icon: ListIcon, active: false, onClick },
       ]} />
     </MemoryRouter>,
   );
@@ -37,7 +37,7 @@ it('preserves labels and destinations in icon-only navigation', () => {
     <MemoryRouter>
       <TooltipProvider>
         <FocusLink to="/full" label="Exit focus" focused />
-        <TabLink active compact icon={BookOpen} label="Read" to="/read" />
+        <TabLink active compact icon={BookOpenIcon} label="Read" to="/read" />
       </TooltipProvider>
     </MemoryRouter>,
   );
@@ -69,7 +69,7 @@ it.each([true, false])('adapts keyboard hints to coarse pointer = %s', (matches)
     <MemoryRouter>
       <Popover defaultOpen onOpenChange={onOpenChange}>
         <QuickSettingRow label="Zoom" hint="Plus"><button>100%</button></QuickSettingRow>
-        <QuickLink to="/prefs" label="Settings" icon="forward" kbd="Comma" />
+        <QuickLink to="/prefs" label="Settings" icon={ArrowRightIcon} kbd="Comma" />
       </Popover>
     </MemoryRouter>,
   );
@@ -104,9 +104,9 @@ it('exposes the current compact link and activates the selected phone tab', () =
   render(
     <MemoryRouter>
       <TooltipProvider>
-        <TabLink active compact icon="read" label="Read" to="/read" />
+        <TabLink active compact icon={BookOpenIcon} label="Read" to="/read" />
         <MobileTabBar label="Browse" items={[
-          { key: 'more', label: 'Options', icon: 'more', active: false, onClick },
+          { key: 'more', label: 'Options', icon: EllipsisIcon, active: false, onClick },
         ]} />
       </TooltipProvider>
     </MemoryRouter>,

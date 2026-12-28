@@ -1,4 +1,4 @@
-import { cn } from '@/lib/cn.js';
+import { cn } from '@/utils/cn.js';
 import type { NavTabDef } from './NavTabs.types.js';
 import { ButtonBase } from '@/elements/ButtonBase.js';
 

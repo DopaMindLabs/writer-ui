@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ChipGroup } from './ChipGroup';
+import { ChipGroup } from './ChipGroup.js';
 
 const meta = {
   title: 'Atoms/ChipGroup',

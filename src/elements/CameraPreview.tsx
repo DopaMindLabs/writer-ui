@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react';
+import type { ComponentProps } from '@/libs/react.js';
 
 interface CameraPreviewProps extends ComponentProps<'video'> {
   'aria-label': string;

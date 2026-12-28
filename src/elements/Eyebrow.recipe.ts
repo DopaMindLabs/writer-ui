@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from '@/lib/variants.js';
+import { cva, type VariantProps } from '@/libs/variants.js';
 
 export const eyebrowRecipe = cva(
   'text-caption leading-none',

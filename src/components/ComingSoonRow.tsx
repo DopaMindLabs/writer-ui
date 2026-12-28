@@ -1,8 +1,8 @@
-import { CircleQuestionMark } from '@/icons/index.js';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/Tooltip/index.js';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/elements/Tooltip/index.js';
 import { Checkbox } from './Checkbox.js';
 import { IconButton } from './IconButton.js';
 import { SettingRow } from './SettingRow.js';
+import { HelpIcon } from '@/elements/icons/index.js';
 import { ComingSoonBadge } from './ComingSoonBadge.js';
 
 export interface ComingSoonRowProps {
@@ -38,7 +38,7 @@ export const ComingSoonRow = ({
           <TooltipTrigger asChild>
             <IconButton
               data-testid="coming-soon-row-help"
-              icon={CircleQuestionMark}
+              icon={HelpIcon}
               label={helpLabel}
               className="writer-icon-inline"
             />

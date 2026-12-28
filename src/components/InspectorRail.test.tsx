@@ -1,11 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
-import { Info, List } from '@/icons/index.js';
 import { InspectorPanel } from './InspectorPanel.js';
 import { InspectorRail } from './InspectorRail.js';
 import { ControlRow } from './ControlRow.js';
 import { MetaRow } from './MetaRow.js';
 import { ActionItem } from './ActionItem.js';
+import { EllipsisIcon, HistoryIcon, InfoIcon, ListIcon } from '@/elements/icons/index.js';
 import { PageHeader } from './PageHeader.js';
 
 it('reports the section ID when the user chooses a translated label', () => {
@@ -14,10 +14,10 @@ it('reports the section ID when the user chooses a translated label', () => {
     <InspectorRail
       active="history"
       items={[
-        { id: 'outline', label: 'Esquema' },
-        { id: 'info', label: 'Información' },
-        { id: 'history', label: 'Historial' },
-        { id: 'actions', label: 'Acciones' },
+        { id: 'outline', icon: ListIcon, label: 'Esquema' },
+        { id: 'info', icon: InfoIcon, label: 'Información' },
+        { id: 'history', icon: HistoryIcon, label: 'Historial' },
+        { id: 'actions', icon: EllipsisIcon, label: 'Acciones' },
       ]}
       expandLabel="Expandir"
       collapseLabel="Cerrar"
@@ -41,7 +41,7 @@ it('uses host labels and reports the selected section and rail actions', () => {
   render(
     <InspectorRail
       active="info"
-      items={[{ id: 'list', icon: List, label: 'Outline' }, { id: 'info', icon: Info, label: 'Info' }]}
+      items={[{ id: 'list', icon: ListIcon, label: 'Outline' }, { id: 'info', icon: InfoIcon, label: 'Info' }]}
       expandLabel="Expand"
       collapseLabel="Collapse"
       onSelect={onSelect}

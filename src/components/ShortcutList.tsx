@@ -1,4 +1,4 @@
-import { Kbd } from './Kbd.js';
+import { Kbd } from '@/elements/Kbd.js';
 import { Eyebrow } from '@/elements/Eyebrow.js';
 
 interface ShortcutListProps {

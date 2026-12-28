@@ -53,6 +53,6 @@ postcss.parse(tailwind).walkAtRules('utility', rule => {
   if (rule.params.startsWith('text-')) textStyles.push(rule.params.slice('text-'.length));
 });
 await writeFile(
-  new URL('lib/textStyles.generated.ts', src),
+  new URL('utils/textStyles.generated.ts', src),
   `// Generated from styles/theme.scss by npm run build:palettes.\nexport const TEXT_STYLES = ${JSON.stringify(textStyles, null, 2)} as const;\n`,
 );

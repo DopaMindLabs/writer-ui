@@ -1,9 +1,9 @@
-import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
-import { cn } from '@/lib/cn.js';
-import { X } from '@/icons/index.js';
-import { Icon } from '@/icons/Icon.js';
-import { STATUS_ICON, STATUS_ICON_TONE_ON_BG, type StatusKind } from '@/icons/statusRole.js';
+import { forwardRef, type HTMLAttributes, type ReactNode } from '@/libs/react.js';
+import { cn } from '@/utils/cn.js';
+import { Icon } from '@/elements/Icon.js';
+import { STATUS_ICON, STATUS_ICON_TONE_ON_BG, type StatusKind } from '@/elements/statusRole.js';
 import { statusSurfaceClass } from './statusStyles.js';
+import { CloseIcon } from '@/elements/icons/index.js';
 import { ButtonBase } from '@/elements/ButtonBase.js';
 
 interface InlineBannerBaseProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
@@ -71,7 +71,7 @@ export const InlineBanner = forwardRef<HTMLDivElement, InlineBannerProps>(
           onClick={onDismiss}
           className="-m-3 grid size-11 shrink-0 place-items-center focus-visible:outline-current"
         >
-          <Icon icon={X} size="xs" />
+          <Icon icon={CloseIcon} size="xs" />
         </ButtonBase>
       ) : null}
     </div>

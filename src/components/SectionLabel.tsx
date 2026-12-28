@@ -1,4 +1,4 @@
-import { forwardRef } from 'react';
+import { forwardRef } from '@/libs/react.js';
 import { Eyebrow, type EyebrowProps } from '@/elements/Eyebrow.js';
 
 export interface SectionLabelProps

@@ -1,6 +1,6 @@
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
-import { InlineBanner } from './InlineBanner';
+import { InlineBanner } from './InlineBanner.js';
 
 describe('InlineBanner', () => {
   it('announces the title and body as a status', () => {

@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Chip } from './Chip';
+import { Chip } from './Chip.js';
 
 describe('Chip', () => {
   it('renders children with aria-pressed=false when inactive', () => {

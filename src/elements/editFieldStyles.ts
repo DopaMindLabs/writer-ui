@@ -1,4 +1,4 @@
-import { cn } from '@/lib/cn.js';
+import { cn } from '@/utils/cn.js';
 import { eyebrowRecipe } from './Eyebrow.recipe.js';
 
 export const editInputClass = 'writer-field writer-field-line py-1 text-control';

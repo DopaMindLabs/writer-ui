@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { type ReactNode } from '@/libs/react.js';
 import { InfoLabel } from './InfoLabel.js';
 
 export const ControlRow = ({

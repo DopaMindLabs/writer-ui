@@ -7,6 +7,7 @@ import { Chip } from '@/components/Chip.js';
 import { Glyph } from '@/components/Glyph.js';
 import { IconButton } from '@/components/IconButton.js';
 import { MenuItem } from '@/components/MenuItem.js';
+import { SearchIcon } from '@/elements/icons/index.js';
 import { PillToggle } from '@/components/PillToggle.js';
 
 it('forwards the button ref and supports keyboard activation and native disabled controls', async () => {
@@ -33,7 +34,7 @@ it.each<[string, (activate: () => void) => ReactElement]>([
   ['Button', (activate) => <Button aria-disabled type="submit" onClick={activate}>Save</Button>],
   ['Chip', (activate) => <Chip aria-disabled="true" type="submit" onClick={activate}>Draft</Chip>],
   ['Glyph', (activate) => <Glyph aria-disabled type="submit" label="Bold" onClick={activate}>B</Glyph>],
-  ['IconButton', (activate) => <IconButton aria-disabled type="submit" icon="search" label="Find" onClick={activate} />],
+  ['IconButton', (activate) => <IconButton aria-disabled type="submit" icon={SearchIcon} label="Find" onClick={activate} />],
   ['MenuItem', (activate) => <MenuItem aria-disabled label="Rename" type="submit" onClick={activate} />],
   ['PillToggle', (activate) => <PillToggle aria-disabled label="Guides" type="submit" on={false} onToggle={activate} />],
 ])('%s stays focusable when aria-disabled and blocks keyboard, pointer and form actions', async (_, control) => {

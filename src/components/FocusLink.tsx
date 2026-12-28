@@ -1,5 +1,5 @@
+import { Maximize2Icon, Minimize2Icon } from '@/elements/icons/index.js';
 import { IconLink } from './IconLink.js';
-import { Maximize2, Minimize2 } from '@/icons/index.js';
 
 interface FocusLinkProps {
   to: string;
@@ -13,7 +13,7 @@ interface FocusLinkProps {
 export const FocusLink = ({ to, focused, label, tooltip, title, testId }: FocusLinkProps) => (
   <IconLink
     to={to}
-    icon={focused ? Minimize2 : Maximize2}
+    icon={focused ? Minimize2Icon : Maximize2Icon}
     label={label}
     tooltip={tooltip}
     title={title}

@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo } from '@/libs/react.js';
 import { Select } from './Select.js';
 
 const getOptionLabel = (code: string): string => {

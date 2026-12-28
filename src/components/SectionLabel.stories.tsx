@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SectionLabel } from './SectionLabel';
+import { SectionLabel } from './SectionLabel.js';
 
 const meta = {
   title: 'Atoms/SectionLabel',

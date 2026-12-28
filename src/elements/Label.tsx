@@ -1,6 +1,6 @@
-import { forwardRef, type LabelHTMLAttributes } from 'react';
-import { cva, type VariantProps } from '@/lib/variants.js';
-import { cn } from '@/lib/cn.js';
+import { forwardRef, type LabelHTMLAttributes } from '@/libs/react.js';
+import { cva, type VariantProps } from '@/libs/variants.js';
+import { cn } from '@/utils/cn.js';
 
 const labelRecipe = cva('text-control', {
   variants: {

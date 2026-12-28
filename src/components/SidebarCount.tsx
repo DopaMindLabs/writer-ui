@@ -1,5 +1,5 @@
-import type { HTMLAttributes } from 'react';
-import { cn } from '@/lib/cn.js';
+import type { HTMLAttributes } from '@/libs/react.js';
+import { cn } from '@/utils/cn.js';
 
 interface SidebarCountProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
   count: number;

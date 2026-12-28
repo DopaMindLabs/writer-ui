@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react';
+import type { ComponentProps } from '@/libs/react.js';
 
 interface FormProps extends Omit<ComponentProps<'form'>, 'action' | 'onSubmit'> {
   onSubmit: () => void;

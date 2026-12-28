@@ -1,7 +1,7 @@
-import { cn } from '@/lib/cn.js';
+import { cn } from '@/utils/cn.js';
 import { IconButton } from './IconButton.js';
 import { Eyebrow } from '@/elements/Eyebrow.js';
-import { ZoomIn, ZoomOut } from '@/icons/index.js';
+import { ZoomInIcon, ZoomOutIcon } from '@/elements/icons/index.js';
 import { ButtonBase } from '@/elements/ButtonBase.js';
 
 interface ZoomControlsProps {
@@ -35,7 +35,7 @@ export const ZoomControls = ({
       className={cn('flex items-center gap-1 border border-rule bg-paper px-1 py-0.5', className)}
     >
       <IconButton
-        icon={ZoomOut}
+        icon={ZoomOutIcon}
         label={zoomOutLabel}
         data-testid={testId && `${testId}-out`}
         onClick={onZoomOut}
@@ -52,7 +52,7 @@ export const ZoomControls = ({
         </Eyebrow>
       </ButtonBase>
       <IconButton
-        icon={ZoomIn}
+        icon={ZoomInIcon}
         label={zoomInLabel}
         data-testid={testId && `${testId}-in`}
         onClick={onZoomIn}

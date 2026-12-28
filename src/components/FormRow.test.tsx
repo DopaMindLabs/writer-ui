@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
-import { FormRow } from './FormRow';
-import { TextField } from './TextField';
+import { FormRow } from './FormRow.js';
+import { TextField } from './TextField.js';
 
 describe('FormRow', () => {
   describe('rendering', () => {

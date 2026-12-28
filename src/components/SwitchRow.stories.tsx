@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { SwitchRow } from './SwitchRow';
+import { SwitchRow } from './SwitchRow.js';
 
 export default { title: 'Forms/SwitchRow', component: SwitchRow } satisfies Meta<typeof SwitchRow>;
 

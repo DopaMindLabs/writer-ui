@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId } from '@/libs/react.js';
 import { FileInput } from '@/elements/FileInput.js';
 import { Label } from '@/elements/Label.js';
 import type { QrScanner } from './QrScanner.js';

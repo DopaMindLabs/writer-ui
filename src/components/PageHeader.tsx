@@ -1,4 +1,4 @@
-import { TypographyH1, TypographyLabel, TypographyP } from '@/components/typography/index.js';
+import { TypographyH1, TypographyLabel, TypographyP } from '@/elements/typography/index.js';
 
 interface PageHeaderProps {
   title: string;

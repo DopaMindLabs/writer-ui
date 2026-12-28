@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react';
+import { useRef, type ReactNode } from '@/libs/react.js';
 import { FileInput } from '@/elements/FileInput.js';
 
 export interface FileInputTriggerProps {

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { InlineBanner } from './InlineBanner';
-import { NoticeDock } from './NoticeDock';
+import { InlineBanner } from './InlineBanner.js';
+import { NoticeDock } from './NoticeDock.js';
 
 const meta = {
   title: 'Status/NoticeDock',

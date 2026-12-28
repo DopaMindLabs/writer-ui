@@ -8,7 +8,7 @@ exports[`SearchField > snapshot > should match the snapshot across all variants 
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-search size-3.5 shrink-0 text-ink-3"
+        class="lucide lucide-search h-3.5 w-3.5 shrink-0 text-ink-3"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -39,7 +39,7 @@ exports[`SearchField > snapshot > should match the snapshot across all variants 
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-search size-3.5 shrink-0 text-ink-3"
+        class="lucide lucide-search h-3.5 w-3.5 shrink-0 text-ink-3"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -98,7 +98,7 @@ exports[`SearchField > snapshot > should match the snapshot across all variants 
     >
       <svg
         aria-hidden="true"
-        class="lucide lucide-search size-3.5 shrink-0 text-ink-4"
+        class="lucide lucide-search h-3.5 w-3.5 shrink-0 text-ink-4"
         fill="none"
         height="24"
         stroke="currentColor"

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { fireEvent } from '@testing-library/react';
 import { render, screen } from '@testing-library/react';
-import { DateField } from './DateField';
+import { DateField } from './DateField.js';
 
 const EPOCH = new Date(2026, 2, 14).getTime();
 

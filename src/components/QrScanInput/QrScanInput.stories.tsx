@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { QrScanner } from './QrScanner.js';
-import { QrScanInput } from './QrScanInput';
+import { QrScanInput } from './QrScanInput.js';
 
 /** Stand-in decoders, so the story needs no camera and no WASM. */
 const finds = (payload: string): QrScanner => ({

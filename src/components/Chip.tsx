@@ -1,5 +1,5 @@
-import { forwardRef, type ButtonHTMLAttributes } from 'react';
-import { cn } from '@/lib/cn.js';
+import { forwardRef, type ButtonHTMLAttributes } from '@/libs/react.js';
+import { cn } from '@/utils/cn.js';
 import { ButtonBase } from '@/elements/ButtonBase.js';
 
 interface ChipProps extends ButtonHTMLAttributes<HTMLButtonElement> {

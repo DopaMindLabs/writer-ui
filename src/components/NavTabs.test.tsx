@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { NavTabs, type NavTabGroup } from './NavTabs';
+import { NavTabs, type NavTabGroup } from './NavTabs.js';
 
 const groups: NavTabGroup[] = [
   {

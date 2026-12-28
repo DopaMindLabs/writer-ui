@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SkipLink } from './SkipLink';
+import { SkipLink } from './SkipLink.js';
 import { Eyebrow } from '@/elements/Eyebrow.js';
 
 const meta = {

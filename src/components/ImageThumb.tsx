@@ -1,9 +1,9 @@
-import { forwardRef, type HTMLAttributes } from 'react';
-import { cva, type VariantProps } from '@/lib/variants.js';
-import { cn } from '@/lib/cn.js';
-import { X } from '@/icons/index.js';
+import { forwardRef, type HTMLAttributes } from '@/libs/react.js';
+import { cva, type VariantProps } from '@/libs/variants.js';
+import { cn } from '@/utils/cn.js';
 import { BlobImage } from '@/elements/BlobImage.js';
 import { IconButton } from './IconButton.js';
+import { CloseIcon } from '@/elements/icons/index.js';
 import { ButtonBase } from '@/elements/ButtonBase.js';
 
 const imageThumbRecipe = cva(
@@ -60,7 +60,7 @@ export const ImageThumb = forwardRef<HTMLDivElement, ImageThumbProps>(
         ) : image}
         {onRemove ? (
           <IconButton
-            icon={X}
+            icon={CloseIcon}
             label={removeLabel}
             buttonSize="sm"
             iconSize="xs"

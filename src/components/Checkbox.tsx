@@ -3,10 +3,11 @@ import {
   useId,
   type InputHTMLAttributes,
   type ReactNode,
-} from 'react';
-import { Check } from '@/icons/index.js';
-import { cn } from '@/lib/cn.js';
+} from '@/libs/react.js';
+import { cn } from '@/utils/cn.js';
 import { InputBase } from '@/elements/InputBase.js';
+import { Icon } from '@/elements/Icon.js';
+import { CheckIcon } from '@/elements/icons/index.js';
 import { Label } from '@/elements/Label.js';
 
 export interface CheckboxProps
@@ -53,10 +54,11 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
             className="peer writer-checkbox writer-focus-ring"
             {...rest}
           />
-          <Check
+          <Icon
+            icon={CheckIcon}
+            size="xxs"
             data-testid={boxTestId}
             className="writer-checkmark"
-            aria-hidden
           />
         </span>
         {label !== undefined ? (

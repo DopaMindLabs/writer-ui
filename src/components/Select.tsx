@@ -1,6 +1,7 @@
-import { forwardRef } from 'react';
-import { ChevronDown } from '@/icons/index.js';
-import { cn } from '@/lib/cn.js';
+import { forwardRef } from '@/libs/react.js';
+import { cn } from '@/utils/cn.js';
+import { Icon } from '@/elements/Icon.js';
+import { ChevronDownIcon } from '@/elements/icons/index.js';
 import { NativeSelect, type NativeSelectProps } from '@/elements/NativeSelect.js';
 
 export type SelectVariant = 'baseline' | 'bare';
@@ -37,12 +38,12 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           {...rest}
         />
         {showChevron ? (
-          <ChevronDown
+          <Icon
+            icon={ChevronDownIcon}
             className={cn(
-              'pointer-events-none absolute right-0 h-3.5 w-3.5',
+              'pointer-events-none absolute right-0',
               disabled ? 'text-ink-4' : 'text-ink-3',
             )}
-            aria-hidden
           />
         ) : null}
       </div>

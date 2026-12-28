@@ -1,5 +1,5 @@
-import { X } from '@/icons/index.js';
 import { IconButton } from '@/components/IconButton.js';
+import { CloseIcon } from '@/elements/icons/index.js';
 import { Eyebrow } from '@/elements/Eyebrow.js';
 
 export const LightboxHeader = ({
@@ -16,7 +16,7 @@ export const LightboxHeader = ({
       <span className="min-w-0 truncate">{name}</span>
     </Eyebrow>
     <IconButton
-      icon={X}
+      icon={CloseIcon}
       label={closeLabel}
       buttonSize="sm"
       iconSize="sm"

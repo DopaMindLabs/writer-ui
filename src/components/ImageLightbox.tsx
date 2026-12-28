@@ -1,10 +1,9 @@
-import { useCallback, useEffect } from 'react';
-import * as RadixDialog from '@/radix/Dialog.js';
-import { cn } from '@/lib/cn.js';
+import { useCallback, useEffect } from '@/libs/react.js';
+import { Dialog, DialogDescription, DialogSurface, DialogTitle } from '@/elements/Dialog/index.js';
+import { cn } from '@/utils/cn.js';
 import { LightboxHeader } from '@/components/ImageLightbox/LightboxHeader.js';
 import { LightboxStage } from '@/components/ImageLightbox/LightboxStage.js';
-import { overlayFadeClass } from './overlayStyles.js';
-import { DialogOverlay } from '@/components/Dialog/DialogOverlay.js';
+import { overlayFadeClass } from '@/elements/overlayStyles.js';
 
 export interface LightboxImage {
   blob: Blob;
@@ -58,47 +57,44 @@ export const ImageLightbox = ({
   useArrowKeyPaging(open && canPage, go);
 
   return (
-    <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
-      <RadixDialog.Portal>
-        <DialogOverlay />
-        <RadixDialog.Content
-          data-testid="image-lightbox"
-          className={cn(
-            'writer-dialog flex max-h-[90vh] max-w-[92vw] flex-col p-2',
-            overlayFadeClass,
-          )}
-        >
-          <RadixDialog.Title className="sr-only">
-            {current?.name ?? description}
-          </RadixDialog.Title>
-          <RadixDialog.Description className="sr-only">
-            {description}
-          </RadixDialog.Description>
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogSurface
+        data-testid="image-lightbox"
+        className={cn(
+          'flex max-h-[90vh] max-w-[92vw] flex-col p-2',
+          overlayFadeClass,
+        )}
+      >
+        <DialogTitle className="sr-only">
+          {current?.name ?? description}
+        </DialogTitle>
+        <DialogDescription className="sr-only">
+          {description}
+        </DialogDescription>
 
-          <LightboxHeader
-            name={current?.name}
-            closeLabel={closeLabel}
-            onClose={() => { onOpenChange(false); }}
-          />
-          <LightboxStage
-            image={current}
-            canPage={canPage}
-            previousLabel={previousLabel}
-            nextLabel={nextLabel}
-            onPage={go}
-          />
+        <LightboxHeader
+          name={current?.name}
+          closeLabel={closeLabel}
+          onClose={() => { onOpenChange(false); }}
+        />
+        <LightboxStage
+          image={current}
+          canPage={canPage}
+          previousLabel={previousLabel}
+          nextLabel={nextLabel}
+          onPage={go}
+        />
 
-          {count > 1 && (
-            <div
-              data-testid="image-lightbox-counter"
-              aria-live="polite"
-              className="pt-1 text-center writer-caption"
-            >
-              {index + 1} / {count}
-            </div>
-          )}
-        </RadixDialog.Content>
-      </RadixDialog.Portal>
-    </RadixDialog.Root>
+        {count > 1 && (
+          <div
+            data-testid="image-lightbox-counter"
+            aria-live="polite"
+            className="pt-1 text-center writer-caption"
+          >
+            {index + 1} / {count}
+          </div>
+        )}
+      </DialogSurface>
+    </Dialog>
   );
 };

@@ -1,4 +1,4 @@
-import { useId, useMemo, useState, type KeyboardEvent } from 'react';
+import { useId, useMemo, useState, type KeyboardEvent } from '@/libs/react.js';
 import type { SearchableMenuItem } from './SearchableMenuList.types.js';
 
 const includesLabel = (label: string, query: string): boolean =>

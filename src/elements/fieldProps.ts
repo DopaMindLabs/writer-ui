@@ -1,4 +1,4 @@
-import type { AriaAttributes, ChangeEventHandler, KeyboardEvent } from 'react';
+import type { AriaAttributes, ChangeEventHandler, KeyboardEvent } from '@/libs/react.js';
 import { blockedActivation, isAriaDisabled, preventActivation } from './activation.js';
 
 export interface FieldOptions {

@@ -9,7 +9,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from './';
-import { Button } from '@/components/Button';
+import { Button } from '@/components/Button.js';
 
 const meta = {
   title: 'Overlays/Dialog',

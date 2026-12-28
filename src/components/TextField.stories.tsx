@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { TextField } from './TextField';
+import { TextField } from './TextField.js';
 import { Eyebrow } from '@/elements/Eyebrow.js';
 
 const meta = {

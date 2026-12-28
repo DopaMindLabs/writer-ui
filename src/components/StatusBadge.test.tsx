@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { StatusBadge } from './StatusBadge';
+import { StatusBadge } from './StatusBadge.js';
 
 describe('StatusBadge', () => {
   it('hides the icon when glyph is false', () => {

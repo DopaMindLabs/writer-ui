@@ -1,6 +1,6 @@
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
-import { ChipGroup } from './ChipGroup';
+import { ChipGroup } from './ChipGroup.js';
 
 const intervals = [
   { label: 'Off', value: 0 },

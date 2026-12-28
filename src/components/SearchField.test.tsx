@@ -1,6 +1,6 @@
 import { fireEvent, render } from '@testing-library/react';
 import { useState } from 'react';
-import { SearchField } from './SearchField';
+import { SearchField } from './SearchField.js';
 
 describe('SearchField', () => {
   describe('rendering', () => {

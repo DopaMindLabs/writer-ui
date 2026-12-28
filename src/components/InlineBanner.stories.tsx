@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { InlineBanner } from './InlineBanner';
+import { InlineBanner } from './InlineBanner.js';
 
 const meta = {
   title: 'Status/InlineBanner',

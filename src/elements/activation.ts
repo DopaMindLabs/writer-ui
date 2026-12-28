@@ -1,4 +1,4 @@
-import type { AriaAttributes, SyntheticEvent } from 'react';
+import type { AriaAttributes, SyntheticEvent } from '@/libs/react.js';
 
 export const isAriaDisabled = (value: AriaAttributes['aria-disabled']) =>
   value === true || value === 'true';

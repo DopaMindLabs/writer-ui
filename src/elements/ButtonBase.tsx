@@ -1,7 +1,7 @@
-import { forwardRef, type ButtonHTMLAttributes } from 'react';
-import { cn } from '@/lib/cn.js';
+import { forwardRef, type ButtonHTMLAttributes } from '@/libs/react.js';
+import { cn } from '@/utils/cn.js';
 import { blockedActivation, isAriaDisabled } from './activation.js';
-import { Slot } from '@/radix/Slot.js';
+import { Slot } from '@/libs/radix/Slot.js';
 
 export interface ButtonBaseProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Apply the button's behaviour to a single child, such as a router link. */

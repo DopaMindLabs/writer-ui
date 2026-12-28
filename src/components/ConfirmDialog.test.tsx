@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
-import { ConfirmDialog } from './ConfirmDialog';
+import { ConfirmDialog } from './ConfirmDialog.js';
 
 const Harness = ({ onConfirm }: { onConfirm: () => void }) => {
   const [open, setOpen] = useState(true);

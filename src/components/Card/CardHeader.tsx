@@ -1,5 +1,5 @@
-import { forwardRef, type HTMLAttributes } from 'react';
-import { cn } from '@/lib/cn.js';
+import { forwardRef, type HTMLAttributes } from '@/libs/react.js';
+import { cn } from '@/utils/cn.js';
 
 export const CardHeader = forwardRef<
   HTMLDivElement,

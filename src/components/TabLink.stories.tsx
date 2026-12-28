@@ -1,19 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { BrainIcon, Columns2Icon, PencilIcon } from '@/elements/icons/index.js';
 import { TabLink } from './TabLink.js';
 
 const meta = {
   title: 'Navigation/TabLink',
   component: TabLink,
-  args: { icon: 'write', to: '/', active: true, compact: false, label: 'Write' },
+  args: { icon: PencilIcon, to: '/', active: true, compact: false, label: 'Write' },
 } satisfies Meta<typeof TabLink>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 const MODES = [
-  { icon: 'write', label: 'Write' },
-  { icon: 'split', label: 'Split' },
-  { icon: 'dump', label: 'Dump' },
+  { icon: PencilIcon, label: 'Write' },
+  { icon: Columns2Icon, label: 'Split' },
+  { icon: BrainIcon, label: 'Dump' },
 ] as const;
 
 export const Text: Story = {

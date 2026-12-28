@@ -1,7 +1,7 @@
-import { useId, type KeyboardEvent } from 'react';
+import { useId, type KeyboardEvent } from '@/libs/react.js';
 import { StatusGlyph } from './StatusGlyph.js';
 import { TextField } from './TextField.js';
-import { cn } from '@/lib/cn.js';
+import { cn } from '@/utils/cn.js';
 import { eyebrowRecipe } from '@/elements/Eyebrow.recipe.js';
 
 interface InlineRenameFieldProps {

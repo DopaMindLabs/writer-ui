@@ -1,7 +1,7 @@
-import { forwardRef, type SelectHTMLAttributes } from 'react';
+import { forwardRef, type SelectHTMLAttributes } from '@/libs/react.js';
 import { getFieldProps, type FieldOptions } from './fieldProps.js';
 import { editInputClass } from './editFieldStyles.js';
-import { cn } from '@/lib/cn.js';
+import { cn } from '@/utils/cn.js';
 
 export interface SelectOption {
   value: string;

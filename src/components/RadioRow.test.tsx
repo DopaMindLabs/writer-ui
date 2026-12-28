@@ -1,6 +1,6 @@
 import { fireEvent, render } from '@testing-library/react';
 import { useState } from 'react';
-import { RadioRow, type RadioOption } from './RadioRow';
+import { RadioRow, type RadioOption } from './RadioRow.js';
 
 const THEMES: RadioOption[] = [
   { value: 'light', label: 'Light' },

@@ -31,7 +31,7 @@ With Sass, `@include ui.controls((control-md: 2.5rem))` generates `--writer-cont
 | Primary buttons, selected chips, tools and switches | Set `--writer-action-bg` and `--writer-action-ink` together. Check the contrast of both colours in every theme. The preview controls use the same pair. |
 | Field states and menu highlights | Override `--writer-field-focus`, `--writer-field-error`, `--writer-menu-highlight` and `--writer-menu-highlight-ink`. High-contrast menus also show an inset outline. |
 | Shared layout or interaction states | Edit the named rules in [styles/components.scss](../styles/components.scss). For example, `.writer-field-line` styles both standalone inputs and wrappers with icons. The `components` layer lets a caller override a default with a utility in `className`. |
-| Typography roles | Use `@include text-style(name) { … }` in [styles/theme.scss](../styles/theme.scss) to define a `text-name` utility. Run `npm run build:palettes` to refresh the theme and generate the list used by [cn](../src/lib/cn.ts). |
+| Typography roles | Use `@include text-style(name) { … }` in [styles/theme.scss](../styles/theme.scss) to define a `text-name` utility. Run `npm run build:palettes` to refresh the theme and generate the list used by [cn](../src/utils/cn.ts). |
 
 Keep state in React and style it with the existing attributes, such as `aria-pressed`, `aria-invalid` and Radix’s `data-highlighted`. Keep shared recipes in the component folder when a prop chooses between classes. Use the same class for a control and its preview.
 
@@ -91,13 +91,13 @@ The application supplies translated labels, navigation destinations and any doma
 
 ## Interface icons
 
-Pass an [action or destination name](../src/icons/iconNames.ts) to `IconButton`, `MenuItem`, `FormattingToolbar`, `TabLink`, `MobileTabBar` or `QuickLink`. Use `Icon` for standalone symbols. The control supplies the accessible name and its icon is decorative. A standalone icon that conveys information needs an `aria-label`. The `/Icon` entry exports `Icon` and the `IconName` type, and `/IconButton` exports the button.
+Pass an icon component to `IconButton`, `MenuItem`, `FormattingToolbar`, `TabLink`, `MobileTabBar` or `QuickLink`. Import it alongside the control from `@dopamindlabs/writer-ui`. For example, `<IconButton icon={SearchIcon} label="Search" />` gives the button an accessible name and keeps the drawing decorative. Use `Icon` with an `aria-label` when a standalone icon carries meaning.
 
-Use `InspectorRail` and `InspectorPanel` for the collapsed and expanded inspector. Share the same list of `{ id, label }` items, active ID and selection handler between them. The rail recognises `outline`, `info`, `history` and `actions`. For a custom section ID, supply an explicit `icon`. The host supplies the panel contents.
+Share `{ id, label, icon }` items, the active ID and the selection handler between `InspectorRail` and `InspectorPanel`. IDs identify the section. Its icon can change independently. `ReaderRail` accepts the same items with optional counts.
 
-Writer UI owns the Lucide dependency. Add each Lucide icon used by Writer, Paper, PDF or Writer UI to the alphabetical list in [src/icons/lucide.ts](../src/icons/lucide.ts). Apps can import these components from `@dopamindlabs/writer-ui/icons`. Use Lucide's current name for each one, and list it once. Register shared actions in [iconNames.ts](../src/icons/iconNames.ts).
+Select Lucide artwork in [the library wrapper](../src/libs/icons.ts) and give it a static public name ending in `Icon` in [the icon exports](../src/elements/icons/index.ts). Use a meaningful alias where useful, such as `RotateCcw as RestoreIcon`. Keep the selection of drawings for a feature with its own tools or tabs. Avoid a global dictionary that forces every drawing into the bundle.
 
-Give each custom symbol its own file under `src/icons/` and re-export it from [the icon catalogue](../src/icons/index.ts). Follow [StrokeSample](../src/icons/StrokeSample.tsx) to define the artwork with `createLucideIcon` on a 24 × 24 grid. Inherit colour, size and stroke width from the control. Check it in Storybook under **Foundations → InterfaceIcons**.
+For a custom drawing, follow [StrokeSample](../src/elements/icons/StrokeSample.tsx) and export the component alongside the other icons. Use a 24 × 24 grid and inherit colour, size and stroke width from the control. Check it in Storybook under **Foundations → InterfaceIcons**.
 
 ## App icons
 

@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from '@/libs/react.js';
 import { useCoarsePointer } from '@/hooks/useCoarsePointer.js';
-import { cn } from '@/lib/cn.js';
+import { cn } from '@/utils/cn.js';
 import { Eyebrow } from '@/elements/Eyebrow.js';
 
 export interface QuickSettingRowProps {

@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState } from '@/libs/react.js';
 import type { QrScanner } from './QrScanner.js';
-import { cn } from '@/lib/cn.js';
+import { cn } from '@/utils/cn.js';
 import { StatusGlyph } from '@/components/StatusGlyph.js';
 import { QrScanCameraField } from './QrScanCameraField.js';
 import { QrScanFileField } from './QrScanFileField.js';

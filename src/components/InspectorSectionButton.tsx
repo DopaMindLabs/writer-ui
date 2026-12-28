@@ -1,4 +1,4 @@
-import type { IconSource } from '@/icons/Icon.js';
+import type { IconSource } from '@/elements/Icon.js';
 import { IconButton } from './IconButton.js';
 
 interface InspectorSectionButtonProps {

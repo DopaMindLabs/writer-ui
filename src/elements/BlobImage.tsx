@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react';
+import type { ComponentProps } from '@/libs/react.js';
 import { useObjectUrl } from '@/hooks/useObjectUrl.js';
 
 interface BlobImageProps extends Omit<ComponentProps<'img'>, 'src'> {

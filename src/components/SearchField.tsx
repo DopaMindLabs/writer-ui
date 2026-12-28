@@ -3,12 +3,13 @@ import {
   useImperativeHandle,
   useRef,
   useState,
-} from 'react';
-import { Search, X } from '@/icons/index.js';
-import { cn } from '@/lib/cn.js';
+} from '@/libs/react.js';
+import { cn } from '@/utils/cn.js';
 import { IconButton } from './IconButton.js';
 import { isAriaDisabled } from '@/elements/activation.js';
 import type { InputBaseProps } from '@/elements/InputBase.js';
+import { Icon } from '@/elements/Icon.js';
+import { CloseIcon, SearchIcon } from '@/elements/icons/index.js';
 import { TextField } from './TextField.js';
 
 export interface SearchFieldProps
@@ -58,7 +59,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
 
     return (
       <div className={cn('writer-field-line flex w-full items-center gap-2', className)}>
-        <Search className={cn('size-3.5 shrink-0', disabled ? 'text-ink-4' : 'text-ink-3')} aria-hidden />
+        <Icon icon={SearchIcon} className={cn('shrink-0', disabled ? 'text-ink-4' : 'text-ink-3')} />
         <TextField
           variant="bare"
           ref={inputRef}
@@ -73,7 +74,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
         />
         {showClear && (
           <IconButton
-            icon={X}
+            icon={CloseIcon}
             label={clearLabel}
             iconSize="xs"
             onClick={handleClear}

@@ -1,6 +1,6 @@
-import { Check, X } from '@/icons/index.js';
-import { Icon } from '@/icons/Icon.js';
-import { cn } from '@/lib/cn.js';
+import { Icon } from '@/elements/Icon.js';
+import { cn } from '@/utils/cn.js';
+import { CheckIcon, CloseIcon } from '@/elements/icons/index.js';
 import type { MenuItemProps } from './MenuItem.js';
 
 type MenuItemContentProps = Pick<
@@ -12,14 +12,14 @@ export const MenuItemContent = ({
   label, icon, danger, checked, shortcut, checkPosition,
 }: MenuItemContentProps) => {
   const hasLeadingCheck = checkPosition === 'leading';
-  const leadingIcon = danger ? X : icon;
+  const leadingIcon = danger ? CloseIcon : icon;
   const showTrailingCheck = checked && !hasLeadingCheck;
 
   return (
     <>
       {hasLeadingCheck ? (
         <span className="flex w-3.5 shrink-0 justify-center">
-          <Icon icon={Check} size="xs" className={cn('text-ink', !checked && 'opacity-0')} />
+          <Icon icon={CheckIcon} size="xs" className={cn('text-ink', !checked && 'opacity-0')} />
         </span>
       ) : leadingIcon && (
         <span className={cn(
@@ -31,7 +31,7 @@ export const MenuItemContent = ({
       )}
       <span className="flex-1 truncate">{label}</span>
       {showTrailingCheck ? (
-        <Icon icon={Check} size="xs" className="shrink-0 text-ink" />
+        <Icon icon={CheckIcon} size="xs" className="shrink-0 text-ink" />
       ) : shortcut !== undefined && shortcut !== null && (
         <span className="writer-caption shrink-0">{shortcut}</span>
       )}

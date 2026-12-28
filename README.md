@@ -96,26 +96,22 @@ Compare the palettes in Storybook under **Foundations → Colours**. See [the de
 
 ## Icons
 
-[src/icons/lucide.ts](src/icons/lucide.ts) lists the Lucide icons used by Writer, Paper, PDF and Writer UI. [src/icons/index.ts](src/icons/index.ts) exports that list and custom icons such as [StrokeSample](src/icons/StrokeSample.tsx) through `@dopamindlabs/writer-ui/icons`.
-
-The `Icon` renderer and launcher artwork live in [src/icons](src/icons/). Keep controls that use icons, such as `IconButton` and `StatusGlyph`, in [src/components](src/components/). The build copies the platform folders to `icons/` for tools that read files directly from the installed package. Edit the artwork under `src/icons/`.
-
-Pass an action name, a translated label and a callback. Writer UI chooses the artwork, styles the control and handles keyboard activation. The same names work across apps.
+Import controls and icon components together. Pass the component itself to `icon`. A named import lets the app bundler drop unused drawings.
 
 ```tsx
-import { IconButton, MenuItem } from '@dopamindlabs/writer-ui';
+import { IconButton, MenuItem, RestoreIcon, SettingsIcon } from '@dopamindlabs/writer-ui';
 
-export function Actions({ onSearch, onSettings }: { onSearch: () => void, onSettings: () => void }) {
+export function Actions({ onRestore, onSettings }: { onRestore: () => void, onSettings: () => void }) {
   return (
     <>
-      <IconButton icon="search" label="Search" onClick={onSearch} />
-      <MenuItem icon="settings" label="Settings" onClick={onSettings} />
+      <IconButton icon={RestoreIcon} label="Restore" onClick={onRestore} />
+      <MenuItem icon={SettingsIcon} label="Settings" onClick={onSettings} />
     </>
   );
 }
 ```
 
-See [the full set of action names](src/icons/iconNames.ts) and [the design guide](docs/design-system.md#interface-icons). Lucide and custom SVGs live in Writer UI. For an icon without an action name, pass a component from `@dopamindlabs/writer-ui/icons`.
+When migrating, replace strings such as `icon="search"` with `icon={SearchIcon}`. Give each rail item an explicit `icon` alongside its `id` and `label`. Use `IconSource` to type an icon prop. The [named exports](src/elements/icons/index.ts) include custom drawings, and `@dopamindlabs/writer-ui/icons` still exposes the original catalogue names. See the [design guide](docs/design-system.md#interface-icons) for adding icons.
 
 [Launcher artwork](docs/design-system.md#app-icons) is grouped by platform. Any app can use the monogram, journal, pencil or page mark. For example, use `@dopamindlabs/writer-ui/icons/web/pencil-icon.svg` for the pencil and `@dopamindlabs/writer-ui/icons/desktop/monogram.icns` for the desktop monogram.
 
@@ -155,19 +151,18 @@ Start a behaviour change with a failing test. Describe the starting state, the u
 
 | Folder | Responsibility | Example |
 | --- | --- | --- |
-| [src/elements](src/elements/) | Own native controls and shared browser behaviour. | `InputBase` renders the input used by text fields, checkboxes, radio buttons and file pickers. |
-| [src/radix](src/radix/) | Expose the unstyled controls we use from Radix. | `RadixDialog.Content` manages focus and dismissal. |
-| [src/components](src/components/) | Combine elements and Radix controls with Writer styles and interactions. | `SearchField` combines a text field, a search icon and a clear button. |
-| [src/icons](src/icons/) | Keep the Lucide list, custom artwork and icon names together. | Add shared Lucide icons to `lucide.ts`. |
-| [src/lib](src/lib/) | Share utilities and integrations that render no UI. | `cn` merges classes and `formatChord` formats keyboard shortcuts. |
+| [src/libs](src/libs/) | Re-export approved dependency APIs. | `icons.ts` selects drawings from Lucide. `radix/Dialog.ts` exposes the dialog parts. |
+| [src/elements](src/elements/) | Build shared controls from HTML and library wrappers. | `InputBase` handles native inputs. `Icon` sizes a supplied drawing. `DialogSurface` mounts the overlay and panel. |
+| [src/components](src/components/) | Compose elements and other components. | `IconButton` combines `ButtonBase` and `Icon`. `DialogContent` adds a labelled close button to `DialogSurface`. |
+| [src/utils](src/utils/) | Share application-independent logic. | `cn` merges classes and `formatChord` formats keyboard shortcuts. |
+| [src/hooks](src/hooks/) | Share React behaviour. | `useObjectUrl` releases a blob URL after use. |
+| [src/icons](src/icons/) | Store launcher artwork by platform. | The build copies the web and native assets into the installed package. |
 
-A **primitive** is a low-level building block. For example, Radix handles keyboard focus in a dialog. Writer’s `DialogContent` adds the theme, overlay and labelled close button. Import the Radix parts with `import * as RadixDialog from '@/radix/Dialog.js'`. The existing `@dopamindlabs/writer-ui/Dialog.primitives` entry remains available to apps that need the unstyled parts.
-
-Use the shared element that owns a control’s behaviour. Keep ordinary layout tags such as `div` and `span` beside the content they organise. Elements and Radix modules stay independent of Writer components.
+Only `libs` imports external dependencies in production code. Keep the wrappers free of presentation and behaviour. Put native controls in elements and keep ordinary layout tags such as `div` and `span` beside their content. The package root is for consumers. Within the library, import the module that owns the element or component.
 
 Keep tests, snapshots and stories beside the code they cover. Name each file after its export. Group related parts in a folder with an `index.ts`, such as `Tooltip/`. Keep shared hooks in [src/hooks](src/hooks/) and component-specific helpers with their component.
 
-Use `@/` for imports across folders in TypeScript and Sass, such as `@/icons/Icon.js` and `@use '@/palettes'`. Keep sibling imports relative. The `@/` alias points to `src/` and `@/styles/` points to the top-level `styles/` folder. Vitest and the Sass build read the mappings from `tsconfig.json`. Keep the Vite aliases in `.storybook/main.ts` in sync.
+Use `@/` for imports across folders in TypeScript and Sass, such as `@/elements/Icon.js` and `@use '@/palettes'`. Keep sibling imports relative. The `@/` alias points to `src/` and `@/styles/` points to the top-level `styles/` folder. Vitest and the Sass build read the mappings from `tsconfig.json`. Keep the Vite aliases in `.storybook/main.ts` in sync.
 
 The build rewrites TypeScript aliases to relative ESM paths. It copies the public Sass modules from `src/` into `dist/` alongside the compiled CSS. Use sibling imports inside those modules so consuming apps need no alias configuration.
 

@@ -1,4 +1,4 @@
-import { forwardRef, type InputHTMLAttributes } from 'react';
+import { forwardRef, type InputHTMLAttributes } from '@/libs/react.js';
 import { TextField } from './TextField.js';
 
 const pad = (value: number): string => String(value).padStart(2, '0');

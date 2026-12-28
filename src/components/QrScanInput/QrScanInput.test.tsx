@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { QrScanner } from './QrScanner.js';
-import { QrScanInput } from './QrScanInput';
+import { QrScanInput } from './QrScanInput.js';
 
 const scannerReturning = (values: string[]): QrScanner => ({
   scanImage: () => Promise.resolve(values),

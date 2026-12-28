@@ -1,9 +1,13 @@
-import type { KeyboardEvent, PointerEvent as ReactPointerEvent } from 'react';
+import type {
+  KeyboardEvent,
+  PointerEvent as ReactPointerEvent,
+  RefObject,
+} from '@/libs/react.js';
 
 export interface SplitDividerControls {
   pct: number;
   stacked: boolean;
-  containerRef: React.RefObject<HTMLElement | null>;
+  containerRef: RefObject<HTMLElement | null>;
   commitPct: (next: number) => void;
   onPointerDown: (e: ReactPointerEvent<HTMLDivElement>) => void;
   onPointerMove: (e: ReactPointerEvent<HTMLDivElement>) => void;

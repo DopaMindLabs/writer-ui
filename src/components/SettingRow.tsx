@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { cn } from '@/lib/cn.js';
+import type { ReactNode } from '@/libs/react.js';
+import { cn } from '@/utils/cn.js';
 
 interface SettingRowProps {
   label: ReactNode;

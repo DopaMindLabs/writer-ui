@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ComingSoonBadge } from './ComingSoonBadge';
+import { ComingSoonBadge } from './ComingSoonBadge.js';
 
 const meta = {
   title: 'Settings/ComingSoonBadge',

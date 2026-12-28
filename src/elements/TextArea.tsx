@@ -1,5 +1,5 @@
-import { forwardRef, type TextareaHTMLAttributes } from 'react';
-import { cn } from '@/lib/cn.js';
+import { forwardRef, type TextareaHTMLAttributes } from '@/libs/react.js';
+import { cn } from '@/utils/cn.js';
 import { getFieldProps, type FieldOptions } from './fieldProps.js';
 
 export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement>, FieldOptions {

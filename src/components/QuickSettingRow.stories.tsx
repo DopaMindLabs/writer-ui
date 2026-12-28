@@ -2,13 +2,14 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from './Button.js';
 import { ChipGroup } from './ChipGroup.js';
-import { Kbd } from './Kbd.js';
+import { Kbd } from '@/elements/Kbd.js';
 import { MenuDivider } from './MenuDivider.js';
 import { PillToggle } from './PillToggle.js';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/Popover/index.js';
+import { Popover, PopoverContent, PopoverTrigger } from '@/elements/Popover/index.js';
 import { PopoverMenuItem } from './PopoverMenuItem.js';
 import { QuickLink } from './QuickLink.js';
 import { QuickSettingRow } from './QuickSettingRow.js';
+import { ArrowRightIcon } from '@/elements/icons/index.js';
 import { QuickSettingsLabel } from './QuickSettingsLabel.js';
 
 const meta = {
@@ -67,7 +68,7 @@ const Panel = () => {
         <PopoverMenuItem>What’s new</PopoverMenuItem>
         <PopoverMenuItem>About</PopoverMenuItem>
         <MenuDivider />
-        <QuickLink to="/" label="Full settings" icon="forward" kbd={<Kbd keys="mod+," />} />
+        <QuickLink to="/" label="Full settings" icon={ArrowRightIcon} kbd={<Kbd keys="mod+," />} />
       </PopoverContent>
     </Popover>
   );

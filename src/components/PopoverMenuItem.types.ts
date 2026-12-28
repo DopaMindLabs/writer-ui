@@ -1,5 +1,6 @@
+import type { ReactNode } from '@/libs/react.js';
 export interface PopoverMenuItemProps {
-  children: React.ReactNode;
+  children: ReactNode;
   href?: string;
   onClick?: () => void;
   badge?: string | number;

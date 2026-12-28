@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { SettingRow } from './SettingRow';
+import { SettingRow } from './SettingRow.js';
 
 describe('SettingRow', () => {
   it('renders label, hint, and children', () => {

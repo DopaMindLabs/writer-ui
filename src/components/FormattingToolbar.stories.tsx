@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { BoldIcon, Heading1Icon, ItalicIcon } from '@/elements/icons/index.js';
 import { FormattingToolbar } from './FormattingToolbar.js';
 
 const meta = {
@@ -17,10 +18,10 @@ const Toolbar = () => {
     <FormattingToolbar
       label="Formatting"
       groups={[
-        [{ icon: 'h1', ariaLabel: 'Heading 1', active: heading, onPress: () => { setHeading(!heading); } }],
+        [{ icon: Heading1Icon, ariaLabel: 'Heading 1', active: heading, onPress: () => { setHeading(!heading); } }],
         [
-          { icon: 'bold', ariaLabel: 'Bold', active: bold, onPress: () => { setBold(!bold); } },
-          { icon: 'italic', ariaLabel: 'Italic', active: italic, onPress: () => { setItalic(!italic); } },
+          { icon: BoldIcon, ariaLabel: 'Bold', active: bold, onPress: () => { setBold(!bold); } },
+          { icon: ItalicIcon, ariaLabel: 'Italic', active: italic, onPress: () => { setItalic(!italic); } },
         ],
       ]}
     />

@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { Check } from '@/icons/index.js';
-import { cn } from '@/lib/cn.js';
-import { menuItemClass } from '@/components/menuStyles.js';
+import { useEffect, useRef } from '@/libs/react.js';
+import { cn } from '@/utils/cn.js';
+import { Icon } from '@/elements/Icon.js';
+import { CheckIcon } from '@/elements/icons/index.js';
+import { menuItemClass } from '@/elements/menuStyles.js';
 
 export interface SearchableMenuOptionProps {
   /** The item's stable id, passed back on selection. */
@@ -50,12 +51,12 @@ export const SearchableMenuOption = ({
       className={menuItemClass}
     >
       <span className="flex-1 truncate">{label}</span>
-      <Check
+      <Icon
+        icon={CheckIcon}
         className={cn(
-          'h-3.5 w-3.5 shrink-0 text-ink',
+          'shrink-0 text-ink',
           selected ? 'opacity-100' : 'opacity-0',
         )}
-        aria-hidden
       />
     </li>
   );

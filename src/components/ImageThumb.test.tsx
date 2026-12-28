@@ -1,6 +1,6 @@
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
-import { ImageThumb } from './ImageThumb';
+import { ImageThumb } from './ImageThumb.js';
 
 const makeBlob = (): Blob => new Blob(['x'], { type: 'image/png' });
 

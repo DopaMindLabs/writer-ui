@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { SwitchRow } from './SwitchRow';
+import { SwitchRow } from './SwitchRow.js';
 
 it('toggles from the labelled row and respects disabled state', async () => {
   const onChange = vi.fn();

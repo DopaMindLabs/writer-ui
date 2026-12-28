@@ -1,6 +1,6 @@
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
-import { PillToggle } from './PillToggle';
+import { PillToggle } from './PillToggle.js';
 
 describe('PillToggle', () => {
   it('fires onToggle when clicked', async () => {

@@ -1,5 +1,5 @@
-import type { AriaAttributes } from 'react';
-import { cn } from '@/lib/cn.js';
+import type { AriaAttributes } from '@/libs/react.js';
+import { cn } from '@/utils/cn.js';
 import { InputBase } from '@/elements/InputBase.js';
 import { Label } from '@/elements/Label.js';
 import type { RadioOption } from './RadioRow.types.js';

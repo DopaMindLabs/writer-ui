@@ -1,5 +1,5 @@
-import { forwardRef, useId, type HTMLAttributes } from 'react';
-import { cn } from '@/lib/cn.js';
+import { forwardRef, useId, type HTMLAttributes } from '@/libs/react.js';
+import { cn } from '@/utils/cn.js';
 import type { RadioOption } from '@/components/RadioRow/RadioRow.types.js';
 import { RadioRowOption } from '@/components/RadioRow/RadioRowOption.js';
 

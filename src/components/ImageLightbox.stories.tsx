@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ImageLightbox, type LightboxImage } from './ImageLightbox';
-import { Button } from './Button';
+import { ImageLightbox, type LightboxImage } from './ImageLightbox.js';
+import { Button } from './Button.js';
 import { sampleImage } from './sampleImage.fixture.js';
 
 const IMAGES: LightboxImage[] = ['harbour', 'bell tower', 'market square'].map((name) => ({

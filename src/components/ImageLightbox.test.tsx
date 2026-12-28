@@ -1,5 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import { ImageLightbox, type LightboxImage } from './ImageLightbox';
+import { ImageLightbox, type LightboxImage } from './ImageLightbox.js';
 
 const makeImages = (n: number): LightboxImage[] =>
   Array.from({ length: n }, (_, i) => ({

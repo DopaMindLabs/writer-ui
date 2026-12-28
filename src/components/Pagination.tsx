@@ -1,6 +1,6 @@
 import { IconButton } from './IconButton.js';
-import { ChevronLeft, ChevronRight } from '@/icons/index.js';
-import type { Dispatch, SetStateAction } from 'react';
+import { ChevronLeftIcon, ChevronRightIcon } from '@/elements/icons/index.js';
+import type { Dispatch, SetStateAction } from '@/libs/react.js';
 
 interface PaginationProps {
   previousLabel: string;
@@ -17,7 +17,7 @@ export const Pagination = ({
   return (
     <span className="flex items-center gap-2 writer-caption">
       <IconButton
-        icon={ChevronLeft}
+        icon={ChevronLeftIcon}
         label={previousLabel}
         onClick={() => { onSetPage((page) => Math.max(0, page - 1)); }}
         disabled={currentPage === 0}
@@ -29,7 +29,7 @@ export const Pagination = ({
         {currentPage + 1}/{totalPages}
       </span>
       <IconButton
-        icon={ChevronRight}
+        icon={ChevronRightIcon}
         label={nextLabel}
         onClick={() => { onSetPage((page) => Math.min(totalPages - 1, page + 1)); }}
         disabled={currentPage >= totalPages - 1}

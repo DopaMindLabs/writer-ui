@@ -1,4 +1,4 @@
-import { cn } from '@/lib/cn.js';
+import { cn } from '@/utils/cn.js';
 import { Label } from '@/elements/Label.js';
 import { TextField } from './TextField.js';
 import { editLabelClass } from '@/elements/editFieldStyles.js';

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { cn, TEXT_STYLES } from '@/lib/cn.js';
+import { cn, TEXT_STYLES } from '@/utils/cn.js';
 
 const meta = {
   title: 'Foundations/TextAndRules',

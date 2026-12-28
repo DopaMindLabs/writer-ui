@@ -1,8 +1,8 @@
-import { forwardRef, type ReactNode } from 'react';
-import { cn } from '@/lib/cn.js';
-import type { IconSource } from '@/icons/Icon.js';
+import { forwardRef, type ReactNode } from '@/libs/react.js';
+import { cn } from '@/utils/cn.js';
+import type { IconSource } from '@/elements/Icon.js';
 import { ButtonBase, type ButtonBaseProps } from '@/elements/ButtonBase.js';
-import { menuItemRecipe } from './MenuItem.recipe.js';
+import { menuItemRecipe } from '@/elements/MenuItem.recipe.js';
 import { MenuItemContent } from './MenuItemContent.js';
 
 export interface MenuItemProps extends ButtonBaseProps {

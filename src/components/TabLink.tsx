@@ -1,7 +1,7 @@
-import type { IconSource } from '@/icons/Icon.js';
-import { cn } from '@/lib/cn.js';
+import type { IconSource } from '@/elements/Icon.js';
+import { cn } from '@/utils/cn.js';
 import { IconLink } from './IconLink.js';
-import { Link } from './Link.js';
+import { Link } from '@/elements/Link.js';
 
 interface TabLinkProps {
   icon: IconSource;

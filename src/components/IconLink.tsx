@@ -1,7 +1,7 @@
-import { Icon, type IconSource } from '@/icons/Icon.js';
-import { cn } from '@/lib/cn.js';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/Tooltip/index.js';
-import { Link, type LinkProps } from './Link.js';
+import { Icon, type IconSource } from '@/elements/Icon.js';
+import { cn } from '@/utils/cn.js';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/elements/Tooltip/index.js';
+import { Link, type LinkProps } from '@/elements/Link.js';
 
 type IconLinkProps = LinkProps & {
   icon: IconSource;

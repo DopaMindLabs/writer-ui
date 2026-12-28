@@ -17,7 +17,7 @@ exports[`Checkbox > snapshot > should match the snapshot across all variants 1`]
         />
         <svg
           aria-hidden="true"
-          class="lucide lucide-check writer-checkmark"
+          class="lucide lucide-check size-2.5 writer-checkmark"
           data-testid="cb-snap-rest-box"
           fill="none"
           height="24"
@@ -56,7 +56,7 @@ exports[`Checkbox > snapshot > should match the snapshot across all variants 1`]
         />
         <svg
           aria-hidden="true"
-          class="lucide lucide-check writer-checkmark"
+          class="lucide lucide-check size-2.5 writer-checkmark"
           data-testid="cb-snap-checked-box"
           fill="none"
           height="24"
@@ -95,7 +95,7 @@ exports[`Checkbox > snapshot > should match the snapshot across all variants 1`]
         />
         <svg
           aria-hidden="true"
-          class="lucide lucide-check writer-checkmark"
+          class="lucide lucide-check size-2.5 writer-checkmark"
           data-testid="cb-snap-disabled-box"
           fill="none"
           height="24"
@@ -135,7 +135,7 @@ exports[`Checkbox > snapshot > should match the snapshot across all variants 1`]
         />
         <svg
           aria-hidden="true"
-          class="lucide lucide-check writer-checkmark"
+          class="lucide lucide-check size-2.5 writer-checkmark"
           data-testid="cb-snap-checked-disabled-box"
           fill="none"
           height="24"

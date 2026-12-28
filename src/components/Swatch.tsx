@@ -1,4 +1,4 @@
-import { cn } from '@/lib/cn.js';
+import { cn } from '@/utils/cn.js';
 import { checkerboard } from '@/palettes.js';
 import { ButtonBase } from '@/elements/ButtonBase.js';
 

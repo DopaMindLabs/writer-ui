@@ -7,7 +7,7 @@ import {
   CardContent,
   CardFooter,
 } from './';
-import { Button } from '@/components/Button';
+import { Button } from '@/components/Button.js';
 
 const meta = {
   title: 'Atoms/Card',

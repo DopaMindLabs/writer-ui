@@ -1,6 +1,6 @@
-import { type ReactNode } from 'react';
+import { type ReactNode } from '@/libs/react.js';
 import { Anchor } from '@/elements/Anchor.js';
-import { cn } from '@/lib/cn.js';
+import { cn } from '@/utils/cn.js';
 
 export const SkipLink = ({
   targetId = 'main-content',

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ImageThumb } from './ImageThumb';
+import { ImageThumb } from './ImageThumb.js';
 import { sampleImage } from './sampleImage.fixture.js';
 
 const meta = {

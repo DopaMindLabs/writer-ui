@@ -1,6 +1,6 @@
-import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
-import { cva, type VariantProps } from '@/lib/variants.js';
-import { cn } from '@/lib/cn.js';
+import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from '@/libs/react.js';
+import { cva, type VariantProps } from '@/libs/variants.js';
+import { cn } from '@/utils/cn.js';
 import { ButtonBase } from '@/elements/ButtonBase.js';
 
 const glyphRecipe = cva(

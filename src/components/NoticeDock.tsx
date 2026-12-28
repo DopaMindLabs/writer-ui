@@ -1,5 +1,5 @@
-import { forwardRef, type HTMLAttributes } from 'react';
-import { cn } from '@/lib/cn.js';
+import { forwardRef, type HTMLAttributes } from '@/libs/react.js';
+import { cn } from '@/utils/cn.js';
 
 /** Fixed above the mobile tabs or below the desktop toolbar. Only the notice receives clicks. */
 export type NoticeDockProps = HTMLAttributes<HTMLDivElement>;

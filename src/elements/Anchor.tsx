@@ -1,4 +1,4 @@
-import { forwardRef, type AnchorHTMLAttributes } from 'react';
+import { forwardRef, type AnchorHTMLAttributes } from '@/libs/react.js';
 import { blockedActivation, isAriaDisabled } from './activation.js';
 
 export interface AnchorProps extends AnchorHTMLAttributes<HTMLAnchorElement> {

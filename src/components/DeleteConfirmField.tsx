@@ -1,7 +1,7 @@
 import { Label } from '@/elements/Label.js';
 import { editLabelClass } from '@/elements/editFieldStyles.js';
 import { TextField } from './TextField.js';
-import { cn } from '@/lib/cn.js';
+import { cn } from '@/utils/cn.js';
 
 interface DeleteConfirmFieldProps {
   label: string;

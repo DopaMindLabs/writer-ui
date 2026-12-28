@@ -1,6 +1,6 @@
 import { IconButton } from './IconButton.js';
-import { Check, Copy } from '@/icons/index.js';
-import { useState, useRef, useEffect } from 'react';
+import { CheckIcon, CopyIcon } from '@/elements/icons/index.js';
+import { useState, useRef, useEffect } from '@/libs/react.js';
 
 export const CopyButton = ({
   value, label, title, copiedLabel, copiedTitle,
@@ -36,7 +36,7 @@ export const CopyButton = ({
 
   return (
     <IconButton
-      icon={copied ? Check : Copy}
+      icon={copied ? CheckIcon : CopyIcon}
       label={copied ? copiedLabel : label}
       title={copied ? copiedTitle : title}
       onClick={() => { void handleCopy(); }}

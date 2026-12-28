@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { SectionLabel } from './SectionLabel';
+import { SectionLabel } from './SectionLabel.js';
 
 describe('SectionLabel', () => {
   it('preserves the heading role when used as a child', () => {

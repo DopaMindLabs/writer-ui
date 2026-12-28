@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from '@/libs/react.js';
 import { BlobImage } from '@/elements/BlobImage.js';
-import { cn } from '@/lib/cn.js';
+import { cn } from '@/utils/cn.js';
 import { ButtonBase } from '@/elements/ButtonBase.js';
 
 interface PageThumbnailProps {

@@ -1,4 +1,4 @@
-import { cn } from '@/lib/cn.js';
+import { cn } from '@/utils/cn.js';
 import { Chip } from './Chip.js';
 
 export interface ChipGroupOption<Value extends string | number> {

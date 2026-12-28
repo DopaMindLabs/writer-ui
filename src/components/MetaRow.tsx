@@ -1,6 +1,6 @@
-import { type ReactNode } from 'react';
-import { Icon } from '@/icons/Icon.js';
-import { STATUS_ICON, STATUS_ICON_TONE } from '@/icons/statusRole.js';
+import { type ReactNode } from '@/libs/react.js';
+import { Icon } from '@/elements/Icon.js';
+import { STATUS_ICON, STATUS_ICON_TONE } from '@/elements/statusRole.js';
 import { InfoLabel } from './InfoLabel.js';
 
 export const MetaRow = ({

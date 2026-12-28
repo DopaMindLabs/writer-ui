@@ -1,4 +1,5 @@
-import { Check } from '@/icons/index.js';
+import { Icon } from '@/elements/Icon.js';
+import { CheckIcon } from '@/elements/icons/index.js';
 import { accentSwatches } from '@/palettes.js';
 
 export const PlaceholderAccentDots = () => {
@@ -11,7 +12,7 @@ export const PlaceholderAccentDots = () => {
           style={{ background: index === 0 ? 'var(--ink)' : colour }}
           aria-hidden
         >
-          {index === 0 && <Check className="h-3 w-3" />}
+          {index === 0 && <Icon icon={CheckIcon} size="xs" />}
         </span>
       ))}
     </div>

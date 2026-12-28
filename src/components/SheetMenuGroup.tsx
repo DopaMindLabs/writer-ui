@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from '@/libs/react.js';
 import { SectionLabel } from './SectionLabel.js';
 
 export const SheetMenuGroup = ({

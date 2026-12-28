@@ -1,4 +1,4 @@
-import type { StatusKind } from '@/icons/statusRole.js';
+import type { StatusKind } from '@/elements/statusRole.js';
 
 export const statusSurfaceClass = {
   error: 'writer-status-error',

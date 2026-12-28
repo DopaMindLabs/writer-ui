@@ -1,4 +1,4 @@
-import { Fragment, forwardRef, type CSSProperties } from 'react';
+import { Fragment, forwardRef, type CSSProperties } from '@/libs/react.js';
 import { FormattingButton, type FormattingButtonProps } from './FormattingButton.js';
 import { ToolbarSeparator } from './ToolbarSeparator.js';
 

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Copy, Pencil, Save } from '@/icons/index.js';
-import { MenuItem } from './MenuItem';
-import { Separator } from './Separator';
+import { MenuItem } from './MenuItem.js';
+import { CopyIcon, PencilIcon, SaveIcon } from '@/elements/icons/index.js';
+import { Separator } from '@/elements/Separator.js';
 
 const meta = {
   title: 'Menus/MenuItem',
@@ -27,11 +27,11 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const WithIcon: Story = {
-  args: { label: 'Rename', icon: Pencil },
+  args: { label: 'Rename', icon: PencilIcon },
 };
 
 export const WithShortcut: Story = {
-  args: { label: 'Save version', icon: Save, shortcut: 'S' },
+  args: { label: 'Save version', icon: SaveIcon, shortcut: 'S' },
 };
 
 export const Checked: Story = {
@@ -55,7 +55,7 @@ export const Disabled: Story = {
 export const DangerUnderDivider: Story = {
   render: () => (
     <>
-      <MenuItem label="Duplicate" icon={Copy} shortcut="D" />
+      <MenuItem label="Duplicate" icon={CopyIcon} shortcut="D" />
       <Separator />
       <MenuItem label="Delete document" danger />
     </>

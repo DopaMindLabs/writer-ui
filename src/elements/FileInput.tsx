@@ -1,4 +1,4 @@
-import { forwardRef } from 'react';
+import { forwardRef } from '@/libs/react.js';
 import { InputBase, type InputBaseProps } from './InputBase.js';
 
 interface FileInputProps extends Omit<InputBaseProps, 'type' | 'value' | 'onChange' | 'onValueChange'> {

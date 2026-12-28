@@ -1,8 +1,8 @@
-import { forwardRef, type HTMLAttributes } from 'react';
-import { cva, type VariantProps } from '@/lib/variants.js';
-import { cn } from '@/lib/cn.js';
-import { Icon } from '@/icons/Icon.js';
-import { STATUS_ICON, STATUS_ICON_TONE_ON_BG, type StatusKind } from '@/icons/statusRole.js';
+import { forwardRef, type HTMLAttributes } from '@/libs/react.js';
+import { cva, type VariantProps } from '@/libs/variants.js';
+import { cn } from '@/utils/cn.js';
+import { Icon } from '@/elements/Icon.js';
+import { STATUS_ICON, STATUS_ICON_TONE_ON_BG, type StatusKind } from '@/elements/statusRole.js';
 import { statusSurfaceClass } from './statusStyles.js';
 
 const statusBadgeRecipe = cva('writer-badge', {

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ConfirmDialog } from './ConfirmDialog';
-import { Button } from './Button';
+import { ConfirmDialog } from './ConfirmDialog.js';
+import { Button } from './Button.js';
 
 const meta = {
   title: 'Overlays/ConfirmDialog',

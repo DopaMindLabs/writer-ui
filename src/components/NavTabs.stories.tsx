@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { NavTabs, type NavTabGroup } from './NavTabs';
+import { NavTabs, type NavTabGroup } from './NavTabs.js';
 
 const groups: NavTabGroup[] = [
   {

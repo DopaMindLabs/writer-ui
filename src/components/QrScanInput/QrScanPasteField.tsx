@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useState } from '@/libs/react.js';
 import { Button } from '@/components/Button.js';
 import { Form } from '@/elements/Form.js';
 import { Label } from '@/elements/Label.js';

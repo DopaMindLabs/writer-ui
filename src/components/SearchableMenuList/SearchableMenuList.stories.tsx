@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SearchableMenuList, type SearchableMenuItem } from './SearchableMenuList';
+import { SearchableMenuList, type SearchableMenuItem } from './SearchableMenuList.js';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,7 +10,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from '@/components/DropdownMenu/index.js';
+} from '@/elements/DropdownMenu/index.js';
 import { Button } from '@/components/Button.js';
 
 const SECTIONS: SearchableMenuItem[] = [

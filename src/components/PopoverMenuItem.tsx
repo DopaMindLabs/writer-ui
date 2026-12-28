@@ -1,7 +1,7 @@
-import { cn } from '@/lib/cn.js';
-import { Link } from './Link.js';
-import { menuItemRecipe } from './MenuItem.recipe.js';
-import { PopoverClose } from '@/components/Popover/index.js';
+import { cn } from '@/utils/cn.js';
+import { Link } from '@/elements/Link.js';
+import { menuItemRecipe } from '@/elements/MenuItem.recipe.js';
+import { PopoverClose } from '@/elements/Popover/index.js';
 import type { PopoverMenuItemProps } from './PopoverMenuItem.types.js';
 import { ButtonBase } from '@/elements/ButtonBase.js';
 

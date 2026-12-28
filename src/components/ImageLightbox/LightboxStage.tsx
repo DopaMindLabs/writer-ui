@@ -1,6 +1,6 @@
-import { ChevronLeft, ChevronRight } from '@/icons/index.js';
 import { BlobImage } from '@/elements/BlobImage.js';
 import type { LightboxImage } from '@/components/ImageLightbox.js';
+import { ChevronLeftIcon, ChevronRightIcon } from '@/elements/icons/index.js';
 import { IconButton } from '@/components/IconButton.js';
 
 export const LightboxStage = ({
@@ -19,7 +19,7 @@ export const LightboxStage = ({
   <div className="relative flex min-h-0 flex-1 items-center justify-center">
     {canPage && (
       <IconButton
-        icon={ChevronLeft}
+        icon={ChevronLeftIcon}
         label={previousLabel}
         onClick={() => { onPage(-1); }}
         data-testid="image-lightbox-prev"
@@ -36,7 +36,7 @@ export const LightboxStage = ({
     ) : null}
     {canPage && (
       <IconButton
-        icon={ChevronRight}
+        icon={ChevronRightIcon}
         label={nextLabel}
         onClick={() => { onPage(1); }}
         data-testid="image-lightbox-next"

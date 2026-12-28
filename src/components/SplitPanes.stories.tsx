@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Button } from './Button.js';
 import { Eyebrow } from '@/elements/Eyebrow.js';
+import { InfoIcon, ListIcon } from '@/elements/icons/index.js';
 import { InspectorPanel } from './InspectorPanel.js';
 import { InspectorRail } from './InspectorRail.js';
 import { SplitPanes } from './SplitPanes.js';
@@ -14,8 +15,8 @@ const Workspace = () => {
   const [active, setActive] = useState<'info' | 'outline'>('info');
   const [mode, setMode] = useState<'icons' | 'open' | 'closed'>('icons');
   const items = [
-    { id: 'info', label: 'Details' },
-    { id: 'outline', label: 'Outline' },
+    { id: 'info', icon: InfoIcon, label: 'Details' },
+    { id: 'outline', icon: ListIcon, label: 'Outline' },
   ] as const;
   return (
     <div className="flex h-96 w-full border border-rule bg-paper text-ink">

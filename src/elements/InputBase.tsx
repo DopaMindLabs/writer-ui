@@ -1,4 +1,4 @@
-import { forwardRef, type InputHTMLAttributes } from 'react';
+import { forwardRef, type InputHTMLAttributes } from '@/libs/react.js';
 import { getFieldProps, type FieldOptions } from './fieldProps.js';
 
 export interface InputBaseProps extends InputHTMLAttributes<HTMLInputElement>, FieldOptions {}

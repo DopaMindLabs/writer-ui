@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from '@/libs/react.js';
 import { ButtonBase } from '@/elements/ButtonBase.js';
-import { cn } from '@/lib/cn.js';
+import { cn } from '@/utils/cn.js';
 import { IconButton } from './IconButton.js';
+import { ChevronRightIcon } from '@/elements/icons/index.js';
 import { eyebrowRecipe } from './recipes.js';
 
 export interface InspectorPanelProps<Key extends string> {
@@ -32,7 +33,7 @@ export const InspectorPanel = <Key extends string>({
       </span>
       <IconButton
         data-testid={testId && `${testId}-collapse`}
-        icon="collapse"
+        icon={ChevronRightIcon}
         label={collapseLabel}
         onClick={onCollapse}
         className="writer-icon-inline hidden md:inline-flex"

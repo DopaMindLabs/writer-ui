@@ -1,4 +1,5 @@
-import { Trash } from '@/icons/index.js';
+import { Icon } from '@/elements/Icon.js';
+import { DeleteIcon } from '@/elements/icons/index.js';
 import { Button } from './Button.js';
 
 export const DrawerDeleteFooter = ({ label, onDelete, testId }: {
@@ -15,7 +16,7 @@ export const DrawerDeleteFooter = ({ label, onDelete, testId }: {
         onClick={onDelete}
         className="gap-1.5 py-1.5"
       >
-        <Trash className="h-3 w-3" />
+        <Icon icon={DeleteIcon} size="xs" />
         {label}
       </Button>
     </footer>

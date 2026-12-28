@@ -4,36 +4,32 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
 
-const sharedImportPatterns = [
-  {
-    regex: '^\\.\\./|^\\./[^/]+/',
-    message: 'Use @/ for imports across folders.',
-  },
-  {
-    group: ['lucide-react', 'lucide-react/*'],
-    message: 'Import shared and custom icons from @/icons/index.js.',
-  },
-];
-
-const radixImports = {
-  group: ['@radix-ui/*'],
-  message: 'Import Radix controls through @/radix/.',
+const aliasImports = {
+  regex: '^\\.\\./|^\\./[^/]+/',
+  message: 'Use @/ for imports across folders.',
+};
+const externalImports = {
+  regex: '^(?!@/|\\.)',
+  message: 'Use the shared dependency wrappers in @/libs/.',
 };
 const componentImports = {
-  group: ['@/components/**', '@/index.js', '@dopamindlabs/writer-ui', '@dopamindlabs/writer-ui/*'],
-  message: 'Keep low-level controls independent of Writer components.',
+  group: ['@/components/**', '@/index.js'],
+  message: 'Keep elements independent of composed components.',
 };
 const restrictImports = (...patterns) => ({
-  'no-restricted-imports': ['error', { patterns: [...sharedImportPatterns, ...patterns] }],
+  'no-restricted-imports': ['error', { patterns: [aliasImports, ...patterns] }],
 });
+const examples = ['**/*.test.*', '**/*.stories.*', '**/*.fixture.*'];
 
 const nativeElements = {
   a: 'Anchor',
+  blockquote: 'BlockQuote',
   button: 'ButtonBase',
   fieldset: 'Fieldset',
   form: 'Form',
   img: 'BlobImage',
   input: 'InputBase',
+  kbd: 'Kbd',
   label: 'Label',
   legend: 'Fieldset',
   option: 'NativeSelect',
@@ -166,27 +162,54 @@ export default tseslint.config(
 
   {
     files: ['src/**/*.{ts,tsx}', '.storybook/**/*.{ts,tsx}'],
-    ignores: ['src/icons/lucide.ts', 'src/radix/**'],
-    rules: restrictImports(radixImports),
+    ignores: ['src/libs/**'],
+    rules: restrictImports({
+      group: ['@radix-ui/*', 'lucide-react', 'lucide-react/*'],
+      message: 'Use the shared UI wrappers and icon catalogue.',
+    }),
   },
 
   {
-    files: ['src/radix/**/*.{ts,tsx}'],
-    rules: restrictImports(componentImports, {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/libs/**', ...examples],
+    rules: restrictImports(externalImports),
+  },
+
+  {
+    files: ['src/libs/**/*.ts'],
+    rules: restrictImports({
+      group: ['@/**', '@dopamindlabs/writer-ui', '@dopamindlabs/writer-ui/*'],
+      message: 'Library wrappers only expose their dependency.',
+    }),
+  },
+
+  {
+    files: ['src/{utils,hooks}/**/*.{ts,tsx}'],
+    ignores: examples,
+    rules: restrictImports(externalImports, componentImports, {
       group: ['@/elements/**'],
-      message: 'Keep Radix exports independent of Writer elements.',
+      message: 'Keep shared utilities and hooks independent of UI elements.',
     }),
   },
 
   {
     files: ['src/elements/**/*.{ts,tsx}'],
-    ignores: ['**/*.test.*', '**/*.stories.*'],
-    rules: restrictImports(radixImports, componentImports),
+    ignores: examples,
+    rules: restrictImports(externalImports, componentImports),
+  },
+
+  {
+    files: ['src/components/**/*.{ts,tsx}'],
+    ignores: examples,
+    rules: restrictImports(externalImports, {
+      group: ['@/libs/radix/**', '@/libs/icons.js', '@/libs/router.js', '@/index.js'],
+      message: 'Compose the elements in @/elements/.',
+    }),
   },
 
   {
     files: ['src/components/**/*.tsx'],
-    ignores: ['**/*.test.tsx', '**/*.stories.tsx', '**/*.fixture.tsx'],
+    ignores: examples,
     rules: {
       'no-restricted-syntax': [
         'error',
@@ -199,7 +222,7 @@ export default tseslint.config(
   },
 
   {
-    files: ['src/icons/lucide.ts'],
+    files: ['src/libs/icons.ts'],
     rules: {
       'no-restricted-syntax': ['error', {
         selector: 'ExportAllDeclaration',

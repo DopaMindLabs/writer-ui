@@ -1,4 +1,4 @@
-import { cn } from '@/lib/cn.js';
+import { cn } from '@/utils/cn.js';
 
 export interface ComingSoonBadgeProps {
   readonly label: string;
