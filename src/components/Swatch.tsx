@@ -1,5 +1,6 @@
 import { cn } from '@/lib/cn.js';
 import { checkerboard } from '@/palettes.js';
+import { ButtonBase } from './ButtonBase.js';
 
 const { light, dark } = checkerboard;
 const check = `conic-gradient(${dark} 25%, ${light} 0 50%, ${dark} 0 75%, ${light} 0) 0 0 / 8px 8px`;
@@ -15,8 +16,7 @@ export interface SwatchProps {
 
 /** One flat colour. The double outline marks the chosen one, so choice never rests on colour. */
 export const Swatch = ({ colour, label, selected, onSelect, disabled, className }: SwatchProps) => (
-  <button
-    type="button"
+  <ButtonBase
     aria-label={label}
     title={label}
     aria-pressed={selected}

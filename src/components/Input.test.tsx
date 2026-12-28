@@ -1,6 +1,7 @@
+import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Input } from './Input';
+import { Input } from './Input.js';
 
 it('accepts edits in an enabled field and ignores typing in a disabled one', async () => {
   const user = userEvent.setup();
@@ -14,6 +15,16 @@ it('accepts edits in an enabled field and ignores typing in a disabled one', asy
   await user.type(author, 'Sam');
   expect(title).toHaveValue('Notes');
   expect(author).toHaveValue('Alex');
+});
+
+it('keeps the input ref, type and native size when the host supplies them', async () => {
+  const ref = createRef<HTMLInputElement>();
+  render(<Input ref={ref} aria-label="Contact" type="email" size={30} />);
+  await userEvent.tab();
+  expect(ref.current).toHaveFocus();
+  expect(ref.current).toHaveAccessibleName('Contact');
+  expect(ref.current).toHaveAttribute('type', 'email');
+  expect(ref.current).toHaveAttribute('size', '30');
 });
 
 describe('Input', () => {

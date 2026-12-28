@@ -9,7 +9,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
       role="radiogroup"
     >
       <label
-        class="inline-flex cursor-pointer items-center gap-2 text-control text-ink-2"
+        class="text-control text-ink-2 inline-flex items-center gap-2 cursor-pointer"
         data-testid="rr-snap-rest-light-label"
         for="_r_*_-light"
       >
@@ -35,7 +35,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         </span>
       </label>
       <label
-        class="inline-flex cursor-pointer items-center gap-2 text-control text-ink-2"
+        class="text-control text-ink-2 inline-flex items-center gap-2 cursor-pointer"
         data-testid="rr-snap-rest-dark-label"
         for="_r_*_-dark"
       >
@@ -56,7 +56,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         </span>
       </label>
       <label
-        class="inline-flex cursor-pointer items-center gap-2 text-control text-ink-2"
+        class="text-control text-ink-2 inline-flex items-center gap-2 cursor-pointer"
         data-testid="rr-snap-rest-system-label"
         for="_r_*_-system"
       >
@@ -83,7 +83,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
       role="radiogroup"
     >
       <label
-        class="inline-flex cursor-pointer items-center gap-2 text-control text-ink-2"
+        class="text-control text-ink-2 inline-flex items-center gap-2 cursor-pointer"
         data-testid="rr-snap-active-dark-light-label"
         for="_r_*_-light"
       >
@@ -104,7 +104,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         </span>
       </label>
       <label
-        class="inline-flex cursor-pointer items-center gap-2 text-control text-ink-2"
+        class="text-control text-ink-2 inline-flex items-center gap-2 cursor-pointer"
         data-testid="rr-snap-active-dark-dark-label"
         for="_r_*_-dark"
       >
@@ -130,7 +130,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         </span>
       </label>
       <label
-        class="inline-flex cursor-pointer items-center gap-2 text-control text-ink-2"
+        class="text-control text-ink-2 inline-flex items-center gap-2 cursor-pointer"
         data-testid="rr-snap-active-dark-system-label"
         for="_r_*_-system"
       >
@@ -158,7 +158,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
       role="radiogroup"
     >
       <label
-        class="inline-flex items-center gap-2 text-control text-ink-2 cursor-not-allowed"
+        class="text-control text-ink-2 inline-flex items-center gap-2 cursor-not-allowed"
         data-testid="rr-snap-disabled-light-label"
         for="_r_*_-light"
       >
@@ -185,7 +185,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         </span>
       </label>
       <label
-        class="inline-flex items-center gap-2 text-control text-ink-2 cursor-not-allowed"
+        class="text-control text-ink-2 inline-flex items-center gap-2 cursor-not-allowed"
         data-testid="rr-snap-disabled-dark-label"
         for="_r_*_-dark"
       >
@@ -207,7 +207,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         </span>
       </label>
       <label
-        class="inline-flex items-center gap-2 text-control text-ink-2 cursor-not-allowed"
+        class="text-control text-ink-2 inline-flex items-center gap-2 cursor-not-allowed"
         data-testid="rr-snap-disabled-system-label"
         for="_r_*_-system"
       >

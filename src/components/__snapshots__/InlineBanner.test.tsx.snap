@@ -153,7 +153,7 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
           Body copy.
         </div>
         <button
-          class="mt-1 text-caption font-medium underline underline-offset-2 focus-visible:outline-current"
+          class="writer-focus-ring mt-1 text-caption font-medium underline underline-offset-2 focus-visible:outline-current"
           type="button"
         >
           Reconnect
@@ -200,7 +200,7 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
       </div>
       <button
         aria-label="Dismiss"
-        class="-m-3 grid size-11 shrink-0 place-items-center focus-visible:outline-current"
+        class="writer-focus-ring -m-3 grid size-11 shrink-0 place-items-center focus-visible:outline-current"
         type="button"
       >
         <svg

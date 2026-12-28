@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, expect, it, vi } from 'vitest';
 import { FormattingButton } from './FormattingButton.js';
 import { CopyButton } from './CopyButton.js';
@@ -13,12 +14,23 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it('retains the editor selection on formatting commands', () => {
+it('keeps focus in the editor on a pointer press and formats once per activation', async () => {
+  const user = userEvent.setup();
   const onPress = vi.fn();
-  render(<FormattingButton active label="B" ariaLabel="Bold" onPress={onPress} />);
+  render(<>
+    <textarea aria-label="Editor" defaultValue="Heading" />
+    <FormattingButton active label="B" ariaLabel="Bold" onPress={onPress} />
+  </>);
+  const editor = screen.getByRole('textbox');
   const button = screen.getByRole('button', { name: 'Bold', pressed: true });
-  expect(fireEvent.mouseDown(button)).toBe(false);
+  editor.focus();
+  await user.click(button);
+  expect(editor).toHaveFocus();
   expect(onPress).toHaveBeenCalledOnce();
+  await user.tab();
+  expect(button).toHaveFocus();
+  await user.keyboard('{Enter}[Space]');
+  expect(onPress).toHaveBeenCalledTimes(3);
 });
 
 it('shows confirmation only after writing to the clipboard', async () => {

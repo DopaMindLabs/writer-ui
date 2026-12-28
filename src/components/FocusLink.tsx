@@ -1,6 +1,5 @@
-import { Link } from './Link.js';
+import { IconLink } from './IconLink.js';
 import { Maximize2, Minimize2 } from '@/icons/index.js';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/Tooltip/index.js';
 
 interface FocusLinkProps {
   to: string;
@@ -11,22 +10,13 @@ interface FocusLinkProps {
   testId?: string;
 }
 
-export const FocusLink = ({ to, focused, label, tooltip, title, testId }: FocusLinkProps) => {
-  const Icon = focused ? Minimize2 : Maximize2;
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Link
-          to={to}
-          data-testid={testId}
-          title={title}
-          aria-label={label}
-          className="writer-icon-button writer-focus-ring"
-        >
-          <Icon className="h-3.5 w-3.5" aria-hidden />
-        </Link>
-      </TooltipTrigger>
-      <TooltipContent side="bottom">{tooltip ?? label}</TooltipContent>
-    </Tooltip>
-  );
-};
+export const FocusLink = ({ to, focused, label, tooltip, title, testId }: FocusLinkProps) => (
+  <IconLink
+    to={to}
+    icon={focused ? Minimize2 : Maximize2}
+    label={label}
+    tooltip={tooltip}
+    title={title}
+    data-testid={testId}
+  />
+);

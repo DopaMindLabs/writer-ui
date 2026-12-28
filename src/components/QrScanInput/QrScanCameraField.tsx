@@ -74,7 +74,6 @@ export const QrScanCameraField = ({
         className={live ? 'w-64 max-w-full self-center bg-ink' : 'hidden'}
       />
       <Button
-        type="button"
         kind="secondary"
         size="sm"
         className="self-start"

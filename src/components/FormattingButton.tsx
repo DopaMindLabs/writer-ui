@@ -1,5 +1,6 @@
 import { cn } from '@/lib/cn.js';
 import { Icon, type IconSource } from '@/icons/Icon.js';
+import { ButtonBase } from './ButtonBase.js';
 
 export type FormattingButtonProps = {
   active?: boolean;
@@ -10,13 +11,12 @@ export type FormattingButtonProps = {
   | { label: string; icon?: never }
 );
 
-export const FormattingButton = ({ active, icon, label, ariaLabel, onPress }: FormattingButtonProps) => {
+export const FormattingButton = ({ active = false, icon, label, ariaLabel, onPress }: FormattingButtonProps) => {
   return (
-    <button
-      type="button"
+    <ButtonBase
       aria-label={ariaLabel}
       title={icon ? ariaLabel : undefined}
-      aria-pressed={active ? 'true' : 'false'}
+      aria-pressed={active}
       onMouseDown={(e) => {
         e.preventDefault();
         if (e.button === 0) onPress();
@@ -31,6 +31,6 @@ export const FormattingButton = ({ active, icon, label, ariaLabel, onPress }: Fo
       )}
     >
       {icon ? <Icon icon={icon} /> : label}
-    </button>
+    </ButtonBase>
   );
 };

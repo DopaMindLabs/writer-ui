@@ -2,8 +2,12 @@ import { forwardRef, type LabelHTMLAttributes } from 'react';
 import { cva, type VariantProps } from '@/lib/variants.js';
 import { cn } from '@/lib/cn.js';
 
-const labelRecipe = cva('text-control leading-tight', {
+const labelRecipe = cva('text-control', {
   variants: {
+    variant: {
+      default: 'leading-tight',
+      secondary: '',
+    },
     tone: {
       ink: 'text-ink',
       ink2: 'text-ink-2',
@@ -14,7 +18,7 @@ const labelRecipe = cva('text-control leading-tight', {
       medium: 'font-medium',
     },
   },
-  defaultVariants: { tone: 'ink', weight: 'medium' },
+  defaultVariants: { variant: 'default' },
 });
 
 type LabelVariants = VariantProps<typeof labelRecipe>;
@@ -24,10 +28,16 @@ export interface LabelProps
     LabelVariants {}
 
 export const Label = forwardRef<HTMLLabelElement, LabelProps>(
-  ({ className, tone, weight, ...props }, ref) => (
+  ({
+    variant,
+    className,
+    tone = variant === 'secondary' ? 'ink2' : 'ink',
+    weight = variant === 'secondary' ? null : 'medium',
+    ...props
+  }, ref) => (
     <label
       ref={ref}
-      className={cn(labelRecipe({ tone, weight }), className)}
+      className={cn(labelRecipe({ variant, tone, weight }), className)}
       {...props}
     />
   ),

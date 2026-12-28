@@ -29,7 +29,7 @@ exports[`SearchField > snapshot > should match the snapshot across all variants 
         />
       </svg>
       <input
-        class="writer-field writer-field-padded text-field leading-tight [&::-webkit-search-cancel-button]:appearance-none"
+        class="writer-field text-field leading-tight writer-field-padded [&::-webkit-search-cancel-button]:appearance-none"
         data-testid="sf-snap-empty"
         type="search"
       />
@@ -60,7 +60,7 @@ exports[`SearchField > snapshot > should match the snapshot across all variants 
         />
       </svg>
       <input
-        class="writer-field writer-field-padded text-field leading-tight [&::-webkit-search-cancel-button]:appearance-none"
+        class="writer-field text-field leading-tight writer-field-padded [&::-webkit-search-cancel-button]:appearance-none"
         data-testid="sf-snap-filled"
         type="search"
         value="seed"
@@ -119,7 +119,7 @@ exports[`SearchField > snapshot > should match the snapshot across all variants 
         />
       </svg>
       <input
-        class="writer-field writer-field-padded text-field leading-tight [&::-webkit-search-cancel-button]:appearance-none"
+        class="writer-field text-field leading-tight writer-field-padded [&::-webkit-search-cancel-button]:appearance-none"
         data-testid="sf-snap-disabled"
         disabled=""
         type="search"

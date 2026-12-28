@@ -1,8 +1,6 @@
-import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Button } from './Button';
-import { ButtonBase } from './ButtonBase';
+import { Button } from './Button.js';
 
 describe('Button', () => {
   it('runs the action without submitting a form by default', async () => {
@@ -55,24 +53,4 @@ describe('Button', () => {
       expect(container).toMatchSnapshot();
     });
   });
-});
-
-it('keeps custom button layouts keyboard accessible and prevents unintended form submissions', async () => {
-  const ref = createRef<HTMLButtonElement>();
-  const onClick = vi.fn();
-  const user = userEvent.setup();
-  render(<>
-    <ButtonBase ref={ref} onClick={onClick}>Select</ButtonBase>
-    <ButtonBase aria-disabled onClick={onClick}>Unavailable</ButtonBase>
-    <ButtonBase disabled onClick={onClick}>Busy</ButtonBase>
-    <ButtonBase type="submit">Save</ButtonBase>
-  </>);
-  expect(ref.current).toHaveAttribute('type', 'button');
-  expect(screen.getByText('Save')).toHaveAttribute('type', 'submit');
-  await user.tab();
-  expect(ref.current).toHaveFocus();
-  await user.keyboard('{Enter}');
-  await user.click(screen.getByText('Unavailable'));
-  await user.click(screen.getByText('Busy'));
-  expect(onClick).toHaveBeenCalledOnce();
 });

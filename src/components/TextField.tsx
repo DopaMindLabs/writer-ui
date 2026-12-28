@@ -1,8 +1,9 @@
 import { forwardRef, type InputHTMLAttributes } from 'react';
 import { cn } from '@/lib/cn.js';
+import { editInputClass } from './editFieldStyles.js';
 
 export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
-  variant?: 'baseline' | 'bare' | null;
+  variant?: 'baseline' | 'bare' | 'edit' | null;
   error?: boolean;
 }
 
@@ -13,7 +14,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
       type={type}
       aria-invalid={error ? true : undefined}
       className={cn(
-        'writer-field text-field leading-tight',
+        variant === 'edit' ? editInputClass : 'writer-field text-field leading-tight',
         variant === 'baseline' && 'writer-field-line writer-field-padded',
         className,
       )}

@@ -10,14 +10,14 @@ exports[`ChipGroup > snapshot > should match the snapshot 1`] = `
     >
       <button
         aria-pressed="false"
-        class="writer-chip"
+        class="writer-focus-ring writer-chip"
         type="button"
       >
         Light
       </button>
       <button
         aria-pressed="true"
-        class="writer-chip"
+        class="writer-focus-ring writer-chip"
         type="button"
       >
         Dark
@@ -30,21 +30,21 @@ exports[`ChipGroup > snapshot > should match the snapshot 1`] = `
     >
       <button
         aria-pressed="false"
-        class="writer-chip"
+        class="writer-focus-ring writer-chip"
         type="button"
       >
         Off
       </button>
       <button
         aria-pressed="true"
-        class="writer-chip"
+        class="writer-focus-ring writer-chip"
         type="button"
       >
         5 min
       </button>
       <button
         aria-pressed="false"
-        class="writer-chip"
+        class="writer-focus-ring writer-chip"
         type="button"
       >
         10 min

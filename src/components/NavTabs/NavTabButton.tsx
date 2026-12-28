@@ -1,5 +1,6 @@
 import { cn } from '@/lib/cn.js';
 import type { NavTabDef } from './NavTabs.types.js';
+import { ButtonBase } from '@/components/ButtonBase.js';
 
 export const NavTabButton = ({
   tab,
@@ -13,8 +14,7 @@ export const NavTabButton = ({
   testId?: string;
 }) => {
   return (
-    <button
-      type="button"
+    <ButtonBase
       data-testid={testId}
       onClick={() => { onSelect(tab.id); }}
       aria-current={active ? 'page' : undefined}
@@ -24,6 +24,6 @@ export const NavTabButton = ({
       )}
     >
       {tab.label}
-    </button>
+    </ButtonBase>
   );
 };

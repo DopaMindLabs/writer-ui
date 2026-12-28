@@ -1,6 +1,7 @@
 import { cn } from '@/lib/cn.js';
 import { Label } from './Label.js';
-import { editLabelClass, editInputClass } from './editFieldStyles.js';
+import { TextField } from './TextField.js';
+import { editLabelClass } from './editFieldStyles.js';
 
 interface EditTextFieldProps {
   label: string;
@@ -26,13 +27,13 @@ export const EditTextField = ({
   return (
     <Label tone="ink3" weight="regular" className={cn(editLabelClass, className)}>
       {label}
-      <input
-        type="text"
+      <TextField
+        variant="edit"
         inputMode={numeric ? 'numeric' : undefined}
         pattern={numeric ? '[0-9]*' : undefined}
         value={value}
         onChange={(e) => { onChange(e.target.value); }}
-        className={cn(editInputClass, mono && 'font-mono')}
+        className={mono ? 'font-mono' : undefined}
         autoFocus={autoFocus}
         aria-label={label}
         data-testid={testId}

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useObjectUrl } from '@/hooks/useObjectUrl.js';
 import { cn } from '@/lib/cn.js';
+import { ButtonBase } from './ButtonBase.js';
 
 interface PageThumbnailProps {
   readonly label: string;
@@ -29,14 +30,13 @@ export const PageThumbnail = ({
   }, [focusWhenSelected, selected]);
 
   return (
-    <button
+    <ButtonBase
       ref={ref}
-      type="button"
       aria-label={label}
       aria-current={selected ? 'page' : undefined}
       onClick={onSelect}
       className={cn(
-        'relative h-24 w-16 shrink-0 border bg-paper p-1 writer-focus-ring',
+        'relative h-24 w-16 shrink-0 border bg-paper p-1',
         selected ? 'border-ink' : 'border-rule hover:border-ink-3',
       )}
     >
@@ -44,6 +44,6 @@ export const PageThumbnail = ({
       <span className="absolute bottom-1 right-1 bg-paper/90 px-1 writer-caption">
         {pageNumber}
       </span>
-    </button>
+    </ButtonBase>
   );
 };

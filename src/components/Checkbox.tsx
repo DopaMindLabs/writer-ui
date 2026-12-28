@@ -6,6 +6,7 @@ import {
 } from 'react';
 import { Check } from '@/icons/index.js';
 import { cn } from '@/lib/cn.js';
+import { Label } from './Label.js';
 
 export interface CheckboxProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {
@@ -58,16 +59,16 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           />
         </span>
         {label !== undefined ? (
-          <label
+          <Label
+            variant="secondary"
             htmlFor={inputId}
             className={cn(
-              'cursor-pointer text-control text-ink-2',
-              disabled && 'cursor-not-allowed',
+              disabled ? 'cursor-not-allowed' : 'cursor-pointer',
               labelClassName,
             )}
           >
             {label}
-          </label>
+          </Label>
         ) : null}
       </span>
     );

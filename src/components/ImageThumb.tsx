@@ -4,6 +4,7 @@ import { cn } from '@/lib/cn.js';
 import { X } from '@/icons/index.js';
 import { useObjectUrl } from '@/hooks/useObjectUrl.js';
 import { IconButton } from './IconButton.js';
+import { ButtonBase } from './ButtonBase.js';
 
 const imageThumbRecipe = cva(
   'group/thumb relative inline-flex shrink-0 overflow-hidden border border-rule bg-paper-2',
@@ -48,15 +49,14 @@ export const ImageThumb = forwardRef<HTMLDivElement, ImageThumbProps>(
     return (
       <div ref={ref} className={cn(imageThumbRecipe({ size }), className)} {...props}>
         {url && onOpen ? (
-          <button
-            type="button"
+          <ButtonBase
             onClick={onOpen}
             aria-label={openLabel}
             data-testid={openTestId}
-            className="h-full w-full cursor-zoom-in writer-focus-ring"
+            className="h-full w-full cursor-zoom-in"
           >
             <img src={url} alt={name} className="h-full w-full object-cover" />
-          </button>
+          </ButtonBase>
         ) : url ? (
           <img src={url} alt={name} className="h-full w-full object-cover" />
         ) : null}

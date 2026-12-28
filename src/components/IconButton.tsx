@@ -1,6 +1,7 @@
 import { forwardRef, type ButtonHTMLAttributes } from 'react';
 import { Icon, type IconSize, type IconSource } from '@/icons/Icon.js';
 import { cn } from '@/lib/cn.js';
+import { ButtonBase } from './ButtonBase.js';
 
 export type IconButtonSize = 'sm' | 'md';
 
@@ -15,11 +16,6 @@ interface IconButtonProps
   strokeWidth?: number;
 }
 
-const getIconButtonClass = (variant: IconButtonProps['variant'], size: IconButtonSize) =>
-  variant === 'tool'
-    ? 'writer-tool-button'
-    : cn('writer-icon-button', size === 'md' && 'size-(--writer-control-md)');
-
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
   (
     {
@@ -31,20 +27,22 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
       active,
       strokeWidth,
       className,
-      type,
       ...rest
     },
     ref,
   ) => {
     const isTool = variant === 'tool';
     return (
-      <button
+      <ButtonBase
         ref={ref}
-        type={type ?? 'button'}
         aria-label={label}
         title={isTool ? label : undefined}
-        aria-pressed={typeof active === 'boolean' ? active : undefined}
-        className={cn('writer-focus-ring', getIconButtonClass(variant, buttonSize), className)}
+        aria-pressed={active}
+        className={cn(
+          isTool ? 'writer-tool-button' : 'writer-icon-button',
+          !isTool && buttonSize === 'md' && 'size-(--writer-control-md)',
+          className,
+        )}
         {...rest}
       >
         <Icon
@@ -53,7 +51,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
           strokeWidth={strokeWidth ?? (isTool ? 1.5 : undefined)}
           className={isTool ? 'size-[var(--glyph,1rem)]' : undefined}
         />
-      </button>
+      </ButtonBase>
     );
   },
 );

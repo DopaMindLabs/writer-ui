@@ -7,7 +7,7 @@ const meta = {
   component: TextField,
   args: { placeholder: 'title…' },
   argTypes: {
-    variant: { control: 'inline-radio', options: ['baseline', 'bare'] },
+    variant: { control: 'inline-radio', options: ['baseline', 'bare', 'edit'] },
   },
 } satisfies Meta<typeof TextField>;
 
@@ -21,6 +21,8 @@ export const Disabled: Story = { args: { disabled: true } };
 export const Error: Story = {
   args: { 'aria-label': 'Title', defaultValue: 'invalid value', error: true },
 };
+
+export const Edit: Story = { args: { variant: 'edit', defaultValue: 'Chapter title' } };
 
 export const Bare: Story = {
   args: {

@@ -2,6 +2,7 @@ import { cn } from '@/lib/cn.js';
 import { IconButton } from './IconButton.js';
 import { Eyebrow } from './Eyebrow.js';
 import { ZoomIn, ZoomOut } from '@/icons/index.js';
+import { ButtonBase } from './ButtonBase.js';
 
 interface ZoomControlsProps {
   /** Current page scale (1 = 100%). */
@@ -40,17 +41,16 @@ export const ZoomControls = ({
         onClick={onZoomOut}
         disabled={!canZoomOut}
       />
-      <button
-        type="button"
+      <ButtonBase
         data-testid={testId && `${testId}-reset`}
         aria-label={resetLabel}
         onClick={onResetZoom}
-        className="px-1 hover:bg-paper-2 writer-focus-ring"
+        className="px-1 hover:bg-paper-2"
       >
         <Eyebrow asChild>
           <span>{zoomPercent}%</span>
         </Eyebrow>
-      </button>
+      </ButtonBase>
       <IconButton
         icon={ZoomIn}
         label={zoomInLabel}

@@ -1,9 +1,10 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { cva, type VariantProps } from '@/lib/variants.js';
 import { cn } from '@/lib/cn.js';
+import { ButtonBase } from './ButtonBase.js';
 
 const glyphRecipe = cva(
-  'inline-flex items-center justify-center bg-transparent transition-colors writer-focus-ring disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center bg-transparent transition-colors disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       on: {
@@ -37,21 +38,17 @@ export const Glyph = forwardRef<HTMLButtonElement, GlyphProps>(
       on,
       italic,
       label,
-      title,
       className,
-      type,
       style,
       ...rest
     },
     ref,
   ) => {
     return (
-      <button
+      <ButtonBase
         ref={ref}
-        type={type ?? 'button'}
         aria-label={label}
-        aria-pressed={typeof on === 'boolean' ? on : undefined}
-        title={title}
+        aria-pressed={on ?? undefined}
         className={cn(glyphRecipe({ on, italic }), className)}
         style={{
           width: size,
@@ -63,7 +60,7 @@ export const Glyph = forwardRef<HTMLButtonElement, GlyphProps>(
         {...rest}
       >
         {children}
-      </button>
+      </ButtonBase>
     );
   },
 );

@@ -59,7 +59,9 @@ Set `data-theme` on the document element so menus, dialogs and tooltips mounted 
 
 ## Controls and keyboard behaviour
 
-- Use `ButtonBase` for a clickable card or canvas control with its own layout. It provides visible keyboard focus, defaults to a non-submitting button and blocks activation for `aria-disabled` controls.
+- Use `Button` or `IconButton` for standard actions. Build custom actions such as chips, switches and clickable cards on `ButtonBase`. It owns the native button, keyboard focus and the default `type="button"`. Set `type="submit"` for form submission.
+- Use `disabled` to skip a control in the tab order. Use `aria-disabled` to keep it focusable so users can discover an unavailable action. Both block activation. Use `asChild` to keep a link's navigation semantics when it takes button or menu styling.
+- Build text inputs on `TextField`. Use the bare variant when the containing row draws the field line. Use `Label` for field labels and its secondary variant for the lighter labels beside controls.
 - `NativeSelect` accepts options, reports the selected value via `onValueChange` and keeps the browser's picker. Use the edit or compact variant. For a repeatable command, pass a placeholder and control the value with an empty string.
 - `FileInputTrigger` supplies the click handler and resets the input so the user can choose the same file again. Pass the selected files to the app through `onPick`. Give the input an `aria-label` to make it available to assistive technology alongside the trigger.
 

@@ -15,6 +15,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+export const Secondary: Story = { args: { variant: 'secondary' } };
 export const Regular: Story = { args: { weight: 'regular' } };
 export const Ink2: Story = { args: { tone: 'ink2' } };
 export const Ink3: Story = { args: { tone: 'ink3' } };

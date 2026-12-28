@@ -1,5 +1,6 @@
 import { forwardRef, type ButtonHTMLAttributes } from 'react';
 import { cn } from '@/lib/cn.js';
+import { ButtonBase } from './ButtonBase.js';
 
 export type PillToggleSize = 'sm' | 'md';
 
@@ -13,23 +14,22 @@ export interface PillToggleProps
 }
 
 export const PillToggle = forwardRef<HTMLButtonElement, PillToggleProps>(
-  ({ on, onToggle, label, size = 'sm', className, type, ...rest }, ref) => (
-    <button
+  ({ on, onToggle, label, size = 'sm', className, ...rest }, ref) => (
+    <ButtonBase
       ref={ref}
-      type={type ?? 'button'}
       role="switch"
       aria-checked={on}
       aria-label={label}
       onClick={onToggle}
       className={cn(
-        'writer-toggle writer-focus-ring',
+        'writer-toggle',
         size === 'md' && 'writer-toggle-md',
         className,
       )}
       {...rest}
     >
       <span aria-hidden className="writer-toggle-thumb" />
-    </button>
+    </ButtonBase>
   ),
 );
 PillToggle.displayName = 'PillToggle';

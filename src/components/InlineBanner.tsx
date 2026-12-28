@@ -4,6 +4,7 @@ import { X } from '@/icons/index.js';
 import { Icon } from '@/icons/Icon.js';
 import { STATUS_ICON, STATUS_ICON_TONE_ON_BG, type StatusKind } from '@/icons/statusRole.js';
 import { statusSurfaceClass } from './statusStyles.js';
+import { ButtonBase } from './ButtonBase.js';
 
 interface InlineBannerBaseProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   kind?: StatusKind;
@@ -56,24 +57,22 @@ export const InlineBanner = forwardRef<HTMLDivElement, InlineBannerProps>(
           </div>
         ) : null}
         {action ? (
-          <button
-            type="button"
+          <ButtonBase
             onClick={onAction}
             className="mt-1 text-caption font-medium underline underline-offset-2 focus-visible:outline-current"
           >
             {action}
-          </button>
+          </ButtonBase>
         ) : null}
       </div>
       {dismissible ? (
-        <button
-          type="button"
+        <ButtonBase
           aria-label={dismissLabel}
           onClick={onDismiss}
           className="-m-3 grid size-11 shrink-0 place-items-center focus-visible:outline-current"
         >
           <Icon icon={X} size="xs" />
-        </button>
+        </ButtonBase>
       ) : null}
     </div>
   ),

@@ -6,7 +6,7 @@ exports[`PillToggle > renders off and on states 1`] = `
     <button
       aria-checked="false"
       aria-label="Focus mode"
-      class="writer-toggle writer-focus-ring"
+      class="writer-focus-ring writer-toggle"
       role="switch"
       type="button"
     >
@@ -18,7 +18,7 @@ exports[`PillToggle > renders off and on states 1`] = `
     <button
       aria-checked="true"
       aria-label="Floating toolbar"
-      class="writer-toggle writer-focus-ring"
+      class="writer-focus-ring writer-toggle"
       role="switch"
       type="button"
     >

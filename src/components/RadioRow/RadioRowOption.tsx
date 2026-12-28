@@ -1,4 +1,5 @@
 import { cn } from '@/lib/cn.js';
+import { Label } from '@/components/Label.js';
 import type { RadioOption } from './RadioRow.types.js';
 
 interface RadioRowOptionProps {
@@ -21,12 +22,13 @@ export const RadioRowOption = ({
   onChange,
 }: RadioRowOptionProps) => {
   return (
-    <label
+    <Label
+      variant="secondary"
       htmlFor={id}
       data-testid={optionTestId ? `${optionTestId}-label` : undefined}
       className={cn(
-        'inline-flex cursor-pointer items-center gap-2 text-control text-ink-2',
-        disabled && 'cursor-not-allowed',
+        'inline-flex items-center gap-2',
+        disabled ? 'cursor-not-allowed' : 'cursor-pointer',
       )}
     >
       <input
@@ -53,6 +55,6 @@ export const RadioRowOption = ({
         {active && <span className="size-1.5 rounded-full bg-(--writer-action-bg)" />}
       </span>
       <span>{option.label}</span>
-    </label>
+    </Label>
   );
 };

@@ -35,7 +35,7 @@ exports[`Checkbox > snapshot > should match the snapshot across all variants 1`]
         </svg>
       </span>
       <label
-        class="cursor-pointer text-control text-ink-2"
+        class="text-control text-ink-2 cursor-pointer"
         for="_r_*_"
       >
         rest
@@ -74,7 +74,7 @@ exports[`Checkbox > snapshot > should match the snapshot across all variants 1`]
         </svg>
       </span>
       <label
-        class="cursor-pointer text-control text-ink-2"
+        class="text-control text-ink-2 cursor-pointer"
         for="_r_*_"
       >
         checked

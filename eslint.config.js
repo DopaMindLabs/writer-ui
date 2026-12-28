@@ -169,6 +169,17 @@ export default tseslint.config(
   },
 
   {
+    files: ['src/components/**/*.tsx'],
+    ignores: ['src/components/ButtonBase.tsx', '**/*.test.tsx', '**/*.stories.tsx'],
+    rules: {
+      'no-restricted-syntax': ['error', {
+        selector: 'JSXOpeningElement[name.name="button"]',
+        message: 'Use ButtonBase for shared focus, activation and form behaviour.',
+      }],
+    },
+  },
+
+  {
     files: ['src/libs/icons.ts'],
     rules: {
       'no-restricted-syntax': ['error', {

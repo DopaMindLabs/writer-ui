@@ -13,7 +13,8 @@
   transition-duration: var(--motion-duration);
 }
 
-.writer-focus-ring:focus-visible,
+/* Menu rows already share a focus highlight and a high-contrast inset outline. */
+.writer-focus-ring:not(.writer-menu-item):focus-visible,
 .writer-button:focus-visible {
   @apply outline-none ring-1 ring-ink;
 }

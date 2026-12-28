@@ -9,6 +9,7 @@ import {
 import { Search, X } from '@/icons/index.js';
 import { cn } from '@/lib/cn.js';
 import { IconButton } from './IconButton.js';
+import { TextField } from './TextField.js';
 
 export interface SearchFieldProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
@@ -57,7 +58,8 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
     return (
       <div className={cn('writer-field-line flex w-full items-center gap-2', className)}>
         <Search className={cn('size-3.5 shrink-0', disabled ? 'text-ink-4' : 'text-ink-3')} aria-hidden />
-        <input
+        <TextField
+          variant="bare"
           ref={inputRef}
           type="search"
           value={value}
@@ -65,7 +67,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
           onChange={handleChange}
           disabled={disabled}
           placeholder={placeholder}
-          className="writer-field writer-field-padded text-field leading-tight [&::-webkit-search-cancel-button]:appearance-none"
+          className="writer-field-padded [&::-webkit-search-cancel-button]:appearance-none"
           {...props}
         />
         {showClear && (

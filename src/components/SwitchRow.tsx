@@ -1,3 +1,6 @@
+import { PlaceholderToggle } from '@/components/placeholders/PlaceholderToggle.js';
+import { ButtonBase } from './ButtonBase.js';
+
 export interface SwitchRowProps {
   label: string;
   'aria-label'?: string;
@@ -13,8 +16,7 @@ export const SwitchRow = ({
   onChange,
   disabled,
 }: SwitchRowProps) => (
-  <button
-    type="button"
+  <ButtonBase
     role="switch"
     aria-label={ariaLabel}
     aria-checked={checked}
@@ -23,8 +25,6 @@ export const SwitchRow = ({
     className="inline-flex min-h-[var(--control,2rem)] w-full items-center justify-between gap-3 text-left text-ink-2 disabled:opacity-50"
   >
     {label}
-    <span aria-hidden className="writer-toggle" data-checked={checked || undefined}>
-      <span className="writer-toggle-thumb" />
-    </span>
-  </button>
+    <PlaceholderToggle on={checked} />
+  </ButtonBase>
 );

@@ -1,14 +1,14 @@
 import { forwardRef, type InputHTMLAttributes } from 'react';
 import { cn } from '@/lib/cn.js';
+import { TextField } from './TextField.js';
 
 export type InputProps = InputHTMLAttributes<HTMLInputElement>;
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ className, type, ...props }, ref) => (
-    <input
+  ({ className, ...props }, ref) => (
+    <TextField
       ref={ref}
-      type={type}
-      className={cn('writer-field writer-field-line writer-field-padded flex h-(--writer-control-md) text-field', className)}
+      className={cn('flex h-(--writer-control-md) leading-[inherit]', className)}
       {...props}
     />
   ),

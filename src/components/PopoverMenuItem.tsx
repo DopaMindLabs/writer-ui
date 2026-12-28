@@ -3,6 +3,7 @@ import { Link } from './Link.js';
 import { menuItemRecipe } from './MenuItem.recipe.js';
 import { PopoverClose } from '@/components/Popover/index.js';
 import type { PopoverMenuItemProps } from './PopoverMenuItem.types.js';
+import { ButtonBase } from './ButtonBase.js';
 
 export const PopoverMenuItem = ({
   children, href, onClick, badge, kbd, danger, muted, disabled, testId,
@@ -32,9 +33,9 @@ export const PopoverMenuItem = ({
       {href ? (
         <Link to={href} data-testid={testId} className={className}>{content}</Link>
       ) : (
-        <button type="button" onClick={onClick} data-testid={testId} className={className}>
+        <ButtonBase onClick={onClick} data-testid={testId} className={className}>
           {content}
-        </button>
+        </ButtonBase>
       )}
     </PopoverClose>
   );

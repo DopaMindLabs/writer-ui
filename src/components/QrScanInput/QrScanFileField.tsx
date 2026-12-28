@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { Label } from '@/components/Label.js';
 import type { QrScanner } from './QrScanner.js';
 
 /**
@@ -43,9 +44,9 @@ export const QrScanFileField = ({
 
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={fieldId} className="text-caption text-ink-2">
+      <Label htmlFor={fieldId} variant="secondary" className="text-caption">
         {label}
-      </label>
+      </Label>
       <input
         id={fieldId}
         type="file"
