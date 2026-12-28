@@ -6,14 +6,15 @@
   "license": "SEE LICENSE IN LICENSE",
   "files": [
     "dist",
-    "styles/tailwind.css",
-    "styles/components.css",
+    "styles/styles.scss",
+    "styles/_controls.scss",
     "src/palettes.scss",
     "docs",
     "icons"
   ],
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "**/*.scss"
   ],
   "exports": {
     ".": {
@@ -459,7 +460,8 @@
       "default": "./dist/icons/statusRole.js"
     },
     "./styles.css": "./dist/styles.css",
-    "./tailwind.css": "./styles/tailwind.css",
+    "./styles.scss": "./styles/styles.scss",
+    "./tailwind.css": "./dist/tailwind.css",
     "./tokens.css": "./dist/tokens.css",
     "./typography": {
       "types": "./dist/components/typography/index.d.ts",

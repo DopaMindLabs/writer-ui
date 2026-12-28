@@ -1,4 +1,10 @@
+@use 'sass:meta';
+@use '../src/palettes';
+
 @theme inline {
+  @each $name, $value in palettes.$light {
+    --color-#{$name}: var(--#{$name});
+  }
   --font-sans: var(--writer-font-sans);
   --font-serif: var(--writer-font-serif);
   --font-mono: var(--writer-font-mono);
@@ -11,43 +17,42 @@
   }
 }
 
-/* The build registers every text utility with the class merger. */
-@utility text-caption {
-  font-family: --theme(--font-sans);
-  font-size: var(--writer-text-caption);
+// Keep every named role available even if it is only used by a host app.
+@mixin text-style($name) {
+  @source inline("text-#{$name}");
+  @utility text-#{$name} {
+    @content;
+  }
 }
 
-@utility text-control {
-  font-family: --theme(--font-sans);
-  font-size: var(--writer-text-control);
+@each $role in caption, control, field {
+  @include text-style($role) {
+    font-family: --theme(--font-sans);
+    font-size: var(--writer-text-#{$role});
+  }
 }
 
-@utility text-field {
-  font-family: --theme(--font-sans);
-  font-size: var(--writer-text-field);
-}
-
-@utility text-body {
+@include text-style(body) {
   font-family: --theme(--font-serif);
   font-size: var(--writer-text-field);
   line-height: 1.55;
 }
 
-@utility text-body-sm {
+@include text-style(body-sm) {
   font-family: --theme(--font-serif);
   font-size: var(--writer-text-control);
 }
 
-@utility text-body-xs {
+@include text-style(body-xs) {
   font-family: --theme(--font-serif);
   font-size: var(--writer-text-caption);
 }
 
-@utility text-description {
+@include text-style(description) {
   @apply font-serif text-base;
 }
 
-@utility text-prose {
+@include text-style(prose) {
   font-family: --theme(--font-serif);
   font-size: 1rem;
   line-height: 1.625;
@@ -57,53 +62,53 @@
   }
 }
 
-@utility text-lead {
+@include text-style(lead) {
   font-family: --theme(--font-serif);
   font-size: 17px;
   line-height: 1.625;
 }
 
-@utility text-note-sm {
+@include text-style(note-sm) {
   @apply text-body-xs italic;
 }
 
-@utility text-note {
+@include text-style(note) {
   @apply text-body-sm italic;
 }
 
-@utility text-note-lg {
+@include text-style(note-lg) {
   font-family: --theme(--font-serif);
   font-size: var(--writer-text-field);
   font-style: italic;
 }
 
-@utility text-quote {
+@include text-style(quote) {
   font-family: --theme(--font-serif);
   font-size: var(--writer-text-heading);
   font-style: italic;
 }
 
-@utility text-quote-lg {
+@include text-style(quote-lg) {
   font-family: --theme(--font-serif);
   font-size: 20px;
   font-style: italic;
 }
 
-@utility text-card-title {
+@include text-style(card-title) {
   font-family: --theme(--font-serif);
   font-size: 1rem;
   line-height: 1.25;
   font-weight: 400;
 }
 
-@utility text-heading {
+@include text-style(heading) {
   font-family: --theme(--font-serif);
   font-size: var(--writer-text-heading);
   font-weight: 400;
   letter-spacing: -0.025em;
 }
 
-@utility text-title {
+@include text-style(title) {
   font-family: --theme(--font-serif);
   font-size: var(--writer-text-title);
   line-height: 1.15;
@@ -111,15 +116,15 @@
   letter-spacing: -0.4px;
 }
 
-@utility text-empty-title {
+@include text-style(empty-title) {
   @apply font-serif text-2xl;
 }
 
-@utility text-simple-title {
+@include text-style(simple-title) {
   @apply font-serif text-3xl font-normal tracking-tight;
 }
 
-@utility text-section-title {
+@include text-style(section-title) {
   font-family: --theme(--font-serif);
   font-size: 32px;
   line-height: 1.25;
@@ -127,7 +132,7 @@
   letter-spacing: -0.025em;
 }
 
-@utility text-page-title {
+@include text-style(page-title) {
   font-family: --theme(--font-serif);
   font-size: 1.875rem;
   line-height: 1.05;
@@ -139,7 +144,7 @@
   }
 }
 
-@utility text-display {
+@include text-style(display) {
   font-family: --theme(--font-serif);
   font-size: 2.25rem;
   line-height: 1.05;
@@ -152,33 +157,15 @@
   }
 }
 
-@utility text-code {
+@include text-style(code) {
   font-family: --theme(--font-mono);
   font-size: 0.85em;
 }
 
-@utility shadow-overlay-tooltip {
-  box-shadow: var(--shadow-overlay-tooltip);
-}
-
-@utility shadow-overlay-popover {
-  box-shadow: var(--shadow-overlay-popover);
-}
-
-@utility shadow-overlay-dialog {
-  box-shadow: var(--shadow-overlay-dialog);
-}
-
-@utility shadow-overlay-drawer {
-  box-shadow: var(--shadow-overlay-drawer);
-}
-
-@utility shadow-overlay-drawer-start {
-  box-shadow: var(--shadow-overlay-drawer-start);
-}
-
-@utility shadow-overlay-sheet {
-  box-shadow: var(--shadow-overlay-sheet);
+@each $surface in tooltip, popover, dialog, drawer, drawer-start, sheet {
+  @utility shadow-overlay-#{$surface} {
+    box-shadow: var(--shadow-overlay-#{$surface});
+  }
 }
 
 [data-focus='enhanced'] {
@@ -187,4 +174,8 @@
 [data-focus='enhanced'] :focus-visible {
   outline: var(--focus-ring-width) solid var(--accent);
   outline-offset: 2px;
+}
+
+@layer components {
+  @include meta.load-css('components');
 }

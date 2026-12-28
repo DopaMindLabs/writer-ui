@@ -64,5 +64,21 @@ const meta = {
 
 export default meta;
 
-/** Adjust the controls, then switch themes in the toolbar. The last row previews the same selection. */
+/**
+ * Adjust the controls, then switch themes in the toolbar. The last row previews the same selection.
+ * To apply the size and spacing settings to a panel in your app, use the Sass mixin.
+ *
+ * ```scss
+ * @use '@dopamindlabs/writer-ui/styles.scss' as ui;
+ *
+ * .editor {
+ *   @include ui.controls((
+ *     text-control: 15px,
+ *     control-md: 40px,
+ *     menu-padding-x: 20px,
+ *     field-padding-y: 8px,
+ *   ));
+ * }
+ * ```
+ */
 export const HostOverrides: StoryObj<typeof meta> = {};

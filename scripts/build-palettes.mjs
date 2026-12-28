@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import postcss from 'postcss';
 import * as sass from 'sass';
@@ -15,9 +15,11 @@ const toJs = value => {
 };
 
 const src = new URL('../src/', import.meta.url);
+const styles = new URL('../styles/', import.meta.url);
 let data;
-const { css } = sass.compileString(`
+const { css: tailwind } = sass.compileString(`
   @use 'palettes' as p;
+  @use 'tailwind';
   $data: capture((
     palettes: p.$palettes,
     shadowRgb: p.$shadow-rgb,
@@ -25,9 +27,9 @@ const { css } = sass.compileString(`
     accentSwatches: p.$accent-swatches,
     themeSwatches: p.$theme-swatches,
   ));
-  @include p.themes;
 `, {
-  loadPaths: [fileURLToPath(src)],
+  loadPaths: [fileURLToPath(src), fileURLToPath(styles)],
+  charset: false,
   functions: {
     'capture($data)': ([value]) => {
       data = toJs(value);
@@ -39,24 +41,18 @@ const { css } = sass.compileString(`
 const generated = `// Generated from palettes.scss by npm run build:palettes.\nexport default ${JSON.stringify(data, null, 2)} as const;\n`;
 await writeFile(new URL('palettes.generated.ts', src), generated);
 
-const colours = Object.keys(data.palettes.light).map(key => `  --color-${key}: var(--${key});`);
-const mappings = ['@theme inline {', ...colours, '}'].join('\n');
 const dist = new URL('../dist/', import.meta.url);
 await mkdir(dist, { recursive: true });
-const readStyle = file => readFile(new URL(`../styles/${file}`, import.meta.url), 'utf8');
-const theme = await readStyle('theme.css');
-const tokens = await readStyle('tokens.css');
-await writeFile(new URL('tokens.css', dist), `${css}\n\n${tokens}`);
+const tokens = sass.compile(fileURLToPath(new URL('tokens.scss', styles)), { charset: false });
+await writeFile(new URL('tokens.css', dist), tokens.css);
+await writeFile(new URL('tailwind.css', dist), tailwind);
 
 // tailwind-merge must distinguish named typography from text colours.
 const textStyles = [];
-postcss.parse(theme).walkAtRules('utility', rule => {
+postcss.parse(tailwind).walkAtRules('utility', rule => {
   if (rule.params.startsWith('text-')) textStyles.push(rule.params.slice('text-'.length));
 });
-// Include all named styles, even when only the Storybook catalogue uses one.
-const textClasses = textStyles.map(name => `text-${name}`).join(' ');
-await writeFile(new URL('theme.css', dist), `${mappings}\n\n${theme}\n@source inline("${textClasses}");\n`);
 await writeFile(
   new URL('lib/textStyles.generated.ts', src),
-  `// Generated from styles/theme.css by npm run build:palettes.\nexport const TEXT_STYLES = ${JSON.stringify(textStyles, null, 2)} as const;\n`,
+  `// Generated from styles/theme.scss by npm run build:palettes.\nexport const TEXT_STYLES = ${JSON.stringify(textStyles, null, 2)} as const;\n`,
 );

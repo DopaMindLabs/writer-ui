@@ -4,11 +4,13 @@ Use Storybook to review each control in context. Set the theme in the toolbar an
 
 ## Foundations
 
-The compiled `/styles.css` entry includes tokens and component utilities. Tailwind 4 hosts can [import `/tailwind.css`](../README.md#use-with-tailwind-css-4) to generate their own utilities. Use `/tokens.css` alone for access to the variables without component utilities.
+The [Sass entry](../README.md#use-with-scss) and compiled `/styles.css` entry both include tokens and component utilities. Tailwind 4 hosts can [import `/tailwind.css`](../README.md#use-with-tailwind-css-4) to generate their own utilities. Use `/tokens.css` alone for access to the variables without component utilities.
 
 ## Theming controls
 
-Load either stylesheet entry once. Set `data-theme` on the document element and override the shared variables after the import. This also covers menus and dialogs that render outside the app root. To try the same changes on a single panel, set the variables on that panel. Storybook’s **Foundations → Theming → Host Overrides** lets you adjust the type, spacing and action colour together.
+Load one stylesheet entry. Set `data-theme` on the document element and override the shared variables after the import. This also covers menus and dialogs that render outside the app root. To try the same changes on a single panel, set the variables on that panel. Storybook’s **Foundations → Theming → Host Overrides** lets you adjust the type, spacing and action colour together.
+
+With Sass, `@include ui.controls((control-md: 2.5rem))` generates `--writer-control-md: 2.5rem` in the current selector. The mixin checks token names against the same maps that define the defaults. With plain CSS, set the variables directly.
 
 ```css
 :root {
@@ -25,11 +27,11 @@ Load either stylesheet entry once. Set `data-theme` on the document element and 
 
 | To change | Edit |
 | --- | --- |
-| Fonts, type scale, control heights and spacing | [styles/tokens.css](../styles/tokens.css) defines the `--writer-*` defaults. |
+| Fonts, type scale, control heights and spacing | [styles/_controls.scss](../styles/_controls.scss) defines the `--writer-*` defaults. |
 | Primary buttons, selected chips, tools and switches | Set `--writer-action-bg` and `--writer-action-ink` together. Check the contrast of both colours in every theme. The preview controls use the same pair. |
 | Field states and menu highlights | Override `--writer-field-focus`, `--writer-field-error`, `--writer-menu-highlight` and `--writer-menu-highlight-ink`. High-contrast menus also show an inset outline. |
-| Shared layout or interaction states | Edit the named rules in [styles/components.css](../styles/components.css). For example, `.writer-field-line` styles both standalone inputs and wrappers with icons. The `components` layer lets a caller override a default with a utility in `className`. |
-| Typography roles | Add a `text-*` utility in [styles/theme.css](../styles/theme.css). Run `npm run build:palettes` to refresh the theme and generate the list used by [cn](../src/lib/cn.ts). |
+| Shared layout or interaction states | Edit the named rules in [styles/components.scss](../styles/components.scss). For example, `.writer-field-line` styles both standalone inputs and wrappers with icons. The `components` layer lets a caller override a default with a utility in `className`. |
+| Typography roles | Use `@include text-style(name) { … }` in [styles/theme.scss](../styles/theme.scss) to define a `text-name` utility. Run `npm run build:palettes` to refresh the theme and generate the list used by [cn](../src/lib/cn.ts). |
 
 Keep state in React and style it with the existing attributes, such as `aria-pressed`, `aria-invalid` and Radix’s `data-highlighted`. Keep shared recipes in the component folder when a prop chooses between classes. Use the same class for a control and its preview.
 
@@ -37,7 +39,7 @@ Keep state in React and style it with the existing attributes, such as `aria-pre
 
 Edit [src/palettes.scss](../src/palettes.scss) to change a colour. The [TypeScript API](../src/palettes.ts) reads the same Sass maps. Each key defines a CSS variable and a Tailwind colour. For example, `danger-bg` supplies both `var(--danger-bg)` and `bg-danger-bg`. Add a new key to `$light` and supply it in every other palette. TypeScript checks that the themes agree. Keep the fixed settings samples in `$accent-swatches` and `$theme-swatches` separate from selectable document themes.
 
-The package and Storybook builds generate `src/palettes.generated.ts`, CSS variables and Tailwind mappings. Only edit the source SCSS. During a Storybook session, run `npm run build:palettes` after edits to refresh the styles. Check **Foundations → Colours** and use the theme toolbar to review controls. [Other tokens](../styles/tokens.css) and [utilities](../styles/theme.css) stay in CSS.
+[styles/tokens.scss](../styles/tokens.scss) includes the palettes and control defaults. [styles/theme.scss](../styles/theme.scss) maps the same palettes to Tailwind colours. During a Storybook session, run `npm run build:palettes` after changing the palettes or typography roles to refresh the generated TypeScript. Check **Foundations → Colours** and use the theme toolbar to review controls.
 
 Import [the Sass module](../README.md#colour-palettes) with `@use`. Use `ui.token(ink)` for a live colour and `map.get(ui.$palettes, light, ink)` with `@use 'sass:map'` for a fixed preview. Include `@include ui.themes;` once only when the host needs colour variables without the other styles. With Dart Sass’s Node package importer, the module URL is `pkg:@dopamindlabs/writer-ui/palettes.scss`.
 

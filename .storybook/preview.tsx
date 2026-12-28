@@ -9,8 +9,8 @@ import '@fontsource/geist/600.css';
 import '@fontsource/geist-mono/400.css';
 import '@fontsource/source-serif-4/400.css';
 import '@fontsource/source-serif-4/400-italic.css';
-import '@/styles/index.css';
-import './preview.css';
+import '@/styles/index.scss';
+import './preview.scss';
 
 const WithTheme: Decorator = (Story, { globals }) => {
   const theme = themeNames.find((value) => value === globals.theme) ?? 'light';

@@ -19,7 +19,7 @@ When updating the pin, run `npm ci` after refreshing the lockfile to clear any f
 
 ## Use the library
 
-Load the compiled stylesheet once in the application entry. It sets Geist for the whole page. Override fonts, action colours, sizes and spacing with [CSS variables](docs/design-system.md#theming-controls).
+Load the styles once through the application entry below or [your SCSS entry](#use-with-scss). Both set Geist for the whole page and support [theme overrides](docs/design-system.md#theming-controls).
 
 ```tsx
 import '@dopamindlabs/writer-ui/styles.css';
@@ -44,6 +44,28 @@ export function Details() {
 The root entry exports common controls and hooks. Import drag and drop and recipes through their respective subpaths. Use `TooltipProvider` from the `/Tooltip` entry for tooltips.
 
 For routing, install the optional React Router DOM 7 peer and provide a router. Import `Link`, `TabLink`, `FocusLink`, `MobileTabBar`, `QuickLink`, `SheetMenuLink` and `PopoverMenuItem` individually, for example from `@dopamindlabs/writer-ui/TabLink`. The root entry works without a router.
+
+## Use with SCSS
+
+With Vite, load and theme the components in your main SCSS file. The module includes the compiled styles, so you can skip the separate CSS import.
+
+```scss
+@use '@dopamindlabs/writer-ui/styles.scss' as ui;
+
+:root {
+  @include ui.controls((
+    control-md: 2.5rem,
+    text-control: 15px,
+    action-bg: ui.token(info),
+    action-ink: ui.token(paper),
+    action-hover: ui.token(ink),
+  ));
+}
+```
+
+With Dart Sass’s Node package importer, use `pkg:@dopamindlabs/writer-ui/styles.scss`.
+
+The `controls` mixin accepts [control names](styles/_controls.scss) without the `--writer-` prefix. It checks each name at build time and emits just the overrides. The colours still follow `data-theme` at runtime. Use a selector such as `.editor` to scope changes to a panel. Use `:root` for menus and dialogs rendered outside that panel.
 
 ## Colour palettes
 
@@ -122,6 +144,8 @@ Run these commands from a checkout of this repository.
 npm ci
 npm run storybook
 ```
+
+Edit [SCSS sources](styles/) for component styles, typography and theme defaults. The build runs Sass before Tailwind and writes the generated stylesheets to `dist/`. Storybook reads the SCSS directly.
 
 Storybook serves the component catalogue on port 6006. Run `npm run check` to build and test the public package, lint, type-check, run the component tests and build Storybook. Run `npm run build` to refresh `dist/`. Snapshots of the rendered markup sit in `__snapshots__` folders beside the tests. After an intended markup or class change, run `npx vitest run --update` and review the snapshot diff before committing it.
 
