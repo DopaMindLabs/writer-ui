@@ -150,7 +150,8 @@ $hc-light: palette(
     presence-4: $crimson,
     presence-5: $magenta,
   ),
-  status(plain($black), plain($black)),
+  // Use darker marks on white paper to meet the 7:1 high-contrast target.
+  status(plain($black), plain($black), $icons: map.merge($words, (success: $deep-green))),
 );
 
 $hc-dark: palette(
@@ -173,7 +174,12 @@ $hc-dark: palette(
     presence-4: map.get($highlights, hl-pink),
     presence-5: map.get($highlights, hl-ash),
   ),
-  status(plain($white), plain($black)),
+  status(plain($white), plain($black), $icons: (
+    warning: $saffron,
+    danger: map.get($highlights, hl-pink),
+    success: map.get($highlights, hl-green),
+    info: map.get($highlights, hl-blue),
+  )),
 );
 
 $palettes: (light: $light, dark: $dark, hc-light: $hc-light, hc-dark: $hc-dark);

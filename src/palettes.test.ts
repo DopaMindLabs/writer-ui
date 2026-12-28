@@ -97,6 +97,7 @@ describe.each(themeNames)('contrast in the %s palette', theme => {
   const palette = palettes[theme];
   const highContrast = theme.startsWith('hc');
   const text = highContrast ? 7 : 4.5;
+  const nonText = highContrast ? 7 : 3;
 
   it.each(['ink', 'ink-2', 'ink-3'] as const)('keeps %s readable on the page', ink => {
     expect(contrast(palette[ink], palette.paper)).toBeGreaterThanOrEqual(text);
@@ -105,13 +106,13 @@ describe.each(themeNames)('contrast in the %s palette', theme => {
 
   it.each(['danger', 'warning', 'success', 'info'] as const)('keeps %s readable on the page and in its box', role => {
     expect(contrast(palette[role], palette.paper)).toBeGreaterThanOrEqual(text);
-    expect(contrast(palette[`${role}-base`], palette.paper)).toBeGreaterThanOrEqual(3);
+    expect(contrast(palette[`${role}-base`], palette.paper)).toBeGreaterThanOrEqual(nonText);
     expect(contrast(palette[`${role}-bg-ink`], palette[`${role}-bg`])).toBeGreaterThanOrEqual(text);
-    expect(contrast(palette[`${role}-bg-icon`], palette[`${role}-bg`])).toBeGreaterThanOrEqual(3);
+    expect(contrast(palette[`${role}-bg-icon`], palette[`${role}-bg`])).toBeGreaterThanOrEqual(nonText);
   });
 
   it.each([1, 2, 3, 4, 5] as const)('keeps presence %i visible on the page', n => {
-    expect(contrast(palette[`presence-${n}`], palette.paper)).toBeGreaterThanOrEqual(highContrast ? 7 : 3);
+    expect(contrast(palette[`presence-${n}`], palette.paper)).toBeGreaterThanOrEqual(nonText);
   });
 
   it.each(['yellow', 'pink', 'blue', 'green', 'ash'] as const)('keeps dark words readable on the %s highlight', name => {
