@@ -41,8 +41,7 @@ export const SearchableMenuList = ({
         placeholder={placeholder}
         clearLabel={clearLabel}
         value={menu.query}
-        onChange={(event) => { menu.setQuery(event.target.value); }}
-        onClear={() => { menu.setQuery(''); }}
+        onValueChange={menu.setQuery}
         onKeyDown={menu.onKeyDown}
         data-testid={testId ? `${testId}-search` : undefined}
         className="mb-1 writer-menu-inset"

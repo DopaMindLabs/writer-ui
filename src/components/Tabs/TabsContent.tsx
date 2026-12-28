@@ -1,12 +1,12 @@
 import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
-import { TabsPrimitiveContent } from '@/primitives/Tabs.js';
+import * as RadixTabs from '@/radix/Tabs.js';
 
 export const TabsContent = forwardRef<
-  React.ComponentRef<typeof TabsPrimitiveContent>,
-  React.ComponentPropsWithoutRef<typeof TabsPrimitiveContent>
+  React.ComponentRef<typeof RadixTabs.Content>,
+  React.ComponentPropsWithoutRef<typeof RadixTabs.Content>
 >(({ className, ...props }, ref) => (
-  <TabsPrimitiveContent
+  <RadixTabs.Content
     ref={ref}
     className={cn(
       'mt-2 ring-offset-paper writer-focus-ring',
@@ -15,4 +15,4 @@ export const TabsContent = forwardRef<
     {...props}
   />
 ));
-TabsContent.displayName = TabsPrimitiveContent.displayName;
+TabsContent.displayName = RadixTabs.Content.displayName;

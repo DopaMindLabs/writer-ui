@@ -1,4 +1,5 @@
 import { forwardRef, type SelectHTMLAttributes } from 'react';
+import { getFieldProps, type FieldOptions } from './fieldProps.js';
 import { editInputClass } from './editFieldStyles.js';
 import { cn } from '@/lib/cn.js';
 
@@ -7,15 +8,14 @@ export interface SelectOption {
   label: string;
 }
 
-interface NativeSelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
+export interface NativeSelectProps extends SelectHTMLAttributes<HTMLSelectElement>, FieldOptions {
   options: readonly SelectOption[];
   placeholder?: string;
-  onValueChange?: (value: string) => void;
   variant?: 'edit' | 'compact';
 }
 
 export const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
-  ({ options, placeholder, onValueChange, onChange, variant, className, ...props }, ref) => (
+  ({ options, placeholder, variant, className, ...props }, ref) => (
     <select
       ref={ref}
       className={variant ? cn(
@@ -23,11 +23,7 @@ export const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
         variant === 'compact' && 'inline-block w-auto py-0.5 text-caption',
         className,
       ) : className}
-      onChange={(event) => {
-        onChange?.(event);
-        onValueChange?.(event.currentTarget.value);
-      }}
-      {...props}
+      {...getFieldProps(props, 'choice')}
     >
       {placeholder !== undefined && <option value="" disabled>{placeholder}</option>}
       {options.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}

@@ -7,7 +7,7 @@ import {
   PopoverTrigger,
 } from './';
 import { Button } from '@/components/Button';
-import { Eyebrow } from '@/components/Eyebrow';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 
 const meta = {
   title: 'Overlays/Popover',

@@ -1,4 +1,5 @@
 import type { QrScanner } from './QrScanner.js';
+import { CameraPreview } from '@/elements/CameraPreview.js';
 import { Button } from '@/components/Button.js';
 import { useCameraScan, type CameraScanState } from './useCameraScan.js';
 
@@ -62,15 +63,10 @@ export const QrScanCameraField = ({
   return (
     <div className="flex flex-col gap-2">
       <span className="text-caption text-ink-2">{label}</span>
-      <video
+      <CameraPreview
         ref={videoRef}
-        autoPlay
-        playsInline
-        muted
         aria-label={label}
         data-testid="qr-scan-camera"
-        // Kept mounted so the stream has somewhere to attach the instant it
-        // arrives, and hidden rather than unmounted so the ref stays stable.
         className={live ? 'w-64 max-w-full self-center bg-ink' : 'hidden'}
       />
       <Button

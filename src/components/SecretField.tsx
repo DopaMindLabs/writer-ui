@@ -1,4 +1,4 @@
-import { Label } from './Label.js';
+import { Label } from '@/elements/Label.js';
 import { TextField } from './TextField.js';
 
 export interface SecretFieldProps {
@@ -33,7 +33,7 @@ export const SecretField = ({
       error={error}
       autoFocus={autoFocus}
       data-testid={testId}
-      onChange={(event) => { onValue(event.target.value); }}
+      onValueChange={onValue}
     />
   </Label>
 );

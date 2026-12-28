@@ -1,7 +1,7 @@
 import { forwardRef, type HTMLAttributes } from 'react';
 import { cn } from '@/lib/cn.js';
 import { eyebrowRecipe, type EyebrowVariantProps } from './Eyebrow.recipe.js';
-import { SlotPrimitive } from '@/primitives/Slot.js';
+import { Slot } from '@/radix/Slot.js';
 
 export interface EyebrowProps
   extends HTMLAttributes<HTMLDivElement>,
@@ -11,7 +11,7 @@ export interface EyebrowProps
 
 export const Eyebrow = forwardRef<HTMLDivElement, EyebrowProps>(
   ({ className, tone, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? SlotPrimitive : 'div';
+    const Comp = asChild ? Slot : 'div';
     return (
       <Comp
         ref={ref}

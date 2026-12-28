@@ -1,4 +1,4 @@
-import { Eyebrow } from '@/components/Eyebrow.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 
 export const PlaceholderSwatchRow = ({
   name,

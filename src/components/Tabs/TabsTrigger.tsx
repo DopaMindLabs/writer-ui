@@ -1,12 +1,12 @@
 import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
-import { TabsPrimitiveTrigger } from '@/primitives/Tabs.js';
+import * as RadixTabs from '@/radix/Tabs.js';
 
 export const TabsTrigger = forwardRef<
-  React.ComponentRef<typeof TabsPrimitiveTrigger>,
-  React.ComponentPropsWithoutRef<typeof TabsPrimitiveTrigger>
+  React.ComponentRef<typeof RadixTabs.Trigger>,
+  React.ComponentPropsWithoutRef<typeof RadixTabs.Trigger>
 >(({ className, ...props }, ref) => (
-  <TabsPrimitiveTrigger
+  <RadixTabs.Trigger
     ref={ref}
     className={cn(
       'writer-tab writer-focus-ring inline-flex items-center justify-center whitespace-nowrap pb-0.5 text-control disabled:pointer-events-none disabled:opacity-50',
@@ -15,4 +15,4 @@ export const TabsTrigger = forwardRef<
     {...props}
   />
 ));
-TabsTrigger.displayName = TabsPrimitiveTrigger.displayName;
+TabsTrigger.displayName = RadixTabs.Trigger.displayName;

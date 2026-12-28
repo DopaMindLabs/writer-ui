@@ -7,4 +7,4 @@ export {
   Content as DialogPrimitiveContent,
   Title as DialogPrimitiveTitle,
   Description as DialogPrimitiveDescription,
-} from '@radix-ui/react-dialog';
+} from './Dialog.js';

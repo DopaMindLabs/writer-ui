@@ -96,7 +96,7 @@ Compare the palettes in Storybook under **Foundations → Colours**. See [the de
 
 ## Icons
 
-[src/libs/icons.ts](src/libs/icons.ts) lists the Lucide icons used by Writer, Paper, PDF and Writer UI. [src/icons/index.ts](src/icons/index.ts) exports that list and custom icons such as [StrokeSample](src/icons/StrokeSample.tsx) through `@dopamindlabs/writer-ui/icons`.
+[src/icons/lucide.ts](src/icons/lucide.ts) lists the Lucide icons used by Writer, Paper, PDF and Writer UI. [src/icons/index.ts](src/icons/index.ts) exports that list and custom icons such as [StrokeSample](src/icons/StrokeSample.tsx) through `@dopamindlabs/writer-ui/icons`.
 
 The `Icon` renderer and launcher artwork live in [src/icons](src/icons/). Keep controls that use icons, such as `IconButton` and `StatusGlyph`, in [src/components](src/components/). The build copies the platform folders to `icons/` for tools that read files directly from the installed package. Edit the artwork under `src/icons/`.
 
@@ -151,9 +151,21 @@ Storybook serves the component catalogue on port 6006. Run `npm run check` to bu
 
 Start a behaviour change with a failing test. Describe the starting state, the user’s action and the result they should see. Make the test pass, then refactor. Use Storybook to check layout, colours and focus states across themes. After an intended markup change, run `npx vitest run --update` and review the snapshot diff before committing it.
 
-Keep unstyled Radix exports in [src/primitives](src/primitives/), one module per family. Import only the parts a component needs, for example `import { DialogPrimitiveContent } from '@/primitives/Dialog.js'`. Primitives stay independent of Writer components. Apply theme classes, labels and interaction patterns in [src/components](src/components/).
+### Where code belongs
 
-Keep each component, its tests, snapshots and stories together in [src/components](src/components/). Name a file after the component, hook or class it exports, such as `TooltipContent.tsx`, and give each one its own file. Put the parts of a larger component in a folder with an `index.ts`, such as `Tooltip/`. Shared hooks live in [src/hooks](src/hooks/) and utilities in [src/lib](src/lib/). Keep component-specific hooks and helpers with their component.
+| Folder | Responsibility | Example |
+| --- | --- | --- |
+| [src/elements](src/elements/) | Own native controls and shared browser behaviour. | `InputBase` renders the input used by text fields, checkboxes, radio buttons and file pickers. |
+| [src/radix](src/radix/) | Expose the unstyled controls we use from Radix. | `RadixDialog.Content` manages focus and dismissal. |
+| [src/components](src/components/) | Combine elements and Radix controls with Writer styles and interactions. | `SearchField` combines a text field, a search icon and a clear button. |
+| [src/icons](src/icons/) | Keep the Lucide list, custom artwork and icon names together. | Add shared Lucide icons to `lucide.ts`. |
+| [src/lib](src/lib/) | Share utilities and integrations that render no UI. | `cn` merges classes and `formatChord` formats keyboard shortcuts. |
+
+A **primitive** is a low-level building block. For example, Radix handles keyboard focus in a dialog. Writer’s `DialogContent` adds the theme, overlay and labelled close button. Import the Radix parts with `import * as RadixDialog from '@/radix/Dialog.js'`. The existing `@dopamindlabs/writer-ui/Dialog.primitives` entry remains available to apps that need the unstyled parts.
+
+Use the shared element that owns a control’s behaviour. Keep ordinary layout tags such as `div` and `span` beside the content they organise. Elements and Radix modules stay independent of Writer components.
+
+Keep tests, snapshots and stories beside the code they cover. Name each file after its export. Group related parts in a folder with an `index.ts`, such as `Tooltip/`. Keep shared hooks in [src/hooks](src/hooks/) and component-specific helpers with their component.
 
 Use `@/` for imports across folders in TypeScript and Sass, such as `@/icons/Icon.js` and `@use '@/palettes'`. Keep sibling imports relative. The `@/` alias points to `src/` and `@/styles/` points to the top-level `styles/` folder. Vitest and the Sass build read the mappings from `tsconfig.json`. Keep the Vite aliases in `.storybook/main.ts` in sync.
 

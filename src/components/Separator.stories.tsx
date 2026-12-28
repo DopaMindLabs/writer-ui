@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Separator } from './Separator';
-import { Eyebrow } from './Eyebrow';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 
 const meta = {
   title: 'Atoms/Separator',

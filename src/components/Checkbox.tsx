@@ -6,7 +6,8 @@ import {
 } from 'react';
 import { Check } from '@/icons/index.js';
 import { cn } from '@/lib/cn.js';
-import { Label } from './Label.js';
+import { InputBase } from '@/elements/InputBase.js';
+import { Label } from '@/elements/Label.js';
 
 export interface CheckboxProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {
@@ -42,7 +43,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
         )}
       >
         <span className="relative inline-flex size-3.5 shrink-0 items-center justify-center">
-          <input
+          <InputBase
             ref={ref}
             id={inputId}
             type="checkbox"

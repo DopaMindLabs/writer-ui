@@ -1,6 +1,6 @@
 import { forwardRef, type ButtonHTMLAttributes } from 'react';
 import { cn } from '@/lib/cn.js';
-import { ButtonBase } from './ButtonBase.js';
+import { ButtonBase } from '@/elements/ButtonBase.js';
 
 export type PillToggleSize = 'sm' | 'md';
 

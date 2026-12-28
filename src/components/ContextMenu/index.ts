@@ -1,9 +1,9 @@
 export {
-  ContextMenuPrimitiveRoot as ContextMenu,
-  ContextMenuPrimitiveTrigger as ContextMenuTrigger,
-  ContextMenuPrimitivePortal as ContextMenuPortal,
-  ContextMenuPrimitiveRadioGroup as ContextMenuRadioGroup,
-} from '@/primitives/ContextMenu.js';
+  Root as ContextMenu,
+  Trigger as ContextMenuTrigger,
+  Portal as ContextMenuPortal,
+  RadioGroup as ContextMenuRadioGroup,
+} from '@/radix/ContextMenu.js';
 export { ContextMenuContent } from './ContextMenuContent.js';
 export { ContextMenuItem } from './ContextMenuItem.js';
 export { ContextMenuRadioItem } from './ContextMenuRadioItem.js';

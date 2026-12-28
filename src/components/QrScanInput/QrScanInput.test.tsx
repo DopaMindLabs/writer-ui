@@ -32,6 +32,19 @@ const imageFile = () =>
   new File([new Uint8Array([1, 2, 3])], 'code.png', { type: 'image/png' });
 
 describe('file fallback', () => {
+  it('lets the user try the same photo again after a failed scan', async () => {
+    const user = userEvent.setup();
+    const scanImage = vi.fn().mockResolvedValueOnce([]).mockResolvedValueOnce(['RETRY']);
+    const onScan = vi.fn();
+    render(<QrScanInput {...labels} scanner={{ scanImage }} onScan={onScan} />);
+    const picker = screen.getByLabelText(labels.fileLabel);
+    const photo = imageFile();
+    await user.upload(picker, photo);
+    expect(await screen.findByText(labels.unreadableLabel)).toBeVisible();
+    await user.upload(picker, photo);
+    await vi.waitFor(() => { expect(onScan).toHaveBeenCalledWith('RETRY'); });
+  });
+
   it('reports the payload decoded from an uploaded image', async () => {
     const onScan = vi.fn();
     render(

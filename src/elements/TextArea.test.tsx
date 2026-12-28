@@ -1,5 +1,5 @@
 import { render } from '@testing-library/react';
-import { TextArea } from './TextArea';
+import { TextArea } from './TextArea.js';
 
 describe('TextArea', () => {
   describe('rendering', () => {

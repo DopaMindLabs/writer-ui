@@ -39,6 +39,7 @@ export const RadioRow = forwardRef<HTMLDivElement, RadioRowProps>(
             name={name}
             active={opt.value === value}
             disabled={disabled}
+            ariaDisabled={rest['aria-disabled']}
             optionTestId={testId ? `${testId}-${opt.value}` : undefined}
             onChange={onChange}
           />

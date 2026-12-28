@@ -1,15 +1,12 @@
 import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
-import {
-  ScrollAreaPrimitiveScrollbar,
-  ScrollAreaPrimitiveThumb,
-} from '@/primitives/ScrollArea.js';
+import * as RadixScrollArea from '@/radix/ScrollArea.js';
 
 export const ScrollBar = forwardRef<
-  React.ComponentRef<typeof ScrollAreaPrimitiveScrollbar>,
-  React.ComponentPropsWithoutRef<typeof ScrollAreaPrimitiveScrollbar>
+  React.ComponentRef<typeof RadixScrollArea.Scrollbar>,
+  React.ComponentPropsWithoutRef<typeof RadixScrollArea.Scrollbar>
 >(({ className, orientation = 'vertical', ...props }, ref) => (
-  <ScrollAreaPrimitiveScrollbar
+  <RadixScrollArea.Scrollbar
     ref={ref}
     orientation={orientation}
     className={cn(
@@ -22,7 +19,7 @@ export const ScrollBar = forwardRef<
     )}
     {...props}
   >
-    <ScrollAreaPrimitiveThumb className="relative flex-1 bg-ink-4" />
-  </ScrollAreaPrimitiveScrollbar>
+    <RadixScrollArea.Thumb className="relative flex-1 bg-ink-4" />
+  </RadixScrollArea.Scrollbar>
 ));
-ScrollBar.displayName = ScrollAreaPrimitiveScrollbar.displayName;
+ScrollBar.displayName = RadixScrollArea.Scrollbar.displayName;

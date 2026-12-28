@@ -1,8 +1,8 @@
 import { cn } from '@/lib/cn.js';
 import { IconButton } from './IconButton.js';
-import { Eyebrow } from './Eyebrow.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 import { ZoomIn, ZoomOut } from '@/icons/index.js';
-import { ButtonBase } from './ButtonBase.js';
+import { ButtonBase } from '@/elements/ButtonBase.js';
 
 interface ZoomControlsProps {
   /** Current page scale (1 = 100%). */

@@ -1,26 +1,22 @@
 import { forwardRef } from 'react';
 import { IconButton } from '@/components/IconButton.js';
 import { cn } from '@/lib/cn.js';
-import {
-  DialogPrimitiveClose,
-  DialogPrimitiveContent,
-  DialogPrimitivePortal,
-} from '@/primitives/Dialog.js';
+import * as RadixDialog from '@/radix/Dialog.js';
 import { DialogOverlay } from './DialogOverlay.js';
 import { overlayZoomClass } from '@/components/overlayStyles.js';
 
 export interface DialogContentProps
-  extends React.ComponentPropsWithoutRef<typeof DialogPrimitiveContent> {
+  extends React.ComponentPropsWithoutRef<typeof RadixDialog.Content> {
   closeLabel: string;
 }
 
 export const DialogContent = forwardRef<
-  React.ComponentRef<typeof DialogPrimitiveContent>,
+  React.ComponentRef<typeof RadixDialog.Content>,
   DialogContentProps
 >(({ className, closeLabel, children, ...props }, ref) => (
-  <DialogPrimitivePortal>
+  <RadixDialog.Portal>
     <DialogOverlay />
-    <DialogPrimitiveContent
+    <RadixDialog.Content
       ref={ref}
       className={cn(
         'writer-dialog grid w-full max-w-lg gap-4 duration-200',
@@ -30,10 +26,10 @@ export const DialogContent = forwardRef<
       {...props}
     >
       {children}
-      <DialogPrimitiveClose asChild>
+      <RadixDialog.Close asChild>
         <IconButton icon="close" label={closeLabel} className="absolute right-2.5 top-2.5" />
-      </DialogPrimitiveClose>
-    </DialogPrimitiveContent>
-  </DialogPrimitivePortal>
+      </RadixDialog.Close>
+    </RadixDialog.Content>
+  </RadixDialog.Portal>
 ));
-DialogContent.displayName = DialogPrimitiveContent.displayName;
+DialogContent.displayName = RadixDialog.Content.displayName;

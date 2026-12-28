@@ -1,15 +1,15 @@
 import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
-import { DropdownMenuPrimitiveSeparator } from '@/primitives/DropdownMenu.js';
+import * as RadixDropdownMenu from '@/radix/DropdownMenu.js';
 
 export const DropdownMenuSeparator = forwardRef<
-  React.ComponentRef<typeof DropdownMenuPrimitiveSeparator>,
-  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitiveSeparator>
+  React.ComponentRef<typeof RadixDropdownMenu.Separator>,
+  React.ComponentPropsWithoutRef<typeof RadixDropdownMenu.Separator>
 >(({ className, ...props }, ref) => (
-  <DropdownMenuPrimitiveSeparator
+  <RadixDropdownMenu.Separator
     ref={ref}
     className={cn('writer-menu-separator', className)}
     {...props}
   />
 ));
-DropdownMenuSeparator.displayName = DropdownMenuPrimitiveSeparator.displayName;
+DropdownMenuSeparator.displayName = RadixDropdownMenu.Separator.displayName;

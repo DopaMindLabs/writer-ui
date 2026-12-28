@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Eyebrow } from './Eyebrow';
+import { Eyebrow } from './Eyebrow.js';
 
 const meta = {
   title: 'Atoms/Eyebrow',

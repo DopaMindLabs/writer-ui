@@ -1,16 +1,13 @@
 import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
-import {
-  TooltipPrimitiveContent,
-  TooltipPrimitivePortal,
-} from '@/primitives/Tooltip.js';
+import * as RadixTooltip from '@/radix/Tooltip.js';
 
 export const TooltipContent = forwardRef<
-  React.ComponentRef<typeof TooltipPrimitiveContent>,
-  React.ComponentPropsWithoutRef<typeof TooltipPrimitiveContent>
+  React.ComponentRef<typeof RadixTooltip.Content>,
+  React.ComponentPropsWithoutRef<typeof RadixTooltip.Content>
 >(({ className, sideOffset = 4, ...props }, ref) => (
-  <TooltipPrimitivePortal>
-    <TooltipPrimitiveContent
+  <RadixTooltip.Portal>
+    <RadixTooltip.Content
       ref={ref}
       sideOffset={sideOffset}
       className={cn(
@@ -19,6 +16,6 @@ export const TooltipContent = forwardRef<
       )}
       {...props}
     />
-  </TooltipPrimitivePortal>
+  </RadixTooltip.Portal>
 ));
-TooltipContent.displayName = TooltipPrimitiveContent.displayName;
+TooltipContent.displayName = RadixTooltip.Content.displayName;

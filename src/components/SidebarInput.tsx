@@ -28,7 +28,7 @@ export const SidebarInput = forwardRef<HTMLInputElement, SidebarInputProps>(
           ref={ref}
           variant="bare"
           value={value}
-          onChange={(e) => { onChange(e.target.value); }}
+          onValueChange={onChange}
           onKeyDown={onKeyDown}
           onBlur={onBlur}
           placeholder={placeholder}

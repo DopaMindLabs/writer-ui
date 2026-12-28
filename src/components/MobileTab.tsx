@@ -2,8 +2,8 @@ import { Icon } from '@/icons/Icon.js';
 import { Link } from './Link.js';
 import { cn } from '@/lib/cn.js';
 import type { MobileTabItem } from './MobileTabBar.js';
-import { Eyebrow } from './Eyebrow.js';
-import { ButtonBase } from './ButtonBase.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
+import { ButtonBase } from '@/elements/ButtonBase.js';
 
 export const MobileTab = ({ item, testId }: { item: MobileTabItem; testId?: string }) => {
   const { active, icon } = item;

@@ -1,5 +1,5 @@
 import { PlaceholderToggle } from '@/components/placeholders/PlaceholderToggle.js';
-import { ButtonBase } from './ButtonBase.js';
+import { ButtonBase } from '@/elements/ButtonBase.js';
 
 export interface SwitchRowProps {
   label: string;

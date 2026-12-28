@@ -41,7 +41,7 @@ export const LanguagePicker = ({
       {...props}
       options={options}
       value={value}
-      onChange={(event) => { onChange(event.target.value); }}
+      onValueChange={onChange}
       aria-label={ariaLabel}
     />
   );

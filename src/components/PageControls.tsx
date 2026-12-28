@@ -1,5 +1,5 @@
 import { IconButton } from './IconButton.js';
-import { Eyebrow } from './Eyebrow.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 import { ChevronLeft, ChevronRight } from '@/icons/index.js';
 
 export interface PageControlsProps {

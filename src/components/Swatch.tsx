@@ -1,6 +1,6 @@
 import { cn } from '@/lib/cn.js';
 import { checkerboard } from '@/palettes.js';
-import { ButtonBase } from './ButtonBase.js';
+import { ButtonBase } from '@/elements/ButtonBase.js';
 
 const { light, dark } = checkerboard;
 const check = `conic-gradient(${dark} 25%, ${light} 0 50%, ${dark} 0 75%, ${light} 0) 0 0 / 8px 8px`;

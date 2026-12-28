@@ -1,5 +1,7 @@
+import type { AriaAttributes } from 'react';
 import { cn } from '@/lib/cn.js';
-import { Label } from '@/components/Label.js';
+import { InputBase } from '@/elements/InputBase.js';
+import { Label } from '@/elements/Label.js';
 import type { RadioOption } from './RadioRow.types.js';
 
 interface RadioRowOptionProps {
@@ -8,6 +10,7 @@ interface RadioRowOptionProps {
   name: string;
   active: boolean;
   disabled?: boolean;
+  ariaDisabled?: AriaAttributes['aria-disabled'];
   optionTestId?: string;
   onChange: (value: string) => void;
 }
@@ -18,6 +21,7 @@ export const RadioRowOption = ({
   name,
   active,
   disabled,
+  ariaDisabled,
   optionTestId,
   onChange,
 }: RadioRowOptionProps) => {
@@ -31,13 +35,14 @@ export const RadioRowOption = ({
         disabled ? 'cursor-not-allowed' : 'cursor-pointer',
       )}
     >
-      <input
+      <InputBase
         id={id}
         type="radio"
         name={name}
         value={option.value}
         checked={active}
         disabled={disabled}
+        aria-disabled={ariaDisabled}
         onChange={(event) => {
           if (event.target.checked) onChange(option.value);
         }}

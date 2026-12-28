@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import { ButtonBase } from './ButtonBase.js';
+import { ButtonBase } from '@/elements/ButtonBase.js';
 import { cn } from '@/lib/cn.js';
-import { Eyebrow } from './Eyebrow.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 import { Icon, type IconName } from '@/icons/Icon.js';
 
 export interface ReaderRailProps<Key extends IconName> {

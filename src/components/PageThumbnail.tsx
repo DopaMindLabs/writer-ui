@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { useObjectUrl } from '@/hooks/useObjectUrl.js';
+import { BlobImage } from '@/elements/BlobImage.js';
 import { cn } from '@/lib/cn.js';
-import { ButtonBase } from './ButtonBase.js';
+import { ButtonBase } from '@/elements/ButtonBase.js';
 
 interface PageThumbnailProps {
   readonly label: string;
@@ -20,7 +20,6 @@ export const PageThumbnail = ({
   focusWhenSelected = false,
   onSelect,
 }: PageThumbnailProps) => {
-  const url = useObjectUrl(blob);
   const ref = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -40,7 +39,7 @@ export const PageThumbnail = ({
         selected ? 'border-ink' : 'border-rule hover:border-ink-3',
       )}
     >
-      {url ? <img src={url} alt="" aria-hidden className="h-full w-full object-contain" /> : null}
+      <BlobImage blob={blob} alt="" aria-hidden className="h-full w-full object-contain" />
       <span className="absolute bottom-1 right-1 bg-paper/90 px-1 writer-caption">
         {pageNumber}
       </span>

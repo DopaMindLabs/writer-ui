@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Button } from './Button.js';
-import { Eyebrow } from './Eyebrow.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 import { InspectorPanel } from './InspectorPanel.js';
 import { InspectorRail } from './InspectorRail.js';
 import { SplitPanes } from './SplitPanes.js';

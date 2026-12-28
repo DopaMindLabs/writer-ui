@@ -1,6 +1,6 @@
 import { forwardRef, type HTMLAttributes } from 'react';
 import { cn } from '@/lib/cn.js';
-import { SlotPrimitive } from '@/primitives/Slot.js';
+import { Slot } from '@/radix/Slot.js';
 
 export interface TypographyLabelProps
   extends HTMLAttributes<HTMLElement> {
@@ -12,7 +12,7 @@ export const TypographyLabel = forwardRef<
   TypographyLabelProps
 >(
   ({ className, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? SlotPrimitive : 'p';
+    const Comp = asChild ? Slot : 'p';
     return (
       <Comp
         ref={ref}

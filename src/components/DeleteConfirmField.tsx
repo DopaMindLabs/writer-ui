@@ -1,5 +1,5 @@
-import { Label } from './Label.js';
-import { editLabelClass } from './editFieldStyles.js';
+import { Label } from '@/elements/Label.js';
+import { editLabelClass } from '@/elements/editFieldStyles.js';
 import { TextField } from './TextField.js';
 import { cn } from '@/lib/cn.js';
 
@@ -25,7 +25,7 @@ export const DeleteConfirmField = ({
     <TextField
       data-testid={testId}
       value={value}
-      onChange={(event) => { onChange(event.target.value); }}
+      onValueChange={onChange}
       aria-label={label}
       className="text-control"
     />

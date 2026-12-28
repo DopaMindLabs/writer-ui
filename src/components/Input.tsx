@@ -1,8 +1,9 @@
-import { forwardRef, type InputHTMLAttributes } from 'react';
+import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
+import type { InputBaseProps } from '@/elements/InputBase.js';
 import { TextField } from './TextField.js';
 
-export type InputProps = InputHTMLAttributes<HTMLInputElement>;
+export type InputProps = InputBaseProps;
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ className, ...props }, ref) => (

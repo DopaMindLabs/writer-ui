@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { ReaderPanel } from './ReaderPanel.js';
 import { ReaderRail } from './ReaderRail.js';
-import { Eyebrow } from './Eyebrow.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 
 const meta = {
   tags: ['!autodocs'],

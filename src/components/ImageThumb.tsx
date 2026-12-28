@@ -2,9 +2,9 @@ import { forwardRef, type HTMLAttributes } from 'react';
 import { cva, type VariantProps } from '@/lib/variants.js';
 import { cn } from '@/lib/cn.js';
 import { X } from '@/icons/index.js';
-import { useObjectUrl } from '@/hooks/useObjectUrl.js';
+import { BlobImage } from '@/elements/BlobImage.js';
 import { IconButton } from './IconButton.js';
-import { ButtonBase } from './ButtonBase.js';
+import { ButtonBase } from '@/elements/ButtonBase.js';
 
 const imageThumbRecipe = cva(
   'group/thumb relative inline-flex shrink-0 overflow-hidden border border-rule bg-paper-2',
@@ -45,21 +45,19 @@ export const ImageThumb = forwardRef<HTMLDivElement, ImageThumbProps>(
     },
     ref,
   ) => {
-    const url = useObjectUrl(blob);
+    const image = <BlobImage blob={blob} alt={name} className="h-full w-full object-cover" />;
     return (
       <div ref={ref} className={cn(imageThumbRecipe({ size }), className)} {...props}>
-        {url && onOpen ? (
+        {onOpen ? (
           <ButtonBase
             onClick={onOpen}
             aria-label={openLabel}
             data-testid={openTestId}
             className="h-full w-full cursor-zoom-in"
           >
-            <img src={url} alt={name} className="h-full w-full object-cover" />
+            {image}
           </ButtonBase>
-        ) : url ? (
-          <img src={url} alt={name} className="h-full w-full object-cover" />
-        ) : null}
+        ) : image}
         {onRemove ? (
           <IconButton
             icon={X}

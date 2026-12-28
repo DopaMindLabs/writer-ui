@@ -1,4 +1,4 @@
-import { createLucideIcon, type LucideIcon } from '@/libs/icons.js';
+import { createLucideIcon, type LucideIcon } from './lucide.js';
 
 /** A circled 1 for numbered marks on an image. */
 export const NumberMark: LucideIcon = createLucideIcon({

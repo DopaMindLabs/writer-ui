@@ -1,16 +1,16 @@
 import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
 import { menuLabelClass } from '@/components/menuStyles.js';
-import { ContextMenuPrimitiveLabel } from '@/primitives/ContextMenu.js';
+import * as RadixContextMenu from '@/radix/ContextMenu.js';
 
 export const ContextMenuLabel = forwardRef<
-  React.ComponentRef<typeof ContextMenuPrimitiveLabel>,
-  React.ComponentPropsWithoutRef<typeof ContextMenuPrimitiveLabel>
+  React.ComponentRef<typeof RadixContextMenu.Label>,
+  React.ComponentPropsWithoutRef<typeof RadixContextMenu.Label>
 >(({ className, ...props }, ref) => (
-  <ContextMenuPrimitiveLabel
+  <RadixContextMenu.Label
     ref={ref}
     className={cn(menuLabelClass, className)}
     {...props}
   />
 ));
-ContextMenuLabel.displayName = ContextMenuPrimitiveLabel.displayName;
+ContextMenuLabel.displayName = RadixContextMenu.Label.displayName;

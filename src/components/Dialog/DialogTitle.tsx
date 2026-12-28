@@ -1,12 +1,12 @@
 import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
-import { DialogPrimitiveTitle } from '@/primitives/Dialog.js';
+import * as RadixDialog from '@/radix/Dialog.js';
 
 export const DialogTitle = forwardRef<
-  React.ComponentRef<typeof DialogPrimitiveTitle>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitiveTitle>
+  React.ComponentRef<typeof RadixDialog.Title>,
+  React.ComponentPropsWithoutRef<typeof RadixDialog.Title>
 >(({ className, ...props }, ref) => (
-  <DialogPrimitiveTitle
+  <RadixDialog.Title
     ref={ref}
     className={cn(
       'text-title text-ink',
@@ -15,4 +15,4 @@ export const DialogTitle = forwardRef<
     {...props}
   />
 ));
-DialogTitle.displayName = DialogPrimitiveTitle.displayName;
+DialogTitle.displayName = RadixDialog.Title.displayName;

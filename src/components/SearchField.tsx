@@ -3,16 +3,16 @@ import {
   useImperativeHandle,
   useRef,
   useState,
-  type ChangeEvent,
-  type InputHTMLAttributes,
 } from 'react';
 import { Search, X } from '@/icons/index.js';
 import { cn } from '@/lib/cn.js';
 import { IconButton } from './IconButton.js';
+import { isAriaDisabled } from '@/elements/activation.js';
+import type { InputBaseProps } from '@/elements/InputBase.js';
 import { TextField } from './TextField.js';
 
 export interface SearchFieldProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
+  extends Omit<InputBaseProps, 'type'> {
   onClear?: () => void;
   clearLabel: string;
   'data-testid'?: string;
@@ -24,7 +24,7 @@ const hasSearchTerm = (value: SearchFieldProps['value']) =>
 export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
   (
     {
-      className, value, defaultValue, onChange, onClear, clearLabel,
+      className, value, defaultValue, onValueChange, onClear, clearLabel,
       disabled, placeholder, ...props
     },
     ref,
@@ -37,12 +37,13 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
 
     const isControlled = value !== undefined;
     const [hasInput, setHasInput] = useState(() => hasSearchTerm(defaultValue));
-    const showClear = !disabled && (isControlled ? hasSearchTerm(value) : hasInput);
+    const canClear = !disabled && !props.readOnly && !isAriaDisabled(props['aria-disabled']);
+    const showClear = canClear && (isControlled ? hasSearchTerm(value) : hasInput);
     const testId = props['data-testid'];
 
-    const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-      if (!isControlled) setHasInput(hasSearchTerm(event.target.value));
-      onChange?.(event);
+    const handleValueChange = (term: string) => {
+      if (!isControlled) setHasInput(hasSearchTerm(term));
+      onValueChange?.(term);
     };
 
     const handleClear = () => {
@@ -51,7 +52,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
         input.value = '';
         input.focus();
       }
-      if (!isControlled) setHasInput(false);
+      handleValueChange('');
       onClear?.();
     };
 
@@ -64,7 +65,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
           type="search"
           value={value}
           defaultValue={defaultValue}
-          onChange={handleChange}
+          onValueChange={handleValueChange}
           disabled={disabled}
           placeholder={placeholder}
           className="writer-field-padded [&::-webkit-search-cancel-button]:appearance-none"

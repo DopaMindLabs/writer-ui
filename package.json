@@ -32,8 +32,8 @@
       "default": "./dist/components/Button.js"
     },
     "./ButtonBase": {
-      "types": "./dist/components/ButtonBase.d.ts",
-      "default": "./dist/components/ButtonBase.js"
+      "types": "./dist/elements/ButtonBase.d.ts",
+      "default": "./dist/elements/ButtonBase.js"
     },
     "./Card": {
       "types": "./dist/components/Card/index.d.ts",
@@ -88,8 +88,8 @@
       "default": "./dist/components/Dialog/index.js"
     },
     "./Dialog.primitives": {
-      "types": "./dist/primitives/Dialog.d.ts",
-      "default": "./dist/primitives/Dialog.js"
+      "types": "./dist/radix/Dialog.primitives.d.ts",
+      "default": "./dist/radix/Dialog.primitives.js"
     },
     "./DiffRow": {
       "types": "./dist/components/DiffRow.d.ts",
@@ -116,12 +116,12 @@
       "default": "./dist/components/EmptyState.js"
     },
     "./Eyebrow": {
-      "types": "./dist/components/Eyebrow.d.ts",
-      "default": "./dist/components/Eyebrow.js"
+      "types": "./dist/elements/Eyebrow.d.ts",
+      "default": "./dist/elements/Eyebrow.js"
     },
     "./Fieldset": {
-      "types": "./dist/components/Fieldset.d.ts",
-      "default": "./dist/components/Fieldset.js"
+      "types": "./dist/elements/Fieldset.d.ts",
+      "default": "./dist/elements/Fieldset.js"
     },
     "./FileInputTrigger": {
       "types": "./dist/components/FileInputTrigger.d.ts",
@@ -196,8 +196,8 @@
       "default": "./dist/components/Kbd.js"
     },
     "./Label": {
-      "types": "./dist/components/Label.d.ts",
-      "default": "./dist/components/Label.js"
+      "types": "./dist/elements/Label.d.ts",
+      "default": "./dist/elements/Label.js"
     },
     "./LanguagePicker": {
       "types": "./dist/components/LanguagePicker.d.ts",
@@ -224,8 +224,8 @@
       "default": "./dist/components/MobileTabBar.js"
     },
     "./NativeSelect": {
-      "types": "./dist/components/NativeSelect.d.ts",
-      "default": "./dist/components/NativeSelect.js"
+      "types": "./dist/elements/NativeSelect.d.ts",
+      "default": "./dist/elements/NativeSelect.js"
     },
     "./NavTabs": {
       "types": "./dist/components/NavTabs.d.ts",
@@ -388,8 +388,8 @@
       "default": "./dist/components/Tabs/index.js"
     },
     "./TextArea": {
-      "types": "./dist/components/TextArea.d.ts",
-      "default": "./dist/components/TextArea.js"
+      "types": "./dist/elements/TextArea.d.ts",
+      "default": "./dist/elements/TextArea.js"
     },
     "./TextField": {
       "types": "./dist/components/TextField.d.ts",
@@ -424,8 +424,8 @@
       "default": "./dist/lib/dnd.js"
     },
     "./editFieldStyles": {
-      "types": "./dist/components/editFieldStyles.d.ts",
-      "default": "./dist/components/editFieldStyles.js"
+      "types": "./dist/elements/editFieldStyles.d.ts",
+      "default": "./dist/elements/editFieldStyles.js"
     },
     "./formatChord": {
       "types": "./dist/lib/formatChord.d.ts",

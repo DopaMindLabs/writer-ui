@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Fieldset } from './Fieldset';
-import { FormRow } from './FormRow';
-import { TextField } from './TextField';
-import { TextArea } from './TextArea';
-import { Checkbox } from './Checkbox';
+import { Fieldset } from './Fieldset.js';
+import { FormRow } from '@/components/FormRow.js';
+import { TextField } from '@/components/TextField.js';
+import { TextArea } from './TextArea.js';
+import { Checkbox } from '@/components/Checkbox.js';
 
 const meta = {
   title: 'Forms/Fieldset',

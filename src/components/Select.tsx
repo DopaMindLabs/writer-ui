@@ -1,20 +1,18 @@
-import { forwardRef, type SelectHTMLAttributes } from 'react';
+import { forwardRef } from 'react';
 import { ChevronDown } from '@/icons/index.js';
 import { cn } from '@/lib/cn.js';
-import { NativeSelect, type SelectOption } from './NativeSelect.js';
+import { NativeSelect, type NativeSelectProps } from '@/elements/NativeSelect.js';
 
 export type SelectVariant = 'baseline' | 'bare';
 
-export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
+export interface SelectProps extends Omit<NativeSelectProps, 'variant' | 'size' | 'placeholder'> {
   variant?: SelectVariant | null;
-  options: readonly SelectOption[];
-  error?: boolean;
   hideChevron?: boolean;
 }
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
   (
-    { className, options, variant = 'baseline', disabled, error, hideChevron, ...rest },
+    { className, options, variant = 'baseline', disabled, hideChevron, ...rest },
     ref,
   ) => {
     const isBaseline = variant === 'baseline';
@@ -32,7 +30,6 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           ref={ref}
           options={options}
           disabled={disabled}
-          aria-invalid={error ? true : undefined}
           className={cn(
             'writer-field appearance-none leading-tight',
             isBaseline && 'writer-field-padded pr-6 text-field',

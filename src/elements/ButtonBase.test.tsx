@@ -1,13 +1,13 @@
 import { createRef, type ReactElement, type SyntheticEvent } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Button } from './Button.js';
+import { Button } from '@/components/Button.js';
 import { ButtonBase } from './ButtonBase.js';
-import { Chip } from './Chip.js';
-import { Glyph } from './Glyph.js';
-import { IconButton } from './IconButton.js';
-import { MenuItem } from './MenuItem.js';
-import { PillToggle } from './PillToggle.js';
+import { Chip } from '@/components/Chip.js';
+import { Glyph } from '@/components/Glyph.js';
+import { IconButton } from '@/components/IconButton.js';
+import { MenuItem } from '@/components/MenuItem.js';
+import { PillToggle } from '@/components/PillToggle.js';
 
 it('forwards the button ref and supports keyboard activation and native disabled controls', async () => {
   const ref = createRef<HTMLButtonElement>();

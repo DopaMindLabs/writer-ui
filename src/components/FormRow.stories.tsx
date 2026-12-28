@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FormRow } from './FormRow';
 import { TextField } from './TextField';
-import { TextArea } from './TextArea';
-import type { SelectOption } from './NativeSelect';
+import { TextArea } from '@/elements/TextArea.js';
+import type { SelectOption } from '@/elements/NativeSelect.js';
 import { Select } from './Select';
 import { Checkbox } from './Checkbox';
 import { RadioRow, type RadioOption } from './RadioRow';

@@ -1,6 +1,6 @@
 import { X } from '@/icons/index.js';
 import { IconButton } from '@/components/IconButton.js';
-import { Eyebrow } from '@/components/Eyebrow.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 
 export const LightboxHeader = ({
   name,

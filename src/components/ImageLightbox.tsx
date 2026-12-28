@@ -1,12 +1,5 @@
 import { useCallback, useEffect } from 'react';
-import {
-  DialogPrimitiveContent,
-  DialogPrimitiveDescription,
-  DialogPrimitivePortal,
-  DialogPrimitiveRoot,
-  DialogPrimitiveTitle,
-} from '@/primitives/Dialog.js';
-import { useObjectUrl } from '@/hooks/useObjectUrl.js';
+import * as RadixDialog from '@/radix/Dialog.js';
 import { cn } from '@/lib/cn.js';
 import { LightboxHeader } from '@/components/ImageLightbox/LightboxHeader.js';
 import { LightboxStage } from '@/components/ImageLightbox/LightboxStage.js';
@@ -51,7 +44,6 @@ export const ImageLightbox = ({
   description, closeLabel, previousLabel, nextLabel,
 }: ImageLightboxProps) => {
   const current = images.at(index);
-  const url = useObjectUrl(current?.blob ?? null);
   const count = images.length;
   const canPage = count > 1 && Boolean(onIndexChange);
 
@@ -66,22 +58,22 @@ export const ImageLightbox = ({
   useArrowKeyPaging(open && canPage, go);
 
   return (
-    <DialogPrimitiveRoot open={open} onOpenChange={onOpenChange}>
-      <DialogPrimitivePortal>
+    <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
+      <RadixDialog.Portal>
         <DialogOverlay />
-        <DialogPrimitiveContent
+        <RadixDialog.Content
           data-testid="image-lightbox"
           className={cn(
             'writer-dialog flex max-h-[90vh] max-w-[92vw] flex-col p-2',
             overlayFadeClass,
           )}
         >
-          <DialogPrimitiveTitle className="sr-only">
+          <RadixDialog.Title className="sr-only">
             {current?.name ?? description}
-          </DialogPrimitiveTitle>
-          <DialogPrimitiveDescription className="sr-only">
+          </RadixDialog.Title>
+          <RadixDialog.Description className="sr-only">
             {description}
-          </DialogPrimitiveDescription>
+          </RadixDialog.Description>
 
           <LightboxHeader
             name={current?.name}
@@ -89,8 +81,7 @@ export const ImageLightbox = ({
             onClose={() => { onOpenChange(false); }}
           />
           <LightboxStage
-            url={url}
-            name={current?.name}
+            image={current}
             canPage={canPage}
             previousLabel={previousLabel}
             nextLabel={nextLabel}
@@ -106,8 +97,8 @@ export const ImageLightbox = ({
               {index + 1} / {count}
             </div>
           )}
-        </DialogPrimitiveContent>
-      </DialogPrimitivePortal>
-    </DialogPrimitiveRoot>
+        </RadixDialog.Content>
+      </RadixDialog.Portal>
+    </RadixDialog.Root>
   );
 };

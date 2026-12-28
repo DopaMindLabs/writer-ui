@@ -1,6 +1,6 @@
 import { cn } from '@/lib/cn.js';
 import type { NavTabDef } from './NavTabs.types.js';
-import { ButtonBase } from '@/components/ButtonBase.js';
+import { ButtonBase } from '@/elements/ButtonBase.js';
 
 export const NavTabButton = ({
   tab,

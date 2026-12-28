@@ -1,6 +1,6 @@
 export {
-  TooltipPrimitiveProvider as TooltipProvider,
-  TooltipPrimitiveRoot as Tooltip,
-  TooltipPrimitiveTrigger as TooltipTrigger,
-} from '@/primitives/Tooltip.js';
+  Provider as TooltipProvider,
+  Root as Tooltip,
+  Trigger as TooltipTrigger,
+} from '@/radix/Tooltip.js';
 export { TooltipContent } from './TooltipContent.js';

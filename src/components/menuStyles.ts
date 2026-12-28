@@ -1,4 +1,4 @@
-import { eyebrowRecipe } from './Eyebrow.recipe.js';
+import { eyebrowRecipe } from '@/elements/Eyebrow.recipe.js';
 import { menuItemRecipe } from './MenuItem.recipe.js';
 import { overlayZoomClass } from './overlayStyles.js';
 

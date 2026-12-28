@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { Eyebrow } from './Eyebrow';
+import { Eyebrow } from './Eyebrow.js';
 
 describe('Eyebrow', () => {
   it('preserves the table header when used as a child', () => {

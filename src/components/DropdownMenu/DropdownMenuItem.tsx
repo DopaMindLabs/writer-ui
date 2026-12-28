@@ -1,16 +1,16 @@
 import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
-import { DropdownMenuPrimitiveItem } from '@/primitives/DropdownMenu.js';
+import * as RadixDropdownMenu from '@/radix/DropdownMenu.js';
 import { menuItemClass } from '@/components/menuStyles.js';
 
 export const DropdownMenuItem = forwardRef<
-  React.ComponentRef<typeof DropdownMenuPrimitiveItem>,
-  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitiveItem>
+  React.ComponentRef<typeof RadixDropdownMenu.Item>,
+  React.ComponentPropsWithoutRef<typeof RadixDropdownMenu.Item>
 >(({ className, ...props }, ref) => (
-  <DropdownMenuPrimitiveItem
+  <RadixDropdownMenu.Item
     ref={ref}
     className={cn(menuItemClass, className)}
     {...props}
   />
 ));
-DropdownMenuItem.displayName = DropdownMenuPrimitiveItem.displayName;
+DropdownMenuItem.displayName = RadixDropdownMenu.Item.displayName;

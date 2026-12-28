@@ -1,17 +1,17 @@
 import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
-import { SeparatorPrimitiveRoot } from '@/primitives/Separator.js';
+import * as RadixSeparator from '@/radix/Separator.js';
 
-type SeparatorPrimitiveProps = React.ComponentPropsWithoutRef<
-  typeof SeparatorPrimitiveRoot
+type RadixSeparatorProps = React.ComponentPropsWithoutRef<
+  typeof RadixSeparator.Root
 >;
 
-export interface SeparatorProps extends SeparatorPrimitiveProps {
+export interface SeparatorProps extends RadixSeparatorProps {
   light?: boolean;
 }
 
 export const Separator = forwardRef<
-  React.ComponentRef<typeof SeparatorPrimitiveRoot>,
+  React.ComponentRef<typeof RadixSeparator.Root>,
   SeparatorProps
 >(
   (
@@ -24,7 +24,7 @@ export const Separator = forwardRef<
     },
     ref,
   ) => (
-    <SeparatorPrimitiveRoot
+    <RadixSeparator.Root
       ref={ref}
       decorative={decorative}
       orientation={orientation}
@@ -38,4 +38,4 @@ export const Separator = forwardRef<
     />
   ),
 );
-Separator.displayName = SeparatorPrimitiveRoot.displayName;
+Separator.displayName = RadixSeparator.Root.displayName;

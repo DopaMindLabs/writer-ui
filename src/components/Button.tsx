@@ -2,7 +2,7 @@ import { forwardRef } from 'react';
 import { type VariantProps } from '@/lib/variants.js';
 import { cn } from '@/lib/cn.js';
 import { buttonRecipe } from './Button.recipe.js';
-import { ButtonBase, type ButtonBaseProps } from './ButtonBase.js';
+import { ButtonBase, type ButtonBaseProps } from '@/elements/ButtonBase.js';
 
 export type { ButtonKind, ButtonSize } from './Button.recipe.js';
 

@@ -1,3 +1,3 @@
-export * from '@/libs/icons.js';
+export * from './lucide.js';
 export { NumberMark } from './NumberMark.js';
 export { StrokeSample } from './StrokeSample.js';

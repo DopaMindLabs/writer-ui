@@ -15,6 +15,33 @@ const sharedImportPatterns = [
   },
 ];
 
+const radixImports = {
+  group: ['@radix-ui/*'],
+  message: 'Import Radix controls through @/radix/.',
+};
+const componentImports = {
+  group: ['@/components/**', '@/index.js', '@dopamindlabs/writer-ui', '@dopamindlabs/writer-ui/*'],
+  message: 'Keep low-level controls independent of Writer components.',
+};
+const restrictImports = (...patterns) => ({
+  'no-restricted-imports': ['error', { patterns: [...sharedImportPatterns, ...patterns] }],
+});
+
+const nativeElements = {
+  a: 'Anchor',
+  button: 'ButtonBase',
+  fieldset: 'Fieldset',
+  form: 'Form',
+  img: 'BlobImage',
+  input: 'InputBase',
+  label: 'Label',
+  legend: 'Fieldset',
+  option: 'NativeSelect',
+  select: 'NativeSelect',
+  textarea: 'TextArea',
+  video: 'CameraPreview',
+};
+
 export default tseslint.config(
   {
     ignores: [
@@ -139,48 +166,40 @@ export default tseslint.config(
 
   {
     files: ['src/**/*.{ts,tsx}', '.storybook/**/*.{ts,tsx}'],
-    ignores: ['src/libs/icons.ts', 'src/primitives/**'],
-    rules: {
-      'no-restricted-imports': ['error', {
-        patterns: [
-          ...sharedImportPatterns,
-          {
-            group: ['@radix-ui/*'],
-            message: 'Import Radix primitives through @/primitives/.',
-          },
-        ],
-      }],
-    },
+    ignores: ['src/icons/lucide.ts', 'src/radix/**'],
+    rules: restrictImports(radixImports),
   },
 
   {
-    files: ['src/primitives/**/*.{ts,tsx}'],
-    rules: {
-      'no-restricted-imports': ['error', {
-        patterns: [
-          ...sharedImportPatterns,
-          {
-            group: ['@/components/**', '@/index.js', '@dopamindlabs/writer-ui', '@dopamindlabs/writer-ui/*'],
-            message: 'Keep primitives independent of Writer components.',
-          },
-        ],
-      }],
-    },
+    files: ['src/radix/**/*.{ts,tsx}'],
+    rules: restrictImports(componentImports, {
+      group: ['@/elements/**'],
+      message: 'Keep Radix exports independent of Writer elements.',
+    }),
+  },
+
+  {
+    files: ['src/elements/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.*', '**/*.stories.*'],
+    rules: restrictImports(radixImports, componentImports),
   },
 
   {
     files: ['src/components/**/*.tsx'],
-    ignores: ['src/components/ButtonBase.tsx', '**/*.test.tsx', '**/*.stories.tsx'],
+    ignores: ['**/*.test.tsx', '**/*.stories.tsx', '**/*.fixture.tsx'],
     rules: {
-      'no-restricted-syntax': ['error', {
-        selector: 'JSXOpeningElement[name.name="button"]',
-        message: 'Use ButtonBase for shared focus, activation and form behaviour.',
-      }],
+      'no-restricted-syntax': [
+        'error',
+        ...Object.entries(nativeElements).map(([tag, element]) => ({
+          selector: `JSXOpeningElement[name.name="${tag}"]`,
+          message: `Use ${element} from @/elements/ for shared <${tag}> behaviour.`,
+        })),
+      ],
     },
   },
 
   {
-    files: ['src/libs/icons.ts'],
+    files: ['src/icons/lucide.ts'],
     rules: {
       'no-restricted-syntax': ['error', {
         selector: 'ExportAllDeclaration',

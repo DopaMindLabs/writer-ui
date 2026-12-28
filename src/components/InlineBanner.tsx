@@ -4,7 +4,7 @@ import { X } from '@/icons/index.js';
 import { Icon } from '@/icons/Icon.js';
 import { STATUS_ICON, STATUS_ICON_TONE_ON_BG, type StatusKind } from '@/icons/statusRole.js';
 import { statusSurfaceClass } from './statusStyles.js';
-import { ButtonBase } from './ButtonBase.js';
+import { ButtonBase } from '@/elements/ButtonBase.js';
 
 interface InlineBannerBaseProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   kind?: StatusKind;

@@ -1,4 +1,4 @@
-import { Eyebrow } from '@/components/Eyebrow.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 import { palettes, themeSwatches } from '@/palettes.js';
 
 export interface PlaceholderThemeCard {

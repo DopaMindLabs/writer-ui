@@ -1,5 +1,5 @@
 import { type ComponentPropsWithoutRef } from 'react';
-import { SlotPrimitive } from '@/primitives/Slot.js';
+import { Slot } from '@/radix/Slot.js';
 import { cn } from '@/lib/cn.js';
 
 type VisuallyHiddenProps = ComponentPropsWithoutRef<'span'> & {
@@ -17,6 +17,6 @@ export const VisuallyHidden = ({
   className,
   ...rest
 }: VisuallyHiddenProps) => {
-  const Comp = asChild ? SlotPrimitive : 'span';
+  const Comp = asChild ? Slot : 'span';
   return <Comp className={cn('sr-only', className)} {...rest} />;
 };

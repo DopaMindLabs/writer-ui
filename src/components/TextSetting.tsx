@@ -28,9 +28,7 @@ export const TextSetting = ({
     <TextField
       data-testid={testId}
       value={value}
-      onChange={(e) => {
-        onChange(e.target.value);
-      }}
+      onValueChange={onChange}
       onBlur={onCommit}
       onKeyDown={(e) => {
         if (e.key === 'Enter') e.currentTarget.blur();

@@ -1,4 +1,4 @@
-import { Eyebrow } from './Eyebrow.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 
 export const DropOverlay = ({ label, testId }: { label: string; testId?: string }) => (
   <div

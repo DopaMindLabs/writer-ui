@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Eyebrow } from './Eyebrow.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 import { TypographyP } from '@/components/typography/index.js';
 
 

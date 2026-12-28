@@ -1,16 +1,16 @@
 import { ChevronLeft, ChevronRight } from '@/icons/index.js';
+import { BlobImage } from '@/elements/BlobImage.js';
+import type { LightboxImage } from '@/components/ImageLightbox.js';
 import { IconButton } from '@/components/IconButton.js';
 
 export const LightboxStage = ({
-  url,
-  name,
+  image,
   canPage,
   previousLabel,
   nextLabel,
   onPage,
 }: {
-  url: string | null;
-  name: string | undefined;
+  image?: LightboxImage;
   canPage: boolean;
   previousLabel: string;
   nextLabel: string;
@@ -26,10 +26,10 @@ export const LightboxStage = ({
         className="absolute left-1 z-10 bg-paper/80 text-ink-3 hover:bg-paper hover:text-ink"
       />
     )}
-    {url ? (
-      <img
-        src={url}
-        alt={name ?? ''}
+    {image ? (
+      <BlobImage
+        blob={image.blob}
+        alt={image.name}
         data-testid="image-lightbox-image"
         className="max-h-[min(80vh,calc(90vh-5rem))] max-w-[88vw] object-contain"
       />

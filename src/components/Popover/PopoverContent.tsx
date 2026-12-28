@@ -1,17 +1,14 @@
 import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
-import {
-  PopoverPrimitiveContent,
-  PopoverPrimitivePortal,
-} from '@/primitives/Popover.js';
+import * as RadixPopover from '@/radix/Popover.js';
 import { overlayFadeClass } from '@/components/overlayStyles.js';
 
 export const PopoverContent = forwardRef<
-  React.ComponentRef<typeof PopoverPrimitiveContent>,
-  React.ComponentPropsWithoutRef<typeof PopoverPrimitiveContent>
+  React.ComponentRef<typeof RadixPopover.Content>,
+  React.ComponentPropsWithoutRef<typeof RadixPopover.Content>
 >(({ className, align = 'start', sideOffset = 6, ...props }, ref) => (
-  <PopoverPrimitivePortal>
-    <PopoverPrimitiveContent
+  <RadixPopover.Portal>
+    <RadixPopover.Content
       ref={ref}
       align={align}
       sideOffset={sideOffset}
@@ -23,6 +20,6 @@ export const PopoverContent = forwardRef<
       )}
       {...props}
     />
-  </PopoverPrimitivePortal>
+  </RadixPopover.Portal>
 ));
-PopoverContent.displayName = PopoverPrimitiveContent.displayName;
+PopoverContent.displayName = RadixPopover.Content.displayName;

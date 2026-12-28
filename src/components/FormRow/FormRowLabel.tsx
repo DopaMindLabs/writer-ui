@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Label } from '@/components/Label.js';
+import { Label } from '@/elements/Label.js';
 
 interface FormRowLabelProps {
   label: ReactNode;

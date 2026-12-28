@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SkipLink } from './SkipLink';
-import { Eyebrow } from './Eyebrow';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 
 const meta = {
   title: 'Accessibility/SkipLink',

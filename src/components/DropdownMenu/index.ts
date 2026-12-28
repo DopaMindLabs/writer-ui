@@ -1,9 +1,9 @@
 export {
-  DropdownMenuPrimitiveRoot as DropdownMenu,
-  DropdownMenuPrimitiveTrigger as DropdownMenuTrigger,
-  DropdownMenuPrimitivePortal as DropdownMenuPortal,
-  DropdownMenuPrimitiveSub as DropdownMenuSub,
-} from '@/primitives/DropdownMenu.js';
+  Root as DropdownMenu,
+  Trigger as DropdownMenuTrigger,
+  Portal as DropdownMenuPortal,
+  Sub as DropdownMenuSub,
+} from '@/radix/DropdownMenu.js';
 export { DropdownMenuContent } from './DropdownMenuContent.js';
 export { DropdownMenuItem } from './DropdownMenuItem.js';
 export { DropdownMenuSubTrigger } from './DropdownMenuSubTrigger.js';

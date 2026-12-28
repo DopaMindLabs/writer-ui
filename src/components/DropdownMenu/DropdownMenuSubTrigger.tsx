@@ -1,20 +1,20 @@
 import { forwardRef } from 'react';
 import { cn } from '@/lib/cn.js';
 import { ChevronRight } from '@/icons/index.js';
-import { DropdownMenuPrimitiveSubTrigger } from '@/primitives/DropdownMenu.js';
+import * as RadixDropdownMenu from '@/radix/DropdownMenu.js';
 import { menuItemClass } from '@/components/menuStyles.js';
 
 export const DropdownMenuSubTrigger = forwardRef<
-  React.ComponentRef<typeof DropdownMenuPrimitiveSubTrigger>,
-  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitiveSubTrigger>
+  React.ComponentRef<typeof RadixDropdownMenu.SubTrigger>,
+  React.ComponentPropsWithoutRef<typeof RadixDropdownMenu.SubTrigger>
 >(({ className, children, ...props }, ref) => (
-  <DropdownMenuPrimitiveSubTrigger
+  <RadixDropdownMenu.SubTrigger
     ref={ref}
     className={cn(menuItemClass, className)}
     {...props}
   >
     {children}
     <ChevronRight className="ml-auto h-3.5 w-3.5 shrink-0 text-ink-3" aria-hidden />
-  </DropdownMenuPrimitiveSubTrigger>
+  </RadixDropdownMenu.SubTrigger>
 ));
-DropdownMenuSubTrigger.displayName = DropdownMenuPrimitiveSubTrigger.displayName;
+DropdownMenuSubTrigger.displayName = RadixDropdownMenu.SubTrigger.displayName;

@@ -1,4 +1,5 @@
 import { type ReactNode } from 'react';
+import { Anchor } from '@/elements/Anchor.js';
 import { cn } from '@/lib/cn.js';
 
 export const SkipLink = ({
@@ -10,7 +11,7 @@ export const SkipLink = ({
   children: ReactNode;
   className?: string;
 }) => (
-  <a
+  <Anchor
     href={`#${targetId}`}
     className={cn(
       'sr-only',
@@ -22,5 +23,5 @@ export const SkipLink = ({
     )}
   >
     {children}
-  </a>
+  </Anchor>
 );

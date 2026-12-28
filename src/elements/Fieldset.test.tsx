@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
-import { Fieldset } from './Fieldset';
-import { FormRow } from './FormRow';
-import { TextField } from './TextField';
+import { Fieldset } from './Fieldset.js';
+import { FormRow } from '@/components/FormRow.js';
+import { TextField } from '@/components/TextField.js';
 
 it('groups related fields under an accessible name', () => {
   render(

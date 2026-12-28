@@ -3,7 +3,7 @@ import { Link } from './Link.js';
 import { menuItemRecipe } from './MenuItem.recipe.js';
 import { PopoverClose } from '@/components/Popover/index.js';
 import type { PopoverMenuItemProps } from './PopoverMenuItem.types.js';
-import { ButtonBase } from './ButtonBase.js';
+import { ButtonBase } from '@/elements/ButtonBase.js';
 
 export const PopoverMenuItem = ({
   children, href, onClick, badge, kbd, danger, muted, disabled, testId,

@@ -1,7 +1,7 @@
 import { forwardRef, type ReactNode } from 'react';
 import { cn } from '@/lib/cn.js';
 import type { IconSource } from '@/icons/Icon.js';
-import { ButtonBase, type ButtonBaseProps } from './ButtonBase.js';
+import { ButtonBase, type ButtonBaseProps } from '@/elements/ButtonBase.js';
 import { menuItemRecipe } from './MenuItem.recipe.js';
 import { MenuItemContent } from './MenuItemContent.js';
 

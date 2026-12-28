@@ -1,10 +1,12 @@
-import { forwardRef, type AnchorHTMLAttributes } from 'react';
+import { forwardRef } from 'react';
 import {
   NavLink as RouterNavLink,
   Link as RouterLink,
   type LinkProps as RouterLinkProps,
   type NavLinkProps as RouterNavLinkProps,
 } from 'react-router-dom';
+import { Anchor, type AnchorProps } from '@/elements/Anchor.js';
+import { blockedActivation, isAriaDisabled } from '@/elements/activation.js';
 import { cn } from '@/lib/cn.js';
 import { buttonRecipe } from './Button.recipe.js';
 import { type ButtonKind, type ButtonSize } from './Button.js';
@@ -24,12 +26,7 @@ type InternalLinkProps = CommonProps &
     href?: never;
   };
 
-type ExternalLinkProps = CommonProps &
-  Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'className' | 'href'> & {
-    href: string;
-    to?: never;
-    external?: boolean;
-  };
+type ExternalLinkProps = CommonProps & AnchorProps & { to?: never };
 
 export type LinkProps = InternalLinkProps | ExternalLinkProps;
 
@@ -45,8 +42,11 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>((props, ref) => {
   } = props;
   const baseClasses = kind ? buttonRecipe({ kind, size }) : undefined;
 
-  if ('to' in rest && rest.to !== undefined) {
-    const { to, ...routerRest } = rest as InternalLinkProps;
+  if (rest.to !== undefined) {
+    const { to, ...routerRest } = rest;
+    const linkProps = isAriaDisabled(routerRest['aria-disabled'])
+      ? { ...routerRest, ...blockedActivation }
+      : routerRest;
     const hasActiveBehavior =
       activeClassName !== undefined || activeKind !== undefined;
 
@@ -65,7 +65,7 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>((props, ref) => {
               isActive ? activeClassName : undefined,
             )
           }
-          {...(routerRest as Omit<RouterNavLinkProps, 'to' | 'className' | 'end'>)}
+          {...linkProps}
         />
       );
     }
@@ -75,23 +75,11 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>((props, ref) => {
         ref={ref}
         to={to}
         className={cn(baseClasses, className)}
-        {...routerRest}
+        {...linkProps}
       />
     );
   }
 
-  const { external, href, target, rel, ...anchorRest } =
-    rest as ExternalLinkProps;
-  const isExternal = external ?? /^https?:\/\//.test(href);
-  return (
-    <a
-      ref={ref}
-      href={href}
-      target={target ?? (isExternal ? '_blank' : undefined)}
-      rel={rel ?? (isExternal ? 'noopener noreferrer' : undefined)}
-      className={cn(baseClasses, className)}
-      {...anchorRest}
-    />
-  );
+  return <Anchor ref={ref} {...rest} className={cn(baseClasses, className)} />;
 });
 Link.displayName = 'Link';

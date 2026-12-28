@@ -61,9 +61,11 @@ Set `data-theme` on the document element so menus, dialogs and tooltips mounted 
 
 - Use `Button` or `IconButton` for standard actions. Build custom actions such as chips, switches and clickable cards on `ButtonBase`. It owns the native button, keyboard focus and the default `type="button"`. Set `type="submit"` for form submission.
 - Use `disabled` to skip a control in the tab order. Use `aria-disabled` to keep it focusable so users can discover an unavailable action. Both block activation. Use `asChild` to keep a link's navigation semantics when it takes button or menu styling.
-- Build text inputs on `TextField`. Use the bare variant when the containing row draws the field line. Use `Label` for field labels and its secondary variant for the lighter labels beside controls.
+- Use `TextField` for text entry. Use the bare variant when the surrounding row draws the field line. Use `Label` for field labels and its secondary variant for lighter labels beside controls.
+- `Input`, `TextField`, `TextArea`, `SearchField` and `Select` accept `onValueChange` for the string value and `onChange` for the native React event. Clearing a search reports an empty string. Use `onClear` for any additional work.
+- Inside the library, [InputBase](../src/elements/InputBase.tsx) renders every native input. Checkboxes and radio buttons keep their checked state and file pickers use `FileInput` to support selecting the same file again. Use [Anchor](../src/elements/Anchor.tsx) for plain links, `Link` for routing and `BlobImage` for images backed by object URLs.
 - `NativeSelect` accepts options, reports the selected value via `onValueChange` and keeps the browser's picker. Use the edit or compact variant. For a repeatable command, pass a placeholder and control the value with an empty string.
-- `FileInputTrigger` supplies the click handler and resets the input so the user can choose the same file again. Pass the selected files to the app through `onPick`. Give the input an `aria-label` to make it available to assistive technology alongside the trigger.
+- `FileInputTrigger` opens the picker from a custom control. Pass the selected files to the app through `onPick`. Give the input an `aria-label` to make it available to assistive technology alongside the trigger.
 
 - Use a primary button for the main action. Choose a secondary or ghost button for supporting actions. Give every icon-only button an accessible name. Keep a visible focus indicator and check disabled states.
 - Text fields and selects have a line underneath. A framed text area has a full border. Both keep the error colour during keyboard focus, with a separate outline to show focus.
@@ -93,7 +95,7 @@ Pass an [action or destination name](../src/icons/iconNames.ts) to `IconButton`,
 
 Use `InspectorRail` and `InspectorPanel` for the collapsed and expanded inspector. Share the same list of `{ id, label }` items, active ID and selection handler between them. The rail recognises `outline`, `info`, `history` and `actions`. For a custom section ID, supply an explicit `icon`. The host supplies the panel contents.
 
-Writer UI owns the Lucide dependency. Add each Lucide icon used by Writer, Paper, PDF or Writer UI to the alphabetical list in [src/libs/icons.ts](../src/libs/icons.ts). Apps can import these components from `@dopamindlabs/writer-ui/icons`. Use Lucide's current name for each one, and list it once. Register shared actions in [iconNames.ts](../src/icons/iconNames.ts).
+Writer UI owns the Lucide dependency. Add each Lucide icon used by Writer, Paper, PDF or Writer UI to the alphabetical list in [src/icons/lucide.ts](../src/icons/lucide.ts). Apps can import these components from `@dopamindlabs/writer-ui/icons`. Use Lucide's current name for each one, and list it once. Register shared actions in [iconNames.ts](../src/icons/iconNames.ts).
 
 Give each custom symbol its own file under `src/icons/` and re-export it from [the icon catalogue](../src/icons/index.ts). Follow [StrokeSample](../src/icons/StrokeSample.tsx) to define the artwork with `createLucideIcon` on a 24 × 24 grid. Inherit colour, size and stroke width from the control. Check it in Storybook under **Foundations → InterfaceIcons**.
 

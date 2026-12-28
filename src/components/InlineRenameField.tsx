@@ -2,7 +2,7 @@ import { useId, type KeyboardEvent } from 'react';
 import { StatusGlyph } from './StatusGlyph.js';
 import { TextField } from './TextField.js';
 import { cn } from '@/lib/cn.js';
-import { eyebrowRecipe } from './Eyebrow.recipe.js';
+import { eyebrowRecipe } from '@/elements/Eyebrow.recipe.js';
 
 interface InlineRenameFieldProps {
   label: string;
@@ -28,7 +28,7 @@ export const InlineRenameField = ({
         error={hasError}
         autoFocus
         value={value}
-        onChange={(event) => { onChange(event.target.value); }}
+        onValueChange={onChange}
         onBlur={onCommit}
         onFocus={(event) => { event.currentTarget.select(); }}
         onKeyDown={onKeyDown}

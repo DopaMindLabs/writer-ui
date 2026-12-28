@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import type { SelectOption } from './NativeSelect';
+import type { SelectOption } from '@/elements/NativeSelect.js';
 import { Select } from './Select';
-import { Eyebrow } from './Eyebrow';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 
 const THEMES: SelectOption[] = [
   { value: 'light', label: 'Light' },
