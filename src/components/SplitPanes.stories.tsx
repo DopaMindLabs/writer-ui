@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Button } from './Button.js';
-import { InspectorPanel, InspectorRail } from './InspectorRail.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
+import { InfoIcon, ListIcon } from '@/elements/icons/index.js';
+import { InspectorPanel } from './InspectorPanel.js';
+import { InspectorRail } from './InspectorRail.js';
 import { SplitPanes } from './SplitPanes.js';
 
 const meta = { title: 'Layout/SplitPanes', component: SplitPanes } satisfies Meta<typeof SplitPanes>;
@@ -12,8 +15,8 @@ const Workspace = () => {
   const [active, setActive] = useState<'info' | 'outline'>('info');
   const [mode, setMode] = useState<'icons' | 'open' | 'closed'>('icons');
   const items = [
-    { id: 'info', label: 'Details' },
-    { id: 'outline', label: 'Outline' },
+    { id: 'info', icon: InfoIcon, label: 'Details' },
+    { id: 'outline', icon: ListIcon, label: 'Outline' },
   ] as const;
   return (
     <div className="flex h-96 w-full border border-rule bg-paper text-ink">
@@ -22,8 +25,8 @@ const Workspace = () => {
         onChange={setValue}
         dividerLabel="Resize panes"
         leftHeader="Draft"
-        leftContent={<p className="p-6">Drag the divider or use the arrow keys to resize.</p>}
-        rightHeader="Notes"
+        leftContent={<p className="p-6 text-body">Drag the divider or use the arrow keys to resize.</p>}
+        rightHeader={<Eyebrow>Notes</Eyebrow>}
         rightContent={mode === 'closed' && <Button onClick={() => { setMode('icons'); }}>Show inspector</Button>}
         aside={mode === 'icons' ? (
           <InspectorRail
@@ -44,7 +47,7 @@ const Workspace = () => {
             collapseLabel="Collapse"
             onCollapse={() => { setMode('icons'); }}
           >
-            <p>{items.find((item) => item.id === active)?.label}</p>
+            <p className="p-4 text-body-sm text-ink-2">{items.find((item) => item.id === active)?.label}</p>
           </InspectorPanel>
         )}
       />

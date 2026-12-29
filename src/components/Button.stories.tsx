@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Eyebrow } from './Eyebrow';
-import { Button, type ButtonKind, type ButtonSize } from './Button';
+import { Eyebrow } from '@/elements/Eyebrow.js';
+import { Button, type ButtonKind, type ButtonSize } from './Button.js';
 
 const meta = {
-  title: 'Atoms/Button',
+  title: 'Forms/Button',
   component: Button,
   args: { children: 'Continue reading →' },
   argTypes: {

@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { SearchableMenuList, type SearchableMenuItem } from './SearchableMenuList';
+import { SearchableMenuList, type SearchableMenuItem } from './SearchableMenuList.js';
 
 const ITEMS: SearchableMenuItem[] = [
   { id: 'a', label: 'Manuscript' },
@@ -16,6 +16,7 @@ const renderList = (overrides: Partial<Parameters<typeof SearchableMenuList>[0]>
       onSelect={onSelect}
       label="Search sections"
       placeholder="Search sections…"
+      clearLabel="Clear search"
       emptyLabel="No sections found"
       data-testid="picker"
       {...overrides}

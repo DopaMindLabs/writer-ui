@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { PillToggle } from './PillToggle';
+import { PillToggle } from './PillToggle.js';
 
 const meta = {
   title: 'Atoms/PillToggle',

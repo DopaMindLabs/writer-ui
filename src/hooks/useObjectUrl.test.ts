@@ -1,5 +1,5 @@
 import { renderHook } from '@testing-library/react';
-import { useObjectUrl } from './useObjectUrl';
+import { useObjectUrl } from './useObjectUrl.js';
 
 describe('useObjectUrl', () => {
   it('returns null when no blob is given', () => {

@@ -1,6 +1,6 @@
-import { forwardRef, type KeyboardEvent } from 'react';
+import { forwardRef, type KeyboardEvent } from '@/libs/react.js';
 import { TextField } from './TextField.js';
-import { cn } from '@/lib/cn.js';
+import { cn } from '@/utils/cn.js';
 
 interface SidebarInputProps {
   label: string;
@@ -28,13 +28,13 @@ export const SidebarInput = forwardRef<HTMLInputElement, SidebarInputProps>(
           ref={ref}
           variant="bare"
           value={value}
-          onChange={(e) => { onChange(e.target.value); }}
+          onValueChange={onChange}
           onKeyDown={onKeyDown}
           onBlur={onBlur}
           placeholder={placeholder}
           aria-label={label}
           data-testid={testId}
-          className="flex-1 text-[13px]"
+          className="flex-1 text-control"
         />
       </div>
     );

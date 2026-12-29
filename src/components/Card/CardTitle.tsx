@@ -1,5 +1,5 @@
-import { forwardRef, type HTMLAttributes } from 'react';
-import { cn } from '@/lib/cn.js';
+import { forwardRef, type HTMLAttributes } from '@/libs/react.js';
+import { cn } from '@/utils/cn.js';
 
 export const CardTitle = forwardRef<
   HTMLDivElement,
@@ -7,7 +7,7 @@ export const CardTitle = forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn('font-serif text-base font-normal leading-tight', className)}
+    className={cn('text-card-title', className)}
     {...props}
   />
 ));

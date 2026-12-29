@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { palettes } from '@/palettes.js';
-import { Swatch } from './Swatch';
+import { Swatch } from './Swatch.js';
 
 const colours = {
   Orange: palettes.light['presence-1'],

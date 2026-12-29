@@ -1,16 +1,9 @@
-import { useCallback, useEffect } from 'react';
-import {
-  DialogPrimitiveContent,
-  DialogPrimitiveDescription,
-  DialogPrimitiveOverlay,
-  DialogPrimitivePortal,
-  DialogPrimitiveRoot,
-  DialogPrimitiveTitle,
-} from './dialog.primitives.js';
-import { useObjectUrl } from '@/hooks/useObjectUrl.js';
-import { cn } from '@/lib/cn.js';
+import { useCallback, useEffect } from '@/libs/react.js';
+import { Dialog, DialogDescription, DialogSurface, DialogTitle } from '@/elements/Dialog/index.js';
+import { cn } from '@/utils/cn.js';
 import { LightboxHeader } from '@/components/ImageLightbox/LightboxHeader.js';
 import { LightboxStage } from '@/components/ImageLightbox/LightboxStage.js';
+import { overlayFadeClass } from '@/elements/overlayStyles.js';
 
 export interface LightboxImage {
   blob: Blob;
@@ -23,6 +16,11 @@ export interface ImageLightboxProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onIndexChange?: (index: number) => void;
+  /** Accessible description, and the accessible name when there is no image. */
+  description: string;
+  closeLabel: string;
+  previousLabel: string;
+  nextLabel: string;
 }
 
 const useArrowKeyPaging = (
@@ -41,14 +39,10 @@ const useArrowKeyPaging = (
 };
 
 export const ImageLightbox = ({
-  images,
-  index,
-  open,
-  onOpenChange,
-  onIndexChange,
+  images, index, open, onOpenChange, onIndexChange,
+  description, closeLabel, previousLabel, nextLabel,
 }: ImageLightboxProps) => {
   const current = images.at(index);
-  const url = useObjectUrl(current?.blob ?? null);
   const count = images.length;
   const canPage = count > 1 && Boolean(onIndexChange);
 
@@ -63,37 +57,44 @@ export const ImageLightbox = ({
   useArrowKeyPaging(open && canPage, go);
 
   return (
-    <DialogPrimitiveRoot open={open} onOpenChange={onOpenChange}>
-      <DialogPrimitivePortal>
-        <DialogPrimitiveOverlay className="fixed inset-0 z-50 bg-scrim data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
-        <DialogPrimitiveContent
-          data-testid="image-lightbox"
-          className={cn(
-            'fixed left-1/2 top-1/2 z-50 flex max-h-[90vh] max-w-[92vw] -translate-x-1/2 -translate-y-1/2 flex-col border border-rule bg-paper p-2 shadow-overlay-dialog',
-            'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
-          )}
-        >
-          <DialogPrimitiveTitle className="sr-only">
-            {current?.name ?? 'Image'}
-          </DialogPrimitiveTitle>
-          <DialogPrimitiveDescription className="sr-only">
-            Full-size image preview.
-          </DialogPrimitiveDescription>
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogSurface
+        data-testid="image-lightbox"
+        className={cn(
+          'flex max-h-[90vh] max-w-[92vw] flex-col p-2',
+          overlayFadeClass,
+        )}
+      >
+        <DialogTitle className="sr-only">
+          {current?.name ?? description}
+        </DialogTitle>
+        <DialogDescription className="sr-only">
+          {description}
+        </DialogDescription>
 
-          <LightboxHeader name={current?.name} onClose={() => { onOpenChange(false); }} />
-          <LightboxStage url={url} name={current?.name} canPage={canPage} onPage={go} />
+        <LightboxHeader
+          name={current?.name}
+          closeLabel={closeLabel}
+          onClose={() => { onOpenChange(false); }}
+        />
+        <LightboxStage
+          image={current}
+          canPage={canPage}
+          previousLabel={previousLabel}
+          nextLabel={nextLabel}
+          onPage={go}
+        />
 
-          {count > 1 && (
-            <div
-              data-testid="image-lightbox-counter"
-              aria-live="polite"
-              className="pt-1 text-center font-sans text-[12px] text-ink-3"
-            >
-              {index + 1} / {count}
-            </div>
-          )}
-        </DialogPrimitiveContent>
-      </DialogPrimitivePortal>
-    </DialogPrimitiveRoot>
+        {count > 1 && (
+          <div
+            data-testid="image-lightbox-counter"
+            aria-live="polite"
+            className="pt-1 text-center writer-caption"
+          >
+            {index + 1} / {count}
+          </div>
+        )}
+      </DialogSurface>
+    </Dialog>
   );
 };

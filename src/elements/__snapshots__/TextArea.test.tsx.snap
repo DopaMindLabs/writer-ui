@@ -1,0 +1,42 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TextArea > snapshot > should match the snapshot across all variants 1`] = `
+<div>
+  <div>
+    <textarea
+      class="writer-field text-body writer-field-frame"
+      data-testid="ta-snap-rest"
+      placeholder="rest"
+      rows="4"
+    />
+    <textarea
+      class="writer-field text-body writer-field-frame"
+      data-testid="ta-snap-filled"
+      rows="4"
+    >
+      filled
+    </textarea>
+    <textarea
+      class="writer-field text-body writer-field-frame"
+      data-testid="ta-snap-disabled"
+      disabled=""
+      rows="4"
+    />
+    <textarea
+      aria-invalid="true"
+      class="writer-field text-body writer-field-frame"
+      data-testid="ta-snap-error"
+      rows="4"
+    >
+      bad
+    </textarea>
+    <textarea
+      class="writer-field text-body"
+      data-testid="ta-snap-bare"
+      rows="4"
+    >
+      bare
+    </textarea>
+  </div>
+</div>
+`;

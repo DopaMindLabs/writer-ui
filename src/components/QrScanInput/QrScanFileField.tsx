@@ -1,4 +1,6 @@
-import { useId } from 'react';
+import { useId } from '@/libs/react.js';
+import { FileInput } from '@/elements/FileInput.js';
+import { Label } from '@/elements/Label.js';
 import type { QrScanner } from './QrScanner.js';
 
 /**
@@ -26,8 +28,7 @@ export const QrScanFileField = ({
 }: QrScanFileFieldProps) => {
   const fieldId = useId();
 
-  const read = async (file: File | undefined): Promise<void> => {
-    if (!file) return;
+  const scanPhoto = async (file: File): Promise<void> => {
     onProblem(null);
     try {
       const found = await scanner.scanImage(file);
@@ -43,16 +44,14 @@ export const QrScanFileField = ({
 
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={fieldId} className="text-caption text-ink-2">
+      <Label htmlFor={fieldId} variant="secondary" className="text-caption">
         {label}
-      </label>
-      <input
+      </Label>
+      <FileInput
         id={fieldId}
-        type="file"
         accept="image/*"
-        onChange={(event) => {
-          void read(event.target.files?.[0]);
-        }}
+        className="text-control text-ink-3 file:mr-3 file:border file:border-ink file:bg-transparent file:px-3 file:py-1 file:text-caption file:font-medium file:text-ink"
+        onPick={([photo]) => { void scanPhoto(photo); }}
       />
     </div>
   );

@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { QrScanner } from './QrScanner.js';
-import { QrScanCameraField } from './QrScanCameraField';
-import { CAMERA_CONSTRAINTS } from './useCameraScan';
+import { QrScanCameraField } from './QrScanCameraField.js';
+import { CAMERA_CONSTRAINTS } from './useCameraScan.js';
 
 /**
  * The camera path, driven without a camera. `getUserMedia` is injected, so these

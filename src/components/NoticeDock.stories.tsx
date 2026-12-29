@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { InlineBanner } from './InlineBanner';
-import { NoticeDock } from './NoticeDock';
+import { InlineBanner } from './InlineBanner.js';
+import { NoticeDock } from './NoticeDock.js';
 
 const meta = {
-  title: 'Overlays/NoticeDock',
+  title: 'Status/NoticeDock',
   component: NoticeDock,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof NoticeDock>;
@@ -25,5 +25,12 @@ export const WithABanner: Story = {
   },
 };
 
-/** Plain text, to show the dock's own footprint rather than a banner's. */
-export const Bare: Story = { args: { children: 'A quiet notice.' } };
+export const WithError: Story = {
+  args: {
+    children: (
+      <InlineBanner kind="error" title="Backup failed" action="Try again">
+        The folder could not be reached.
+      </InlineBanner>
+    ),
+  },
+};

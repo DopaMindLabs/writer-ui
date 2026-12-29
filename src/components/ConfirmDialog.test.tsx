@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
-import { ConfirmDialog } from './ConfirmDialog';
+import { ConfirmDialog } from './ConfirmDialog.js';
 
 const Harness = ({ onConfirm }: { onConfirm: () => void }) => {
   const [open, setOpen] = useState(true);
@@ -13,6 +13,7 @@ const Harness = ({ onConfirm }: { onConfirm: () => void }) => {
       description="This cannot be undone."
       confirmLabel="Delete"
       cancelLabel="Cancel"
+      closeLabel="Close"
       confirmKind="dangerous"
       onConfirm={onConfirm}
     />

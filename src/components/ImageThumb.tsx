@@ -1,9 +1,10 @@
-import { forwardRef, type HTMLAttributes } from 'react';
-import { cva, type VariantProps } from '@/lib/variants.js';
-import { cn } from '@/lib/cn.js';
-import { X } from '@/icons/index.js';
-import { useObjectUrl } from '@/hooks/useObjectUrl.js';
+import { forwardRef, type HTMLAttributes } from '@/libs/react.js';
+import { cva, type VariantProps } from '@/libs/variants.js';
+import { cn } from '@/utils/cn.js';
+import { BlobImage } from '@/elements/BlobImage.js';
 import { IconButton } from './IconButton.js';
+import { CloseIcon } from '@/elements/icons/index.js';
+import { ButtonBase } from '@/elements/ButtonBase.js';
 
 const imageThumbRecipe = cva(
   'group/thumb relative inline-flex shrink-0 overflow-hidden border border-rule bg-paper-2',
@@ -18,42 +19,49 @@ const imageThumbRecipe = cva(
   },
 );
 
-export interface ImageThumbProps
+interface ImageThumbBaseProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'children'>,
     VariantProps<typeof imageThumbRecipe> {
   blob: Blob;
   name: string;
-  onRemove?: () => void;
   removeTestId?: string;
-  onOpen?: () => void;
   openTestId?: string;
 }
 
+type OpenProps =
+  | { onOpen: () => void; openLabel: string }
+  | { onOpen?: undefined; openLabel?: undefined };
+type RemoveProps =
+  | { onRemove: () => void; removeLabel: string }
+  | { onRemove?: undefined; removeLabel?: undefined };
+
+export type ImageThumbProps = ImageThumbBaseProps & OpenProps & RemoveProps;
+
 export const ImageThumb = forwardRef<HTMLDivElement, ImageThumbProps>(
   (
-    { blob, name, size, onRemove, removeTestId, onOpen, openTestId, className, ...props },
+    {
+      blob, name, size, onRemove, removeLabel, removeTestId, onOpen, openLabel, openTestId,
+      className, ...props
+    },
     ref,
   ) => {
-    const url = useObjectUrl(blob);
+    const image = <BlobImage blob={blob} alt={name} className="h-full w-full object-cover" />;
     return (
       <div ref={ref} className={cn(imageThumbRecipe({ size }), className)} {...props}>
-        {url && onOpen ? (
-          <button
-            type="button"
+        {onOpen ? (
+          <ButtonBase
             onClick={onOpen}
-            aria-label={`View ${name}`}
+            aria-label={openLabel}
             data-testid={openTestId}
-            className="h-full w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
+            className="h-full w-full cursor-zoom-in"
           >
-            <img src={url} alt={name} className="h-full w-full object-cover" />
-          </button>
-        ) : url ? (
-          <img src={url} alt={name} className="h-full w-full object-cover" />
-        ) : null}
+            {image}
+          </ButtonBase>
+        ) : image}
         {onRemove ? (
           <IconButton
-            icon={X}
-            label={`Remove ${name}`}
+            icon={CloseIcon}
+            label={removeLabel}
             buttonSize="sm"
             iconSize="xs"
             onClick={onRemove}

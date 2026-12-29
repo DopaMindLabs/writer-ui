@@ -1,7 +1,7 @@
 import userEvent from '@testing-library/user-event';
 import { fireEvent } from '@testing-library/react';
 import { render, screen } from '@testing-library/react';
-import { FileInputTrigger } from './FileInputTrigger';
+import { FileInputTrigger } from './FileInputTrigger.js';
 
 const renderTrigger = (props: Partial<Parameters<typeof FileInputTrigger>[0]> = {}) => {
   const onPick = props.onPick ?? vi.fn();

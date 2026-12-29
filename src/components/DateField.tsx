@@ -1,4 +1,4 @@
-import { forwardRef, type ChangeEvent, type InputHTMLAttributes } from 'react';
+import { forwardRef, type InputHTMLAttributes } from '@/libs/react.js';
 import { TextField } from './TextField.js';
 
 const pad = (value: number): string => String(value).padStart(2, '0');
@@ -32,15 +32,12 @@ export interface DateFieldProps
 
 export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
   ({ value, onChange, min, max, ...rest }, ref) => {
-    const handleChange = (event: ChangeEvent<HTMLInputElement>): void => {
-      onChange(fromInputValue(event.target.value));
-    };
     return (
       <TextField
         ref={ref}
         type="date"
         value={toInputValue(value)}
-        onChange={handleChange}
+        onValueChange={(date) => { onChange(fromInputValue(date)); }}
         min={min !== undefined ? toInputValue(min) : undefined}
         max={max !== undefined ? toInputValue(max) : undefined}
         {...rest}

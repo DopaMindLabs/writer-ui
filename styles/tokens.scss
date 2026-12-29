@@ -1,0 +1,51 @@
+@use '@/palettes';
+@use '@/controls' as ui;
+
+@include palettes.themes;
+
+:root {
+  @include ui.controls(ui.$defaults);
+
+  --reading-scale: 1;
+  --reading-leading-scale: 1;
+  --focus-ring-width: 1px;
+  --motion-duration: 150ms;
+
+  // Only floating surfaces cast a shadow.
+  --shadow-overlay-tooltip: 0 4px 14px rgb(var(--shadow-overlay-rgb) / 0.1), 0 1px 2px rgb(var(--shadow-overlay-rgb) / 0.05);
+  --shadow-overlay-popover: 0 8px 28px rgb(var(--shadow-overlay-rgb) / 0.09), 0 1px 3px rgb(var(--shadow-overlay-rgb) / 0.05);
+  --shadow-overlay-dialog: 0 18px 50px rgb(var(--shadow-overlay-rgb) / 0.14), 0 2px 8px rgb(var(--shadow-overlay-rgb) / 0.06);
+  --shadow-overlay-drawer: -18px 0 50px rgb(var(--shadow-overlay-rgb) / 0.12);
+  --shadow-overlay-drawer-start: 18px 0 50px rgb(var(--shadow-overlay-rgb) / 0.12);
+  --shadow-overlay-sheet: 0 -14px 40px rgb(var(--shadow-overlay-rgb) / 0.12);
+}
+
+:root, [data-theme] {
+  @include ui.controls(ui.$colours);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) {
+    --motion-duration: 0.01ms;
+  }
+}
+
+[data-motion='reduced'] {
+  --motion-duration: 0.01ms;
+}
+
+[data-theme='dark'] {
+  /* Deeper alpha on the dark ground; the hairline still carries the edge. */
+  --shadow-overlay-tooltip: 0 4px 14px rgb(var(--shadow-overlay-rgb) / 0.4), 0 1px 2px rgb(var(--shadow-overlay-rgb) / 0.3);
+  --shadow-overlay-popover: 0 8px 28px rgb(var(--shadow-overlay-rgb) / 0.45), 0 1px 3px rgb(var(--shadow-overlay-rgb) / 0.3);
+  --shadow-overlay-dialog: 0 18px 50px rgb(var(--shadow-overlay-rgb) / 0.55), 0 2px 8px rgb(var(--shadow-overlay-rgb) / 0.35);
+  --shadow-overlay-drawer: -18px 0 50px rgb(var(--shadow-overlay-rgb) / 0.5);
+  --shadow-overlay-drawer-start: 18px 0 50px rgb(var(--shadow-overlay-rgb) / 0.5);
+  --shadow-overlay-sheet: 0 -14px 40px rgb(var(--shadow-overlay-rgb) / 0.5);
+}
+
+/* Draws the browser's date icon, option list and scrollbars for a dark page. */
+[data-theme='dark'],
+[data-theme='hc-dark'] {
+  color-scheme: dark;
+}

@@ -1,0 +1,18 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TypographyLabel > snapshot > should match the snapshot with and without asChild 1`] = `
+<div>
+  <div>
+    <p
+      class="writer-caption"
+    >
+      Default
+    </p>
+    <h3
+      class="writer-caption"
+    >
+      As child
+    </h3>
+  </div>
+</div>
+`;

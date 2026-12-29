@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
-import { useObjectUrl } from '@/hooks/useObjectUrl.js';
-import { cn } from '@/lib/cn.js';
+import { useEffect, useRef } from '@/libs/react.js';
+import { BlobImage } from '@/elements/BlobImage.js';
+import { cn } from '@/utils/cn.js';
+import { ButtonBase } from '@/elements/ButtonBase.js';
 
 interface PageThumbnailProps {
   readonly label: string;
@@ -19,7 +20,6 @@ export const PageThumbnail = ({
   focusWhenSelected = false,
   onSelect,
 }: PageThumbnailProps) => {
-  const url = useObjectUrl(blob);
   const ref = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -29,21 +29,20 @@ export const PageThumbnail = ({
   }, [focusWhenSelected, selected]);
 
   return (
-    <button
+    <ButtonBase
       ref={ref}
-      type="button"
       aria-label={label}
       aria-current={selected ? 'page' : undefined}
       onClick={onSelect}
       className={cn(
-        'relative h-24 w-16 shrink-0 border bg-paper p-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink',
+        'relative h-24 w-16 shrink-0 border bg-paper p-1',
         selected ? 'border-ink' : 'border-rule hover:border-ink-3',
       )}
     >
-      {url ? <img src={url} alt="" aria-hidden className="h-full w-full object-contain" /> : null}
-      <span className="absolute bottom-1 right-1 bg-paper/90 px-1 font-sans text-[12px] text-ink-3">
+      <BlobImage blob={blob} alt="" aria-hidden className="h-full w-full object-contain" />
+      <span className="absolute bottom-1 right-1 bg-paper/90 px-1 writer-caption">
         {pageNumber}
       </span>
-    </button>
+    </ButtonBase>
   );
 };

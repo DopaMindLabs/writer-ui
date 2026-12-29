@@ -4,7 +4,7 @@ exports[`SearchField > snapshot > should match the snapshot across all variants 
 <div>
   <div>
     <div
-      class="group flex w-full items-center gap-2 border-b border-rule transition-colors focus-within:border-ink"
+      class="writer-field-line flex w-full items-center gap-2"
     >
       <svg
         aria-hidden="true"
@@ -29,14 +29,13 @@ exports[`SearchField > snapshot > should match the snapshot across all variants 
         />
       </svg>
       <input
-        class="block w-full border-0 bg-transparent px-0 py-1.5 font-sans text-[14px] leading-tight text-ink outline-none placeholder:text-ink-4 disabled:cursor-not-allowed disabled:text-ink-4 [&::-webkit-search-cancel-button]:appearance-none"
+        class="writer-field text-field leading-tight writer-field-padded [&::-webkit-search-cancel-button]:appearance-none"
         data-testid="sf-snap-empty"
-        placeholder="search…"
         type="search"
       />
     </div>
     <div
-      class="group flex w-full items-center gap-2 border-b border-rule transition-colors focus-within:border-ink"
+      class="writer-field-line flex w-full items-center gap-2"
     >
       <svg
         aria-hidden="true"
@@ -61,15 +60,14 @@ exports[`SearchField > snapshot > should match the snapshot across all variants 
         />
       </svg>
       <input
-        class="block w-full border-0 bg-transparent px-0 py-1.5 font-sans text-[14px] leading-tight text-ink outline-none placeholder:text-ink-4 disabled:cursor-not-allowed disabled:text-ink-4 [&::-webkit-search-cancel-button]:appearance-none"
+        class="writer-field text-field leading-tight writer-field-padded [&::-webkit-search-cancel-button]:appearance-none"
         data-testid="sf-snap-filled"
-        placeholder="search…"
         type="search"
         value="seed"
       />
       <button
         aria-label="Clear search"
-        class="inline-flex h-5 w-5 shrink-0 items-center justify-center text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink"
+        class="writer-focus-ring writer-icon-button shrink-0"
         data-testid="sf-snap-filled-clear"
         type="button"
       >
@@ -96,7 +94,7 @@ exports[`SearchField > snapshot > should match the snapshot across all variants 
       </button>
     </div>
     <div
-      class="group flex w-full items-center gap-2 border-b border-rule transition-colors focus-within:border-ink bg-paper-2"
+      class="writer-field-line flex w-full items-center gap-2"
     >
       <svg
         aria-hidden="true"
@@ -121,10 +119,9 @@ exports[`SearchField > snapshot > should match the snapshot across all variants 
         />
       </svg>
       <input
-        class="block w-full border-0 bg-transparent px-0 py-1.5 font-sans text-[14px] leading-tight text-ink outline-none placeholder:text-ink-4 disabled:cursor-not-allowed disabled:text-ink-4 [&::-webkit-search-cancel-button]:appearance-none"
+        class="writer-field text-field leading-tight writer-field-padded [&::-webkit-search-cancel-button]:appearance-none"
         data-testid="sf-snap-disabled"
         disabled=""
-        placeholder="search…"
         type="search"
       />
     </div>

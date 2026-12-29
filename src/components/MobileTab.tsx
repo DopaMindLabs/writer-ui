@@ -1,8 +1,9 @@
-import { Icon } from '@/icons/icon.js';
-import { Link } from './Link.js';
-import { cn } from '@/lib/cn.js';
+import { Icon } from '@/elements/Icon.js';
+import { Link } from '@/elements/Link.js';
+import { cn } from '@/utils/cn.js';
 import type { MobileTabItem } from './MobileTabBar.js';
-import { Eyebrow } from './Eyebrow.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
+import { ButtonBase } from '@/elements/ButtonBase.js';
 
 export const MobileTab = ({ item, testId }: { item: MobileTabItem; testId?: string }) => {
   const { active, icon } = item;
@@ -31,14 +32,13 @@ export const MobileTab = ({ item, testId }: { item: MobileTabItem; testId?: stri
     );
   }
   return (
-    <button
+    <ButtonBase
       data-testid={testId}
-      type="button"
       onClick={item.onClick}
       aria-pressed={active}
       className={className}
     >
       {inner}
-    </button>
+    </ButtonBase>
   );
 };

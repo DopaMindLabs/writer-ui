@@ -1,6 +1,6 @@
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
-import { InlineBanner } from './InlineBanner';
+import { InlineBanner } from './InlineBanner.js';
 
 describe('InlineBanner', () => {
   it('announces the title and body as a status', () => {
@@ -29,7 +29,7 @@ describe('InlineBanner', () => {
     const user = userEvent.setup();
     const onDismiss = vi.fn();
     render(
-      <InlineBanner kind="info" dismissible onDismiss={onDismiss}>
+      <InlineBanner kind="info" dismissible dismissLabel="Dismiss" onDismiss={onDismiss}>
         body
       </InlineBanner>,
     );
@@ -63,7 +63,7 @@ describe('InlineBanner', () => {
           <InlineBanner kind="info" action="Reconnect">
             Body copy.
           </InlineBanner>
-          <InlineBanner kind="info" dismissible>
+          <InlineBanner kind="info" dismissible dismissLabel="Dismiss">
             Dismissible body.
           </InlineBanner>
         </div>,

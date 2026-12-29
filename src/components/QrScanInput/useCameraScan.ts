@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from '@/libs/react.js';
 import type { QrScanner } from './QrScanner.js';
 
 /**

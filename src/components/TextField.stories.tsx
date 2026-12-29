@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { TextField } from './TextField';
-import { Eyebrow } from './Eyebrow';
+import { TextField } from './TextField.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 
 const meta = {
   title: 'Forms/TextField',
   component: TextField,
   args: { placeholder: 'title…' },
   argTypes: {
-    variant: { control: 'inline-radio', options: ['baseline', 'bare'] },
+    variant: { control: 'inline-radio', options: ['baseline', 'bare', 'edit'] },
   },
 } satisfies Meta<typeof TextField>;
 
@@ -16,16 +16,19 @@ type Story = StoryObj<typeof meta>;
 
 export const Rest: Story = {};
 export const Filled: Story = { args: { defaultValue: 'On reading slowly' } };
+export const Focused: Story = { args: { defaultValue: 'On reading slowly', autoFocus: true } };
 export const Disabled: Story = { args: { disabled: true } };
 export const Error: Story = {
   args: { 'aria-label': 'Title', defaultValue: 'invalid value', error: true },
 };
 
+export const Edit: Story = { args: { variant: 'edit', defaultValue: 'Chapter title' } };
+
 export const Bare: Story = {
   args: {
     variant: 'bare',
     defaultValue: 'borderless inline edit',
-    className: 'font-serif text-[18px] font-medium',
+    className: 'text-heading font-medium',
   },
 };
 
@@ -38,7 +41,7 @@ export const InlineEdit: Story = {
       <TextField
         variant="bare"
         defaultValue="On reading slowly"
-        className="font-serif text-lg font-medium leading-tight tracking-tight"
+        className="text-heading font-medium"
       />
       <Eyebrow className="pt-4">
         Topbar doc name
@@ -46,7 +49,7 @@ export const InlineEdit: Story = {
       <TextField
         variant="bare"
         defaultValue="The bell-keeper"
-        className="w-40 font-serif text-[14px] font-medium"
+        className="w-40 text-body font-medium"
       />
     </div>
   ),

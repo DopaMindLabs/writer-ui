@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from '@/libs/react.js';
 import { useCoarsePointer } from '@/hooks/useCoarsePointer.js';
-import { cn } from '@/lib/cn.js';
-import { Eyebrow } from './Eyebrow.js';
+import { cn } from '@/utils/cn.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 
 export interface QuickSettingRowProps {
   label: string;
@@ -29,11 +29,11 @@ export const QuickSettingRow = ({
     <div
       className={cn(
         'grid grid-cols-[1fr_auto] items-start gap-3 px-4 py-2.5',
-        divider && 'border-b border-rule/60',
+        divider && 'border-b border-rule-s',
       )}
     >
-      <div className="min-w-0 pt-px">
-        <div className="text-[12px] font-medium text-ink">{label}</div>
+      <div className="pt-px">
+        <div className="text-caption font-medium text-ink">{label}</div>
         {showHint && (
           <Eyebrow className="mt-0.5">
             {hint}

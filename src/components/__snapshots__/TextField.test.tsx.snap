@@ -4,19 +4,19 @@ exports[`TextField > snapshot > should match the snapshot across all variants 1`
 <div>
   <div>
     <input
-      class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 border-rule focus:border-ink"
+      class="writer-field text-field leading-tight writer-field-line writer-field-padded"
       data-testid="tf-snap-rest"
       placeholder="rest"
       type="text"
     />
     <input
-      class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 border-rule focus:border-ink"
+      class="writer-field text-field leading-tight writer-field-line writer-field-padded"
       data-testid="tf-snap-filled"
       type="text"
       value="filled"
     />
     <input
-      class="block w-full font-sans text-[14px] leading-tight transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 bg-paper-2 text-ink-4 border-rule"
+      class="writer-field text-field leading-tight writer-field-line writer-field-padded"
       data-testid="tf-snap-disabled"
       disabled=""
       placeholder="off"
@@ -24,19 +24,19 @@ exports[`TextField > snapshot > should match the snapshot across all variants 1`
     />
     <input
       aria-invalid="true"
-      class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 border-b px-0 py-1.5 border-danger-base"
+      class="writer-field text-field leading-tight writer-field-line writer-field-padded"
       data-testid="tf-snap-error"
       type="text"
       value="bad"
     />
     <input
-      class="block w-full bg-transparent font-sans text-[14px] leading-tight text-ink transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 p-0"
+      class="writer-field text-field leading-tight"
       data-testid="tf-snap-bare"
       type="text"
       value="bare"
     />
     <input
-      class="block w-full font-sans text-[14px] leading-tight transition-colors placeholder:text-ink-4 disabled:cursor-not-allowed border-0 p-0 bg-paper-2 text-ink-4"
+      class="writer-field text-field leading-tight"
       data-testid="tf-snap-bare-disabled"
       disabled=""
       type="text"

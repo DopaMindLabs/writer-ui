@@ -1,0 +1,181 @@
+@use 'sass:meta';
+@use '@/palettes';
+
+@theme inline {
+  @each $name, $value in palettes.$light {
+    --color-#{$name}: var(--#{$name});
+  }
+  --font-sans: var(--writer-font-sans);
+  --font-serif: var(--writer-font-serif);
+  --font-mono: var(--writer-font-mono);
+  --tracking-control: var(--writer-tracking-control);
+}
+
+@layer base {
+  :where(body) {
+    @apply font-sans;
+  }
+}
+
+// Keep every named role available even if it is only used by a host app.
+@mixin text-style($name) {
+  @source inline("text-#{$name}");
+  @utility text-#{$name} {
+    @content;
+  }
+}
+
+@each $role in caption, control, field {
+  @include text-style($role) {
+    font-family: --theme(--font-sans);
+    font-size: var(--writer-text-#{$role});
+  }
+}
+
+@include text-style(body) {
+  font-family: --theme(--font-serif);
+  font-size: var(--writer-text-field);
+  line-height: 1.55;
+}
+
+@include text-style(body-sm) {
+  font-family: --theme(--font-serif);
+  font-size: var(--writer-text-control);
+}
+
+@include text-style(body-xs) {
+  font-family: --theme(--font-serif);
+  font-size: var(--writer-text-caption);
+}
+
+@include text-style(description) {
+  @apply font-serif text-base;
+}
+
+@include text-style(prose) {
+  font-family: --theme(--font-serif);
+  font-size: 1rem;
+  line-height: 1.625;
+
+  @media (width >= theme(--breakpoint-md)) {
+    font-size: var(--writer-text-heading);
+  }
+}
+
+@include text-style(lead) {
+  font-family: --theme(--font-serif);
+  font-size: 17px;
+  line-height: 1.625;
+}
+
+@include text-style(note-sm) {
+  @apply text-body-xs italic;
+}
+
+@include text-style(note) {
+  @apply text-body-sm italic;
+}
+
+@include text-style(note-lg) {
+  font-family: --theme(--font-serif);
+  font-size: var(--writer-text-field);
+  font-style: italic;
+}
+
+@include text-style(quote) {
+  font-family: --theme(--font-serif);
+  font-size: var(--writer-text-heading);
+  font-style: italic;
+}
+
+@include text-style(quote-lg) {
+  font-family: --theme(--font-serif);
+  font-size: 20px;
+  font-style: italic;
+}
+
+@include text-style(card-title) {
+  font-family: --theme(--font-serif);
+  font-size: 1rem;
+  line-height: 1.25;
+  font-weight: 400;
+}
+
+@include text-style(heading) {
+  font-family: --theme(--font-serif);
+  font-size: var(--writer-text-heading);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+@include text-style(title) {
+  font-family: --theme(--font-serif);
+  font-size: var(--writer-text-title);
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.4px;
+}
+
+@include text-style(empty-title) {
+  @apply font-serif text-2xl;
+}
+
+@include text-style(simple-title) {
+  @apply font-serif text-3xl font-normal tracking-tight;
+}
+
+@include text-style(section-title) {
+  font-family: --theme(--font-serif);
+  font-size: 32px;
+  line-height: 1.25;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+@include text-style(page-title) {
+  font-family: --theme(--font-serif);
+  font-size: 1.875rem;
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+
+  @media (width >= theme(--breakpoint-md)) {
+    font-size: 3rem;
+  }
+}
+
+@include text-style(display) {
+  font-family: --theme(--font-serif);
+  font-size: 2.25rem;
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+
+  @media (width >= theme(--breakpoint-md)) {
+    font-size: 3.75rem;
+    letter-spacing: -1.2px;
+  }
+}
+
+@include text-style(code) {
+  font-family: --theme(--font-mono);
+  font-size: 0.85em;
+}
+
+@each $surface in tooltip, popover, dialog, drawer, drawer-start, sheet {
+  @utility shadow-overlay-#{$surface} {
+    box-shadow: var(--shadow-overlay-#{$surface});
+  }
+}
+
+[data-focus='enhanced'] {
+  --focus-ring-width: 2px;
+}
+[data-focus='enhanced'] :focus-visible {
+  outline: var(--focus-ring-width) solid var(--accent);
+  outline-offset: 2px;
+}
+
+@layer components {
+  @include meta.load-css('components');
+}

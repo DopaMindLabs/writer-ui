@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { ReaderPanel, ReaderRail } from './ReaderPanel.js';
-import { Eyebrow } from './Eyebrow.js';
+import { ReaderPanel } from './ReaderPanel.js';
+import { ReaderRail } from './ReaderRail.js';
+import { InfoIcon, PilcrowIcon } from '@/elements/icons/index.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 
 const meta = {
   tags: ['!autodocs'],
@@ -10,7 +12,7 @@ const meta = {
   args: {
     title: 'Highlights & notes',
     count: 6,
-    children: <div className="p-5 font-serif text-[13px] text-ink-2">Panel body</div>,
+    children: <div className="p-5 text-body-sm text-ink-2">Panel body</div>,
   },
   parameters: { layout: 'fullscreen' },
   decorators: [
@@ -40,13 +42,13 @@ export const WithFooter: Story = {
 const Reader = () => {
   const [active, setActive] = useState<'highlights' | 'info' | null>('highlights');
   const items = [
-    { id: 'highlights', label: 'Highlights', count: 6 },
-    { id: 'info', label: 'Document info' },
+    { id: 'highlights', icon: PilcrowIcon, label: 'Highlights', count: 6 },
+    { id: 'info', icon: InfoIcon, label: 'Document info' },
   ] as const;
   const panel = items.find(({ id }) => id === active);
   return (
     <>
-      {panel && <ReaderPanel title={panel.label}><p className="p-5">Panel body</p></ReaderPanel>}
+      {panel && <ReaderPanel title={panel.label}><p className="p-5 text-body-sm text-ink-2">Panel body</p></ReaderPanel>}
       <ReaderRail active={active} onChange={setActive} items={items} />
     </>
   );

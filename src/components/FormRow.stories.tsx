@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { FormRow } from './FormRow';
-import { TextField } from './TextField';
-import { TextArea } from './TextArea';
-import { Select, type SelectOption } from './Select';
-import { Checkbox } from './Checkbox';
-import { RadioRow, type RadioOption } from './RadioRow';
+import { FormRow } from './FormRow.js';
+import { TextField } from './TextField.js';
+import { TextArea } from '@/elements/TextArea.js';
+import type { SelectOption } from '@/elements/NativeSelect.js';
+import { Select } from './Select.js';
+import { Checkbox } from './Checkbox.js';
+import { RadioRow, type RadioOption } from './RadioRow.js';
 
 const THEMES: SelectOption[] = [
   { value: 'light', label: 'Light' },

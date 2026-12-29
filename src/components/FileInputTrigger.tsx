@@ -1,4 +1,5 @@
-import { useRef, type ChangeEvent, type ReactNode } from 'react';
+import { useRef, type ReactNode } from '@/libs/react.js';
+import { FileInput } from '@/elements/FileInput.js';
 
 export interface FileInputTriggerProps {
   accept?: string;
@@ -29,22 +30,15 @@ export const FileInputTrigger = ({
     inputRef.current?.click();
   };
 
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files ? Array.from(e.target.files) : [];
-    e.target.value = '';
-    if (files.length > 0) onPick(files);
-  };
-
   return (
     <>
-      <input
+      <FileInput
         ref={inputRef}
-        type="file"
         accept={accept}
         capture={capture}
         multiple={multiple}
         disabled={disabled}
-        onChange={handleChange}
+        onPick={onPick}
         data-testid={testId}
         aria-label={label}
         className={label ? 'sr-only' : 'hidden'}

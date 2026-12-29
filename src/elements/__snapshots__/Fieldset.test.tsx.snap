@@ -1,0 +1,66 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Fieldset > snapshot > should match the snapshot with and without rows 1`] = `
+<div>
+  <div>
+    <fieldset
+      class="min-w-0 border-0 p-0"
+      data-testid="fs-snap-empty"
+    >
+      <legend
+        class="text-caption leading-none text-ink-3 mb-2 block w-full border-b border-ink pb-1"
+        data-testid="fs-snap-empty-legend"
+      >
+        empty
+      </legend>
+      <div
+        class="flex flex-col"
+        data-testid="fs-snap-empty-body"
+      >
+        <div />
+      </div>
+    </fieldset>
+    <fieldset
+      class="min-w-0 border-0 p-0"
+      data-testid="fs-snap-rows"
+    >
+      <legend
+        class="text-caption leading-none text-ink-3 mb-2 block w-full border-b border-ink pb-1"
+        data-testid="fs-snap-rows-legend"
+      >
+        rows
+      </legend>
+      <div
+        class="flex flex-col"
+        data-testid="fs-snap-rows-body"
+      >
+        <div
+          class="grid grid-cols-1 items-start gap-1 border-b border-rule-s py-3 md:grid-cols-[200px_1fr] md:gap-6"
+          data-testid="fs-snap-rows-row"
+        >
+          <div
+            class="flex flex-col gap-1"
+          >
+            <label
+              class="text-control leading-tight text-ink font-medium"
+              data-testid="fs-snap-rows-row-label"
+            >
+              Name
+            </label>
+          </div>
+          <div
+            class="flex flex-col gap-1.5"
+          >
+            <div>
+              <input
+                class="writer-field text-field leading-tight writer-field-line writer-field-padded"
+                type="text"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+</div>
+`;

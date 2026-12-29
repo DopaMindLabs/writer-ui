@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
-import { DateField } from './DateField';
+import { DateField } from './DateField.js';
 
 const meta = {
   title: 'Forms/DateField',

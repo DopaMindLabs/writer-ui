@@ -1,16 +1,10 @@
-import { ChevronLeft, X } from '@/icons/index.js';
-import type { IconName, IconSource } from '@/icons/icon.js';
+import type { IconSource } from '@/elements/Icon.js';
 import { IconButton } from './IconButton.js';
+import { ChevronLeftIcon, CloseIcon } from '@/elements/icons/index.js';
 import { InspectorSectionButton } from './InspectorSectionButton.js';
 
-export { InspectorPanel, type InspectorPanelProps } from './InspectorPanel.js';
-
-type InspectorItem<Key extends string> =
-  | { id: Key & IconName; label: string; icon?: never }
-  | { id: Key; label: string; icon: IconSource };
-
 export interface InspectorRailProps<Key extends string> {
-  items: readonly InspectorItem<Key>[];
+  items: readonly { id: Key; label: string; icon: IconSource }[];
   active: Key;
   onSelect: (id: Key) => void;
   expandLabel: string;
@@ -29,7 +23,7 @@ export const InspectorRail = <Key extends string>({
   >
     <IconButton
       data-testid={testId && `${testId}-expand`}
-      icon={ChevronLeft}
+      icon={ChevronLeftIcon}
       label={expandLabel}
       title={expandLabel}
       onClick={onExpand}
@@ -39,7 +33,7 @@ export const InspectorRail = <Key extends string>({
       <InspectorSectionButton
         key={id}
         label={label}
-        icon={icon ?? id}
+        icon={icon}
         active={active === id}
         testId={testId && `${testId}-${id}`}
         onSelect={() => { onSelect(id); }}
@@ -48,7 +42,7 @@ export const InspectorRail = <Key extends string>({
     <div className="flex-1" />
     <IconButton
       data-testid={testId && `${testId}-collapse`}
-      icon={X}
+      icon={CloseIcon}
       label={collapseLabel}
       title={collapseLabel}
       onClick={onCollapse}

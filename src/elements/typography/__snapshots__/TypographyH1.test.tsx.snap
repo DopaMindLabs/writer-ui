@@ -1,0 +1,33 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TypographyH1 > snapshot > should match the snapshot across all variants 1`] = `
+<div>
+  <div>
+    <h1
+      class="text-ink text-display"
+    >
+      Display
+    </h1>
+    <h1
+      class="text-ink text-page-title"
+    >
+      Page
+    </h1>
+    <h1
+      class="text-ink text-section-title"
+    >
+      Section
+    </h1>
+    <h1
+      class="text-ink text-title"
+    >
+      Compact
+    </h1>
+    <h1
+      class="text-ink text-simple-title"
+    >
+      Simple
+    </h1>
+  </div>
+</div>
+`;

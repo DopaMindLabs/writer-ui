@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ComingSoonRow } from './ComingSoonRow';
+import { ComingSoonRow } from './ComingSoonRow.js';
 
 const meta = {
   title: 'Settings/ComingSoonRow',

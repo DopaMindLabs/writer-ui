@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from './Button';
-import { SettingRow } from './SettingRow';
+import { Button } from './Button.js';
+import { SettingRow } from './SettingRow.js';
 
 const meta = {
   title: 'Settings/SettingRow',

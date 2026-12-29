@@ -1,3 +1,1 @@
-export const MenuDivider = () => {
-  return <div className="my-1 h-px bg-rule" />;
-};
+export const MenuDivider = () => <div className="writer-menu-separator" />;

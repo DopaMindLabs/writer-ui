@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from './Button';
-import { Icon } from '@/icons/icon.js';
-import { FileInputTrigger } from './FileInputTrigger';
+import { Button } from './Button.js';
+import { Icon } from '@/elements/Icon.js';
+import { ImagePlusIcon } from '@/elements/icons/index.js';
+import { FileInputTrigger } from './FileInputTrigger.js';
 
 const meta = {
-  title: 'Atoms/FileInputTrigger',
+  title: 'Media/FileInputTrigger',
   component: FileInputTrigger,
 } satisfies Meta<typeof FileInputTrigger>;
 
@@ -19,7 +20,7 @@ export const WithSecondaryButton: Story = {
     onPick: () => {},
     children: (open: () => void) => (
       <Button kind="secondary" size="sm" onClick={open} className="gap-1.5">
-        <Icon icon="addImage" size="sm" />
+        <Icon icon={ImagePlusIcon} size="sm" />
         Add picture
       </Button>
     ),

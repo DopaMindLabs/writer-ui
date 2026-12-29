@@ -1,5 +1,5 @@
-import { Kbd } from './Kbd.js';
-import { Eyebrow } from './Eyebrow.js';
+import { Kbd } from '@/elements/Kbd.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 
 interface ShortcutListProps {
   heading: string;
@@ -16,12 +16,12 @@ export const ShortcutList = ({ heading, items }: ShortcutListProps) => {
         {items.map(({ keys, label }) => (
           <li
             key={keys}
-            className="flex items-center justify-between text-[14px] text-ink-2"
+            className="flex items-center justify-between text-field text-ink-2"
           >
             <span>{label}</span>
             <Kbd
               keys={keys}
-              className="border border-rule bg-paper-2 px-1.5 py-0.5 text-[12px] text-ink-3"
+              className="border border-rule bg-paper-2 px-1.5 py-0.5 writer-caption"
             />
           </li>
         ))}

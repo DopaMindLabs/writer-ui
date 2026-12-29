@@ -1,0 +1,72 @@
+@use 'sass:meta';
+
+@import 'tailwindcss/theme.css' layer(writer-theme);
+@layer writer-theme, writer-base, base, components, writer-utilities;
+
+@layer writer-theme {
+  @include meta.load-css('tokens');
+}
+
+@include meta.load-css('theme');
+
+// Sass hoists CSS imports. Emit utilities here to keep them above component defaults.
+@layer writer-utilities {
+  @tailwind utilities source(none);
+}
+
+@source '../src';
+@source not '../src/**/*.test.{ts,tsx}';
+@source not '../src/**/__snapshots__';
+@plugin 'tailwindcss-animate';
+
+/* Supply the sizing and border defaults used by the controls without a page reset. */
+@layer writer-base {
+  :where(button, input, select, textarea) {
+    font: inherit;
+  }
+
+  :where(
+    .writer-field, .writer-field-line, .writer-button, .writer-icon-button, .writer-tool-button,
+    .writer-banner, .writer-badge, .writer-menu-item, .writer-menu-panel, .writer-dialog, .writer-dialog-footer, .writer-info-row,
+    .writer-chip, .writer-toggle, .writer-toggle-thumb, .writer-tab, .writer-checkbox, .writer-caption,
+    [class*='text-ink'], [class*='text-caption'], [class*='text-control'], [class*='text-field'],
+    .font-serif, .font-mono, .border-rule, .bg-paper, .bg-ink, .ring-ink, :where(button, input, select, textarea).inline-flex
+  ) {
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+
+    &:where(p, h1, h2, label) {
+      margin: 0;
+    }
+
+    &:where(button, input, select, textarea) {
+      background-color: transparent;
+      color: inherit;
+      padding: 0;
+    }
+  }
+
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--ink);
+  }
+}
+
+@mixin reduce-motion {
+  :is(.transition-colors, .transition-opacity, .transition-transform,
+    .transition, [class*='animate-in'], [class*='animate-out'], .animate-spin) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) {
+    @include reduce-motion;
+  }
+}
+
+[data-motion='reduced'] {
+  @include reduce-motion;
+}

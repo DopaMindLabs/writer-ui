@@ -19,20 +19,20 @@ When updating the pin, run `npm ci` after refreshing the lockfile to clear any f
 
 ## Use the library
 
-Load the compiled stylesheet once in the application entry. The host can override the default fonts and variables.
+Load the styles once through the application entry below or [your SCSS entry](#use-with-scss). Both set Geist for the whole page and support [theme overrides](docs/design-system.md#theming-controls).
 
 ```tsx
 import '@dopamindlabs/writer-ui/styles.css';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import {
   Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger,
-} from '@dopamindlabs/writer-ui/dialog';
+} from '@dopamindlabs/writer-ui/Dialog';
 
 export function Details() {
   return (
     <Dialog>
       <DialogTrigger asChild><Button>Details</Button></DialogTrigger>
-      <DialogContent>
+      <DialogContent closeLabel="Close">
         <DialogTitle>Project details</DialogTitle>
         <DialogDescription>Review the current project.</DialogDescription>
       </DialogContent>
@@ -41,9 +41,31 @@ export function Details() {
 }
 ```
 
-The root entry exports common controls and hooks. Import drag and drop and recipes through their respective subpaths. Use `TooltipProvider` from the `/tooltip` entry for tooltips.
+The root entry exports common controls and hooks. Import drag and drop and recipes through their respective subpaths. Use `TooltipProvider` from the `/Tooltip` entry for tooltips.
 
 For routing, install the optional React Router DOM 7 peer and provide a router. Import `Link`, `TabLink`, `FocusLink`, `MobileTabBar`, `QuickLink`, `SheetMenuLink` and `PopoverMenuItem` individually, for example from `@dopamindlabs/writer-ui/TabLink`. The root entry works without a router.
+
+## Use with SCSS
+
+With Vite, load and theme the components in your main SCSS file. The module includes the compiled styles, so you can skip the separate CSS import.
+
+```scss
+@use '@dopamindlabs/writer-ui' as ui;
+
+:root {
+  @include ui.controls((
+    control-md: 2.5rem,
+    text-control: 15px,
+    action-bg: ui.token(info),
+    action-ink: ui.token(paper),
+    action-hover: ui.token(ink),
+  ));
+}
+```
+
+With Dart Sass’s Node package importer, use `@use 'pkg:@dopamindlabs/writer-ui' as ui`. The longer `@dopamindlabs/writer-ui/styles.scss` import loads the same module. JavaScript and TypeScript imports from the package root still load the React library.
+
+The `controls` mixin accepts [control names](src/_controls.scss) without the `--writer-` prefix. It checks each name at build time and emits just the overrides. The colours still follow `data-theme` at runtime. Use a selector such as `.editor` to scope changes to a panel. Use `:root` for menus and dialogs rendered outside that panel.
 
 ## Colour palettes
 
@@ -74,32 +96,28 @@ Compare the palettes in Storybook under **Foundations → Colours**. See [the de
 
 ## Icons
 
-[src/libs/icons.ts](src/libs/icons.ts) lists the Lucide icons used by Writer, Paper, PDF and Writer UI. [src/icons/index.ts](src/icons/index.ts) exports that list and custom icons such as [StrokeSample](src/icons/StrokeSample.tsx) through `@dopamindlabs/writer-ui/icons`.
-
-The `Icon` renderer and launcher artwork live in [src/icons](src/icons/). Keep controls that use icons, such as `IconButton` and `StatusGlyph`, in [src/components](src/components/). The build copies the platform folders to `icons/` for tools that read files directly from the installed package. Edit the artwork under `src/icons/`.
-
-Pass an action name, a translated label and a callback. Writer UI chooses the artwork, styles the control and handles keyboard activation. The same names work across apps.
+Import controls and icon components together. Pass the component itself to `icon`. A named import lets the app bundler drop unused drawings.
 
 ```tsx
-import { IconButton, MenuItem } from '@dopamindlabs/writer-ui';
+import { IconButton, MenuItem, RestoreIcon, SettingsIcon } from '@dopamindlabs/writer-ui';
 
-export function Actions({ onSearch, onSettings }: { onSearch: () => void, onSettings: () => void }) {
+export function Actions({ onRestore, onSettings }: { onRestore: () => void, onSettings: () => void }) {
   return (
     <>
-      <IconButton icon="search" label="Search" onClick={onSearch} />
-      <MenuItem icon="settings" label="Settings" onClick={onSettings} />
+      <IconButton icon={RestoreIcon} label="Restore" onClick={onRestore} />
+      <MenuItem icon={SettingsIcon} label="Settings" onClick={onSettings} />
     </>
   );
 }
 ```
 
-See [the full set of action names](src/icons/iconNames.ts) and [the design guide](docs/design-system.md#interface-icons). Lucide and custom SVGs live in Writer UI. Existing consumers can still pass a component from `@dopamindlabs/writer-ui/icons`.
+When migrating, replace strings such as `icon="search"` with `icon={SearchIcon}`. Give each rail item an explicit `icon` alongside its `id` and `label`. Use `IconSource` to type an icon prop. The [named exports](src/elements/icons/index.ts) include custom drawings, and `@dopamindlabs/writer-ui/icons` still exposes the original catalogue names. See the [design guide](docs/design-system.md#interface-icons) for adding icons.
 
-[Launcher artwork](docs/design-system.md#app-icons) is grouped by platform. Any app can use the monogram, journal, brush or page mark. For example, use `@dopamindlabs/writer-ui/icons/web/brush-icon.svg` for the brush and `@dopamindlabs/writer-ui/icons/desktop/monogram.icns` for the desktop monogram.
+[Launcher artwork](docs/design-system.md#app-icons) is grouped by platform. Any app can use the monogram, journal, pencil or page mark. For example, use `@dopamindlabs/writer-ui/icons/web/pencil-icon.svg` for the pencil and `@dopamindlabs/writer-ui/icons/desktop/monogram.icns` for the desktop monogram.
 
 For the page mark, use `@dopamindlabs/writer-ui/icons/web/page-icon.svg` and the matching `page-32x32.png`, `page-128x128.png`, `page-128x128@2x.png`, `page.png`, `page.icns` and `page.ico` in `icons/desktop/`.
 
-Native builds can use the brush artwork under `@dopamindlabs/writer-ui/icons/android` and `@dopamindlabs/writer-ui/icons/ios/brush-1024.png`.
+Native builds can use the pencil artwork under `@dopamindlabs/writer-ui/icons/android` and `@dopamindlabs/writer-ui/icons/ios/pencil-1024.png`.
 
 ## Use with Tailwind CSS 4
 
@@ -109,6 +127,8 @@ If your app already builds its own Tailwind stylesheet, use the following import
 @import 'tailwindcss';
 @import '@dopamindlabs/writer-ui/tailwind.css';
 ```
+
+Use `cn` from `@dopamindlabs/writer-ui/cn` when combining classes. It keeps named text styles alongside colours, for example `cn('text-caption', 'text-ink-3')`. If your app configures its own `tailwind-merge`, the same entry exports `TEXT_STYLES` for registering the style names.
 
 For custom styles that need only the CSS variables, import `@dopamindlabs/writer-ui/tokens.css`.
 
@@ -121,13 +141,32 @@ npm ci
 npm run storybook
 ```
 
-Storybook serves the component catalogue on port 6006. Run `npm run check` to build and test the public package, lint, type-check, run the component tests and build Storybook. Run `npm run build` to refresh `dist/`. Snapshots of the rendered markup sit in `__snapshots__` folders beside the tests. After an intended markup or class change, run `npx vitest run --update` and review the snapshot diff before committing it.
+Edit [component styles and typography](styles/) and [control defaults](src/_controls.scss) in SCSS. The build runs Sass before Tailwind and writes the generated stylesheets to `dist/`. Storybook reads the SCSS directly.
 
-Keep each component, its tests, snapshots and stories together in [src/components](src/components/). Shared hooks live in [src/hooks](src/hooks/) and utilities in [src/lib](src/lib/). Keep component-specific hooks and helpers with their component.
+Storybook serves the component catalogue on port 6006. Run `npm run check` to build and test the public package, lint, type-check, run the component tests and build Storybook. Run `npm run build` to refresh `dist/`.
 
-Use `@/` for imports across folders, such as `@/icons/icon.js`. Keep sibling imports relative, such as `./Button.recipe.js`. The alias points to `src/`, with `@/styles/` pointing to the top-level `styles/` folder. Vitest reads the mappings from `tsconfig.json`. Keep the Vite aliases in `.storybook/main.ts` in sync. The build rewrites aliases to relative ESM paths in JavaScript and type declarations, so consumers need no alias configuration.
+Start a behaviour change with a failing test. Describe the starting state, the user’s action and the result they should see. Make the test pass, then refactor. Use Storybook to check layout, colours and focus states across themes. After an intended markup change, run `npx vitest run --update` and review the snapshot diff before committing it.
 
-Keep the `.js` extension on module paths. Give each public subpath a `types` and a `default` entry in `package.json`. Add shared exports to `src/index.ts` where appropriate. Keep optional dependencies outside that root entry.
+### Where code belongs
+
+| Folder | Responsibility | Example |
+| --- | --- | --- |
+| [src/libs](src/libs/) | Re-export approved dependency APIs. | `icons.ts` selects drawings from Lucide. `radix/Dialog.ts` exposes the dialog parts. |
+| [src/elements](src/elements/) | Build shared controls from HTML and library wrappers. | `InputBase` handles native inputs. `Icon` sizes a supplied drawing. `DialogSurface` mounts the overlay and panel. |
+| [src/components](src/components/) | Compose elements and other components. | `IconButton` combines `ButtonBase` and `Icon`. `DialogContent` adds a labelled close button to `DialogSurface`. |
+| [src/utils](src/utils/) | Share application-independent logic. | `cn` merges classes and `formatChord` formats keyboard shortcuts. |
+| [src/hooks](src/hooks/) | Share React behaviour. | `useObjectUrl` releases a blob URL after use. |
+| [src/icons](src/icons/) | Store launcher artwork by platform. | The build copies the web and native assets into the installed package. |
+
+Only `libs` imports external dependencies in production code. Keep the wrappers free of presentation and behaviour. Put native controls in elements and keep ordinary layout tags such as `div` and `span` beside their content. The package root is for consumers. Within the library, import the module that owns the element or component.
+
+Keep tests, snapshots and stories beside the code they cover. Name each file after its export. Group related parts in a folder with an `index.ts`, such as `Tooltip/`. Keep shared hooks in [src/hooks](src/hooks/) and component-specific helpers with their component.
+
+Use `@/` for imports across folders in TypeScript and Sass, such as `@/elements/Icon.js` and `@use '@/palettes'`. Keep sibling imports relative. The `@/` alias points to `src/` and `@/styles/` points to the top-level `styles/` folder. Vitest and the Sass build read the mappings from `tsconfig.json`. Keep the Vite aliases in `.storybook/main.ts` in sync.
+
+The build rewrites TypeScript aliases to relative ESM paths. It copies the public Sass modules from `src/` into `dist/` alongside the compiled CSS. Use sibling imports inside those modules so consuming apps need no alias configuration.
+
+Keep the `.js` extension on module paths. Give each public subpath a `types` and a `default` entry in `package.json`. Name the subpath after its file or folder, such as `./Tooltip`. Add shared exports to `src/index.ts` where appropriate. Keep optional dependencies outside that root entry.
 
 ## Host Storybook on Vercel
 

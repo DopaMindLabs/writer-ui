@@ -3,9 +3,12 @@ import {
   useId,
   type InputHTMLAttributes,
   type ReactNode,
-} from 'react';
-import { Check } from '@/icons/index.js';
-import { cn } from '@/lib/cn.js';
+} from '@/libs/react.js';
+import { cn } from '@/utils/cn.js';
+import { InputBase } from '@/elements/InputBase.js';
+import { Icon } from '@/elements/Icon.js';
+import { CheckIcon } from '@/elements/icons/index.js';
+import { Label } from '@/elements/Label.js';
 
 export interface CheckboxProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {
@@ -35,39 +38,40 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     return (
       <span
         className={cn(
-          'inline-flex items-center gap-2 font-sans',
+          'inline-flex items-center gap-2',
           disabled && 'opacity-50',
           className,
         )}
       >
-        <span className="relative inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center">
-          <input
+        <span className="relative inline-flex size-3.5 shrink-0 items-center justify-center">
+          <InputBase
             ref={ref}
             id={inputId}
             type="checkbox"
             checked={checked}
             defaultChecked={defaultChecked}
             disabled={disabled}
-            className="peer h-[14px] w-[14px] cursor-pointer appearance-none border border-ink-3 bg-paper transition-colors checked:border-ink checked:bg-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink disabled:cursor-not-allowed"
+            className="peer writer-checkbox writer-focus-ring"
             {...rest}
           />
-          <Check
+          <Icon
+            icon={CheckIcon}
+            size="xxs"
             data-testid={boxTestId}
-            className="pointer-events-none absolute h-[10px] w-[10px] text-paper opacity-0 peer-checked:opacity-100"
-            aria-hidden
+            className="writer-checkmark"
           />
         </span>
         {label !== undefined ? (
-          <label
+          <Label
+            variant="secondary"
             htmlFor={inputId}
             className={cn(
-              'cursor-pointer text-[13px] text-ink-2',
-              disabled && 'cursor-not-allowed',
+              disabled ? 'cursor-not-allowed' : 'cursor-pointer',
               labelClassName,
             )}
           >
             {label}
-          </label>
+          </Label>
         ) : null}
       </span>
     );

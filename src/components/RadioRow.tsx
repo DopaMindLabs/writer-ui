@@ -1,5 +1,5 @@
-import { forwardRef, useId, type HTMLAttributes } from 'react';
-import { cn } from '@/lib/cn.js';
+import { forwardRef, useId, type HTMLAttributes } from '@/libs/react.js';
+import { cn } from '@/utils/cn.js';
 import type { RadioOption } from '@/components/RadioRow/RadioRow.types.js';
 import { RadioRowOption } from '@/components/RadioRow/RadioRowOption.js';
 
@@ -25,7 +25,7 @@ export const RadioRow = forwardRef<HTMLDivElement, RadioRowProps>(
         role="radiogroup"
         aria-disabled={disabled ? true : undefined}
         className={cn(
-          'inline-flex items-center gap-4 font-sans',
+          'inline-flex items-center gap-4',
           disabled && 'opacity-50',
           className,
         )}
@@ -39,6 +39,7 @@ export const RadioRow = forwardRef<HTMLDivElement, RadioRowProps>(
             name={name}
             active={opt.value === value}
             disabled={disabled}
+            ariaDisabled={rest['aria-disabled']}
             optionTestId={testId ? `${testId}-${opt.value}` : undefined}
             onChange={onChange}
           />

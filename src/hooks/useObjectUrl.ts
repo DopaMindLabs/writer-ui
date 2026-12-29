@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from '@/libs/react.js';
 
 export const useObjectUrl = (blob: Blob | null | undefined): string | null => {
   const [url, setUrl] = useState<string | null>(null);

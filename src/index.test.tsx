@@ -5,8 +5,9 @@ import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { Glyph } from '@dopamindlabs/writer-ui/Glyph';
-import { Icon, IconButton } from '@dopamindlabs/writer-ui/icon';
-import { AlignLeft, Bookmark, MessageSquarePlus, Pipette, Search, StrokeSample } from '@dopamindlabs/writer-ui/icons';
+import { Icon } from '@dopamindlabs/writer-ui/Icon';
+import { IconButton, RestoreIcon, SearchIcon, CloseIcon } from '@dopamindlabs/writer-ui';
+import { RotateCcw, X, Bookmark, MessageSquarePlus, Pipette, Search, StrokeSample, TextAlignStart } from '@dopamindlabs/writer-ui/icons';
 import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
 import {
   Dialog,
@@ -14,12 +15,12 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from '@dopamindlabs/writer-ui/dialog';
+} from '@dopamindlabs/writer-ui/Dialog';
 import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { SearchField } from '@dopamindlabs/writer-ui/SearchField';
 import { SwitchRow } from '@dopamindlabs/writer-ui/SwitchRow';
-import { expectDecorativeIcon } from '@/icons/expectIcon.fixture.js';
+import { expectDecorativeIcon } from '@/elements/icons/expectIcon.fixture.js';
 
 it('resets the switch button with the published stylesheet alone', () => {
   const css = createRequire(import.meta.url).resolve('@dopamindlabs/writer-ui/styles.css');
@@ -37,6 +38,21 @@ it('resets the switch button with the published stylesheet alone', () => {
   expect(style.fontSize).toBe('18px');
 });
 
+it('sets Geist for the page and its controls with the published stylesheet alone', () => {
+  const css = createRequire(import.meta.url).resolve('@dopamindlabs/writer-ui/styles.css');
+  render(<><style>{readFileSync(css, 'utf8')}</style><p>Text</p><button>Plain</button></>);
+  expect(getComputedStyle(screen.getByText('Text')).fontFamily).toMatch(/^Geist/);
+  expect(getComputedStyle(screen.getByRole('button')).fontFamily).toMatch(/^Geist/);
+});
+
+it('orders the page font before the utilities, so a class on the body can change it', () => {
+  const css = readFileSync(createRequire(import.meta.url).resolve('@dopamindlabs/writer-ui/styles.css'), 'utf8');
+  // jsdom ignores layer order, so read it from where each layer first appears.
+  const page = css.search(/@layer base\b/);
+  expect(page).toBeGreaterThan(-1);
+  expect(page).toBeLessThan(css.search(/@layer writer-utilities\b/));
+});
+
 it('composes a keyboard-operable search dialog using only the public package', async () => {
   const user = userEvent.setup();
   const input = createRef<HTMLInputElement>();
@@ -45,10 +61,10 @@ it('composes a keyboard-operable search dialog using only the public package', a
       <DialogTrigger asChild>
         <Button>Find</Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent closeLabel="Close">
         <DialogTitle>Search</DialogTitle>
         <DialogDescription>Enter a title</DialogDescription>
-        <SearchField ref={input} aria-label="Title" />
+        <SearchField clearLabel="Clear" ref={input} aria-label="Title" />
       </DialogContent>
     </Dialog>,
   );
@@ -84,28 +100,34 @@ it('allows tabbing through invalid fields and announces each error', async () =>
   }
 });
 
-it('accepts a catalogue icon and a named action through the public icon entry', async () => {
+it('keeps focus and keyboard activation when the button icon changes', async () => {
   const user = userEvent.setup();
   const onClick = vi.fn();
   const { rerender } = render(<IconButton icon={Search} label="Find" onClick={onClick} />);
   expectDecorativeIcon(screen.getByRole('button', { name: 'Find' }), Search);
   await user.tab();
   await user.keyboard('{Enter}');
-  rerender(<IconButton icon="search" label="Find" onClick={onClick} />);
+  rerender(<IconButton icon={SearchIcon} label="Find" onClick={onClick} />);
   expectDecorativeIcon(screen.getByRole('button', { name: 'Find' }), Search);
-  await user.click(screen.getByRole('button', { name: 'Find' }));
+  rerender(<IconButton icon={RestoreIcon} label="Restore" onClick={onClick} />);
+  const restore = screen.getByRole('button', { name: 'Restore' });
+  expect(restore).toHaveFocus();
+  expectDecorativeIcon(restore, RotateCcw);
+  await user.click(restore);
+  rerender(<IconButton icon={CloseIcon} label="Close" />);
+  expectDecorativeIcon(screen.getByRole('button', { name: 'Close' }), X);
   expect(onClick).toHaveBeenCalledTimes(2);
 });
 
 it('renders Writer and Paper tools alongside the custom stroke preview', () => {
   render(
     <>
-      <IconButton icon={AlignLeft} label="Align left" />
+      <IconButton icon={TextAlignStart} label="Align left" />
       <IconButton icon={Pipette} label="Pick colour" />
       <IconButton icon={StrokeSample} label="Stroke width" strokeWidth={6} />
     </>,
   );
-  expectDecorativeIcon(screen.getByRole('button', { name: 'Align left' }), AlignLeft);
+  expectDecorativeIcon(screen.getByRole('button', { name: 'Align left' }), TextAlignStart);
   expectDecorativeIcon(screen.getByRole('button', { name: 'Pick colour' }), Pipette);
   const preview = screen.getByRole('button', { name: 'Stroke width' });
   expectDecorativeIcon(preview, StrokeSample);
@@ -117,7 +139,7 @@ it('lets keyboard users move from a bookmarked page to adding a note', async () 
   const onNote = vi.fn();
   render(
     <>
-      <IconButton variant="tool" icon="bookmark" label="Bookmark this page" active />
+      <IconButton variant="tool" icon={Bookmark} label="Bookmark this page" active />
       <IconButton variant="tool" icon={MessageSquarePlus} label="Add note" onClick={onNote} />
     </>,
   );
@@ -136,7 +158,7 @@ it('lets keyboard users move from a bookmarked page to adding a note', async () 
 it('composes a labelled search button and result count through the public glyph entries', () => {
   render(
     <>
-      <Glyph label="Search"><Icon icon="search" /></Glyph>
+      <Glyph label="Search"><Icon icon={SearchIcon} /></Glyph>
       <StatusGlyph role="status">3 results</StatusGlyph>
     </>,
   );

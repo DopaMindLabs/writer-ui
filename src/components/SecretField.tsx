@@ -1,4 +1,4 @@
-import type { ChangeEvent } from 'react';
+import { Label } from '@/elements/Label.js';
 import { TextField } from './TextField.js';
 
 export interface SecretFieldProps {
@@ -23,7 +23,7 @@ export const SecretField = ({
   autoFocus,
   'data-testid': testId,
 }: SecretFieldProps) => (
-  <label className="flex flex-col gap-1 text-[13px] text-ink-2">
+  <Label variant="secondary" className="flex flex-col gap-1">
     {label}
     <TextField
       type={type}
@@ -33,9 +33,7 @@ export const SecretField = ({
       error={error}
       autoFocus={autoFocus}
       data-testid={testId}
-      onChange={(e: ChangeEvent<HTMLInputElement>) => {
-        onValue(e.target.value);
-      }}
+      onValueChange={onValue}
     />
-  </label>
+  </Label>
 );

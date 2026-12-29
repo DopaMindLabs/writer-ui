@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
-import { SkipLink } from './SkipLink';
+import { SkipLink } from './SkipLink.js';
 
 afterEach(cleanup);
 
 describe('SkipLink', () => {
   it('links to the default main landmark', () => {
-    render(<SkipLink />);
+    render(<SkipLink>Skip to content</SkipLink>);
     const link = screen.getByRole('link', { name: 'Skip to content' });
     expect(link).toHaveAttribute('href', '#main-content');
   });
@@ -18,7 +18,7 @@ describe('SkipLink', () => {
   });
 
   it('matches the snapshot', () => {
-    const { container } = render(<SkipLink />);
+    const { container } = render(<SkipLink>Skip to content</SkipLink>);
     expect(container).toMatchSnapshot();
   });
 });

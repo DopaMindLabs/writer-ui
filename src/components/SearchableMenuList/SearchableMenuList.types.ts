@@ -11,6 +11,7 @@ export interface SearchableMenuListProps {
   /** Accessible name for the search input and listbox. */
   label: string;
   placeholder?: string;
+  clearLabel: string;
   /** Shown when the filter matches nothing. */
   emptyLabel: string;
   autoFocus?: boolean;

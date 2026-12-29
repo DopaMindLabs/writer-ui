@@ -1,5 +1,6 @@
-import { cn } from '@/lib/cn.js';
-import { Icon, type IconSource } from '@/icons/icon.js';
+import { cn } from '@/utils/cn.js';
+import { Icon, type IconSource } from '@/elements/Icon.js';
+import { ButtonBase } from '@/elements/ButtonBase.js';
 
 export type FormattingButtonProps = {
   active?: boolean;
@@ -10,13 +11,12 @@ export type FormattingButtonProps = {
   | { label: string; icon?: never }
 );
 
-export const FormattingButton = ({ active, icon, label, ariaLabel, onPress }: FormattingButtonProps) => {
+export const FormattingButton = ({ active = false, icon, label, ariaLabel, onPress }: FormattingButtonProps) => {
   return (
-    <button
-      type="button"
+    <ButtonBase
       aria-label={ariaLabel}
       title={icon ? ariaLabel : undefined}
-      aria-pressed={active ? 'true' : 'false'}
+      aria-pressed={active}
       onMouseDown={(e) => {
         e.preventDefault();
         if (e.button === 0) onPress();
@@ -26,11 +26,11 @@ export const FormattingButton = ({ active, icon, label, ariaLabel, onPress }: Fo
         if (event.detail === 0) onPress();
       }}
       className={cn(
-        'inline-flex h-7 min-w-[28px] items-center justify-center px-1.5 font-sans text-[12px] text-ink-2 hover:bg-paper-2 hover:text-ink',
+        'inline-flex h-(--writer-control-sm) min-w-(--writer-control-sm) items-center justify-center px-1.5 text-caption text-ink-2 hover:bg-paper-2 hover:text-ink',
         active && 'bg-paper-2 text-ink',
       )}
     >
       {icon ? <Icon icon={icon} /> : label}
-    </button>
+    </ButtonBase>
   );
 };

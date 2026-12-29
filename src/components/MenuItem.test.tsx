@@ -1,19 +1,19 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Pencil } from '@/icons/index.js';
-import { MenuItem } from './MenuItem';
-import { Popover, PopoverContent, PopoverTrigger, PopoverClose } from './popover';
+import { MenuItem } from './MenuItem.js';
+import { Popover, PopoverContent, PopoverTrigger, PopoverClose } from '@/elements/Popover/index.js';
+import { PencilIcon } from '@/elements/icons/index.js';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from './dropdown-menu';
+} from '@/elements/DropdownMenu/index.js';
 
 describe('MenuItem', () => {
   describe('default button mount', () => {
     it('renders a button with the label', () => {
-      render(<MenuItem label="Rename" icon={Pencil} />);
+      render(<MenuItem label="Rename" icon={PencilIcon} />);
       const item = screen.getByRole('button', { name: 'Rename' });
       expect(item).toBeInTheDocument();
       expect(item).toHaveAttribute('type', 'button');
@@ -107,7 +107,7 @@ describe('MenuItem', () => {
           <DropdownMenuTrigger>menu</DropdownMenuTrigger>
           <DropdownMenuContent>
             <DropdownMenuItem asChild onSelect={onSelect}>
-              <MenuItem label="Rename" icon={Pencil} />
+              <MenuItem label="Rename" icon={PencilIcon} />
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>,

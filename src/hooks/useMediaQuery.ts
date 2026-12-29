@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from '@/libs/react.js';
 
 /** Tracks a CSS media query, re-rendering when it starts or stops matching. */
 export const useMediaQuery = (query: string): boolean => {

@@ -10,7 +10,7 @@ const Preview = ({ placement }: Pick<PageControlsProps, 'placement'>) => {
   const [page, setPage] = useState(1);
   const [scale, setScale] = useState(1);
   return (
-    <div className="relative flex h-72 w-full flex-col border border-rule bg-paper text-ink">
+    <div className="relative flex h-72 w-[520px] max-w-full flex-col border border-rule bg-paper text-ink">
       <div className="grid flex-1 place-content-center" style={{ fontSize: `${String(16 * scale)}px` }}>
         Page {page}
       </div>

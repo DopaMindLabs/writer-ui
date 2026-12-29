@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { Checkbox } from './Checkbox';
+import { Checkbox } from './Checkbox.js';
 
 const meta = {
   title: 'Forms/Checkbox',

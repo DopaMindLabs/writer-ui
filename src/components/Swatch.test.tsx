@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Swatch } from './Swatch';
+import { Swatch } from './Swatch.js';
 
 it('exposes the colour name and selected state independently of the fill', async () => {
   const select = vi.fn();

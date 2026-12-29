@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react';
-import { ButtonBase } from './Button.js';
-import { cn } from '@/lib/cn.js';
+import type { ReactNode } from '@/libs/react.js';
+import { ButtonBase } from '@/elements/ButtonBase.js';
+import { cn } from '@/utils/cn.js';
 import { IconButton } from './IconButton.js';
+import { ChevronRightIcon } from '@/elements/icons/index.js';
 import { eyebrowRecipe } from './recipes.js';
 
 export interface InspectorPanelProps<Key extends string> {
@@ -26,29 +27,26 @@ export const InspectorPanel = <Key extends string>({
       className,
     )}
   >
-    <div className="flex items-center gap-2 border-b border-rule px-4 py-3">
+    <div className="flex items-center gap-2 border-b border-rule-s px-4 py-3">
       <span data-testid={testId && `${testId}-name`} className={cn(eyebrowRecipe(), 'flex-1 truncate')}>
         {title}
       </span>
       <IconButton
         data-testid={testId && `${testId}-collapse`}
-        icon="collapse"
+        icon={ChevronRightIcon}
         label={collapseLabel}
         onClick={onCollapse}
-        className="hidden h-5 w-5 md:inline-flex"
+        className="writer-icon-inline hidden md:inline-flex"
       />
     </div>
-    <div className="flex border-b border-rule">
+    <div className="flex border-b border-rule-s">
       {items.map(({ id, label }) => (
         <ButtonBase
           key={id}
           data-testid={testId && `${testId}-tab-${id}`}
           onClick={() => { onSelect(id); }}
           aria-current={active === id ? 'page' : undefined}
-          className={cn(
-            'flex-1 border-b-2 px-1.5 py-2 text-center font-sans text-[12px] transition-colors',
-            active === id ? 'border-ink text-ink' : 'border-transparent text-ink-3 hover:text-ink-2',
-          )}
+          className="writer-tab -mb-px flex-1 border-b-2 px-1.5 py-2 text-center text-caption"
         >
           {label}
         </ButtonBase>

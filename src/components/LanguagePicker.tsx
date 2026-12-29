@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo } from '@/libs/react.js';
 import { Select } from './Select.js';
 
 const getOptionLabel = (code: string): string => {
@@ -41,7 +41,7 @@ export const LanguagePicker = ({
       {...props}
       options={options}
       value={value}
-      onChange={(event) => { onChange(event.target.value); }}
+      onValueChange={onChange}
       aria-label={ariaLabel}
     />
   );

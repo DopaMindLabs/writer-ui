@@ -1,6 +1,6 @@
 import { Button } from './Button.js';
-import { Icon } from '@/icons/icon.js';
-import { ArrowLeft, ArrowRight } from '@/icons/index.js';
+import { ArrowLeftIcon, ArrowRightIcon } from '@/elements/icons/index.js';
+import { Icon } from '@/elements/Icon.js';
 
 interface StepNavigationProps {
   current: number;
@@ -27,10 +27,10 @@ export const StepNavigation = ({
         disabled={current <= 1}
         onClick={onPrevious}
       >
-        {arrows ? <Icon icon={ArrowLeft} /> : previousLabel}
+        {arrows ? <Icon icon={ArrowLeftIcon} /> : previousLabel}
       </Button>
       {arrows ? (
-        <span className="font-sans text-[12px] text-ink-3">{positionLabel}</span>
+        <span className="writer-caption">{positionLabel}</span>
       ) : (
         <p role="status" aria-live="polite" className="text-caption text-ink-2">{positionLabel}</p>
       )}
@@ -41,7 +41,7 @@ export const StepNavigation = ({
         disabled={current >= total}
         onClick={onNext}
       >
-        {arrows ? <Icon icon={ArrowRight} /> : nextLabel}
+        {arrows ? <Icon icon={ArrowRightIcon} /> : nextLabel}
       </Button>
     </div>
   );

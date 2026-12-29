@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { EmptyState } from './EmptyState';
+import { EmptyState } from './EmptyState.js';
 
 const meta = {
-  title: 'Atoms/EmptyState',
+  title: 'Status/EmptyState',
   component: EmptyState,
   args: { caption: 'No syncs yet.' },
 } satisfies Meta<typeof EmptyState>;

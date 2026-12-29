@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { LanguagePicker } from './LanguagePicker';
+import { LanguagePicker } from './LanguagePicker.js';
 
 it('uses the languages and selection provided by the host', async () => {
   const onChange = vi.fn();

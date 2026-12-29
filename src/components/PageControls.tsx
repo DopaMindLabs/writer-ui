@@ -1,6 +1,6 @@
 import { IconButton } from './IconButton.js';
-import { Eyebrow } from './Eyebrow.js';
-import { ChevronLeft, ChevronRight } from '@/icons/index.js';
+import { ChevronLeftIcon, ChevronRightIcon } from '@/elements/icons/index.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 
 export interface PageControlsProps {
   page: number;
@@ -26,7 +26,7 @@ export const PageControls = ({
         : 'flex items-center justify-center gap-1 border-t border-rule px-1 py-1'}
     >
       <IconButton
-        icon={ChevronLeft}
+        icon={ChevronLeftIcon}
         label={previousLabel}
         data-testid={testId && `${testId}-prev`}
         onClick={onPrevious}
@@ -35,12 +35,12 @@ export const PageControls = ({
       <Eyebrow
         aria-live="polite"
         aria-label={positionLabel}
-        className={floating ? 'px-1' : 'whitespace-nowrap px-1 tabular-nums'}
+        className="whitespace-nowrap px-1 tabular-nums"
       >
         {page} / {total}
       </Eyebrow>
       <IconButton
-        icon={ChevronRight}
+        icon={ChevronRightIcon}
         label={nextLabel}
         data-testid={testId && `${testId}-next`}
         onClick={onNext}

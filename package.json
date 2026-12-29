@@ -6,16 +6,16 @@
   "license": "SEE LICENSE IN LICENSE",
   "files": [
     "dist",
-    "styles/tailwind.css",
-    "src/palettes.scss",
     "docs",
     "icons"
   ],
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "**/*.scss"
   ],
   "exports": {
     ".": {
+      "sass": "./dist/styles.scss",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
@@ -23,9 +23,21 @@
       "types": "./dist/components/ActionItem.d.ts",
       "default": "./dist/components/ActionItem.js"
     },
+    "./BlockQuote": {
+      "types": "./dist/elements/BlockQuote.d.ts",
+      "default": "./dist/elements/BlockQuote.js"
+    },
     "./Button": {
       "types": "./dist/components/Button.d.ts",
       "default": "./dist/components/Button.js"
+    },
+    "./ButtonBase": {
+      "types": "./dist/elements/ButtonBase.d.ts",
+      "default": "./dist/elements/ButtonBase.js"
+    },
+    "./Card": {
+      "types": "./dist/components/Card/index.d.ts",
+      "default": "./dist/components/Card/index.js"
     },
     "./Checkbox": {
       "types": "./dist/components/Checkbox.d.ts",
@@ -51,6 +63,10 @@
       "types": "./dist/components/ConfirmDialog.d.ts",
       "default": "./dist/components/ConfirmDialog.js"
     },
+    "./ContextMenu": {
+      "types": "./dist/elements/ContextMenu/index.d.ts",
+      "default": "./dist/elements/ContextMenu/index.js"
+    },
     "./ControlRow": {
       "types": "./dist/components/ControlRow.d.ts",
       "default": "./dist/components/ControlRow.js"
@@ -67,6 +83,14 @@
       "types": "./dist/components/DeleteConfirmField.d.ts",
       "default": "./dist/components/DeleteConfirmField.js"
     },
+    "./Dialog": {
+      "types": "./dist/components/Dialog/index.d.ts",
+      "default": "./dist/components/Dialog/index.js"
+    },
+    "./Dialog.primitives": {
+      "types": "./dist/libs/radix/Dialog.primitives.d.ts",
+      "default": "./dist/libs/radix/Dialog.primitives.js"
+    },
     "./DiffRow": {
       "types": "./dist/components/DiffRow.d.ts",
       "default": "./dist/components/DiffRow.js"
@@ -79,6 +103,10 @@
       "types": "./dist/components/DropOverlay.d.ts",
       "default": "./dist/components/DropOverlay.js"
     },
+    "./DropdownMenu": {
+      "types": "./dist/elements/DropdownMenu/index.d.ts",
+      "default": "./dist/elements/DropdownMenu/index.js"
+    },
     "./EditTextField": {
       "types": "./dist/components/EditTextField.d.ts",
       "default": "./dist/components/EditTextField.js"
@@ -88,12 +116,12 @@
       "default": "./dist/components/EmptyState.js"
     },
     "./Eyebrow": {
-      "types": "./dist/components/Eyebrow.d.ts",
-      "default": "./dist/components/Eyebrow.js"
+      "types": "./dist/elements/Eyebrow.d.ts",
+      "default": "./dist/elements/Eyebrow.js"
     },
     "./Fieldset": {
-      "types": "./dist/components/Fieldset.d.ts",
-      "default": "./dist/components/Fieldset.js"
+      "types": "./dist/elements/Fieldset.d.ts",
+      "default": "./dist/elements/Fieldset.js"
     },
     "./FileInputTrigger": {
       "types": "./dist/components/FileInputTrigger.d.ts",
@@ -119,6 +147,14 @@
       "types": "./dist/components/Glyph.d.ts",
       "default": "./dist/components/Glyph.js"
     },
+    "./Icon": {
+      "types": "./dist/elements/Icon.d.ts",
+      "default": "./dist/elements/Icon.js"
+    },
+    "./IconButton": {
+      "types": "./dist/components/IconButton.d.ts",
+      "default": "./dist/components/IconButton.js"
+    },
     "./ImageLightbox": {
       "types": "./dist/components/ImageLightbox.d.ts",
       "default": "./dist/components/ImageLightbox.js"
@@ -143,25 +179,33 @@
       "types": "./dist/components/InlineRenameField.d.ts",
       "default": "./dist/components/InlineRenameField.js"
     },
+    "./Input": {
+      "types": "./dist/components/Input.d.ts",
+      "default": "./dist/components/Input.js"
+    },
+    "./InspectorPanel": {
+      "types": "./dist/components/InspectorPanel.d.ts",
+      "default": "./dist/components/InspectorPanel.js"
+    },
     "./InspectorRail": {
       "types": "./dist/components/InspectorRail.d.ts",
       "default": "./dist/components/InspectorRail.js"
     },
     "./Kbd": {
-      "types": "./dist/components/Kbd.d.ts",
-      "default": "./dist/components/Kbd.js"
+      "types": "./dist/elements/Kbd.d.ts",
+      "default": "./dist/elements/Kbd.js"
     },
     "./Label": {
-      "types": "./dist/components/Label.d.ts",
-      "default": "./dist/components/Label.js"
+      "types": "./dist/elements/Label.d.ts",
+      "default": "./dist/elements/Label.js"
     },
     "./LanguagePicker": {
       "types": "./dist/components/LanguagePicker.d.ts",
       "default": "./dist/components/LanguagePicker.js"
     },
     "./Link": {
-      "types": "./dist/components/Link.d.ts",
-      "default": "./dist/components/Link.js"
+      "types": "./dist/elements/Link.d.ts",
+      "default": "./dist/elements/Link.js"
     },
     "./MenuDivider": {
       "types": "./dist/components/MenuDivider.d.ts",
@@ -178,6 +222,10 @@
     "./MobileTabBar": {
       "types": "./dist/components/MobileTabBar.d.ts",
       "default": "./dist/components/MobileTabBar.js"
+    },
+    "./NativeSelect": {
+      "types": "./dist/elements/NativeSelect.d.ts",
+      "default": "./dist/elements/NativeSelect.js"
     },
     "./NavTabs": {
       "types": "./dist/components/NavTabs.d.ts",
@@ -207,17 +255,17 @@
       "types": "./dist/components/PillToggle.d.ts",
       "default": "./dist/components/PillToggle.js"
     },
-    "./PlaceholderPrimitives": {
-      "types": "./dist/components/PlaceholderPrimitives.d.ts",
-      "default": "./dist/components/PlaceholderPrimitives.js"
+    "./Popover": {
+      "types": "./dist/elements/Popover/index.d.ts",
+      "default": "./dist/elements/Popover/index.js"
     },
     "./PopoverMenuItem": {
       "types": "./dist/components/PopoverMenuItem.d.ts",
       "default": "./dist/components/PopoverMenuItem.js"
     },
     "./QrCode": {
-      "types": "./dist/components/QrCode.d.ts",
-      "default": "./dist/components/QrCode.js"
+      "types": "./dist/elements/QrCode.d.ts",
+      "default": "./dist/elements/QrCode.js"
     },
     "./QrScanInput": {
       "types": "./dist/components/QrScanInput/QrScanInput.d.ts",
@@ -243,6 +291,14 @@
       "types": "./dist/components/ReaderPanel.d.ts",
       "default": "./dist/components/ReaderPanel.js"
     },
+    "./ReaderRail": {
+      "types": "./dist/components/ReaderRail.d.ts",
+      "default": "./dist/components/ReaderRail.js"
+    },
+    "./ScrollArea": {
+      "types": "./dist/elements/ScrollArea/index.d.ts",
+      "default": "./dist/elements/ScrollArea/index.js"
+    },
     "./SearchField": {
       "types": "./dist/components/SearchField.d.ts",
       "default": "./dist/components/SearchField.js"
@@ -262,6 +318,10 @@
     "./Select": {
       "types": "./dist/components/Select.d.ts",
       "default": "./dist/components/Select.js"
+    },
+    "./Separator": {
+      "types": "./dist/elements/Separator.d.ts",
+      "default": "./dist/elements/Separator.js"
     },
     "./SettingRow": {
       "types": "./dist/components/SettingRow.d.ts",
@@ -323,9 +383,13 @@
       "types": "./dist/components/TabLink.d.ts",
       "default": "./dist/components/TabLink.js"
     },
+    "./Tabs": {
+      "types": "./dist/elements/Tabs/index.d.ts",
+      "default": "./dist/elements/Tabs/index.js"
+    },
     "./TextArea": {
-      "types": "./dist/components/TextArea.d.ts",
-      "default": "./dist/components/TextArea.js"
+      "types": "./dist/elements/TextArea.d.ts",
+      "default": "./dist/elements/TextArea.js"
     },
     "./TextField": {
       "types": "./dist/components/TextField.d.ts",
@@ -339,110 +403,67 @@
       "types": "./dist/components/ToolbarSeparator.d.ts",
       "default": "./dist/components/ToolbarSeparator.js"
     },
+    "./Tooltip": {
+      "types": "./dist/elements/Tooltip/index.d.ts",
+      "default": "./dist/elements/Tooltip/index.js"
+    },
     "./VisuallyHidden": {
-      "types": "./dist/components/VisuallyHidden.d.ts",
-      "default": "./dist/components/VisuallyHidden.js"
+      "types": "./dist/elements/VisuallyHidden.d.ts",
+      "default": "./dist/elements/VisuallyHidden.js"
     },
     "./ZoomControls": {
       "types": "./dist/components/ZoomControls.d.ts",
       "default": "./dist/components/ZoomControls.js"
     },
-    "./block-quote": {
-      "types": "./dist/components/block-quote.d.ts",
-      "default": "./dist/components/block-quote.js"
-    },
-    "./card": {
-      "types": "./dist/components/card.d.ts",
-      "default": "./dist/components/card.js"
-    },
     "./cn": {
-      "types": "./dist/lib/cn.d.ts",
-      "default": "./dist/lib/cn.js"
-    },
-    "./context-menu": {
-      "types": "./dist/components/context-menu.d.ts",
-      "default": "./dist/components/context-menu.js"
-    },
-    "./dialog": {
-      "types": "./dist/components/dialog.d.ts",
-      "default": "./dist/components/dialog.js"
-    },
-    "./dialog-parts": {
-      "types": "./dist/components/dialog.primitives.d.ts",
-      "default": "./dist/components/dialog.primitives.js"
+      "types": "./dist/utils/cn.d.ts",
+      "default": "./dist/utils/cn.js"
     },
     "./dnd": {
-      "types": "./dist/lib/dnd.d.ts",
-      "default": "./dist/lib/dnd.js"
-    },
-    "./dropdown-menu": {
-      "types": "./dist/components/dropdown-menu.d.ts",
-      "default": "./dist/components/dropdown-menu.js"
+      "types": "./dist/libs/dnd.d.ts",
+      "default": "./dist/libs/dnd.js"
     },
     "./editFieldStyles": {
-      "types": "./dist/components/editFieldStyles.d.ts",
-      "default": "./dist/components/editFieldStyles.js"
+      "types": "./dist/elements/editFieldStyles.d.ts",
+      "default": "./dist/elements/editFieldStyles.js"
     },
     "./formatChord": {
-      "types": "./dist/lib/formatChord.d.ts",
-      "default": "./dist/lib/formatChord.js"
+      "types": "./dist/utils/formatChord.d.ts",
+      "default": "./dist/utils/formatChord.js"
     },
-    "./icon": {
-      "types": "./dist/components/icon.d.ts",
-      "default": "./dist/components/icon.js"
+    "./icons": {
+      "types": "./dist/elements/icons/catalogue.d.ts",
+      "default": "./dist/elements/icons/catalogue.js"
     },
     "./icons/*": "./icons/*",
-    "./icons": {
-      "types": "./dist/icons/index.d.ts",
-      "default": "./dist/icons/index.js"
-    },
-    "./input": {
-      "types": "./dist/components/input.d.ts",
-      "default": "./dist/components/input.js"
-    },
-    "./palettes.scss": "./src/palettes.scss",
     "./palettes": {
       "types": "./dist/palettes.d.ts",
       "default": "./dist/palettes.js"
     },
-    "./platform": {
-      "types": "./dist/lib/platform.d.ts",
-      "default": "./dist/lib/platform.js"
+    "./palettes.scss": "./dist/palettes.scss",
+    "./placeholders": {
+      "types": "./dist/components/placeholders/index.d.ts",
+      "default": "./dist/components/placeholders/index.js"
     },
-    "./popover": {
-      "types": "./dist/components/popover.d.ts",
-      "default": "./dist/components/popover.js"
+    "./platform": {
+      "types": "./dist/utils/platform.d.ts",
+      "default": "./dist/utils/platform.js"
     },
     "./recipes": {
       "types": "./dist/components/recipes.d.ts",
       "default": "./dist/components/recipes.js"
     },
-    "./scroll-area": {
-      "types": "./dist/components/scroll-area.d.ts",
-      "default": "./dist/components/scroll-area.js"
-    },
-    "./separator": {
-      "types": "./dist/components/separator.d.ts",
-      "default": "./dist/components/separator.js"
-    },
     "./statusRole": {
-      "types": "./dist/icons/statusRole.d.ts",
-      "default": "./dist/icons/statusRole.js"
+      "types": "./dist/elements/statusRole.d.ts",
+      "default": "./dist/elements/statusRole.js"
     },
     "./styles.css": "./dist/styles.css",
-    "./tabs": {
-      "types": "./dist/components/tabs.d.ts",
-      "default": "./dist/components/tabs.js"
-    },
-    "./tailwind.css": "./styles/tailwind.css",
+    "./styles.scss": "./dist/styles.scss",
+    "./tailwind.css": "./dist/tailwind.css",
     "./tokens.css": "./dist/tokens.css",
-    "./tooltip": {
-      "types": "./dist/components/tooltip.d.ts",
-      "default": "./dist/components/tooltip.js"
-    },
     "./typography": {
-      "types": "./dist/components/typography/index.d.ts",
-      "default": "./dist/components/typography/index.js"
+      "types": "./dist/elements/typography/index.d.ts",
+      "default": "./dist/elements/typography/index.js"
     },
     "./useCoarsePointer": {
       "types": "./dist/hooks/useCoarsePointer.d.ts",
@@ -457,8 +478,8 @@
       "default": "./dist/hooks/useObjectUrl.js"
     },
     "./variants": {
-      "types": "./dist/lib/variants.d.ts",
-      "default": "./dist/lib/variants.js"
+      "types": "./dist/libs/variants.d.ts",
+      "default": "./dist/libs/variants.js"
     }
   },
   "scripts": {

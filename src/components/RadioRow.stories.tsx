@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { RadioRow, type RadioOption } from './RadioRow';
-import { Eyebrow } from './Eyebrow';
+import { RadioRow, type RadioOption } from './RadioRow.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 
 const THEMES: RadioOption[] = [
   { value: 'light', label: 'Light' },

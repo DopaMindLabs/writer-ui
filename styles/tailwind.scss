@@ -1,0 +1,5 @@
+@use 'tokens';
+@use 'theme';
+
+// The built entry lives alongside the package's JavaScript in dist/.
+@source './**/*.js';

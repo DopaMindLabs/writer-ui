@@ -1,0 +1,43 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TypographyP > snapshot > should match the snapshot across all variants 1`] = `
+<div>
+  <div>
+    <p
+      class="text-ink-2 text-prose"
+    >
+      Body
+    </p>
+    <p
+      class="text-ink-2 text-lead"
+    >
+      Lead
+    </p>
+    <p
+      class="text-ink-2 text-quote"
+    >
+      Tagline
+    </p>
+    <p
+      class="text-description text-ink-3"
+    >
+      Description
+    </p>
+    <p
+      class="text-note text-ink-3"
+    >
+      Caption
+    </p>
+    <p
+      class="text-empty-title text-ink"
+    >
+      Empty
+    </p>
+    <p
+      class="text-quote-lg text-ink-3"
+    >
+      Empty hint
+    </p>
+  </div>
+</div>
+`;

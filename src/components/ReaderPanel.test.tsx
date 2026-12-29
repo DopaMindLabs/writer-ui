@@ -1,6 +1,8 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { ReaderPanel, ReaderRail } from './ReaderPanel.js';
+import { ReaderPanel } from './ReaderPanel.js';
+import { InfoIcon, PilcrowIcon } from '@/elements/icons/index.js';
+import { ReaderRail } from './ReaderRail.js';
 
 describe('ReaderPanel', () => {
   it('renders the title, count and body', () => {
@@ -38,7 +40,7 @@ describe('ReaderPanel', () => {
 
 it('routes panel selection, reports counts and closes an open panel on a second click', () => {
   const change = vi.fn();
-  const items = [{ id: 'highlights', label: 'Notes', count: 2 }, { id: 'info', label: 'Info' }] as const;
+  const items = [{ id: 'highlights', icon: PilcrowIcon, label: 'Notes', count: 2 }, { id: 'info', icon: InfoIcon, label: 'Info' }] as const;
   const rail = (active: 'highlights' | 'info' | null) => (
     <ReaderRail items={items} active={active} onChange={change} overlay={<div>Page marks</div>} />
   );

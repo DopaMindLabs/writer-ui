@@ -5,7 +5,8 @@ import {
   useState,
   type KeyboardEvent,
   type PointerEvent as ReactPointerEvent,
-} from 'react';
+  type RefObject,
+} from '@/libs/react.js';
 import { useMediaQuery } from '@/hooks/useMediaQuery.js';
 import { MAX_PCT, MIN_PCT, SNAP_PCT } from './splitPaneConfig.js';
 import type { SplitDividerControls } from './Split.types.js';
@@ -31,10 +32,10 @@ interface DragState {
   pct: number;
   stacked: boolean;
   setPct: (n: number) => void;
-  containerRef: React.RefObject<HTMLElement | null>;
-  draggingRef: React.RefObject<boolean>;
-  prevCursorRef: React.RefObject<string>;
-  prevUserSelectRef: React.RefObject<string>;
+  containerRef: RefObject<HTMLElement | null>;
+  draggingRef: RefObject<boolean>;
+  prevCursorRef: RefObject<string>;
+  prevUserSelectRef: RefObject<string>;
   commitPct: (next: number) => void;
 }
 

@@ -1,33 +1,26 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`ChipGroup > snapshot > should match the snapshot across index and value modes 1`] = `
+exports[`ChipGroup > snapshot > should match the snapshot 1`] = `
 <div>
   <div>
     <div
-      aria-label="Width"
+      aria-label="Theme"
       class="flex flex-wrap gap-1.5"
       role="group"
     >
       <button
         aria-pressed="false"
-        class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink"
+        class="writer-focus-ring writer-chip"
         type="button"
       >
-        S
+        Light
       </button>
       <button
         aria-pressed="true"
-        class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-ink bg-ink font-medium text-paper"
+        class="writer-focus-ring writer-chip"
         type="button"
       >
-        M
-      </button>
-      <button
-        aria-pressed="false"
-        class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink"
-        type="button"
-      >
-        L
+        Dark
       </button>
     </div>
     <div
@@ -37,17 +30,24 @@ exports[`ChipGroup > snapshot > should match the snapshot across index and value
     >
       <button
         aria-pressed="false"
-        class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-rule bg-paper text-ink hover:border-ink"
+        class="writer-focus-ring writer-chip"
         type="button"
       >
         Off
       </button>
       <button
         aria-pressed="true"
-        class="inline-flex items-center justify-center border px-3.5 py-1.5 text-[12px] tracking-[0.01em] transition-colors border-ink bg-ink font-medium text-paper"
+        class="writer-focus-ring writer-chip"
         type="button"
       >
         5 min
+      </button>
+      <button
+        aria-pressed="false"
+        class="writer-focus-ring writer-chip"
+        type="button"
+      >
+        10 min
       </button>
     </div>
   </div>

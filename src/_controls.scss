@@ -1,0 +1,43 @@
+@use 'sass:map';
+@use 'sass:meta';
+@use 'palettes';
+
+$defaults: (
+  font-sans: (Geist, system-ui, -apple-system, sans-serif),
+  font-serif: ("Source Serif 4", Georgia, serif),
+  font-mono: ("Geist Mono", ui-monospace, monospace),
+  text-caption: 12px,
+  text-control: 13px,
+  text-field: 14px,
+  text-heading: 18px,
+  text-title: 22px,
+  tracking-control: 0.01em,
+  control-sm: 1.75rem,
+  control-md: 2.25rem,
+  control-lg: 2.75rem,
+  field-padding-y: 0.375rem,
+  menu-padding-x: 0.875rem,
+  menu-padding-y: 0.375rem,
+  dialog-padding: 1.5rem,
+  info-label-width: 88px,
+);
+
+// Resolve aliases again wherever a nested preview selects a palette.
+$colours: (
+  action-bg: palettes.token(ink),
+  action-ink: palettes.token(paper),
+  action-hover: palettes.token(ink-2),
+  field-focus: palettes.token(ink),
+  field-error: palettes.token(danger-base),
+  menu-highlight: palettes.token(paper-2),
+  menu-highlight-ink: palettes.token(ink),
+);
+
+@mixin controls($values) {
+  @each $name, $value in $values {
+    @if not map.has-key($defaults, $name) and not map.has-key($colours, $name) {
+      @error 'Unknown Writer control token: #{$name}';
+    }
+    --writer-#{$name}: #{meta.inspect($value)};
+  }
+}

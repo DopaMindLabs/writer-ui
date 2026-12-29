@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { NoticeDock } from './NoticeDock';
+import { NoticeDock } from './NoticeDock.js';
 
 describe('NoticeDock', () => {
   it('holds what it is given', () => {

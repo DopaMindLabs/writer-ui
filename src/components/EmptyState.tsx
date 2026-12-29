@@ -1,6 +1,6 @@
-import { forwardRef, type HTMLAttributes } from 'react';
-import { TypographyLabel, TypographyP } from '@/components/typography/index.js';
-import { cn } from '@/lib/cn.js';
+import { forwardRef, type HTMLAttributes } from '@/libs/react.js';
+import { TypographyLabel, TypographyP } from '@/elements/typography/index.js';
+import { cn } from '@/utils/cn.js';
 
 export interface EmptyStateProps extends HTMLAttributes<HTMLDivElement> {
   title?: string;
@@ -22,7 +22,7 @@ export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
           <h3 className="mb-2">{title}</h3>
         </TypographyLabel>
       ) : null}
-      <TypographyP variant="caption" className="text-[14px] text-ink-2">
+      <TypographyP variant="caption" className="text-note-lg text-ink-2">
         {caption}
       </TypographyP>
     </div>

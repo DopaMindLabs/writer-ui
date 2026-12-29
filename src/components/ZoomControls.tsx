@@ -1,7 +1,8 @@
-import { cn } from '@/lib/cn.js';
+import { cn } from '@/utils/cn.js';
 import { IconButton } from './IconButton.js';
-import { Eyebrow } from './Eyebrow.js';
-import { ZoomIn, ZoomOut } from '@/icons/index.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
+import { ZoomInIcon, ZoomOutIcon } from '@/elements/icons/index.js';
+import { ButtonBase } from '@/elements/ButtonBase.js';
 
 interface ZoomControlsProps {
   /** Current page scale (1 = 100%). */
@@ -26,7 +27,7 @@ export const ZoomControls = ({
   onZoomOut,
   onResetZoom,
 }: ZoomControlsProps) => {
-  const pct = Math.round(scale * 100);
+  const zoomPercent = Math.round(scale * 100);
 
   return (
     <div
@@ -34,25 +35,24 @@ export const ZoomControls = ({
       className={cn('flex items-center gap-1 border border-rule bg-paper px-1 py-0.5', className)}
     >
       <IconButton
-        icon={ZoomOut}
+        icon={ZoomOutIcon}
         label={zoomOutLabel}
         data-testid={testId && `${testId}-out`}
         onClick={onZoomOut}
         disabled={!canZoomOut}
       />
-      <button
-        type="button"
+      <ButtonBase
         data-testid={testId && `${testId}-reset`}
         aria-label={resetLabel}
         onClick={onResetZoom}
-        className="px-1 hover:bg-paper-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
+        className="px-1 hover:bg-paper-2"
       >
         <Eyebrow asChild>
-          <span>{pct}%</span>
+          <span>{zoomPercent}%</span>
         </Eyebrow>
-      </button>
+      </ButtonBase>
       <IconButton
-        icon={ZoomIn}
+        icon={ZoomInIcon}
         label={zoomInLabel}
         data-testid={testId && `${testId}-in`}
         onClick={onZoomIn}

@@ -5,8 +5,9 @@ import {
   useId,
   type HTMLAttributes,
   type ReactNode,
-} from 'react';
-import { cn } from '@/lib/cn.js';
+  type ReactElement,
+} from '@/libs/react.js';
+import { cn } from '@/utils/cn.js';
 import { StatusGlyph } from './StatusGlyph.js';
 import { FormRowLabel } from '@/components/FormRow/FormRowLabel.js';
 
@@ -28,7 +29,7 @@ const describeChild = (
   ];
   const describedBy = [existing, ...ids].filter(Boolean).join(' ');
   return cloneElement(
-    children as React.ReactElement<{ 'aria-describedby'?: string }>,
+    children as ReactElement<{ 'aria-describedby'?: string }>,
     { 'aria-describedby': describedBy },
   );
 };

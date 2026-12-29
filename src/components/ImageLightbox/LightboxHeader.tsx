@@ -1,12 +1,14 @@
-import { X } from '@/icons/index.js';
 import { IconButton } from '@/components/IconButton.js';
-import { Eyebrow } from '@/components/Eyebrow.js';
+import { CloseIcon } from '@/elements/icons/index.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 
 export const LightboxHeader = ({
   name,
+  closeLabel,
   onClose,
 }: {
   name: string | undefined;
+  closeLabel: string;
   onClose: () => void;
 }) => (
   <div className="flex items-center justify-between gap-2 pb-1.5">
@@ -14,13 +16,12 @@ export const LightboxHeader = ({
       <span className="min-w-0 truncate">{name}</span>
     </Eyebrow>
     <IconButton
-      icon={X}
-      label="Close image"
+      icon={CloseIcon}
+      label={closeLabel}
       buttonSize="sm"
       iconSize="sm"
       onClick={onClose}
       data-testid="image-lightbox-close"
-      className="text-ink-4"
     />
   </div>
 );

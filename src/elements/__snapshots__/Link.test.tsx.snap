@@ -1,0 +1,43 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Link > renders internal and external variants 1`] = `
+<div>
+  <div>
+    <a
+      class=""
+      data-discover="true"
+      href="/"
+    >
+      internal default unstyled
+    </a>
+    <a
+      class="writer-button writer-button-filled h-(--writer-control-md) px-4 text-control"
+      data-discover="true"
+      href="/space"
+    >
+      internal primary
+    </a>
+    <a
+      class="writer-button writer-button-ghost text-control h-auto px-0 pb-0.5"
+      data-discover="true"
+      href="/about"
+    >
+      internal ghost
+    </a>
+    <a
+      class="writer-button writer-button-outline h-(--writer-control-md) px-4 text-control"
+      href="https://example.com"
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      external secondary
+    </a>
+    <a
+      class=""
+      href="mailto:hi@example.com"
+    >
+      mailto unstyled
+    </a>
+  </div>
+</div>
+`;

@@ -1,39 +1,43 @@
-import { ChevronLeft, ChevronRight } from '@/icons/index.js';
+import { BlobImage } from '@/elements/BlobImage.js';
+import type { LightboxImage } from '@/components/ImageLightbox.js';
+import { ChevronLeftIcon, ChevronRightIcon } from '@/elements/icons/index.js';
 import { IconButton } from '@/components/IconButton.js';
 
 export const LightboxStage = ({
-  url,
-  name,
+  image,
   canPage,
+  previousLabel,
+  nextLabel,
   onPage,
 }: {
-  url: string | null;
-  name: string | undefined;
+  image?: LightboxImage;
   canPage: boolean;
+  previousLabel: string;
+  nextLabel: string;
   onPage: (delta: number) => void;
 }) => (
   <div className="relative flex min-h-0 flex-1 items-center justify-center">
     {canPage && (
       <IconButton
-        icon={ChevronLeft}
-        label="Previous image"
+        icon={ChevronLeftIcon}
+        label={previousLabel}
         onClick={() => { onPage(-1); }}
         data-testid="image-lightbox-prev"
         className="absolute left-1 z-10 bg-paper/80 text-ink-3 hover:bg-paper hover:text-ink"
       />
     )}
-    {url ? (
-      <img
-        src={url}
-        alt={name ?? ''}
+    {image ? (
+      <BlobImage
+        blob={image.blob}
+        alt={image.name}
         data-testid="image-lightbox-image"
-        className="max-h-[80vh] max-w-[88vw] object-contain"
+        className="max-h-[min(80vh,calc(90vh-5rem))] max-w-[88vw] object-contain"
       />
     ) : null}
     {canPage && (
       <IconButton
-        icon={ChevronRight}
-        label="Next image"
+        icon={ChevronRightIcon}
+        label={nextLabel}
         onClick={() => { onPage(1); }}
         data-testid="image-lightbox-next"
         className="absolute right-1 z-10 bg-paper/80 text-ink-3 hover:bg-paper hover:text-ink"

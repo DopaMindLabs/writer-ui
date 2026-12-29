@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { fn } from 'storybook/test';
-import { LanguagePicker, type LanguagePickerProps } from './LanguagePicker';
+import { LanguagePicker, type LanguagePickerProps } from './LanguagePicker.js';
 
 const ControlledPicker = ({ value, onChange, ...props }: LanguagePickerProps) => {
   const [language, setLanguage] = useState(value);

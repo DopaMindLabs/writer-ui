@@ -1,6 +1,7 @@
-import { useId, useState, type SyntheticEvent } from 'react';
+import { useId, useState } from '@/libs/react.js';
 import { Button } from '@/components/Button.js';
-import { Label } from '@/components/Label.js';
+import { Form } from '@/elements/Form.js';
+import { Label } from '@/elements/Label.js';
 import { TextField } from '@/components/TextField.js';
 
 /**
@@ -26,8 +27,7 @@ export const QrScanPasteField = ({ label, submitLabel, onScan }: QrScanPasteFiel
   const fieldId = useId();
   const [typed, setTyped] = useState('');
 
-  const submit = (event: SyntheticEvent): void => {
-    event.preventDefault();
+  const submit = () => {
     // Copying a code off a screen tends to bring whitespace with it.
     const value = typed.trim();
     if (value.length === 0) return;
@@ -36,7 +36,7 @@ export const QrScanPasteField = ({ label, submitLabel, onScan }: QrScanPasteFiel
   };
 
   return (
-    <form className="flex flex-col gap-1" onSubmit={submit}>
+    <Form className="flex flex-col gap-1" onSubmit={submit}>
       <Label htmlFor={fieldId} tone="ink2">
         {label}
       </Label>
@@ -44,14 +44,12 @@ export const QrScanPasteField = ({ label, submitLabel, onScan }: QrScanPasteFiel
         <TextField
           id={fieldId}
           value={typed}
-          onChange={(event) => {
-            setTyped(event.target.value);
-          }}
+          onValueChange={setTyped}
           autoComplete="off"
           spellCheck={false}
         />
         <Button type="submit">{submitLabel}</Button>
       </div>
-    </form>
+    </Form>
   );
 };

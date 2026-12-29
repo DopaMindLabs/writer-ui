@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { Select, type SelectOption } from './Select';
-import { Eyebrow } from './Eyebrow';
+import type { SelectOption } from '@/elements/NativeSelect.js';
+import { Select } from './Select.js';
+import { Eyebrow } from '@/elements/Eyebrow.js';
 
 const THEMES: SelectOption[] = [
   { value: 'light', label: 'Light' },
@@ -21,6 +22,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Rest: Story = {};
+export const Focused: Story = { args: { autoFocus: true } };
 export const Disabled: Story = { args: { disabled: true } };
 export const Error: Story = { args: { error: true, defaultValue: 'dark' } };
 
