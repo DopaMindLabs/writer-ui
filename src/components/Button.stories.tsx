@@ -24,6 +24,18 @@ export const Secondary: Story = { args: { kind: 'secondary', children: 'Preview'
 export const Ghost: Story = { args: { kind: 'ghost', children: 'Continue reading →' } };
 export const Dangerous: Story = { args: { kind: 'dangerous', children: 'Delete space…' } };
 
+/** Tab from Save changes to Delete draft to compare standard and enhanced focus. */
+export const KeyboardFocus: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-4">
+      <Button>Save changes</Button>
+      <div data-focus="enhanced">
+        <Button kind="dangerous">Delete draft</Button>
+      </div>
+    </div>
+  ),
+};
+
 const kinds: ButtonKind[] = ['primary', 'secondary', 'ghost', 'dangerous'];
 const sizes: ButtonSize[] = ['sm', 'md', 'lg'];
 

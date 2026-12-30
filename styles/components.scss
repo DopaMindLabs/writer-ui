@@ -51,6 +51,12 @@
   background-color: var(--writer-action-hover);
 }
 
+/* The fill and the focus ring both use ink. Keep a line of paper between them. */
+.writer-button-filled:focus-visible {
+  --writer-focus-offset: 1px;
+  @apply ring-offset-(length:--writer-focus-offset) ring-offset-paper;
+}
+
 .writer-button-outline {
   @apply border border-ink bg-transparent text-ink;
 
@@ -213,6 +219,12 @@ textarea.writer-field {
 @media (forced-colors: active) {
   :root {
     --writer-menu-outline: var(--focus-ring-width) solid Highlight;
+  }
+
+  /* Forced colours remove the box shadows that draw the ring. */
+  .writer-button.writer-button-filled:focus-visible {
+    outline: var(--focus-ring-width) solid Highlight;
+    outline-offset: var(--writer-focus-offset);
   }
 }
 

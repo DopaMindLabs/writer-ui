@@ -9,6 +9,7 @@ import { Button } from '@dopamindlabs/writer-ui/Button';
 import { Checkbox } from '@dopamindlabs/writer-ui/Checkbox';
 import { Chip } from '@dopamindlabs/writer-ui/Chip';
 import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
+import { Link } from '@dopamindlabs/writer-ui/Link';
 import { MenuItem } from '@dopamindlabs/writer-ui/MenuItem';
 import { PillToggle } from '@dopamindlabs/writer-ui/PillToggle';
 import { PlaceholderChips, PlaceholderToggle } from '@dopamindlabs/writer-ui/placeholders';
@@ -173,6 +174,34 @@ it.each([
     expect(style.backgroundColor).toBe('rgb(0, 0, 0)');
     expect(style.color).toBe('rgb(255, 255, 255)');
   }
+});
+
+it.each(['standard', 'enhanced'])('leaves a one-pixel gap around filled buttons with %s keyboard focus', async (focus) => {
+  const user = userEvent.setup();
+  render(
+    <div data-theme="dark" data-focus={focus}>
+      <style>{styles}</style>
+      <Button>Save</Button>
+      <Button kind="dangerous">Delete</Button>
+      <Link kind="primary" href="/preview">Preview</Link>
+      <Button kind="secondary">Cancel</Button>
+    </div>,
+  );
+
+  for (const name of ['Save', 'Delete', 'Preview']) {
+    const control = screen.getByText(name);
+    await user.tab();
+    expect(control).toHaveFocus();
+    const style = getComputedStyle(control);
+    expect(style.getPropertyValue('--tw-ring-offset-width')).toBe('1px');
+    expect(style.getPropertyValue('--tw-ring-offset-color')).toBe(style.getPropertyValue('--paper'));
+    if (focus === 'enhanced') expect(style.outlineOffset).toBe('1px');
+  }
+
+  await user.tab();
+  const cancel = screen.getByRole('button', { name: 'Cancel' });
+  expect(cancel).toHaveFocus();
+  expect(getComputedStyle(cancel).getPropertyValue('--tw-ring-offset-width')).not.toBe('1px');
 });
 
 it('thickens the ring around a focused button when the reader asks for a stronger focus', async () => {
