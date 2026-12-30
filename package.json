@@ -427,6 +427,7 @@
       "types": "./dist/elements/editFieldStyles.d.ts",
       "default": "./dist/elements/editFieldStyles.js"
     },
+    "./fonts.css": "./dist/fonts.css",
     "./formatChord": {
       "types": "./dist/utils/formatChord.d.ts",
       "default": "./dist/utils/formatChord.js"
@@ -485,13 +486,14 @@
   "scripts": {
     "prepare": "npm run build",
     "build:palettes": "node scripts/build-palettes.mjs",
-    "build": "npm run build:palettes && tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json && node scripts/build-assets.mjs",
+    "build:styles": "npm run build:palettes && node scripts/build-fonts.mjs",
+    "build": "npm run build:styles && tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json && node scripts/build-assets.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src scripts .storybook vitest.setup.ts",
     "test": "vitest run",
-    "test:package": "npm run build && vitest run src/index.test.tsx src/palettes.test.ts",
-    "storybook": "npm run build:palettes && storybook dev -p 6006",
-    "build-storybook": "npm run build:palettes && storybook build",
+    "test:package": "npm run build && vitest run src/index.test.tsx src/palettes.test.ts src/fonts.test.ts",
+    "storybook": "npm run build:styles && storybook dev -p 6006",
+    "build-storybook": "npm run build:styles && storybook build",
     "check": "npm run build && npm run lint && npm run typecheck && npm test && npm run build-storybook"
   },
   "dependencies": {
@@ -524,9 +526,9 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@fontsource/geist": "5.3.1",
-    "@fontsource/geist-mono": "5.3.1",
-    "@fontsource/source-serif-4": "5.3.2",
+    "@fontsource-variable/geist": "6.0.1",
+    "@fontsource-variable/geist-mono": "6.0.1",
+    "@fontsource-variable/source-serif-4": "6.0.2",
     "@storybook/addon-a11y": "11.0.5",
     "@storybook/addon-docs": "11.0.5",
     "@storybook/react": "11.0.5",

@@ -6,6 +6,12 @@ Use Storybook to review each control in context. Set the theme in the toolbar an
 
 The [Sass entry](../README.md#use-with-scss) and compiled `/styles.css` entry both include tokens and component utilities. Tailwind 4 hosts can [import `/tailwind.css`](../README.md#use-with-tailwind-css-4) to generate their own utilities. Use `/tokens.css` alone for access to the variables without component utilities.
 
+## Variable fonts
+
+Import `@dopamindlabs/writer-ui/fonts.css` once in the app stylesheet or entry point. Storybook uses the same file. It supplies upright and italic faces for Geist and Geist Mono (100–900) and Source Serif 4 (200–900). The family names stay the same at every weight.
+
+The [font build](../scripts/build-fonts.mjs) copies Fontsource’s WOFF2 subsets and their licences into the package. Keep the files on the same origin as the app and include them in offline caches. Use **Foundations → TextAndRules → Variable Weights** to compare weights and italics.
+
 ## Theming controls
 
 Load one stylesheet entry. Set `data-theme` on the document element and override the shared variables after the import. This also covers menus and dialogs that render outside the app root. To try the same changes on a single panel, set the variables on that panel. Storybook’s **Foundations → Theming → Host Overrides** lets you adjust the type, spacing and action colour together.
@@ -95,9 +101,9 @@ Pass an icon component to `IconButton`, `MenuItem`, `FormattingToolbar`, `TabLin
 
 Share `{ id, label, icon }` items, the active ID and the selection handler between `InspectorRail` and `InspectorPanel`. IDs identify the section. Its icon can change independently. `ReaderRail` accepts the same items with optional counts.
 
-Select Lucide artwork in [the library wrapper](../src/libs/icons.ts) and give it a static public name ending in `Icon` in [the icon exports](../src/elements/icons/index.ts). Use a meaningful alias where useful, such as `RotateCcw as RestoreIcon`. Keep the selection of drawings for a feature with its own tools or tabs. Avoid a global dictionary that forces every drawing into the bundle.
+Select Lucide artwork in [the library wrapper](../src/libs/icons.ts) and give it a static public name ending in `Icon` in [the icon exports](../src/elements/icons/index.ts). Both the package root and `@dopamindlabs/writer-ui/icons` expose this name. The latter also exports the original name, so you can import `RestoreIcon` or `RotateCcw` from it. Keep the selection of drawings for a feature with its own tools or tabs. Avoid a global dictionary that forces every drawing into the bundle.
 
-For a custom drawing, follow [StrokeSample](../src/elements/icons/StrokeSample.tsx) and export the component alongside the other icons. Use a 24 × 24 grid and inherit colour, size and stroke width from the control. Check it in Storybook under **Foundations → InterfaceIcons**.
+For a custom drawing, follow [StrokeSample](../src/elements/icons/StrokeSample.tsx). Export the component by its original name in [the catalogue](../src/elements/icons/catalogue.ts) and with the `Icon` suffix in the icon exports. Use a 24 × 24 grid and inherit colour, size and stroke width from the control. Check it in Storybook under **Foundations → InterfaceIcons → Every Icon** and run `npm run test:package` to verify the exports.
 
 ## App icons
 

@@ -71,6 +71,33 @@ export const Fonts: Story = {
   ),
 };
 
+/** Adjust Weight in Controls. Source Serif 4 starts at 200. */
+export const VariableWeights: StoryObj<{ weight: number }> = {
+  args: { weight: 500 },
+  argTypes: {
+    weight: { name: 'Weight', control: { type: 'range', min: 100, max: 900, step: 10 } },
+  },
+  render: ({ weight }) => (
+    <dl className="grid gap-6 text-ink">
+      {[
+        { name: 'Geist', family: 'font-sans', sample: 'Continue reading' },
+        { name: 'Source Serif 4', family: 'font-serif', sample: 'The bell-keeper.', min: 200 },
+        { name: 'Geist Mono', family: 'font-mono', sample: 'chapter-01.md' },
+      ].map(({ name, family, sample, min = 100 }) => {
+        const fontWeight = Math.max(min, weight);
+        return (
+          <div key={name}>
+            <dt className="writer-caption">{name} · {fontWeight}</dt>
+            <dd className={cn(family, 'mt-2 text-xl')} style={{ fontWeight }}>
+              {sample} <span className="italic">{sample}</span>
+            </dd>
+          </div>
+        );
+      })}
+    </dl>
+  ),
+};
+
 /** Two rules, both 1 px. Corners are square. */
 export const Rules: Story = {
   render: () => (

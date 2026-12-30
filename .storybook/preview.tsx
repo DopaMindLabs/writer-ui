@@ -3,12 +3,7 @@ import { useLayoutEffect } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { themeNames } from '@/palettes.js';
 import { TooltipProvider } from '@/elements/Tooltip/index.js';
-import '@fontsource/geist/400.css';
-import '@fontsource/geist/500.css';
-import '@fontsource/geist/600.css';
-import '@fontsource/geist-mono/400.css';
-import '@fontsource/source-serif-4/400.css';
-import '@fontsource/source-serif-4/400-italic.css';
+import '@dopamindlabs/writer-ui/fonts.css';
 import '@/styles/index.scss';
 import './preview.scss';
 

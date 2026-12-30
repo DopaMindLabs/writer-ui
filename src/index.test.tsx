@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -6,6 +6,8 @@ import { createRef } from 'react';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { Glyph } from '@dopamindlabs/writer-ui/Glyph';
 import { Icon } from '@dopamindlabs/writer-ui/Icon';
+import * as writerUI from '@dopamindlabs/writer-ui';
+import * as catalogue from '@dopamindlabs/writer-ui/icons';
 import { IconButton, RestoreIcon, SearchIcon, CloseIcon } from '@dopamindlabs/writer-ui';
 import { RotateCcw, X, Bookmark, MessageSquarePlus, Pipette, Search, StrokeSample, TextAlignStart } from '@dopamindlabs/writer-ui/icons';
 import { StatusGlyph } from '@dopamindlabs/writer-ui/StatusGlyph';
@@ -21,6 +23,30 @@ import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { SearchField } from '@dopamindlabs/writer-ui/SearchField';
 import { SwitchRow } from '@dopamindlabs/writer-ui/SwitchRow';
 import { expectDecorativeIcon } from '@/elements/icons/expectIcon.fixture.js';
+import * as namedIcons from '@/elements/icons/index.js';
+
+it('exports every named icon from both the package root and the icon catalogue', () => {
+  const names = Object.keys(namedIcons) as (keyof typeof namedIcons)[];
+  const drawings = new Set(names.map(name => writerUI[name]));
+  for (const name of names) {
+    const icon = writerUI[name];
+    expect(catalogue[name], name).toBe(icon);
+    expect(catalogue, name).toHaveProperty(icon.displayName ?? '', icon);
+  }
+  for (const [name, drawing] of Object.entries(catalogue)) {
+    if (drawing !== catalogue.createLucideIcon) expect(drawings, name).toContain(drawing);
+  }
+});
+
+it('ships each launcher asset at its public icon path', () => {
+  const resolve = createRequire(import.meta.url).resolve;
+  const assets = globSync('icons/*/**/*.*', { cwd: 'src' });
+  expect(assets.length).toBeGreaterThan(0);
+  for (const path of assets) {
+    const installed = resolve(`@dopamindlabs/writer-ui/${path.replaceAll('\\', '/')}`);
+    expect(readFileSync(installed).equals(readFileSync(`src/${path}`)), path).toBe(true);
+  }
+});
 
 it('resets the switch button with the published stylesheet alone', () => {
   const css = createRequire(import.meta.url).resolve('@dopamindlabs/writer-ui/styles.css');

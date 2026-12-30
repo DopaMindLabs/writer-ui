@@ -19,9 +19,10 @@ When updating the pin, run `npm ci` after refreshing the lockfile to clear any f
 
 ## Use the library
 
-Load the styles once through the application entry below or [your SCSS entry](#use-with-scss). Both set Geist for the whole page and support [theme overrides](docs/design-system.md#theming-controls).
+Load the shared variable fonts once alongside the component styles or [your SCSS entry](#use-with-scss). Writer UI ships the WOFF2 files locally. The browser selects the Unicode subsets it needs. Apps that supply their own fonts can omit the font import.
 
 ```tsx
+import '@dopamindlabs/writer-ui/fonts.css';
 import '@dopamindlabs/writer-ui/styles.css';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import {
@@ -111,7 +112,9 @@ export function Actions({ onRestore, onSettings }: { onRestore: () => void, onSe
 }
 ```
 
-When migrating, replace strings such as `icon="search"` with `icon={SearchIcon}`. Give each rail item an explicit `icon` alongside its `id` and `label`. Use `IconSource` to type an icon prop. The [named exports](src/elements/icons/index.ts) include custom drawings, and `@dopamindlabs/writer-ui/icons` still exposes the original catalogue names. See the [design guide](docs/design-system.md#interface-icons) for adding icons.
+Every [named icon](src/elements/icons/index.ts) is available from both `@dopamindlabs/writer-ui` and `@dopamindlabs/writer-ui/icons`, including custom drawings. The `/icons` entry also keeps the original names. For example, importing `RestoreIcon` or `RotateCcw` from `/icons` gives you the same component. Browse both names in Storybook under **Foundations → InterfaceIcons → Every Icon**.
+
+When migrating, replace strings such as `icon="search"` with `icon={SearchIcon}`. Give each rail item an explicit `icon` alongside its `id` and `label`. Use `IconSource` to type an icon prop. See the [design guide](docs/design-system.md#interface-icons) for adding icons.
 
 [Launcher artwork](docs/design-system.md#app-icons) is grouped by platform. Any app can use the monogram, journal, pencil or page mark. For example, use `@dopamindlabs/writer-ui/icons/web/pencil-icon.svg` for the pencil and `@dopamindlabs/writer-ui/icons/desktop/monogram.icns` for the desktop monogram.
 
@@ -121,10 +124,11 @@ Native builds can use the pencil artwork under `@dopamindlabs/writer-ui/icons/an
 
 ## Use with Tailwind CSS 4
 
-If your app already builds its own Tailwind stylesheet, use the following imports in place of the compiled stylesheet. The second import includes the tokens and theme and tells Tailwind where to find the component classes. Writer also loads `tailwindcss-animate` through its Tailwind configuration.
+If your app already builds its own Tailwind stylesheet, use the following imports in place of the compiled stylesheet. The `/tailwind.css` entry includes the tokens and theme and tells Tailwind where to find the component classes. Writer also loads `tailwindcss-animate` through its Tailwind configuration.
 
 ```css
 @import 'tailwindcss';
+@import '@dopamindlabs/writer-ui/fonts.css';
 @import '@dopamindlabs/writer-ui/tailwind.css';
 ```
 

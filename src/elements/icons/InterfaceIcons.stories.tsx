@@ -9,6 +9,7 @@ import {
   HighlighterIcon,
   MessageSquarePlusIcon,
   MoveHorizontalIcon,
+  NumberMarkIcon,
   RedoIcon,
   SearchIcon,
   SettingsIcon,
@@ -56,17 +57,52 @@ export const ReadingTools: StoryObj<typeof meta> = {
   ),
 };
 
-/** Named components available from the package root. */
+/** Adjust Stroke width in Controls to preview the pen stroke. */
+export const CustomIcons: StoryObj<{ strokeWidth: number }> = {
+  args: { strokeWidth: 3 },
+  argTypes: {
+    strokeWidth: { name: 'Stroke width', control: { type: 'range', min: 1, max: 6, step: 0.5 } },
+  },
+  render: ({ strokeWidth }) => (
+    <ul className="divide-y divide-rule text-control">
+      <li className="flex items-center gap-4 py-3">
+        <Icon icon={NumberMarkIcon} size={24} role="img" aria-label="Numbered mark" />
+        <code>NumberMarkIcon</code>
+      </li>
+      <li className="flex items-center gap-4 py-3">
+        <Icon
+          icon={StrokeSampleIcon}
+          size={24}
+          strokeWidth={strokeWidth}
+          role="img"
+          aria-label="Stroke sample"
+        />
+        <code>StrokeSampleIcon</code>
+      </li>
+    </ul>
+  ),
+};
+
+/** Each drawing appears once, with both of its import names. */
 export const EveryIcon: StoryObj<typeof meta> = {
   parameters: { layout: 'padded' },
   render: () => (
-    <ul className="grid grid-cols-[repeat(auto-fill,minmax(170px,1fr))] gap-x-4 gap-y-3">
-      {Object.entries(artwork).map(([name, Glyph]) => (
-        <li key={name} className="flex items-center gap-2.5 text-caption text-ink-2">
-          <Icon icon={Glyph} size="md" />
-          {name}
-        </li>
-      ))}
-    </ul>
+    <>
+      <p className="mb-5 text-field text-ink">
+        Import the first name from the package root or <code>@dopamindlabs/writer-ui/icons</code>.
+        The second name is also available from <code>/icons</code>.
+      </p>
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,240px),1fr))] gap-x-4 gap-y-3">
+        {Object.entries(artwork).map(([name, Glyph]) => (
+          <li key={name} className="flex items-center gap-2.5 text-caption text-ink-2">
+            <Icon icon={Glyph} size="md" className="shrink-0" />
+            <span className="wrap-anywhere">
+              {name}
+              <span className="block text-ink-3">{Glyph.displayName}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </>
   ),
 };
