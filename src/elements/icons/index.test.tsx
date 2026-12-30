@@ -1,6 +1,8 @@
 import { createRef } from 'react';
+import { composeStories } from '@storybook/react-vite';
 import { render, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
+import * as stories from './InterfaceIcons.stories.js';
 import { Brush, LetterB, RotateCcw, Settings, StrokeSample } from './catalogue.js';
 import { expectDecorativeIcon } from './expectIcon.fixture.js';
 import { Icon } from '@/elements/Icon.js';
@@ -8,6 +10,20 @@ import { IconButton } from '@/components/IconButton.js';
 import { MenuItem } from '@/components/MenuItem.js';
 import { BoldIcon, CloseIcon, GlobeIcon, RestoreIcon, SettingsIcon } from './index.js';
 import { FormattingButton } from '@/components/FormattingButton.js';
+
+it('changes only the stroke sample in the custom icon preview', () => {
+  const { CustomIcons } = composeStories(stories);
+  const { rerender } = render(<CustomIcons strokeWidth={2} />);
+  const mark = screen.getByRole('img', { name: 'Numbered mark' });
+  const sample = screen.getByRole('img', { name: 'Stroke sample' });
+  expect(mark).toHaveClass('lucide-number-mark');
+  expect(sample).toHaveClass('lucide-stroke-sample');
+  expect(sample).toHaveAttribute('stroke-width', '2');
+
+  rerender(<CustomIcons strokeWidth={5} />);
+  expect(sample).toHaveAttribute('stroke-width', '5');
+  expect(mark).toHaveAttribute('stroke-width', '2');
+});
 
 it('draws the correct action icon without changing the accessible label', () => {
   render(<>

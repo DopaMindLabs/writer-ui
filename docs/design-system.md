@@ -95,9 +95,9 @@ Pass an icon component to `IconButton`, `MenuItem`, `FormattingToolbar`, `TabLin
 
 Share `{ id, label, icon }` items, the active ID and the selection handler between `InspectorRail` and `InspectorPanel`. IDs identify the section. Its icon can change independently. `ReaderRail` accepts the same items with optional counts.
 
-Select Lucide artwork in [the library wrapper](../src/libs/icons.ts) and give it a static public name ending in `Icon` in [the icon exports](../src/elements/icons/index.ts). Use a meaningful alias where useful, such as `RotateCcw as RestoreIcon`. Keep the selection of drawings for a feature with its own tools or tabs. Avoid a global dictionary that forces every drawing into the bundle.
+Select Lucide artwork in [the library wrapper](../src/libs/icons.ts) and give it a static public name ending in `Icon` in [the icon exports](../src/elements/icons/index.ts). Both the package root and `@dopamindlabs/writer-ui/icons` expose this name. The latter also exports the original name, so you can import `RestoreIcon` or `RotateCcw` from it. Keep the selection of drawings for a feature with its own tools or tabs. Avoid a global dictionary that forces every drawing into the bundle.
 
-For a custom drawing, follow [StrokeSample](../src/elements/icons/StrokeSample.tsx) and export the component alongside the other icons. Use a 24 × 24 grid and inherit colour, size and stroke width from the control. Check it in Storybook under **Foundations → InterfaceIcons**.
+For a custom drawing, follow [StrokeSample](../src/elements/icons/StrokeSample.tsx). Export the component by its original name in [the catalogue](../src/elements/icons/catalogue.ts) and with the `Icon` suffix in the icon exports. Use a 24 × 24 grid and inherit colour, size and stroke width from the control. Check it in Storybook under **Foundations → InterfaceIcons → Every Icon** and run `npm run test:package` to verify the exports.
 
 ## App icons
 
