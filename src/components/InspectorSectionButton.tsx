@@ -19,6 +19,6 @@ export const InspectorSectionButton = ({
     label={label}
     title={label}
     aria-current={active ? 'page' : undefined}
-    className="hover:bg-paper"
+    className={active ? undefined : 'hover:bg-paper'}
   />
 );

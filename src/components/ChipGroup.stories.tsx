@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { palettes } from '@/palettes.js';
 import { ChipGroup } from './ChipGroup.js';
 
 const meta = {
@@ -43,3 +44,23 @@ const SyncInterval = () => {
 };
 
 export const Interactive: Story = { render: () => <SyncInterval /> };
+
+const Tags = () => {
+  const [chosen, setChosen] = useState<readonly string[]>(['idea']);
+  return (
+    <ChipGroup
+      label="Show highlights"
+      options={[
+        { label: 'Key idea', value: 'idea', colour: palettes.light['hl-yellow'] },
+        { label: 'Method', value: 'method', colour: palettes.light['hl-blue'] },
+      ]}
+      value={chosen}
+      onChange={(tag) => {
+        setChosen(chosen.includes(tag) ? chosen.filter((item) => item !== tag) : [...chosen, tag]);
+      }}
+    />
+  );
+};
+
+/** Pass a list as the value when several chips can be on. */
+export const Several: Story = { render: () => <Tags /> };

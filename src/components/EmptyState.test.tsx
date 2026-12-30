@@ -18,6 +18,11 @@ describe('EmptyState', () => {
     expect(screen.queryByRole('heading')).not.toBeInTheDocument();
   });
 
+  it('offers a next step without a caption', () => {
+    render(<EmptyState title="No PDFs yet" actions={<button>Add PDF</button>} />);
+    expect(screen.getByRole('button', { name: 'Add PDF' })).toBeInTheDocument();
+  });
+
   describe('snapshot', () => {
     it('should match the snapshot with and without a title', () => {
       const { container } = render(

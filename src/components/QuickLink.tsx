@@ -1,14 +1,11 @@
 import type { ReactNode } from '@/libs/react.js';
 import { PopoverClose } from '@/elements/Popover/index.js';
-import { Icon, type IconSource } from '@/elements/Icon.js';
 import { Link } from '@/elements/Link.js';
 import { useCoarsePointer } from '@/hooks/useCoarsePointer.js';
 
 export interface QuickLinkProps {
   to: string;
   label: string;
-  /** Decorative, shown after the label. */
-  icon?: IconSource;
   /** A keyboard hint (compose a `Kbd`). Hidden on touch, where there's no key. */
   kbd?: ReactNode;
   testId?: string;
@@ -19,18 +16,17 @@ export interface QuickLinkProps {
  * left, an optional keyboard hint on the right. Closes the popover on
  * navigation.
  */
-export const QuickLink = ({ to, label, icon, kbd, testId }: QuickLinkProps) => {
+export const QuickLink = ({ to, label, kbd, testId }: QuickLinkProps) => {
   const coarsePointer = useCoarsePointer();
   return (
     <div className="flex items-center gap-3 px-4 py-2.5">
       <PopoverClose asChild>
         <Link
           to={to}
-          className="inline-flex items-center gap-1 border-b border-ink pb-px text-caption font-medium text-ink"
+          className="border-b border-ink pb-px text-caption font-medium text-ink"
           data-testid={testId}
         >
           {label}
-          {icon ? <Icon icon={icon} /> : null}
         </Link>
       </PopoverClose>
       <span className="flex-1" />

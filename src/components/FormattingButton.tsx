@@ -1,4 +1,3 @@
-import { cn } from '@/utils/cn.js';
 import { Icon, type IconSource } from '@/elements/Icon.js';
 import { ButtonBase } from '@/elements/ButtonBase.js';
 
@@ -25,10 +24,7 @@ export const FormattingButton = ({ active = false, icon, label, ariaLabel, onPre
         // Keyboard and assistive activation have no preceding mouse press.
         if (event.detail === 0) onPress();
       }}
-      className={cn(
-        'inline-flex h-(--writer-control-sm) min-w-(--writer-control-sm) items-center justify-center px-1.5 text-caption text-ink-2 hover:bg-paper-2 hover:text-ink',
-        active && 'bg-paper-2 text-ink',
-      )}
+      className="writer-tool-button w-auto min-w-(--writer-control-sm) px-1.5 text-caption"
     >
       {icon ? <Icon icon={icon} /> : label}
     </ButtonBase>

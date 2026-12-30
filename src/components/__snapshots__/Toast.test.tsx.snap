@@ -1,0 +1,45 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`matches the snapshot 1`] = `
+<div>
+  <div
+    class="writer-banner writer-status-error md:w-80"
+    role="status"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-x h-3.5 w-3.5 mt-0.5 shrink-0 text-danger-bg-icon"
+      fill="none"
+      height="24"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="24"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M18 6 6 18"
+      />
+      <path
+        d="m6 6 12 12"
+      />
+    </svg>
+    <div
+      class="flex-1"
+    >
+      <p
+        class="text-control font-medium"
+      >
+        Export failed
+      </p>
+      <div
+        class="mt-0.5 text-notice"
+      >
+        The file could not be saved.
+      </div>
+    </div>
+  </div>
+</div>
+`;

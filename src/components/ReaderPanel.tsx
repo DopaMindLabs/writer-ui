@@ -31,7 +31,7 @@ export const ReaderPanel = ({
       className="flex w-[286px] flex-col border-l border-rule bg-paper"
     >
       <div className="flex h-12 items-center justify-between border-b border-rule px-5">
-        <TypographyP variant="caption" className="not-italic font-medium text-ink">
+        <TypographyP variant="caption" className="not-italic text-ink">
           {title}
         </TypographyP>
         {count !== undefined && <Eyebrow>{count}</Eyebrow>}

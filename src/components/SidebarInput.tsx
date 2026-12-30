@@ -20,7 +20,7 @@ export const SidebarInput = forwardRef<HTMLInputElement, SidebarInputProps>(
       <div
         data-testid={rowTestId}
         className={cn(
-          '-ml-px flex items-center gap-2 border-l-2 border-ink py-1',
+          '-ml-px flex items-center gap-2 border-l border-ink py-1',
           indented ? 'pl-7 pr-3' : 'px-5',
         )}
       >

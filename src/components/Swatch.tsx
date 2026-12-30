@@ -1,9 +1,6 @@
 import { cn } from '@/utils/cn.js';
-import { checkerboard } from '@/palettes.js';
 import { ButtonBase } from '@/elements/ButtonBase.js';
-
-const { light, dark } = checkerboard;
-const check = `conic-gradient(${dark} 25%, ${light} 0 50%, ${dark} 0 75%, ${light} 0) 0 0 / 8px 8px`;
+import { checkerboardFill } from './checkerboardFill.js';
 
 export interface SwatchProps {
   colour: string;
@@ -14,7 +11,7 @@ export interface SwatchProps {
   className?: string;
 }
 
-/** One flat colour. The double outline marks the chosen one, so choice never rests on colour. */
+/** One flat colour. An outline marks the chosen one, so choice never rests on colour. */
 export const Swatch = ({ colour, label, selected, onSelect, disabled, className }: SwatchProps) => (
   <ButtonBase
     aria-label={label}
@@ -23,11 +20,10 @@ export const Swatch = ({ colour, label, selected, onSelect, disabled, className 
     disabled={disabled}
     onClick={onSelect}
     style={colour === 'transparent'
-      ? { background: `var(--check, ${check})` }
+      ? { background: checkerboardFill }
       : { backgroundColor: colour }}
     className={cn(
-      'size-6 flex-none border border-rule disabled:opacity-50',
-      selected && 'shadow-[0_0_0_2px_var(--paper),0_0_0_3px_var(--ink)]',
+      'writer-swatch size-6 flex-none disabled:opacity-50',
       className,
     )}
   />

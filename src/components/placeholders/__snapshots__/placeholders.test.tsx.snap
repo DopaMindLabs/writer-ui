@@ -49,16 +49,23 @@ exports[`placeholders > snapshot > should match the snapshot across every placeh
         S
       </span>
       <div
-        class="relative h-[2px] w-[200px] bg-rule"
+        class="w-[200px]"
       >
-        <div
-          class="absolute left-0 top-0 h-full bg-ink"
-          style="width: 40%;"
-        />
-        <div
-          class="absolute -top-[5px] h-3 w-3 -translate-x-1/2 rounded-full bg-ink"
-          style="left: 40%;"
-        />
+        <span
+          aria-hidden="true"
+          class="writer-slider-track"
+          style="--writer-slider-position: 0.4;"
+        >
+          <span
+            class="writer-slider-line"
+          />
+          <span
+            class="writer-slider-fill"
+          />
+          <span
+            class="writer-slider-thumb"
+          />
+        </span>
       </div>
       <span
         class="text-description text-ink"

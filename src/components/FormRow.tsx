@@ -1,14 +1,12 @@
 import {
-  cloneElement,
   forwardRef,
-  isValidElement,
   useId,
   type HTMLAttributes,
   type ReactNode,
-  type ReactElement,
 } from '@/libs/react.js';
 import { cn } from '@/utils/cn.js';
 import { StatusGlyph } from './StatusGlyph.js';
+import { describeChild } from './describeChild.js';
 import { FormRowLabel } from '@/components/FormRow/FormRowLabel.js';
 
 export interface FormRowProps extends HTMLAttributes<HTMLDivElement> {
@@ -18,21 +16,6 @@ export interface FormRowProps extends HTMLAttributes<HTMLDivElement> {
   htmlFor?: string;
   labelClassName?: string;
 }
-
-const describeChild = (
-  children: ReactNode,
-  ids: string[],
-): ReactNode => {
-  if (ids.length === 0 || !isValidElement(children)) return children;
-  const existing = (children.props as { 'aria-describedby'?: string })[
-    'aria-describedby'
-  ];
-  const describedBy = [existing, ...ids].filter(Boolean).join(' ');
-  return cloneElement(
-    children as ReactElement<{ 'aria-describedby'?: string }>,
-    { 'aria-describedby': describedBy },
-  );
-};
 
 export const FormRow = forwardRef<HTMLDivElement, FormRowProps>(
   (

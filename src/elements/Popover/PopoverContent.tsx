@@ -14,7 +14,7 @@ export const PopoverContent = forwardRef<
       sideOffset={sideOffset}
       collisionPadding={8}
       className={cn(
-        'z-50 border border-rule bg-paper text-ink shadow-overlay-popover outline-none',
+        'z-50 border border-rule bg-paper text-ink outline-none',
         overlayFadeClass,
         className,
       )}

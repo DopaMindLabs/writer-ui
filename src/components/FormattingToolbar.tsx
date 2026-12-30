@@ -15,7 +15,7 @@ export const FormattingToolbar = forwardRef<HTMLDivElement, FormattingToolbarPro
       role="toolbar"
       aria-label={label}
       style={style}
-      className="z-50 flex items-center gap-0.5 border border-rule bg-paper p-1 shadow-overlay-popover"
+      className="z-50 flex items-center gap-0.5 border border-rule bg-paper p-1"
       onMouseDown={(event) => { event.preventDefault(); }}
     >
       {groups.filter((group) => group.length > 0).map((group, index) => (

@@ -4,12 +4,12 @@ import { cn } from '@/utils/cn.js';
 import { ButtonBase } from '@/elements/ButtonBase.js';
 
 const glyphRecipe = cva(
-  'inline-flex items-center justify-center bg-transparent transition-colors disabled:pointer-events-none disabled:opacity-50',
+  'writer-icon-button disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       on: {
-        true: 'font-semibold text-ink',
-        false: 'font-normal text-ink-3 hover:bg-paper-2 hover:text-ink',
+        true: 'font-medium',
+        false: 'font-normal',
       },
       italic: {
         true: 'font-serif italic',

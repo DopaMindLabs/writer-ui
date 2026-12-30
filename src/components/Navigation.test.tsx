@@ -11,7 +11,7 @@ import { MobileTabBar } from './MobileTabBar.js';
 import { PopoverMenuItem } from './PopoverMenuItem.js';
 import { QuickLink } from './QuickLink.js';
 import { QuickSettingRow } from './QuickSettingRow.js';
-import { ArrowRightIcon, BookOpenIcon, EllipsisIcon, ListIcon } from '@/elements/icons/index.js';
+import { BookOpenIcon, EllipsisIcon, ListIcon } from '@/elements/icons/index.js';
 import { TabLink } from './TabLink.js';
 
 afterEach(() => { vi.unstubAllGlobals(); });
@@ -69,14 +69,13 @@ it.each([true, false])('adapts keyboard hints to coarse pointer = %s', (matches)
     <MemoryRouter>
       <Popover defaultOpen onOpenChange={onOpenChange}>
         <QuickSettingRow label="Zoom" hint="Plus"><button>100%</button></QuickSettingRow>
-        <QuickLink to="/prefs" label="Settings" icon={ArrowRightIcon} kbd="Comma" />
+        <QuickLink to="/prefs" label="Settings" kbd="Comma" />
       </Popover>
     </MemoryRouter>,
   );
   expect(Boolean(screen.queryByText('Plus'))).toBe(!matches);
   expect(Boolean(screen.queryByText('Comma'))).toBe(!matches);
   const settings = screen.getByRole('link', { name: 'Settings' });
-  expect(settings.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
   fireEvent.click(settings);
   expect(onOpenChange).toHaveBeenCalledWith(false);
 });

@@ -9,7 +9,6 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/elements/Popover/inde
 import { PopoverMenuItem } from './PopoverMenuItem.js';
 import { QuickLink } from './QuickLink.js';
 import { QuickSettingRow } from './QuickSettingRow.js';
-import { ArrowRightIcon } from '@/elements/icons/index.js';
 import { QuickSettingsLabel } from './QuickSettingsLabel.js';
 
 const meta = {
@@ -68,7 +67,7 @@ const Panel = () => {
         <PopoverMenuItem>What’s new</PopoverMenuItem>
         <PopoverMenuItem>About</PopoverMenuItem>
         <MenuDivider />
-        <QuickLink to="/" label="Full settings" icon={ArrowRightIcon} kbd={<Kbd keys="mod+," />} />
+        <QuickLink to="/" label="Full settings" kbd={<Kbd keys="mod+," />} />
       </PopoverContent>
     </Popover>
   );

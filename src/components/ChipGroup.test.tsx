@@ -37,6 +37,12 @@ describe('ChipGroup', () => {
     expect(onTheme).toHaveBeenCalledWith('dark');
   });
 
+  it('marks every chip in a list of values', () => {
+    render(<ChipGroup options={intervals} value={[5, 10]} />);
+    const pressed = screen.getAllByRole('button', { pressed: true });
+    expect(pressed.map((chip) => chip.textContent)).toEqual(['5 min', '10 min']);
+  });
+
   describe('snapshot', () => {
     it('should match the snapshot', () => {
       const { container } = render(

@@ -199,6 +199,10 @@
       "types": "./dist/elements/Label.d.ts",
       "default": "./dist/elements/Label.js"
     },
+    "./LabelledField": {
+      "types": "./dist/components/LabelledField.d.ts",
+      "default": "./dist/components/LabelledField.js"
+    },
     "./LanguagePicker": {
       "types": "./dist/components/LanguagePicker.d.ts",
       "default": "./dist/components/LanguagePicker.js"
@@ -251,6 +255,10 @@
       "types": "./dist/components/Pagination.d.ts",
       "default": "./dist/components/Pagination.js"
     },
+    "./Panel": {
+      "types": "./dist/components/Panel.d.ts",
+      "default": "./dist/components/Panel.js"
+    },
     "./PillToggle": {
       "types": "./dist/components/PillToggle.d.ts",
       "default": "./dist/components/PillToggle.js"
@@ -262,6 +270,10 @@
     "./PopoverMenuItem": {
       "types": "./dist/components/PopoverMenuItem.d.ts",
       "default": "./dist/components/PopoverMenuItem.js"
+    },
+    "./ProgressBar": {
+      "types": "./dist/components/ProgressBar.d.ts",
+      "default": "./dist/components/ProgressBar.js"
     },
     "./QrCode": {
       "types": "./dist/elements/QrCode.d.ts",
@@ -327,6 +339,10 @@
       "types": "./dist/components/SettingRow.d.ts",
       "default": "./dist/components/SettingRow.js"
     },
+    "./SheetContent": {
+      "types": "./dist/elements/SheetContent.d.ts",
+      "default": "./dist/elements/SheetContent.js"
+    },
     "./SheetMenuGroup": {
       "types": "./dist/components/SheetMenuGroup.d.ts",
       "default": "./dist/components/SheetMenuGroup.js"
@@ -347,13 +363,25 @@
       "types": "./dist/components/SidebarEmpty.d.ts",
       "default": "./dist/components/SidebarEmpty.js"
     },
+    "./SidebarGroup": {
+      "types": "./dist/components/SidebarGroup.d.ts",
+      "default": "./dist/components/SidebarGroup.js"
+    },
     "./SidebarInput": {
       "types": "./dist/components/SidebarInput.d.ts",
       "default": "./dist/components/SidebarInput.js"
     },
+    "./SidebarRow": {
+      "types": "./dist/components/SidebarRow.d.ts",
+      "default": "./dist/components/SidebarRow.js"
+    },
     "./SkipLink": {
       "types": "./dist/components/SkipLink.d.ts",
       "default": "./dist/components/SkipLink.js"
+    },
+    "./Slider": {
+      "types": "./dist/components/Slider.d.ts",
+      "default": "./dist/components/Slider.js"
     },
     "./SplitPanes": {
       "types": "./dist/components/SplitPanes.d.ts",
@@ -398,6 +426,10 @@
     "./TextSetting": {
       "types": "./dist/components/TextSetting.d.ts",
       "default": "./dist/components/TextSetting.js"
+    },
+    "./Toast": {
+      "types": "./dist/components/Toast.d.ts",
+      "default": "./dist/components/Toast.js"
     },
     "./ToolbarSeparator": {
       "types": "./dist/components/ToolbarSeparator.d.ts",

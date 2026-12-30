@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { InlineBanner } from './InlineBanner.js';
 import { NoticeDock } from './NoticeDock.js';
+import { Toast } from './Toast.js';
 
 const meta = {
   title: 'Status/NoticeDock',
@@ -15,12 +15,12 @@ type Story = StoryObj<typeof meta>;
  * The dock with the notice it was built for: a persistent status that must be
  * visible from any screen and interrupt none of them.
  */
-export const WithABanner: Story = {
+export const WithAToast: Story = {
   args: {
     children: (
-      <InlineBanner kind="warning" title="Device sync interrupted" action="Open device sync">
+      <Toast kind="warning" title="Device sync interrupted" action="Open device sync">
         Your other device is no longer connected. Nothing has been lost.
-      </InlineBanner>
+      </Toast>
     ),
   },
 };
@@ -28,9 +28,9 @@ export const WithABanner: Story = {
 export const WithError: Story = {
   args: {
     children: (
-      <InlineBanner kind="error" title="Backup failed" action="Try again">
+      <Toast kind="error" title="Backup failed" action="Try again">
         The folder could not be reached.
-      </InlineBanner>
+      </Toast>
     ),
   },
 };

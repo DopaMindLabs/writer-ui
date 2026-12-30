@@ -27,6 +27,8 @@ $colours: (
   action-bg: palettes.token(ink),
   action-ink: palettes.token(paper),
   action-hover: palettes.token(ink-2),
+  icon-on-bg: transparent,
+  icon-on-ink: palettes.token(ink),
   field-focus: palettes.token(ink),
   field-error: palettes.token(danger-base),
   menu-highlight: palettes.token(paper-2),
