@@ -199,6 +199,10 @@
       "types": "./dist/elements/Label.d.ts",
       "default": "./dist/elements/Label.js"
     },
+    "./LabelledField": {
+      "types": "./dist/components/LabelledField.d.ts",
+      "default": "./dist/components/LabelledField.js"
+    },
     "./LanguagePicker": {
       "types": "./dist/components/LanguagePicker.d.ts",
       "default": "./dist/components/LanguagePicker.js"
@@ -262,6 +266,10 @@
     "./PopoverMenuItem": {
       "types": "./dist/components/PopoverMenuItem.d.ts",
       "default": "./dist/components/PopoverMenuItem.js"
+    },
+    "./ProgressBar": {
+      "types": "./dist/components/ProgressBar.d.ts",
+      "default": "./dist/components/ProgressBar.js"
     },
     "./QrCode": {
       "types": "./dist/elements/QrCode.d.ts",
@@ -354,6 +362,10 @@
     "./SkipLink": {
       "types": "./dist/components/SkipLink.d.ts",
       "default": "./dist/components/SkipLink.js"
+    },
+    "./Slider": {
+      "types": "./dist/components/Slider.d.ts",
+      "default": "./dist/components/Slider.js"
     },
     "./SplitPanes": {
       "types": "./dist/components/SplitPanes.d.ts",

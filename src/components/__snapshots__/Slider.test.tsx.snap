@@ -1,0 +1,225 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`matches the snapshot with a centre track 1`] = `
+<div>
+  <div
+    class="writer-slider"
+  >
+    <div
+      aria-hidden="true"
+      class="flex justify-between gap-3 text-caption"
+    >
+      <span
+        class="text-ink-2"
+      >
+        Size
+      </span>
+      <span
+        class="tabular-nums text-ink-3"
+      >
+        40
+      </span>
+    </div>
+    <div
+      class="relative"
+    >
+      <input
+        aria-label="Size"
+        aria-valuetext="40"
+        class="writer-slider-input"
+        max="100"
+        min="0"
+        step="1"
+        type="range"
+        value="40"
+      />
+      <span
+        aria-hidden="true"
+        class="writer-slider-track"
+        style="--writer-slider-position: 0.4;"
+      >
+        <span
+          class="writer-slider-line"
+        />
+        <span
+          class="writer-slider-fill-centre"
+        />
+        <span
+          class="writer-slider-thumb"
+        />
+      </span>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`matches the snapshot with a line track 1`] = `
+<div>
+  <div
+    class="writer-slider"
+  >
+    <div
+      aria-hidden="true"
+      class="flex justify-between gap-3 text-caption"
+    >
+      <span
+        class="text-ink-2"
+      >
+        Size
+      </span>
+      <span
+        class="tabular-nums text-ink-3"
+      >
+        40
+      </span>
+    </div>
+    <div
+      class="relative"
+    >
+      <input
+        aria-label="Size"
+        aria-valuetext="40"
+        class="writer-slider-input"
+        max="100"
+        min="0"
+        step="1"
+        type="range"
+        value="40"
+      />
+      <span
+        aria-hidden="true"
+        class="writer-slider-track"
+        style="--writer-slider-position: 0.4;"
+      >
+        <span
+          class="writer-slider-line"
+        />
+        <span
+          class="writer-slider-fill"
+        />
+        <span
+          class="writer-slider-thumb"
+        />
+      </span>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`matches the snapshot with a opacity track 1`] = `
+<div>
+  <div
+    class="writer-slider"
+  >
+    <div
+      aria-hidden="true"
+      class="flex justify-between gap-3 text-caption"
+    >
+      <span
+        class="text-ink-2"
+      >
+        Size
+      </span>
+      <span
+        class="tabular-nums text-ink-3"
+      >
+        40
+      </span>
+    </div>
+    <div
+      class="relative"
+    >
+      <input
+        aria-label="Size"
+        aria-valuetext="40"
+        class="writer-slider-input"
+        max="100"
+        min="0"
+        step="1"
+        type="range"
+        value="40"
+      />
+      <span
+        aria-hidden="true"
+        class="writer-slider-track"
+        style="--writer-slider-position: 0.4;"
+      >
+        <span
+          class="writer-slider-opacity"
+          style="background: linear-gradient(to right, transparent, var(--ink)), var(--check, conic-gradient(#ececec 25%, #ffffff 0 50%, #ececec 0 75%, #ffffff 0) 0 0 / 8px 8px);"
+        />
+        <span
+          class="writer-slider-thumb"
+        />
+      </span>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`matches the snapshot with a wedge track 1`] = `
+<div>
+  <div
+    class="writer-slider"
+  >
+    <div
+      aria-hidden="true"
+      class="flex justify-between gap-3 text-caption"
+    >
+      <span
+        class="text-ink-2"
+      >
+        Size
+      </span>
+      <span
+        class="tabular-nums text-ink-3"
+      >
+        40
+      </span>
+    </div>
+    <div
+      class="relative"
+    >
+      <input
+        aria-label="Size"
+        aria-valuetext="40"
+        class="writer-slider-input"
+        max="100"
+        min="0"
+        step="1"
+        type="range"
+        value="40"
+      />
+      <span
+        aria-hidden="true"
+        class="writer-slider-track"
+        style="--writer-slider-position: 0.4;"
+      >
+        <svg
+          class="writer-slider-wedge fill-paper stroke-ink-3"
+          preserveAspectRatio="none"
+          viewBox="0 0 100 18"
+        >
+          <polygon
+            points="0,8 100,0.5 100,17.5 0,10"
+            vector-effect="non-scaling-stroke"
+          />
+        </svg>
+        <svg
+          class="writer-slider-wedge writer-slider-wedge-fill fill-ink stroke-ink"
+          preserveAspectRatio="none"
+          viewBox="0 0 100 18"
+        >
+          <polygon
+            points="0,8 100,0.5 100,17.5 0,10"
+            vector-effect="non-scaling-stroke"
+          />
+        </svg>
+        <span
+          class="writer-slider-thumb"
+        />
+      </span>
+    </div>
+  </div>
+</div>
+`;

@@ -15,7 +15,7 @@ import { PlaceholderChips, PlaceholderToggle } from '@dopamindlabs/writer-ui/pla
 import { Select } from '@dopamindlabs/writer-ui/Select';
 import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
-import { BrushIcon, FormattingButton, SettingsIcon } from '@dopamindlabs/writer-ui';
+import { BrushIcon, FormattingButton, SettingsIcon, Slider } from '@dopamindlabs/writer-ui';
 
 const resolve = createRequire(import.meta.url).resolve;
 const styles = readFileSync(resolve('@dopamindlabs/writer-ui/styles.css'), 'utf8');
@@ -212,4 +212,18 @@ it.each([
     expect(style.backgroundColor).toBe('rgb(0, 0, 0)');
     expect(style.color).toBe('rgb(255, 255, 255)');
   }
+});
+
+it('dims only the disabled slider track so the label and value remain legible', () => {
+  render(
+    <>
+      <style>{styles}</style>
+      <Slider label="Reading width" value={60} disabled onChange={vi.fn()} />
+    </>,
+  );
+  const input = screen.getByRole('slider');
+  expect(input).toBeDisabled();
+  const root = input.closest('.writer-slider')!;
+  expect(getComputedStyle(root).opacity).toBe('1');
+  expect(getComputedStyle(root.querySelector('.writer-slider-track')!).opacity).toBe('0.5');
 });

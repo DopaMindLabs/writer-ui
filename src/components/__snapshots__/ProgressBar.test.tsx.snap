@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`announces how far along the work is 1`] = `
+<div>
+  <progress
+    aria-label="Time used"
+    aria-valuetext="8 of 11 minutes"
+    class="writer-progress"
+    max="11"
+    value="8"
+  />
+</div>
+`;

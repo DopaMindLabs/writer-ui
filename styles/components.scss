@@ -288,6 +288,84 @@ textarea.writer-field {
   @apply outline-offset-2;
 }
 
+.writer-slider-track {
+  --writer-slider-thumb: 10px;
+  --writer-slider-end: calc(var(--writer-slider-thumb) / 2 + (100% - var(--writer-slider-thumb)) * var(--writer-slider-position));
+
+  @apply relative flex h-7 items-center rtl:-scale-x-100;
+}
+
+.writer-slider-line {
+  @apply h-px w-full bg-ink-3;
+}
+
+.writer-slider-fill,
+.writer-slider-fill-centre {
+  @apply absolute left-0 h-[3px] bg-ink;
+  width: var(--writer-slider-end);
+}
+
+.writer-slider-fill-centre {
+  left: min(50%, var(--writer-slider-end));
+  width: max(50% - var(--writer-slider-end), var(--writer-slider-end) - 50%);
+}
+
+.writer-slider-wedge {
+  @apply absolute inset-x-0 h-[18px] w-full overflow-visible;
+}
+
+.writer-slider-wedge-fill {
+  clip-path: inset(0 calc(100% - var(--writer-slider-end)) 0 0);
+}
+
+.writer-slider-opacity {
+  @apply h-3 w-full border border-ink-3;
+}
+
+.writer-slider-thumb {
+  @apply absolute h-5 border border-ink bg-paper;
+  width: var(--writer-slider-thumb);
+  left: calc((100% - var(--writer-slider-thumb)) * var(--writer-slider-position));
+}
+
+.writer-slider-input {
+  @apply absolute inset-0 z-10 m-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed;
+}
+
+.writer-slider-input:focus-visible + .writer-slider-track {
+  outline: var(--focus-ring-width) solid var(--ink);
+  outline-offset: 2px;
+}
+
+.writer-slider-input:disabled + .writer-slider-track {
+  @apply opacity-50;
+}
+
+.writer-progress {
+  @apply block h-[3px] w-full appearance-none border-0 bg-rule;
+
+  &::-webkit-progress-bar {
+    @apply bg-rule;
+  }
+
+  &::-webkit-progress-value {
+    @apply bg-ink;
+  }
+
+  &::-moz-progress-bar {
+    @apply bg-ink;
+  }
+}
+
+/* The rule is as dark as the fill in high contrast, so the track is an outline. */
+:is([data-theme='hc-light'], [data-theme='hc-dark']) .writer-progress {
+  @apply h-[5px] border border-ink bg-paper;
+
+  &::-webkit-progress-bar {
+    @apply bg-paper;
+  }
+}
+
 .writer-tab {
   @apply border-b border-transparent text-ink-3;
 

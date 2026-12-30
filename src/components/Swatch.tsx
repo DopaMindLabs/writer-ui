@@ -1,9 +1,6 @@
 import { cn } from '@/utils/cn.js';
-import { checkerboard } from '@/palettes.js';
 import { ButtonBase } from '@/elements/ButtonBase.js';
-
-const { light, dark } = checkerboard;
-const check = `conic-gradient(${dark} 25%, ${light} 0 50%, ${dark} 0 75%, ${light} 0) 0 0 / 8px 8px`;
+import { checkerboardFill } from './checkerboardFill.js';
 
 export interface SwatchProps {
   colour: string;
@@ -23,7 +20,7 @@ export const Swatch = ({ colour, label, selected, onSelect, disabled, className 
     disabled={disabled}
     onClick={onSelect}
     style={colour === 'transparent'
-      ? { background: `var(--check, ${check})` }
+      ? { background: checkerboardFill }
       : { backgroundColor: colour }}
     className={cn(
       'writer-swatch size-6 flex-none',

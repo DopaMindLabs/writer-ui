@@ -78,8 +78,9 @@ Set `data-theme` on the document element so menus, dialogs and tooltips mounted 
 
 - Use a primary button for the main action. Choose a secondary or ghost button for supporting actions. Give every icon-only button an accessible name. Keep a visible focus indicator and check disabled states. Actions revealed on hover must also appear on keyboard focus and remain visible on touch devices.
 - Text fields and selects have a line underneath. A framed text area has a full border. Both keep the error colour during keyboard focus, with a separate outline to show focus.
-- Pair every field with a label. Use a fieldset and legend for related choices. Provide a visible error message and connect it to the field. `FormRow` connects its label, hint and error to a single child that forwards `id` and ARIA props. With multiple children, supply `htmlFor` and matching field IDs and link descriptions explicitly.
+- Pair every field with a label. Use `LabelledField` for a caption above the field and `FormRow` for a settings page. Use a fieldset and legend for related choices. Provide a visible error message and connect it to the field. `FormRow` connects its label, hint and error to a single child that forwards `id` and ARIA props. With multiple children, supply `htmlFor` and matching field IDs and link descriptions explicitly.
 - Give dialogs a title and description. Put focus on the first useful control, support Escape to dismiss, and return focus to the trigger. Keep the trigger mounted until focus returns. `ConfirmDialog` initially focuses Cancel for destructive actions and the confirm button for other actions. Controlled confirmations and lightboxes restore focus to the element that opened them.
+- Use `Slider` for a value judged by eye and `ChipGroup` for three or four clear steps. Choose the `wedge` track for size, `centre` for adjustments around a midpoint and `opacity` for transparency. The thumb and default label follow the nearest valid step. Pass `valueLabel` to include a unit.
 - `Toast` is an `InlineBanner` with a fixed width. Put it in `NoticeDock` when it must be seen from any screen. The dock sits top right on tablet and desktop, and across the full width above the bottom tabs on phones. Set `--notice-top` or `--notice-bottom` when the app's bars have a different height.
 - Use menus for actions and popovers for small panels. When a modal dropdown hides the surrounding page, keep its trigger out of the tab order while open. Test arrow keys and dismissal. Tooltip content supplements the control's accessible name.
 - Pass `active` only to toggle actions in a `FormattingToolbar`. Use Tab to enter or leave, the horizontal arrow keys to move, Home and End to jump and Enter or Space to activate. Set `dir="rtl"` for right-to-left navigation.
@@ -102,7 +103,7 @@ The application supplies translated labels, navigation destinations and any doma
 
 ## Interface icons
 
-Pass an icon component to `IconButton`, `MenuItem`, `FormattingToolbar`, `TabLink`, `MobileTabBar` or `QuickLink`. Import it alongside the control from `@dopamindlabs/writer-ui`. For example, `<IconButton icon={SearchIcon} label="Search" />` gives the button an accessible name and keeps the drawing decorative. Use `Icon` with an `aria-label` when a standalone icon carries meaning.
+Pass an icon component to `IconButton`, `MenuItem`, `FormattingToolbar`, `TabLink`, `MobileTabBar`, `ChipGroup` or `QuickLink`. Import it alongside the control from `@dopamindlabs/writer-ui`. For example, `<IconButton icon={SearchIcon} label="Search" />` gives the button an accessible name and keeps the drawing decorative. Use `Icon` with an `aria-label` when a standalone icon carries meaning.
 
 Share `{ id, label, icon }` items, the active ID and the selection handler between `InspectorRail` and `InspectorPanel`. IDs identify the section. Its icon can change independently. `ReaderRail` accepts the same items with optional counts.
 
