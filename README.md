@@ -19,9 +19,10 @@ When updating the pin, run `npm ci` after refreshing the lockfile to clear any f
 
 ## Use the library
 
-Load the styles once through the application entry below or [your SCSS entry](#use-with-scss). Both set Geist for the whole page and support [theme overrides](docs/design-system.md#theming-controls).
+Load the shared variable fonts once alongside the component styles or [your SCSS entry](#use-with-scss). Writer UI ships the WOFF2 files locally. The browser selects the Unicode subsets it needs. Apps that supply their own fonts can omit the font import.
 
 ```tsx
+import '@dopamindlabs/writer-ui/fonts.css';
 import '@dopamindlabs/writer-ui/styles.css';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import {
@@ -123,10 +124,11 @@ Native builds can use the pencil artwork under `@dopamindlabs/writer-ui/icons/an
 
 ## Use with Tailwind CSS 4
 
-If your app already builds its own Tailwind stylesheet, use the following imports in place of the compiled stylesheet. The second import includes the tokens and theme and tells Tailwind where to find the component classes. Writer also loads `tailwindcss-animate` through its Tailwind configuration.
+If your app already builds its own Tailwind stylesheet, use the following imports in place of the compiled stylesheet. The `/tailwind.css` entry includes the tokens and theme and tells Tailwind where to find the component classes. Writer also loads `tailwindcss-animate` through its Tailwind configuration.
 
 ```css
 @import 'tailwindcss';
+@import '@dopamindlabs/writer-ui/fonts.css';
 @import '@dopamindlabs/writer-ui/tailwind.css';
 ```
 

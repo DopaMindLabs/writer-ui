@@ -6,6 +6,12 @@ Use Storybook to review each control in context. Set the theme in the toolbar an
 
 The [Sass entry](../README.md#use-with-scss) and compiled `/styles.css` entry both include tokens and component utilities. Tailwind 4 hosts can [import `/tailwind.css`](../README.md#use-with-tailwind-css-4) to generate their own utilities. Use `/tokens.css` alone for access to the variables without component utilities.
 
+## Variable fonts
+
+Import `@dopamindlabs/writer-ui/fonts.css` once in the app stylesheet or entry point. Storybook uses the same file. It supplies upright and italic faces for Geist and Geist Mono (100–900) and Source Serif 4 (200–900). The family names stay the same at every weight.
+
+The [font build](../scripts/build-fonts.mjs) copies Fontsource’s WOFF2 subsets and their licences into the package. Keep the files on the same origin as the app and include them in offline caches. Use **Foundations → TextAndRules → Variable Weights** to compare weights and italics.
+
 ## Theming controls
 
 Load one stylesheet entry. Set `data-theme` on the document element and override the shared variables after the import. This also covers menus and dialogs that render outside the app root. To try the same changes on a single panel, set the variables on that panel. Storybook’s **Foundations → Theming → Host Overrides** lets you adjust the type, spacing and action colour together.
