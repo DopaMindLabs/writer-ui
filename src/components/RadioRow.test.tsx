@@ -99,14 +99,14 @@ describe('RadioRow', () => {
 
     it('should update the visible selection when integrated as controlled', () => {
       const Wrapper = () => {
-        const [v, setV] = useState('light');
+        const [theme, setTheme] = useState('light');
         return (
           <RadioRow
             data-testid="rr-int"
             name="theme"
             options={THEMES}
-            value={v}
-            onChange={setV}
+            value={theme}
+            onChange={setTheme}
           />
         );
       };

@@ -4,7 +4,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
 <div>
   <div>
     <div
-      class="inline-flex items-center gap-4"
+      class="inline-flex flex-wrap items-center gap-4"
       data-testid="rr-snap-rest"
       role="radiogroup"
     >
@@ -24,7 +24,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border transition-colors border-(--writer-action-bg) peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border writer-transition border-(--writer-action-bg) peer-focus-visible:ring-(length:--focus-ring-width) peer-focus-visible:ring-ink"
         >
           <span
             class="size-1.5 rounded-full bg-(--writer-action-bg)"
@@ -49,7 +49,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border writer-transition border-ink-3 peer-focus-visible:ring-(length:--focus-ring-width) peer-focus-visible:ring-ink"
         />
         <span>
           Dark
@@ -70,7 +70,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border writer-transition border-ink-3 peer-focus-visible:ring-(length:--focus-ring-width) peer-focus-visible:ring-ink"
         />
         <span>
           Match system
@@ -78,7 +78,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
       </label>
     </div>
     <div
-      class="inline-flex items-center gap-4"
+      class="inline-flex flex-wrap items-center gap-4"
       data-testid="rr-snap-active-dark"
       role="radiogroup"
     >
@@ -97,7 +97,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border writer-transition border-ink-3 peer-focus-visible:ring-(length:--focus-ring-width) peer-focus-visible:ring-ink"
         />
         <span>
           Light
@@ -119,7 +119,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border transition-colors border-(--writer-action-bg) peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border writer-transition border-(--writer-action-bg) peer-focus-visible:ring-(length:--focus-ring-width) peer-focus-visible:ring-ink"
         >
           <span
             class="size-1.5 rounded-full bg-(--writer-action-bg)"
@@ -144,7 +144,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border writer-transition border-ink-3 peer-focus-visible:ring-(length:--focus-ring-width) peer-focus-visible:ring-ink"
         />
         <span>
           Match system
@@ -153,7 +153,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
     </div>
     <div
       aria-disabled="true"
-      class="inline-flex items-center gap-4 opacity-50"
+      class="inline-flex flex-wrap items-center gap-4 opacity-50"
       data-testid="rr-snap-disabled"
       role="radiogroup"
     >
@@ -174,7 +174,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border transition-colors border-(--writer-action-bg) peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border writer-transition border-(--writer-action-bg) peer-focus-visible:ring-(length:--focus-ring-width) peer-focus-visible:ring-ink"
         >
           <span
             class="size-1.5 rounded-full bg-(--writer-action-bg)"
@@ -200,7 +200,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border writer-transition border-ink-3 peer-focus-visible:ring-(length:--focus-ring-width) peer-focus-visible:ring-ink"
         />
         <span>
           Dark
@@ -222,7 +222,7 @@ exports[`RadioRow > snapshot > should match the snapshot across all variants 1`]
         />
         <span
           aria-hidden="true"
-          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border transition-colors border-ink-3 peer-focus-visible:ring-1 peer-focus-visible:ring-ink"
+          class="relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border writer-transition border-ink-3 peer-focus-visible:ring-(length:--focus-ring-width) peer-focus-visible:ring-ink"
         />
         <span>
           Match system

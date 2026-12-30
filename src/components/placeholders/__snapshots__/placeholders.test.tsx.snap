@@ -49,16 +49,23 @@ exports[`placeholders > snapshot > should match the snapshot across every placeh
         S
       </span>
       <div
-        class="relative h-[2px] w-[200px] bg-rule"
+        class="w-50"
       >
-        <div
-          class="absolute left-0 top-0 h-full bg-ink"
-          style="width: 40%;"
-        />
-        <div
-          class="absolute -top-[5px] h-3 w-3 -translate-x-1/2 rounded-full bg-ink"
-          style="left: 40%;"
-        />
+        <span
+          aria-hidden="true"
+          class="writer-slider-track"
+          style="--writer-slider-position: 0.4;"
+        >
+          <span
+            class="writer-slider-line"
+          />
+          <span
+            class="writer-slider-fill"
+          />
+          <span
+            class="writer-slider-thumb"
+          />
+        </span>
       </div>
       <span
         class="text-description text-ink"
@@ -66,21 +73,21 @@ exports[`placeholders > snapshot > should match the snapshot across every placeh
         L
       </span>
       <span
-        class="ml-1 writer-caption"
+        class="ms-1 writer-caption"
       >
         40%
       </span>
     </div>
     <span
       aria-hidden="true"
-      class="writer-field-line writer-field-padded inline-block text-field text-ink"
+      class="writer-field-line writer-field-padded inline-block max-w-full text-field text-ink"
       style="width: 220px;"
     >
       hello
     </span>
     <span
       aria-hidden="true"
-      class="writer-field-line writer-field-padded inline-block text-ink text-caption font-mono"
+      class="writer-field-line writer-field-padded inline-block max-w-full text-ink text-caption font-mono"
       style="width: 220px;"
     >
       HELLO
@@ -90,7 +97,7 @@ exports[`placeholders > snapshot > should match the snapshot across every placeh
     >
       <span
         aria-hidden="true"
-        class="inline-flex h-[22px] w-[22px] items-center justify-center rounded-full text-paper"
+        class="inline-flex size-5.5 items-center justify-center rounded-full text-paper"
         style="background: var(--ink);"
       >
         <svg
@@ -113,22 +120,22 @@ exports[`placeholders > snapshot > should match the snapshot across every placeh
       </span>
       <span
         aria-hidden="true"
-        class="inline-flex h-[22px] w-[22px] items-center justify-center rounded-full text-paper"
+        class="inline-flex size-5.5 items-center justify-center rounded-full text-paper"
         style="background: rgb(230, 92, 0);"
       />
       <span
         aria-hidden="true"
-        class="inline-flex h-[22px] w-[22px] items-center justify-center rounded-full text-paper"
+        class="inline-flex size-5.5 items-center justify-center rounded-full text-paper"
         style="background: rgb(23, 105, 90);"
       />
       <span
         aria-hidden="true"
-        class="inline-flex h-[22px] w-[22px] items-center justify-center rounded-full text-paper"
+        class="inline-flex size-5.5 items-center justify-center rounded-full text-paper"
         style="background: rgb(20, 86, 143);"
       />
       <span
         aria-hidden="true"
-        class="inline-flex h-[22px] w-[22px] items-center justify-center rounded-full text-paper"
+        class="inline-flex size-5.5 items-center justify-center rounded-full text-paper"
         style="background: rgb(166, 3, 33);"
       />
     </div>
@@ -143,13 +150,13 @@ exports[`placeholders > snapshot > should match the snapshot across every placeh
           class="mb-3 h-9"
         >
           <div
-            class="mb-1.5 h-[2px] w-[40%] bg-current opacity-50"
+            class="mb-1.5 h-0.5 w-[40%] bg-current opacity-50"
           />
           <div
-            class="mb-1 h-[2px] w-[70%] bg-current opacity-25"
+            class="mb-1 h-0.5 w-[70%] bg-current opacity-25"
           />
           <div
-            class="h-[2px] w-[60%] bg-current opacity-25"
+            class="h-0.5 w-[60%] bg-current opacity-25"
           />
         </div>
         <div
@@ -170,7 +177,7 @@ exports[`placeholders > snapshot > should match the snapshot across every placeh
           </span>
         </div>
         <span
-          class="absolute right-2.5 top-2.5 px-1.5 text-caption"
+          class="absolute end-2.5 top-2.5 px-1.5 text-caption"
           style="background: rgb(17, 17, 17); color: rgb(255, 255, 255);"
         >
           On
@@ -184,13 +191,13 @@ exports[`placeholders > snapshot > should match the snapshot across every placeh
           class="mb-3 h-9"
         >
           <div
-            class="mb-1.5 h-[2px] w-[40%] bg-current opacity-50"
+            class="mb-1.5 h-0.5 w-[40%] bg-current opacity-50"
           />
           <div
-            class="mb-1 h-[2px] w-[70%] bg-current opacity-25"
+            class="mb-1 h-0.5 w-[70%] bg-current opacity-25"
           />
           <div
-            class="h-[2px] w-[60%] bg-current opacity-25"
+            class="h-0.5 w-[60%] bg-current opacity-25"
           />
         </div>
         <div
@@ -219,13 +226,13 @@ exports[`placeholders > snapshot > should match the snapshot across every placeh
           class="mb-3 h-9"
         >
           <div
-            class="mb-1.5 h-[2px] w-[40%] bg-current opacity-50"
+            class="mb-1.5 h-0.5 w-[40%] bg-current opacity-50"
           />
           <div
-            class="mb-1 h-[2px] w-[70%] bg-current opacity-25"
+            class="mb-1 h-0.5 w-[70%] bg-current opacity-25"
           />
           <div
-            class="h-[2px] w-[60%] bg-current opacity-25"
+            class="h-0.5 w-[60%] bg-current opacity-25"
           />
         </div>
         <div

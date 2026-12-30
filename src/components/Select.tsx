@@ -1,5 +1,6 @@
 import { forwardRef } from '@/libs/react.js';
 import { cn } from '@/utils/cn.js';
+import { isAriaDisabled } from '@/elements/activation.js';
 import { Icon } from '@/elements/Icon.js';
 import { ChevronDownIcon } from '@/elements/icons/index.js';
 import { NativeSelect, type NativeSelectProps } from '@/elements/NativeSelect.js';
@@ -16,6 +17,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     { className, options, variant = 'baseline', disabled, hideChevron, ...rest },
     ref,
   ) => {
+    const isDisabled = disabled === true || isAriaDisabled(rest['aria-disabled']);
     const isBaseline = variant === 'baseline';
     const showChevron = !hideChevron && isBaseline;
 
@@ -33,7 +35,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           disabled={disabled}
           className={cn(
             'writer-field appearance-none leading-tight',
-            isBaseline && 'writer-field-padded pr-6 text-field',
+            isBaseline && 'writer-field-padded pe-6 text-field',
           )}
           {...rest}
         />
@@ -41,8 +43,8 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           <Icon
             icon={ChevronDownIcon}
             className={cn(
-              'pointer-events-none absolute right-0',
-              disabled ? 'text-ink-4' : 'text-ink-3',
+              'pointer-events-none absolute end-0',
+              isDisabled ? 'text-ink-4' : 'text-ink-3',
             )}
           />
         ) : null}

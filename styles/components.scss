@@ -1,5 +1,7 @@
 /* Shared component rules sit below utilities so a host's className can override them. */
+.writer-transition,
 .writer-button,
+.writer-formatting-button,
 .writer-icon-button,
 .writer-tool-button,
 .writer-checkbox,
@@ -16,7 +18,7 @@
 /* Menu rows already share a focus highlight and a high-contrast inset outline. */
 .writer-focus-ring:not(.writer-menu-item):focus-visible,
 .writer-button:focus-visible {
-  @apply outline-none ring-1 ring-ink;
+  @apply outline-none ring-(length:--focus-ring-width) ring-ink;
 }
 
 .writer-caption {
@@ -24,12 +26,19 @@
 }
 
 .writer-button {
-  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-medium tracking-control disabled:pointer-events-none disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-medium tracking-control;
+}
+
+/* An unavailable action can still be a keyboard stop when aria-disabled. */
+:is(button.writer-focus-ring, a.writer-focus-ring, .writer-button):not(.writer-menu-item):is(:disabled, [aria-disabled='true']) {
+  @apply cursor-not-allowed opacity-50;
+}
+
+.writer-formatting-button {
+  @apply inline-flex h-(--writer-control-sm) min-w-(--writer-control-sm) items-center justify-center px-1.5 text-caption text-ink-3;
 }
 
 .writer-button-filled,
-.writer-selected,
-.writer-tool-button[aria-pressed='true'],
 .writer-chip:is([aria-pressed='true'], [data-active]),
 .writer-toggle:is([aria-checked='true'], [data-checked]),
 .writer-checkbox:checked {
@@ -38,24 +47,34 @@
   color: var(--writer-action-ink);
 }
 
-.writer-button-filled:not(:disabled):hover {
+.writer-button-filled:not(:disabled, [aria-disabled='true']):hover {
   background-color: var(--writer-action-hover);
 }
 
+/* The fill and the focus ring both use ink. Keep a line of paper between them. */
+.writer-button-filled:focus-visible {
+  --writer-focus-offset: 1px;
+  @apply ring-offset-(length:--writer-focus-offset) ring-offset-paper;
+}
+
 .writer-button-outline {
-  @apply border border-ink bg-transparent text-ink hover:bg-paper-2;
+  @apply border border-ink bg-transparent text-ink;
+
+  &:not(:disabled, [aria-disabled='true']):hover {
+    @apply bg-paper-2;
+  }
 }
 
 .writer-button-ghost {
-  @apply border-b border-ink bg-transparent text-ink hover:text-ink-2;
+  @apply border-b border-ink bg-transparent text-ink;
+
+  &:not(:disabled, [aria-disabled='true']):hover {
+    @apply text-ink-2;
+  }
 }
 
 .writer-tool-button {
-  @apply inline-flex size-[var(--hit,var(--writer-control-sm))] flex-none items-center justify-center disabled:pointer-events-none disabled:opacity-50;
-}
-
-.writer-tool-button:not([aria-pressed='true']) {
-  @apply text-ink-3 enabled:hover:text-ink;
+  @apply inline-flex size-[var(--hit,var(--writer-control-sm))] flex-none items-center justify-center text-ink-3;
 }
 
 .writer-icon-button {
@@ -64,12 +83,16 @@
   height: var(--writer-control-sm);
 }
 
-.writer-icon-button:is(:hover, [data-state='open']) {
-  @apply bg-paper-2 text-ink;
-}
+:is(.writer-icon-button, .writer-tool-button, .writer-formatting-button) {
+  /* Keep hover weaker than the theme's pressed, current and open states. */
+  &:where(:hover:not(:disabled, [aria-disabled='true'])) {
+    @apply bg-paper-2 text-ink;
+  }
 
-.writer-icon-button:is([aria-current='page'], [aria-pressed='true']) {
-  @apply text-ink;
+  &:is([aria-current='page'], [aria-pressed='true'], [data-state='open']) {
+    background-color: var(--writer-icon-on-bg);
+    color: var(--writer-icon-on-ink);
+  }
 }
 
 .writer-checkbox {
@@ -95,7 +118,7 @@ textarea.writer-field {
   @apply text-ink-2 placeholder:italic;
 }
 
-.writer-field:disabled {
+.writer-field:is(:disabled, [aria-disabled='true']) {
   @apply cursor-not-allowed bg-paper-2 text-ink-4;
 }
 
@@ -111,7 +134,7 @@ textarea.writer-field {
   padding-block: var(--writer-field-padding-y);
 }
 
-.writer-field-line:has(> .writer-field:disabled) {
+.writer-field-line:has(> .writer-field:is(:disabled, [aria-disabled='true'])) {
   @apply bg-paper-2;
 }
 
@@ -130,7 +153,9 @@ textarea.writer-field {
 }
 
 .writer-menu-panel {
-  @apply z-50 min-w-40 overflow-hidden border border-rule bg-paper text-ink shadow-overlay-popover;
+  max-height: var(--radix-popper-available-height, 100dvh);
+  max-width: var(--radix-popper-available-width, 100vw);
+  @apply z-50 min-w-40 overflow-y-auto border border-rule bg-paper text-ink;
   padding-block: var(--writer-menu-padding-y);
 }
 
@@ -147,7 +172,7 @@ textarea.writer-field {
 }
 
 .writer-menu-item {
-  @apply relative w-full cursor-pointer select-none text-left font-normal outline-none;
+  @apply relative w-full cursor-pointer select-none text-start font-normal outline-none;
 }
 
 .writer-action-item:hover {
@@ -155,7 +180,7 @@ textarea.writer-field {
 }
 
 .writer-menu-radio {
-  padding-left: calc(var(--writer-menu-padding-x) + 1.375rem);
+  padding-inline-start: calc(var(--writer-menu-padding-x) + 1.375rem);
 }
 
 .writer-menu-item-danger {
@@ -164,6 +189,14 @@ textarea.writer-field {
 
 .writer-menu-item-muted {
   @apply text-ink-3;
+}
+
+.writer-menu-icon {
+  @apply text-ink-3;
+}
+
+.writer-menu-check {
+  @apply text-ink;
 }
 
 .writer-menu-item:is(:hover, :focus-visible, [data-highlighted], [data-state='open']) {
@@ -176,16 +209,39 @@ textarea.writer-field {
 /* Both paper steps are identical in high contrast. */
 :is([data-theme='hc-light'], [data-theme='hc-dark']) {
   --writer-menu-outline: var(--focus-ring-width) solid var(--ink);
+  --writer-row-highlight: var(--paper);
+
+  .writer-sidebar-row[data-current] {
+    @apply underline underline-offset-4;
+  }
 }
 
 @media (forced-colors: active) {
   :root {
     --writer-menu-outline: var(--focus-ring-width) solid Highlight;
   }
+
+  /* Forced colours remove the box shadows that draw the ring. */
+  .writer-button.writer-button-filled:focus-visible {
+    outline: var(--focus-ring-width) solid Highlight;
+    outline-offset: var(--writer-focus-offset);
+  }
 }
 
-.writer-menu-item:is(.writer-menu-item-disabled, [data-disabled]) {
-  @apply pointer-events-none cursor-not-allowed bg-transparent text-ink-4 outline-none;
+.writer-menu-item:is(.writer-menu-item-disabled, [data-disabled], [aria-disabled='true']) {
+  @apply cursor-not-allowed bg-transparent text-ink-4;
+}
+
+.writer-menu-item[aria-disabled='true']:focus-visible {
+  outline: var(--focus-ring-width) solid var(--ink);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+/* The host may invert both colours on highlight. Keep every detail legible. */
+.writer-menu-item:is(:hover, :focus-visible, [data-highlighted], [data-state='open'],
+  .writer-menu-item-disabled, [data-disabled], [aria-disabled='true'])
+  :is(.writer-caption, .writer-menu-icon, .writer-menu-check) {
+  color: inherit;
 }
 
 .writer-menu-separator {
@@ -194,10 +250,10 @@ textarea.writer-field {
 }
 
 .writer-chip {
-  @apply inline-flex items-center justify-center border border-rule bg-transparent px-3.5 py-1.5 text-caption tracking-control text-ink-2;
+  @apply inline-flex items-center justify-center border border-rule bg-transparent px-3.5 py-1.5 text-caption text-ink-2;
 }
 
-.writer-chip[aria-pressed='false']:enabled:hover {
+.writer-chip[aria-pressed='false']:enabled:not([aria-disabled='true']):hover {
   @apply border-ink text-ink;
 }
 
@@ -206,14 +262,12 @@ textarea.writer-field {
 }
 
 .writer-toggle {
-  @apply relative inline-flex h-4 w-7 shrink-0 items-center rounded-full border bg-paper;
-  border-color: var(--edge, var(--ink-3));
+  @apply relative inline-flex h-4 w-7 shrink-0 items-center rounded-full border border-transparent bg-rule bg-origin-border;
 }
 
 .writer-toggle-thumb {
-  @apply absolute left-px top-px size-3 rounded-full border bg-paper transition-transform;
+  @apply absolute start-px top-px size-3 rounded-full bg-paper transition-transform;
   transition-duration: var(--motion-duration);
-  border-color: inherit;
 }
 
 .writer-toggle-md {
@@ -225,31 +279,213 @@ textarea.writer-field {
 }
 
 .writer-toggle:is([aria-checked='true'], [data-checked]) > .writer-toggle-thumb {
-  @apply translate-x-full border-0;
+  @apply translate-x-full rtl:-translate-x-full;
   background-color: var(--writer-action-ink);
 }
 
-.writer-tab {
-  @apply border-b border-transparent text-ink-3 hover:text-ink;
+/* The rule is as dark as the fill in high contrast, so what is off is drawn as an outline. */
+:is([data-theme='hc-light'], [data-theme='hc-dark']) .writer-toggle:not([aria-checked='true'], [data-checked]) {
+  @apply border-ink bg-paper;
+
+  > .writer-toggle-thumb {
+    @apply bg-ink;
+  }
 }
 
-.writer-tab:is([aria-current='page'], [data-state='active']) {
+.writer-swatch {
+  @apply border border-rule;
+}
+
+.writer-swatch[aria-pressed='true'] {
+  @apply border-2 border-paper outline outline-ink;
+}
+
+/* Leave a pixel between the selection and focus rings at either thickness. */
+.writer-swatch[aria-pressed='true']:focus-visible {
+  --writer-focus-offset: calc(var(--focus-ring-width) + 1px);
+  outline: var(--focus-ring-width) solid var(--ink);
+  outline-offset: var(--writer-focus-offset);
+}
+
+.writer-slider-track {
+  --writer-slider-thumb: 10px;
+  --writer-slider-end: calc(var(--writer-slider-thumb) / 2 + (100% - var(--writer-slider-thumb)) * var(--writer-slider-position));
+
+  @apply relative flex h-7 items-center rtl:-scale-x-100;
+}
+
+.writer-slider-line {
+  @apply h-px w-full bg-ink-3;
+}
+
+.writer-slider-fill,
+.writer-slider-fill-centre {
+  @apply absolute left-0 h-[3px] bg-ink;
+  width: var(--writer-slider-end);
+}
+
+.writer-slider-fill-centre {
+  left: min(50%, var(--writer-slider-end));
+  width: max(50% - var(--writer-slider-end), var(--writer-slider-end) - 50%);
+}
+
+.writer-slider-wedge {
+  @apply absolute inset-x-0 h-[18px] w-full overflow-visible;
+}
+
+.writer-slider-wedge-fill {
+  clip-path: inset(0 calc(100% - var(--writer-slider-end)) 0 0);
+}
+
+.writer-slider-opacity {
+  @apply h-3 w-full border border-ink-3;
+}
+
+.writer-slider-thumb {
+  @apply absolute h-5 border border-ink bg-paper;
+  width: var(--writer-slider-thumb);
+  left: calc((100% - var(--writer-slider-thumb)) * var(--writer-slider-position));
+}
+
+.writer-slider-input {
+  @apply absolute inset-0 z-10 m-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed;
+}
+
+.writer-slider-input:focus-visible + .writer-slider-track {
+  outline: var(--focus-ring-width) solid var(--ink);
+  outline-offset: 2px;
+}
+
+.writer-slider-input:disabled + .writer-slider-track {
+  @apply opacity-50;
+}
+
+.writer-progress {
+  @apply block h-[3px] w-full appearance-none border-0 bg-rule;
+
+  &::-webkit-progress-bar {
+    @apply bg-rule;
+  }
+
+  &::-webkit-progress-value {
+    @apply bg-ink;
+  }
+
+  &::-moz-progress-bar {
+    @apply bg-ink;
+  }
+}
+
+/* The negative margin puts the chosen row's line over the sidebar's edge. */
+.writer-sidebar-row {
+  @apply relative -ms-px flex border-s border-transparent text-control text-ink-2;
+}
+
+.writer-sidebar-row:is(:hover, :focus-within, :has([data-state='open'])) {
+  background-color: var(--writer-row-highlight, var(--rule-s));
+  @apply text-ink;
+}
+
+.writer-sidebar-row[data-current] {
+  @apply border-ink bg-paper font-medium text-ink;
+}
+
+.writer-sidebar-row-button {
+  @apply flex min-w-0 flex-1 items-center gap-2 py-1.5 pe-3 text-start;
+}
+
+.writer-sidebar-row:is(:hover, :focus-within) > .writer-sidebar-row-button {
+  @apply text-ink;
+}
+
+.writer-sidebar-row-meta {
+  @apply shrink-0 text-caption font-normal text-ink-3;
+}
+
+.writer-sidebar-row-actions {
+  @apply me-1.5 flex shrink-0 items-center;
+}
+
+/* Actions take their actual width. Keep the count in the accessible name. */
+.writer-sidebar-row:has(> .writer-sidebar-row-actions) .writer-sidebar-row-meta {
+  @apply sr-only;
+}
+
+/* Touch and hybrid devices always show the actions. Elsewhere they wait for hover or focus. */
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  .writer-sidebar-row:not(:hover, :focus-within, :has([data-state='open'])) {
+    > .writer-sidebar-row-actions {
+      @apply pointer-events-none absolute inset-y-0 end-0 opacity-0;
+    }
+
+    .writer-sidebar-row-meta {
+      @apply not-sr-only;
+    }
+  }
+}
+
+.writer-sheet {
+  @apply fixed z-50 flex overflow-y-auto;
+}
+
+.writer-sheet-start,
+.writer-sheet-end {
+  @apply inset-y-0 w-[min(320px,85vw)] bg-paper-2 pb-[env(safe-area-inset-bottom)];
+}
+
+.writer-sheet-start {
+  @apply start-0 ps-[env(safe-area-inset-left)] shadow-overlay-drawer-start rtl:ps-[env(safe-area-inset-right)] rtl:shadow-overlay-drawer;
+}
+
+.writer-sheet-end {
+  @apply end-0 pe-[env(safe-area-inset-right)] shadow-overlay-drawer rtl:pe-[env(safe-area-inset-left)] rtl:shadow-overlay-drawer-start;
+}
+
+.writer-sheet-bottom {
+  @apply inset-x-0 bottom-0 max-h-[80vh] flex-col rounded-t-2xl bg-paper pb-[env(safe-area-inset-bottom)] shadow-overlay-sheet;
+}
+
+.writer-sheet-handle {
+  @apply mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-rule;
+}
+
+/* The rule is as dark as the fill in high contrast, so the track is an outline. */
+:is([data-theme='hc-light'], [data-theme='hc-dark']) .writer-progress {
+  @apply h-[5px] border border-ink bg-paper;
+
+  &::-webkit-progress-bar {
+    @apply bg-paper;
+  }
+}
+
+.writer-tab {
+  @apply border-b border-transparent text-ink-3;
+
+  &:not(:disabled, [aria-disabled='true']):hover {
+    @apply text-ink;
+  }
+}
+
+.writer-tab:is([aria-current='page'], [aria-pressed='true'], [data-state='active']) {
   @apply font-medium text-ink;
   border-color: var(--writer-action-bg);
 }
 
 .writer-info-row {
   @apply grid items-center gap-2.5 border-b border-rule-s py-1.5;
-  grid-template-columns: var(--writer-info-label-width) 1fr;
+  grid-template-columns: var(--writer-info-label-width) minmax(0, 1fr);
 }
 
 .writer-dialog {
-  @apply fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 border border-rule bg-paper shadow-overlay-dialog;
+  @apply fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 border border-rule bg-paper;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
   padding: var(--writer-dialog-padding);
 }
 
 .writer-dialog-footer {
-  @apply mt-2 flex justify-end gap-2 border-t border-rule py-3.5;
+  @apply mt-2 flex flex-wrap justify-end gap-2 border-t border-rule py-3.5;
   padding-inline: var(--writer-dialog-padding);
   margin-inline: calc(-1 * var(--writer-dialog-padding));
   margin-bottom: calc(-1 * var(--writer-dialog-padding));
@@ -263,7 +499,7 @@ textarea.writer-field {
 }
 
 .writer-banner {
-  @apply flex items-start gap-3 border-l-[3px] px-4 py-3;
+  @apply flex items-start gap-3 border-s-[3px] px-4 py-3;
   border-color: var(--writer-status-edge);
 }
 
@@ -272,12 +508,19 @@ textarea.writer-field {
   border-color: color-mix(in oklab, var(--writer-status-edge) 20%, transparent);
 }
 
+/* Touch and hybrid devices need a visible action before the first tap. */
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  .writer-reveal:not(:hover, :focus-within) .writer-reveal-action {
+    opacity: 0;
+  }
+}
+
 .writer-notice-dock {
-  @apply pointer-events-none fixed inset-x-2 z-40 flex flex-col gap-2;
-  bottom: var(--notice-bottom, calc(4rem + env(safe-area-inset-bottom)));
+  @apply pointer-events-none fixed inset-x-3 z-40 flex flex-col gap-2;
+  bottom: var(--notice-bottom, calc(4.25rem + env(safe-area-inset-bottom)));
 
   @media (width >= theme(--breakpoint-md)) {
     @apply bottom-auto left-auto right-4 max-w-96;
-    top: var(--notice-top, 3rem);
+    top: var(--notice-top, 4rem);
   }
 }

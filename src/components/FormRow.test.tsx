@@ -1,5 +1,8 @@
 import { render } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { FormRow } from './FormRow.js';
+import { RadioRow } from './RadioRow.js';
+import { Select } from './Select.js';
 import { TextField } from './TextField.js';
 
 describe('FormRow', () => {
@@ -147,5 +150,41 @@ describe('FormRow', () => {
       );
       expect(container).toMatchSnapshot();
     });
+  });
+
+  it('associates labels with fields, preserving existing IDs and descriptions', async () => {
+    const user = userEvent.setup();
+    const { getByRole, getByText } = render(
+      <>
+        <p id="external">Private</p>
+        <FormRow label="Name" hint="Use letters" error="Required">
+          <TextField aria-describedby="external" />
+        </FormRow>
+        <FormRow label="Theme"><Select id="theme" options={[]} /></FormRow>
+        <FormRow label="Appearance">
+          <RadioRow name="appearance" value="day" options={[{ value: 'day', label: 'Day' }]} onChange={vi.fn()} />
+        </FormRow>
+      </>,
+    );
+    const field = getByRole('textbox', { name: 'Name' });
+    await user.click(getByText('Name'));
+    expect(field).toHaveFocus();
+    expect(field).toHaveAccessibleDescription('Private Use letters Required');
+    expect(field).toBeInvalid();
+    expect(getByRole('combobox', { name: 'Theme' })).toHaveAttribute('id', 'theme');
+    expect(getByRole('radiogroup', { name: 'Appearance' })).toBeInTheDocument();
+  });
+
+  it('keeps an explicit label target on a field inside a wrapper', async () => {
+    const user = userEvent.setup();
+    const { getByRole, getByText } = render(
+      <FormRow label="Project name" htmlFor="project">
+        <div>
+          <TextField id="project" />
+        </div>
+      </FormRow>,
+    );
+    await user.click(getByText('Project name'));
+    expect(getByRole('textbox', { name: 'Project name' })).toHaveFocus();
   });
 });

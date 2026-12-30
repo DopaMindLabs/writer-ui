@@ -37,6 +37,12 @@ describe('ChipGroup', () => {
     expect(onTheme).toHaveBeenCalledWith('dark');
   });
 
+  it('marks every chip in a list of values', () => {
+    render(<ChipGroup options={intervals} value={[5, 10]} />);
+    const pressed = screen.getAllByRole('button', { pressed: true });
+    expect(pressed.map((chip) => chip.textContent)).toEqual(['5 min', '10 min']);
+  });
+
   describe('snapshot', () => {
     it('should match the snapshot', () => {
       const { container } = render(
@@ -47,5 +53,13 @@ describe('ChipGroup', () => {
       );
       expect(container).toMatchSnapshot();
     });
+  });
+
+  it('keeps unavailable chip options named and blocks selection', async () => {
+    const onChange = vi.fn();
+    render(<ChipGroup options={themes} value="light" onChange={onChange} aria-label="Theme" aria-disabled />);
+    expect(screen.getByRole('group', { name: 'Theme' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Dark' }));
+    expect(onChange).not.toHaveBeenCalled();
   });
 });

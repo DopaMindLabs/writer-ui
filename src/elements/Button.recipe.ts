@@ -12,7 +12,7 @@ export const buttonRecipe = cva('writer-button', {
     size: {
       sm: 'h-(--writer-control-sm) px-3 text-caption',
       md: 'h-(--writer-control-md) px-4 text-control',
-      lg: 'h-(--writer-control-lg) px-[22px] text-field',
+      lg: 'h-(--writer-control-lg) px-5.5 text-field',
       none: '',
     },
   },

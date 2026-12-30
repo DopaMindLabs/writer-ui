@@ -151,6 +151,14 @@ Storybook serves the component catalogue on port 6006. Run `npm run check` to bu
 
 Start a behaviour change with a failing test. Describe the starting state, the user’s action and the result they should see. Make the test pass, then refactor. Use Storybook to check layout, colours and focus states across themes. After an intended markup change, run `npx vitest run --update` and review the snapshot diff before committing it.
 
+### Component conventions
+
+- Name components and their files in PascalCase. Give functions verb-led names, local values descriptive names and booleans names such as `isOpen` and `hasOptions`. Reserve uppercase snake case for shared constants.
+- Use `onChange` for an event prop and `handleChange` for its local handler. Keep native field events separate from `onValueChange`.
+- Prefer early returns. Extract repeated logic and avoid nested ternaries. Explain the reason for unusual behaviour in a short comment.
+- Write examples in British English and sentence case. Name the action, such as **Save changes**. Pass translated copy, including accessible names, from the host.
+- Check keyboard focus, touch input, long labels and narrow layouts in Storybook. Review disabled, selected and error states in every theme. Include a test for the user action that previously failed.
+
 ### Where code belongs
 
 | Folder | Responsibility | Example |

@@ -7,7 +7,7 @@ exports[`Select > snapshot > should match the snapshot across all variants 1`] =
       class="relative flex w-full items-center writer-field-line"
     >
       <select
-        class="writer-field appearance-none writer-field-padded pr-6 text-field"
+        class="writer-field appearance-none writer-field-padded pe-6 text-field"
         data-testid="sel-snap-rest"
       >
         <option
@@ -28,7 +28,7 @@ exports[`Select > snapshot > should match the snapshot across all variants 1`] =
       </select>
       <svg
         aria-hidden="true"
-        class="lucide lucide-chevron-down h-3.5 w-3.5 pointer-events-none absolute right-0 text-ink-3"
+        class="lucide lucide-chevron-down h-3.5 w-3.5 pointer-events-none absolute end-0 text-ink-3"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -48,7 +48,7 @@ exports[`Select > snapshot > should match the snapshot across all variants 1`] =
       class="relative flex w-full items-center writer-field-line"
     >
       <select
-        class="writer-field appearance-none writer-field-padded pr-6 text-field"
+        class="writer-field appearance-none writer-field-padded pe-6 text-field"
         data-testid="sel-snap-filled"
       >
         <option
@@ -70,7 +70,7 @@ exports[`Select > snapshot > should match the snapshot across all variants 1`] =
       </select>
       <svg
         aria-hidden="true"
-        class="lucide lucide-chevron-down h-3.5 w-3.5 pointer-events-none absolute right-0 text-ink-3"
+        class="lucide lucide-chevron-down h-3.5 w-3.5 pointer-events-none absolute end-0 text-ink-3"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -90,7 +90,7 @@ exports[`Select > snapshot > should match the snapshot across all variants 1`] =
       class="relative flex w-full items-center writer-field-line"
     >
       <select
-        class="writer-field appearance-none writer-field-padded pr-6 text-field"
+        class="writer-field appearance-none writer-field-padded pe-6 text-field"
         data-testid="sel-snap-disabled"
         disabled=""
       >
@@ -112,7 +112,7 @@ exports[`Select > snapshot > should match the snapshot across all variants 1`] =
       </select>
       <svg
         aria-hidden="true"
-        class="lucide lucide-chevron-down h-3.5 w-3.5 pointer-events-none absolute right-0 text-ink-4"
+        class="lucide lucide-chevron-down h-3.5 w-3.5 pointer-events-none absolute end-0 text-ink-4"
         fill="none"
         height="24"
         stroke="currentColor"
@@ -133,7 +133,7 @@ exports[`Select > snapshot > should match the snapshot across all variants 1`] =
     >
       <select
         aria-invalid="true"
-        class="writer-field appearance-none writer-field-padded pr-6 text-field"
+        class="writer-field appearance-none writer-field-padded pe-6 text-field"
         data-testid="sel-snap-error"
       >
         <option
@@ -154,7 +154,7 @@ exports[`Select > snapshot > should match the snapshot across all variants 1`] =
       </select>
       <svg
         aria-hidden="true"
-        class="lucide lucide-chevron-down h-3.5 w-3.5 pointer-events-none absolute right-0 text-ink-3"
+        class="lucide lucide-chevron-down h-3.5 w-3.5 pointer-events-none absolute end-0 text-ink-3"
         fill="none"
         height="24"
         stroke="currentColor"

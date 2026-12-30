@@ -19,19 +19,19 @@ export const MenuItemContent = ({
     <>
       {hasLeadingCheck ? (
         <span className="flex w-3.5 shrink-0 justify-center">
-          <Icon icon={CheckIcon} size="xs" className={cn('text-ink', !checked && 'opacity-0')} />
+          <Icon icon={CheckIcon} size="xs" className={cn('writer-menu-check', !checked && 'opacity-0')} />
         </span>
       ) : leadingIcon && (
         <span className={cn(
           'flex w-3.5 shrink-0 justify-center',
-          danger ? 'text-ink-2' : 'text-ink-3 group-hover:text-ink group-data-[highlighted]:text-ink',
+          danger ? 'text-inherit' : 'writer-menu-icon',
         )}>
           <Icon icon={leadingIcon} size="xs" />
         </span>
       )}
       <span className="flex-1 truncate">{label}</span>
       {showTrailingCheck ? (
-        <Icon icon={CheckIcon} size="xs" className="shrink-0 text-ink" />
+        <Icon icon={CheckIcon} size="xs" className="shrink-0 writer-menu-check" />
       ) : shortcut !== undefined && shortcut !== null && (
         <span className="writer-caption shrink-0">{shortcut}</span>
       )}

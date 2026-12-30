@@ -47,19 +47,19 @@ export const InlineBanner = forwardRef<HTMLDivElement, InlineBannerProps>(
         size="sm"
         className={cn('mt-0.5 shrink-0', STATUS_ICON_TONE_ON_BG[kind])}
       />
-      <div className="flex-1">
+      <div className="min-w-0 flex-1 wrap-anywhere">
         {title ? (
-          <p className="text-control font-semibold">{title}</p>
+          <p className="text-control font-medium">{title}</p>
         ) : null}
         {children ? (
-          <div className="text-body-sm leading-relaxed">
+          <div className="mt-0.5 text-notice">
             {children}
           </div>
         ) : null}
         {action ? (
           <ButtonBase
             onClick={onAction}
-            className="mt-1 text-caption font-medium underline underline-offset-2 focus-visible:outline-current"
+            className="mt-2 text-caption font-medium underline underline-offset-2 focus-visible:outline-current"
           >
             {action}
           </ButtonBase>

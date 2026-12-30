@@ -68,7 +68,7 @@ export const InsideSubmenu: Story = {
       const [selected, setSelected] = useState('c');
       return (
         <DropdownMenu open={open} onOpenChange={setOpen}>
-          <DropdownMenuTrigger asChild>
+          <DropdownMenuTrigger asChild tabIndex={open ? -1 : undefined}>
             <Button kind="secondary" size="sm">
               Document
             </Button>

@@ -43,6 +43,12 @@
   font-size: var(--writer-text-control);
 }
 
+@include text-style(notice) {
+  font-family: --theme(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
 @include text-style(body-xs) {
   font-family: --theme(--font-serif);
   font-size: var(--writer-text-caption);
@@ -162,7 +168,7 @@
   font-size: 0.85em;
 }
 
-@each $surface in tooltip, popover, dialog, drawer, drawer-start, sheet {
+@each $surface in drawer, drawer-start, sheet {
   @utility shadow-overlay-#{$surface} {
     box-shadow: var(--shadow-overlay-#{$surface});
   }
@@ -173,9 +179,14 @@
 }
 [data-focus='enhanced'] :focus-visible {
   outline: var(--focus-ring-width) solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: var(--writer-focus-offset, 2px);
 }
 
 @layer components {
   @include meta.load-css('components');
+}
+
+/* Only affect Writer animations. The host may have its own motion policy. */
+.writer-animated {
+  animation-duration: var(--motion-duration);
 }

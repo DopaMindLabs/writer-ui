@@ -27,6 +27,7 @@ export const PageControls = ({
     >
       <IconButton
         icon={ChevronLeftIcon}
+        className="rtl:rotate-180"
         label={previousLabel}
         data-testid={testId && `${testId}-prev`}
         onClick={onPrevious}
@@ -41,6 +42,7 @@ export const PageControls = ({
       </Eyebrow>
       <IconButton
         icon={ChevronRightIcon}
+        className="rtl:rotate-180"
         label={nextLabel}
         data-testid={testId && `${testId}-next`}
         onClick={onNext}

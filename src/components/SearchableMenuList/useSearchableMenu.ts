@@ -1,9 +1,6 @@
 import { useId, useMemo, useState, type KeyboardEvent } from '@/libs/react.js';
 import type { SearchableMenuItem } from './SearchableMenuList.types.js';
 
-const includesLabel = (label: string, query: string): boolean =>
-  label.toLowerCase().includes(query.trim().toLowerCase());
-
 const clampIndex = (index: number, length: number): number =>
   length === 0 ? 0 : Math.max(0, Math.min(index, length - 1));
 
@@ -21,9 +18,13 @@ interface KeyArgs {
  * closes; every other key is stopped so a parent Radix menu's typeahead cannot
  * steal what the user is typing into the search field.
  */
-const makeKeyDown =
+const createKeyDownHandler =
   ({ length, active, setActive, commit }: KeyArgs) =>
   (event: KeyboardEvent<HTMLInputElement>): void => {
+    if (event.nativeEvent.isComposing) {
+      event.stopPropagation();
+      return;
+    }
     if (event.key === 'Escape' || event.key === 'Tab') return;
     if (event.key === 'ArrowDown') {
       event.preventDefault();
@@ -61,9 +62,10 @@ export const useSearchableMenu = (
   const [query, setQueryRaw] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const listId = useId();
+  const searchTerm = query.trim().toLowerCase();
   const filtered = useMemo(
-    () => items.filter((item) => includesLabel(item.label, query)),
-    [items, query],
+    () => items.filter((item) => item.label.toLowerCase().includes(searchTerm)),
+    [items, searchTerm],
   );
   const active = clampIndex(activeIndex, filtered.length);
   const hasOptions = filtered.length > 0;
@@ -78,7 +80,7 @@ export const useSearchableMenu = (
       setQueryRaw(next);
       setActiveIndex(0);
     },
-    onKeyDown: makeKeyDown({
+    onKeyDown: createKeyDownHandler({
       length: filtered.length,
       active,
       setActive: setActiveIndex,

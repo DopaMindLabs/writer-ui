@@ -12,7 +12,7 @@ interface SidebarAddButtonProps {
 export const SidebarAddButton = ({ label, ariaLabel, onClick, testId }: SidebarAddButtonProps) => (
   <div
     data-testid={testId && `${testId}-row`}
-    className="group mt-1 px-5 py-1"
+    className="writer-reveal mt-1 px-5 py-1"
   >
     <Button
       kind="bare"
@@ -20,7 +20,7 @@ export const SidebarAddButton = ({ label, ariaLabel, onClick, testId }: SidebarA
       onClick={onClick}
       data-testid={testId && `${testId}-trigger`}
       aria-label={ariaLabel}
-      className="flex w-full items-center justify-start gap-1 text-caption font-normal text-ink-3 opacity-0 transition-opacity hover:text-ink focus-visible:text-ink focus-visible:opacity-100 focus-visible:outline-none group-hover:opacity-100"
+      className="writer-reveal-action min-h-(--writer-control-sm) w-full justify-start gap-1 text-caption font-normal text-ink-3 hover:text-ink focus-visible:text-ink"
     >
       <Icon icon={PlusIcon} size="xs" />
       <span>{label}</span>

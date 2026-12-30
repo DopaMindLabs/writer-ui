@@ -15,7 +15,7 @@ export const DropdownMenuSubTrigger = forwardRef<
     {...props}
   >
     {children}
-    <Icon icon={ChevronRightIcon} className="ml-auto shrink-0 text-ink-3" />
+    <Icon icon={ChevronRightIcon} className="ms-auto shrink-0 writer-menu-icon rtl:rotate-180" />
   </RadixDropdownMenu.SubTrigger>
 ));
 DropdownMenuSubTrigger.displayName = RadixDropdownMenu.SubTrigger.displayName;

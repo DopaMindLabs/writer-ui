@@ -1,0 +1,67 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`opens the row and its menu separately 1`] = `
+<div>
+  <div
+    class="writer-sidebar-row"
+    data-current="true"
+  >
+    <button
+      aria-current="page"
+      class="writer-focus-ring writer-sidebar-row-button ps-5"
+      type="button"
+    >
+      <span
+        class="min-w-0 flex-1 truncate"
+      >
+        Chapter 1
+      </span>
+      {' '}
+      <span
+        class="writer-sidebar-row-meta"
+      >
+        618
+      </span>
+    </button>
+    <span
+      class="writer-sidebar-row-actions"
+    >
+      <button
+        aria-label="Menu for Chapter 1"
+        class="writer-focus-ring writer-icon-button"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-ellipsis-vertical lucide-more-vertical h-3.5 w-3.5"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle
+            cx="12"
+            cy="12"
+            r="1"
+          />
+          <circle
+            cx="12"
+            cy="5"
+            r="1"
+          />
+          <circle
+            cx="12"
+            cy="19"
+            r="1"
+          />
+        </svg>
+      </button>
+    </span>
+  </div>
+</div>
+`;

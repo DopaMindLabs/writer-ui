@@ -5,7 +5,7 @@ const meta = {
   title: 'Forms/Input',
   component: Input,
   parameters: { layout: 'padded' },
-  args: { placeholder: 'Type here…' },
+  args: { 'aria-label': 'Title', placeholder: 'Type here…' },
 } satisfies Meta<typeof Input>;
 
 export default meta;
@@ -25,16 +25,16 @@ export const Disabled: Story = {
 
 export const Password: Story = {
   render: (args) => (
-    <Input {...args} type="password" defaultValue="secret" className="w-72" />
+    <Input {...args} type="password" aria-label="Password" defaultValue="secret" className="w-72" />
   ),
 };
 
 export const Matrix: Story = {
   render: () => (
     <div className="flex w-72 flex-col gap-3">
-      <Input placeholder="empty" />
-      <Input defaultValue="filled" />
-      <Input disabled placeholder="disabled" />
+      <Input aria-label="New title" placeholder="Untitled" />
+      <Input aria-label="Saved title" defaultValue="Draft" />
+      <Input aria-label="Locked title" disabled placeholder="Unavailable" />
     </div>
   ),
 };

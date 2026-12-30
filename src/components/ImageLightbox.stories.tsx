@@ -43,7 +43,7 @@ const Demo = ({ count, startOpen = false }: { count: number; startOpen?: boolean
         images={images}
         index={index ?? 0}
         open={index !== null}
-        onOpenChange={(o) => { if (!o) setIndex(null); }}
+        onOpenChange={(open) => { if (!open) setIndex(null); }}
         onIndexChange={setIndex}
       />
     </>

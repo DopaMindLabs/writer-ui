@@ -1,3 +1,4 @@
+import userEvent from '@testing-library/user-event';
 import { fireEvent, render } from '@testing-library/react';
 import { useState } from 'react';
 import { SearchField } from './SearchField.js';
@@ -90,14 +91,14 @@ describe('SearchField', () => {
   describe('clear behaviour', () => {
     it('should call onClear and reset the value when the clear button is clicked', () => {
       const Wrapper = () => {
-        const [v, setV] = useState('seed');
+        const [query, setQuery] = useState('seed');
         return (
           <SearchField
             clearLabel="Clear search"
             data-testid="sf-clear"
-            value={v}
-            onChange={(e) => { setV(e.target.value); }}
-            onClear={() => { setV(''); }}
+            value={query}
+            onChange={(e) => { setQuery(e.target.value); }}
+            onClear={() => { setQuery(''); }}
           />
         );
       };
@@ -149,5 +150,32 @@ describe('SearchField', () => {
       );
       expect(container).toMatchSnapshot();
     });
+  });
+
+  it('clears a controlled search through onChange and keeps it empty on the next render', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    const onClear = vi.fn();
+    const Example = () => {
+      const [query, setQuery] = useState('Draft');
+      return (
+        <SearchField
+          aria-label="Find"
+          clearLabel="Clear"
+          value={query}
+          onChange={(event) => { setQuery(event.currentTarget.value); }}
+          onValueChange={onValueChange}
+          onClear={onClear}
+        />
+      );
+    };
+    const { getByRole, queryByRole, rerender } = render(<Example />);
+    await user.click(getByRole('button', { name: 'Clear' }));
+    rerender(<Example />);
+    expect(getByRole('searchbox')).toHaveValue('');
+    expect(getByRole('searchbox')).toHaveFocus();
+    expect(queryByRole('button')).toBeNull();
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith('');
+    expect(onClear).toHaveBeenCalledOnce();
   });
 });

@@ -5,9 +5,9 @@ import { Chip } from './Chip.js';
 describe('Chip', () => {
   it('renders children with aria-pressed=false when inactive', () => {
     render(<Chip>label</Chip>);
-    const btn = screen.getByRole('button', { name: 'label' });
-    expect(btn).toHaveAttribute('aria-pressed', 'false');
-    expect(btn).toHaveAttribute('type', 'button');
+    const button = screen.getByRole('button', { name: 'label' });
+    expect(button).toHaveAttribute('aria-pressed', 'false');
+    expect(button).toHaveAttribute('type', 'button');
   });
 
   it('reflects active state via aria-pressed=true', () => {
@@ -31,9 +31,9 @@ describe('Chip', () => {
         submit
       </Chip>,
     );
-    const btn = screen.getByRole('button', { name: 'submit' });
-    expect(btn).toHaveAttribute('type', 'submit');
-    expect(btn).toBeDisabled();
+    const button = screen.getByRole('button', { name: 'submit' });
+    expect(button).toHaveAttribute('type', 'submit');
+    expect(button).toBeDisabled();
   });
 
   describe('snapshot', () => {

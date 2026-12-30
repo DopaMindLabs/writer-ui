@@ -20,7 +20,7 @@ export interface SearchFieldProps
 }
 
 const hasSearchTerm = (value: SearchFieldProps['value']) =>
-  typeof value === 'string' && value.length > 0;
+  typeof value === 'number' || (typeof value === 'string' && value.length > 0);
 
 export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
   (
@@ -38,7 +38,8 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
 
     const isControlled = value !== undefined;
     const [hasInput, setHasInput] = useState(() => hasSearchTerm(defaultValue));
-    const canClear = !disabled && !props.readOnly && !isAriaDisabled(props['aria-disabled']);
+    const isDisabled = disabled === true || isAriaDisabled(props['aria-disabled']);
+    const canClear = !isDisabled && !props.readOnly;
     const showClear = canClear && (isControlled ? hasSearchTerm(value) : hasInput);
     const testId = props['data-testid'];
 
@@ -49,17 +50,17 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
 
     const handleClear = () => {
       const input = inputRef.current;
-      if (input) {
-        input.value = '';
-        input.focus();
-      }
-      handleValueChange('');
+      if (!input) return;
+      // Use the same input event as typing so controlled fields receive a real change.
+      input.setRangeText('', 0, input.value.length);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.focus();
       onClear?.();
     };
 
     return (
       <div className={cn('writer-field-line flex w-full items-center gap-2', className)}>
-        <Icon icon={SearchIcon} className={cn('shrink-0', disabled ? 'text-ink-4' : 'text-ink-3')} />
+        <Icon icon={SearchIcon} className={cn('shrink-0', isDisabled ? 'text-ink-4' : 'text-ink-3')} />
         <TextField
           variant="bare"
           ref={inputRef}

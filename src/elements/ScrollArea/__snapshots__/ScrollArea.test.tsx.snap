@@ -11,9 +11,10 @@ exports[`ScrollArea > renders with content 1`] = `
       [data-radix-scroll-area-viewport]{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}[data-radix-scroll-area-viewport]::-webkit-scrollbar{display:none}
     </style>
     <div
-      class="h-full w-full rounded-[inherit]"
+      class="h-full w-full rounded-[inherit] focus-visible:outline-ink focus-visible:-outline-offset-2"
       data-radix-scroll-area-viewport=""
-      style="overflow: hidden scroll;"
+      style="overflow: scroll;"
+      tabindex="0"
     >
       <div
         role="presentation"

@@ -1,4 +1,5 @@
 import { forwardRef, useId, type HTMLAttributes } from '@/libs/react.js';
+import { isAriaDisabled } from '@/elements/activation.js';
 import { cn } from '@/utils/cn.js';
 import type { RadioOption } from '@/components/RadioRow/RadioRow.types.js';
 import { RadioRowOption } from '@/components/RadioRow/RadioRowOption.js';
@@ -7,6 +8,7 @@ export type { RadioOption } from '@/components/RadioRow/RadioRow.types.js';
 
 export interface RadioRowProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
+  'data-testid'?: string;
   name: string;
   options: readonly RadioOption[];
   value: string;
@@ -17,7 +19,7 @@ export interface RadioRowProps
 export const RadioRow = forwardRef<HTMLDivElement, RadioRowProps>(
   ({ name, options, value, onChange, disabled, className, ...rest }, ref) => {
     const groupId = useId();
-    const testId = (rest as { 'data-testid'?: string })['data-testid'];
+    const testId = rest['data-testid'];
 
     return (
       <div
@@ -25,22 +27,22 @@ export const RadioRow = forwardRef<HTMLDivElement, RadioRowProps>(
         role="radiogroup"
         aria-disabled={disabled ? true : undefined}
         className={cn(
-          'inline-flex items-center gap-4',
-          disabled && 'opacity-50',
+          'inline-flex flex-wrap items-center gap-4',
+          (disabled === true || isAriaDisabled(rest['aria-disabled'])) && 'opacity-50',
           className,
         )}
         {...rest}
       >
-        {options.map((opt) => (
+        {options.map((option) => (
           <RadioRowOption
-            key={opt.value}
-            option={opt}
-            id={`${groupId}-${opt.value}`}
+            key={option.value}
+            option={option}
+            id={`${groupId}-${option.value}`}
             name={name}
-            active={opt.value === value}
+            active={option.value === value}
             disabled={disabled}
             ariaDisabled={rest['aria-disabled']}
-            optionTestId={testId ? `${testId}-${opt.value}` : undefined}
+            optionTestId={testId ? `${testId}-${option.value}` : undefined}
             onChange={onChange}
           />
         ))}

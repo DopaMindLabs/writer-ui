@@ -8,6 +8,12 @@ import { Glyph } from '@/components/Glyph.js';
 import { IconButton } from '@/components/IconButton.js';
 import { MenuItem } from '@/components/MenuItem.js';
 import { SearchIcon } from '@/elements/icons/index.js';
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from '@/elements/DropdownMenu/index.js';
 import { PillToggle } from '@/components/PillToggle.js';
 
 it('forwards the button ref and supports keyboard activation and native disabled controls', async () => {
@@ -74,4 +80,23 @@ it.each([
   settings.focus();
   await user.keyboard('{Enter}');
   expect(follow).not.toHaveBeenCalled();
+});
+
+it('stays discoverable without opening an aria-disabled dropdown on key or pointer down', async () => {
+  const user = userEvent.setup();
+  const onOpenChange = vi.fn();
+  render(
+    <DropdownMenu open={false} onOpenChange={onOpenChange}>
+      <DropdownMenuTrigger asChild>
+        <Button aria-disabled>Actions</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent><DropdownMenuItem>Rename</DropdownMenuItem></DropdownMenuContent>
+    </DropdownMenu>,
+  );
+  const trigger = screen.getByRole('button', { name: 'Actions' });
+  await user.tab();
+  expect(trigger).toHaveFocus();
+  await user.keyboard('{Enter}[Space]{ArrowDown}');
+  await user.click(trigger);
+  expect(onOpenChange).not.toHaveBeenCalled();
 });

@@ -14,7 +14,7 @@ export const ContextMenuRadioItem = forwardRef<
     className={cn(menuItemClass, 'writer-menu-radio', className)}
     {...props}
   >
-    <span className="absolute left-(--writer-menu-padding-x) flex items-center justify-center">
+    <span className="absolute start-(--writer-menu-padding-x) flex items-center justify-center">
       <RadixContextMenu.ItemIndicator>
         <Icon icon={CheckIcon} size="xs" />
       </RadixContextMenu.ItemIndicator>

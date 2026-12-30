@@ -1,4 +1,5 @@
-import { useCallback, useEffect } from '@/libs/react.js';
+import type { KeyboardEvent } from '@/libs/react.js';
+import { useDialogFocus } from '@/elements/Dialog/useDialogFocus.js';
 import { Dialog, DialogDescription, DialogSurface, DialogTitle } from '@/elements/Dialog/index.js';
 import { cn } from '@/utils/cn.js';
 import { LightboxHeader } from '@/components/ImageLightbox/LightboxHeader.js';
@@ -23,42 +24,32 @@ export interface ImageLightboxProps {
   nextLabel: string;
 }
 
-const useArrowKeyPaging = (
-  enabled: boolean,
-  onPage: (delta: number) => void,
-) => {
-  useEffect(() => {
-    if (!enabled) return undefined;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowLeft') onPage(-1);
-      if (e.key === 'ArrowRight') onPage(1);
-    };
-    document.addEventListener('keydown', onKey);
-    return () => { document.removeEventListener('keydown', onKey); };
-  }, [enabled, onPage]);
-};
-
 export const ImageLightbox = ({
   images, index, open, onOpenChange, onIndexChange,
   description, closeLabel, previousLabel, nextLabel,
 }: ImageLightboxProps) => {
+  const focusProps = useDialogFocus();
   const current = images.at(index);
   const count = images.length;
   const canPage = count > 1 && Boolean(onIndexChange);
 
-  const go = useCallback(
-    (delta: number) => {
-      if (!onIndexChange || count === 0) return;
-      onIndexChange((index + delta + count) % count);
-    },
-    [onIndexChange, count, index],
-  );
+  const changePage = (delta: number) => {
+    if (!canPage) return;
+    onIndexChange?.((index + delta + count) % count);
+  };
 
-  useArrowKeyPaging(open && canPage, go);
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+    const direction = event.currentTarget.matches(':dir(rtl)') ? -1 : 1;
+    if (event.key === 'ArrowLeft') changePage(-direction);
+    if (event.key === 'ArrowRight') changePage(direction);
+  };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogSurface
+        {...focusProps}
+        onKeyDown={handleKeyDown}
         data-testid="image-lightbox"
         className={cn(
           'flex max-h-[90vh] max-w-[92vw] flex-col p-2',
@@ -82,7 +73,7 @@ export const ImageLightbox = ({
           canPage={canPage}
           previousLabel={previousLabel}
           nextLabel={nextLabel}
-          onPage={go}
+          onPage={changePage}
         />
 
         {count > 1 && (

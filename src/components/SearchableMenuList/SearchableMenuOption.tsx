@@ -42,19 +42,18 @@ export const SearchableMenuOption = ({
       aria-selected={selected}
       data-highlighted={active ? '' : undefined}
       data-testid={`searchable-menu-option-${id}`}
-      // Pointer selection; preventDefault keeps focus in the input so the menu
-      // does not blur-close before onSelect runs.
-      onMouseDown={(e) => {
-        e.preventDefault();
-        onSelect(id);
+      // Keep focus on the combobox. Commit only after a primary click completes.
+      onMouseDown={(event) => {
+        if (event.button === 0) event.preventDefault();
       }}
+      onClick={() => { onSelect(id); }}
       className={menuItemClass}
     >
       <span className="flex-1 truncate">{label}</span>
       <Icon
         icon={CheckIcon}
         className={cn(
-          'shrink-0 text-ink',
+          'shrink-0 writer-menu-check',
           selected ? 'opacity-100' : 'opacity-0',
         )}
       />

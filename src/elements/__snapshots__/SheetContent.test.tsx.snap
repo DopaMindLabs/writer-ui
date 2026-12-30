@@ -1,0 +1,71 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`opens at the bottom, then returns focus on Escape 1`] = `
+<div
+  aria-labelledby="radix-_r_*_"
+  class="writer-sheet writer-animated data-[state=closed]:animate-out data-[state=open]:animate-in writer-sheet-bottom data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom"
+  data-state="open"
+  id="radix-_r_*_"
+  role="dialog"
+  style="pointer-events: auto;"
+  tabindex="-1"
+>
+  <h2
+    class="sr-only"
+    id="radix-_r_*_"
+  >
+    More actions
+  </h2>
+  <div
+    aria-hidden="true"
+    class="writer-sheet-handle"
+  />
+  <button>
+    Settings
+  </button>
+</div>
+`;
+
+exports[`opens at the end, then returns focus on Escape 1`] = `
+<div
+  aria-labelledby="radix-_r_*_"
+  class="writer-sheet writer-animated data-[state=closed]:animate-out data-[state=open]:animate-in writer-sheet-end data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right rtl:data-[state=closed]:slide-out-to-left rtl:data-[state=open]:slide-in-from-left"
+  data-state="open"
+  id="radix-_r_*_"
+  role="dialog"
+  style="pointer-events: auto;"
+  tabindex="-1"
+>
+  <h2
+    class="sr-only"
+    id="radix-_r_*_"
+  >
+    More actions
+  </h2>
+  <button>
+    Settings
+  </button>
+</div>
+`;
+
+exports[`opens at the start, then returns focus on Escape 1`] = `
+<div
+  aria-labelledby="radix-_r_*_"
+  class="writer-sheet writer-animated data-[state=closed]:animate-out data-[state=open]:animate-in writer-sheet-start data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left rtl:data-[state=closed]:slide-out-to-right rtl:data-[state=open]:slide-in-from-right"
+  data-state="open"
+  id="radix-_r_*_"
+  role="dialog"
+  style="pointer-events: auto;"
+  tabindex="-1"
+>
+  <h2
+    class="sr-only"
+    id="radix-_r_*_"
+  >
+    More actions
+  </h2>
+  <button>
+    Settings
+  </button>
+</div>
+`;

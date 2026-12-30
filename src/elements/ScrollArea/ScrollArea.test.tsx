@@ -1,3 +1,4 @@
+import userEvent from '@testing-library/user-event';
 import { render } from '@testing-library/react';
 import { ScrollArea } from './ScrollArea.js';
 
@@ -12,5 +13,12 @@ describe('ScrollArea', () => {
       </ScrollArea>,
     );
     expect(container).toMatchSnapshot();
+  });
+
+  it('puts keyboard focus on the scrolling viewport', async () => {
+    const user = userEvent.setup();
+    const { getByText } = render(<ScrollArea><p>Chapter</p></ScrollArea>);
+    await user.tab();
+    expect(getByText('Chapter').closest('[data-radix-scroll-area-viewport]')).toHaveFocus();
   });
 });

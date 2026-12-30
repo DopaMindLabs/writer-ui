@@ -5,6 +5,7 @@ interface FormRowLabelProps {
   label: ReactNode;
   hint?: ReactNode;
   htmlFor?: string;
+  labelId?: string;
   labelClassName?: string;
   labelTestId?: string;
   hintTestId?: string;
@@ -15,6 +16,7 @@ export const FormRowLabel = ({
   label,
   hint,
   htmlFor,
+  labelId,
   labelClassName,
   labelTestId,
   hintTestId,
@@ -22,6 +24,7 @@ export const FormRowLabel = ({
 }: FormRowLabelProps) => (
   <div className="flex flex-col gap-1">
     <Label
+      id={labelId}
       htmlFor={htmlFor}
       data-testid={labelTestId}
       className={labelClassName}

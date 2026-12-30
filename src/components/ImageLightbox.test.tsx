@@ -124,4 +124,15 @@ describe('ImageLightbox', () => {
     expect(screen.queryByTestId('image-lightbox-next')).not.toBeInTheDocument();
     expect(screen.queryByTestId('image-lightbox-prev')).not.toBeInTheDocument();
   });
+
+  it('handles arrow keys only inside the lightbox and leaves browser shortcuts alone', () => {
+    const onIndexChange = vi.fn();
+    render(<ImageLightbox {...labels} images={makeImages(3)} index={1} open onOpenChange={vi.fn()} onIndexChange={onIndexChange} />);
+    const dialog = screen.getByRole('dialog');
+    fireEvent.keyDown(document, { key: 'ArrowRight' });
+    fireEvent.keyDown(dialog, { key: 'ArrowLeft', altKey: true });
+    expect(onIndexChange).not.toHaveBeenCalled();
+    fireEvent.keyDown(dialog, { key: 'ArrowRight' });
+    expect(onIndexChange).toHaveBeenCalledExactlyOnceWith(2);
+  });
 });

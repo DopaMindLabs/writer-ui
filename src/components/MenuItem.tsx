@@ -25,7 +25,7 @@ export const MenuItem = forwardRef<HTMLButtonElement, MenuItemProps>(
       shortcut,
       danger = false,
       disabled = false,
-      checked = false,
+      checked,
       checkPosition = 'trailing',
       asChild,
       className,
@@ -36,12 +36,13 @@ export const MenuItem = forwardRef<HTMLButtonElement, MenuItemProps>(
   ) => (
     <ButtonBase
       ref={ref}
+      aria-pressed={asChild || props.role ? undefined : checked}
       {...props}
       asChild={asChild}
       disabled={disabled}
       aria-disabled={disabled || props['aria-disabled']}
       data-danger={danger || undefined}
-      data-checked={checked || undefined}
+      data-checked={checked ? true : undefined}
       className={cn(menuItemRecipe({ disabled }), className)}
     >
       {asChild ? children : (

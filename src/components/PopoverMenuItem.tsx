@@ -26,7 +26,7 @@ export const PopoverMenuItem = ({
   );
 
   if (disabled) {
-    return <span data-testid={testId} className={className}>{content}</span>;
+    return <ButtonBase disabled data-testid={testId} className={className}>{content}</ButtonBase>;
   }
   return (
     <PopoverClose asChild>

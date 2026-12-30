@@ -25,9 +25,9 @@ export const PlaceholderThemeCards = ({ cards, activeLabel }: PlaceholderThemeCa
             style={{ background: paper, color: ink }}
           >
             <div className="mb-3 h-9">
-              <div className="mb-1.5 h-[2px] w-[40%] bg-current opacity-50" />
-              <div className="mb-1 h-[2px] w-[70%] bg-current opacity-25" />
-              <div className="h-[2px] w-[60%] bg-current opacity-25" />
+              <div className="mb-1.5 h-0.5 w-[40%] bg-current opacity-50" />
+              <div className="mb-1 h-0.5 w-[70%] bg-current opacity-25" />
+              <div className="h-0.5 w-[60%] bg-current opacity-25" />
             </div>
             <div className="flex items-baseline gap-2">
               <span className="text-description tracking-tight">
@@ -40,7 +40,7 @@ export const PlaceholderThemeCards = ({ cards, activeLabel }: PlaceholderThemeCa
             </div>
             {index === 0 && (
               <span
-                className="absolute right-2.5 top-2.5 px-1.5 text-caption"
+                className="absolute end-2.5 top-2.5 px-1.5 text-caption"
                 style={{ background: ink, color: palettes.light.paper }}
               >
                 {activeLabel}

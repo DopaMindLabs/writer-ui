@@ -43,7 +43,7 @@ export const NavTabs = ({ groups, active, onSelect, label }: NavTabsProps) => {
       </ul>
       <div
         data-testid="settings-tabs-desktop"
-        className="hidden flex-1 overflow-auto pb-3 pt-1.5 md:-ml-px md:block"
+        className="hidden flex-1 overflow-auto pb-3 pt-1.5 md:-ms-px md:block"
       >
         {groups.map((group, groupIndex) => (
           <div key={groupIndex} className="mb-1.5 last:mb-0">

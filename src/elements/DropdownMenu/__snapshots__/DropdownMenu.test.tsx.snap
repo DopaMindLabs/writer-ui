@@ -37,7 +37,7 @@ exports[`DropdownMenu primitives > snapshot > should match the snapshot of the o
     <div
       aria-labelledby="radix-_r_*_"
       aria-orientation="vertical"
-      class="writer-menu-panel data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
+      class="writer-menu-panel writer-animated data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
       data-align="center"
       data-orientation="vertical"
       data-radix-menu-content=""

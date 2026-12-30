@@ -4,6 +4,7 @@ import {
   type InputHTMLAttributes,
   type ReactNode,
 } from '@/libs/react.js';
+import { isAriaDisabled } from '@/elements/activation.js';
 import { cn } from '@/utils/cn.js';
 import { InputBase } from '@/elements/InputBase.js';
 import { Icon } from '@/elements/Icon.js';
@@ -12,6 +13,7 @@ import { Label } from '@/elements/Label.js';
 
 export interface CheckboxProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {
+  'data-testid'?: string;
   label?: ReactNode;
   labelClassName?: string;
 }
@@ -30,16 +32,17 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     },
     ref,
   ) => {
+    const isDisabled = disabled === true || isAriaDisabled(rest['aria-disabled']);
     const autoId = useId();
     const inputId = id ?? (label !== undefined ? autoId : undefined);
-    const testId = (rest as { 'data-testid'?: string })['data-testid'];
+    const testId = rest['data-testid'];
     const boxTestId = testId ? `${testId}-box` : undefined;
 
     return (
       <span
         className={cn(
           'inline-flex items-center gap-2',
-          disabled && 'opacity-50',
+          isDisabled && 'opacity-50',
           className,
         )}
       >
@@ -66,7 +69,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
             variant="secondary"
             htmlFor={inputId}
             className={cn(
-              disabled ? 'cursor-not-allowed' : 'cursor-pointer',
+              isDisabled ? 'cursor-not-allowed' : 'cursor-pointer',
               labelClassName,
             )}
           >

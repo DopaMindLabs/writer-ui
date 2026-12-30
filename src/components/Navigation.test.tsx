@@ -93,6 +93,7 @@ it('enables only actionable menu items', () => {
     </MemoryRouter>,
   );
   expect(screen.getByRole('link', { name: 'Tools' })).toHaveAttribute('href', '/tools');
+  expect(screen.getByRole('button', { name: 'Publish' })).toBeDisabled();
   fireEvent.click(screen.getByText('Publish'));
   expect(onClick).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole('button', { name: /Drafts/ }));

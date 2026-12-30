@@ -10,7 +10,7 @@ export const ScrollBar = forwardRef<
     ref={ref}
     orientation={orientation}
     className={cn(
-      'flex touch-none select-none transition-colors',
+      'flex touch-none select-none writer-transition',
       orientation === 'vertical' &&
         'h-full w-2 border-l border-l-transparent p-px',
       orientation === 'horizontal' &&
@@ -19,7 +19,7 @@ export const ScrollBar = forwardRef<
     )}
     {...props}
   >
-    <RadixScrollArea.Thumb className="relative flex-1 bg-ink-4" />
+    <RadixScrollArea.Thumb className="relative flex-1 bg-ink-3" />
   </RadixScrollArea.Scrollbar>
 ));
 ScrollBar.displayName = RadixScrollArea.Scrollbar.displayName;

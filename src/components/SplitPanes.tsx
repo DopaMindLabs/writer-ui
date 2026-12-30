@@ -28,20 +28,17 @@ export const SplitPanes = ({
   aside,
 }: SplitPanesProps) => {
   const controls = useDividerControls(value, onChange);
-  const { pct, stacked, containerRef } = controls;
+  const { percentage, isStacked } = controls;
 
   return (
     <main
       id={id}
       tabIndex={-1}
-      ref={(el) => {
-        containerRef.current = el;
-      }}
-      className={cn('flex flex-1 overflow-hidden', stacked && 'flex-col')}
+      className={cn('flex flex-1 overflow-hidden', isStacked && 'flex-col')}
     >
       <section
-        className="flex min-w-0 flex-col"
-        style={{ flexBasis: `${String(pct)}%` }}
+        className="flex min-h-0 min-w-0 flex-col"
+        style={{ flexBasis: `${String(percentage)}%` }}
       >
         <div
           className={cn(
@@ -55,8 +52,8 @@ export const SplitPanes = ({
       </section>
       <SplitDivider label={dividerLabel} controls={controls} />
       <section
-        className="flex min-w-0 flex-col"
-        style={{ flexBasis: `${String(100 - pct)}%` }}
+        className="flex min-h-0 min-w-0 flex-col"
+        style={{ flexBasis: `${String(100 - percentage)}%` }}
       >
         <div className="flex items-center justify-between gap-2 border-b border-rule px-6 py-1.5">
           {rightHeader}

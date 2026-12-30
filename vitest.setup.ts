@@ -15,6 +15,12 @@ expect.addSnapshotSerializer({
 });
 
 if (typeof Element !== 'undefined') {
+  // Keep the space between a label and its count visible in DOM snapshots.
+  expect.addSnapshotSerializer({
+    test: (value) => value instanceof Text && value.data === ' ',
+    serialize: () => "{' '}",
+  });
+
   type WithPointerCapture = Element & {
     setPointerCapture: (id: number) => void;
     hasPointerCapture: (id: number) => boolean;

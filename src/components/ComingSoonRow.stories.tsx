@@ -18,7 +18,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: (args) => (
-    <div className="w-[560px]">
+    <div className="w-[min(560px,100vw-2rem)] max-w-full">
       <ComingSoonRow {...args} />
     </div>
   ),
@@ -26,7 +26,7 @@ export const Default: Story = {
 
 export const WithHint: Story = {
   render: (args) => (
-    <div className="w-[560px]">
+    <div className="w-[min(560px,100vw-2rem)] max-w-full">
       <ComingSoonRow {...args} hint="Available in a later release." />
     </div>
   ),

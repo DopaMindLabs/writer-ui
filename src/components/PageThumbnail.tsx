@@ -40,7 +40,7 @@ export const PageThumbnail = ({
       )}
     >
       <BlobImage blob={blob} alt="" aria-hidden className="h-full w-full object-contain" />
-      <span className="absolute bottom-1 right-1 bg-paper/90 px-1 writer-caption">
+      <span className={cn('absolute bottom-1 end-1 bg-paper/90 px-1 writer-caption', selected && 'font-medium text-ink')}>
         {pageNumber}
       </span>
     </ButtonBase>

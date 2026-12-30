@@ -1,195 +1,115 @@
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type KeyboardEvent,
-  type PointerEvent as ReactPointerEvent,
-  type RefObject,
-} from '@/libs/react.js';
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from '@/libs/react.js';
 import { useMediaQuery } from '@/hooks/useMediaQuery.js';
-import { MAX_PCT, MIN_PCT, SNAP_PCT } from './splitPaneConfig.js';
+import { MAX_PERCENT, MIN_PERCENT, EVEN_SPLIT } from './splitPaneConfig.js';
 import type { SplitDividerControls } from './Split.types.js';
 
 const SNAP_TOLERANCE = 5;
-
-/** Below the md breakpoint in portrait, the panes stack top/bottom. */
 const STACKED_QUERY = '(max-width: 767px) and (orientation: portrait)';
 
-const clampPct = (n: number): number =>
-  Math.min(MAX_PCT, Math.max(MIN_PCT, n));
+const clampPercentage = (value: number) => Math.min(MAX_PERCENT, Math.max(MIN_PERCENT, value));
 
-const releaseCapture = (
-  e: ReactPointerEvent<HTMLDivElement>,
-): void => {
-  const target = e.currentTarget;
-  if (target.hasPointerCapture(e.pointerId)) {
-    target.releasePointerCapture(e.pointerId);
+interface Drag {
+  pointerId: number;
+  startPercentage: number;
+  cursor: string;
+  userSelect: string;
+}
+
+const restoreDocument = ({ cursor, userSelect }: Drag) => {
+  document.body.style.cursor = cursor;
+  document.body.style.userSelect = userSelect;
+};
+
+const getPercentage = (event: PointerEvent<HTMLDivElement>, isStacked: boolean) => {
+  // Measure only the two panes. The optional inspector takes its own space.
+  const divider = event.currentTarget;
+  const first = divider.previousElementSibling?.getBoundingClientRect();
+  const second = divider.nextElementSibling?.getBoundingClientRect();
+  if (!first || !second) return;
+  const extent = isStacked ? first.height + second.height : first.width + second.width;
+  if (!extent) return;
+  const horizontal = divider.matches(':dir(rtl)') ? first.right - event.clientX : event.clientX - first.left;
+  const offset = isStacked ? event.clientY - first.top : horizontal;
+  return clampPercentage((offset / extent) * 100);
+};
+
+const keyboardPercentage = (event: KeyboardEvent, percentage: number) => {
+  const step = event.shiftKey ? 10 : 2;
+  const horizontalStep = event.currentTarget.matches(':dir(rtl)') ? -step : step;
+  switch (event.key) {
+    case 'ArrowLeft':
+      return percentage - horizontalStep;
+    case 'ArrowRight':
+      return percentage + horizontalStep;
+    case 'ArrowUp':
+      return percentage - step;
+    case 'ArrowDown':
+      return percentage + step;
+    case 'Home':
+      return MIN_PERCENT;
+    case 'End':
+      return MAX_PERCENT;
+    case 'Enter':
+    case ' ':
+      return EVEN_SPLIT;
   }
 };
-
-interface DragState {
-  pct: number;
-  stacked: boolean;
-  setPct: (n: number) => void;
-  containerRef: RefObject<HTMLElement | null>;
-  draggingRef: RefObject<boolean>;
-  prevCursorRef: RefObject<string>;
-  prevUserSelectRef: RefObject<string>;
-  commitPct: (next: number) => void;
-}
-
-interface PointerHandlers {
-  onPointerDown: (e: ReactPointerEvent<HTMLDivElement>) => void;
-  onPointerMove: (e: ReactPointerEvent<HTMLDivElement>) => void;
-  onPointerUp: (e: ReactPointerEvent<HTMLDivElement>) => void;
-  onPointerCancel: (e: ReactPointerEvent<HTMLDivElement>) => void;
-}
-
-const usePointerHandlers = (state: DragState): PointerHandlers => {
-  const { pct, stacked, setPct, containerRef, draggingRef } = state;
-  const { prevCursorRef, prevUserSelectRef, commitPct } = state;
-
-  const releasePointer = useCallback(() => {
-    draggingRef.current = false;
-    document.body.style.cursor = prevCursorRef.current;
-    document.body.style.userSelect = prevUserSelectRef.current;
-  }, [draggingRef, prevCursorRef, prevUserSelectRef]);
-
-  useEffect(() => () => {
-    if (draggingRef.current) releasePointer();
-  }, [draggingRef, releasePointer]);
-
-  const onPointerDown = useCallback(
-    (e: ReactPointerEvent<HTMLDivElement>) => {
-      e.preventDefault();
-      const target = e.currentTarget;
-      target.setPointerCapture(e.pointerId);
-      draggingRef.current = true;
-      prevCursorRef.current = document.body.style.cursor;
-      prevUserSelectRef.current = document.body.style.userSelect;
-      document.body.style.cursor = stacked ? 'row-resize' : 'col-resize';
-      document.body.style.userSelect = 'none';
-    },
-    [draggingRef, prevCursorRef, prevUserSelectRef, stacked],
-  );
-
-  const onPointerMove = useCallback(
-    (e: ReactPointerEvent<HTMLDivElement>) => {
-      if (!draggingRef.current) return;
-      const container = containerRef.current;
-      if (!container) return;
-      const rect = container.getBoundingClientRect();
-      const extent = stacked ? rect.height : rect.width;
-      if (extent === 0) return;
-      const offset = stacked ? e.clientY - rect.top : e.clientX - rect.left;
-      setPct(clampPct((offset / extent) * 100));
-    },
-    [draggingRef, containerRef, setPct, stacked],
-  );
-
-  const onPointerUp = useCallback(
-    (e: ReactPointerEvent<HTMLDivElement>) => {
-      if (!draggingRef.current) return;
-      releaseCapture(e);
-      const settled =
-        Math.abs(pct - SNAP_PCT) <= SNAP_TOLERANCE ? SNAP_PCT : pct;
-      commitPct(settled);
-      releasePointer();
-    },
-    [pct, commitPct, releasePointer, draggingRef],
-  );
-
-  const onPointerCancel = useCallback(
-    (e: ReactPointerEvent<HTMLDivElement>) => {
-      if (!draggingRef.current) return;
-      releaseCapture(e);
-      commitPct(pct);
-      releasePointer();
-    },
-    [pct, commitPct, releasePointer, draggingRef],
-  );
-
-  return { onPointerDown, onPointerMove, onPointerUp, onPointerCancel };
-};
-
-const useKeyboardHandler = (
-  pct: number,
-  commitPct: (next: number) => void,
-): ((e: KeyboardEvent<HTMLDivElement>) => void) =>
-  useCallback(
-    (e: KeyboardEvent<HTMLDivElement>) => {
-      const step = e.shiftKey ? 10 : 2;
-      switch (e.key) {
-        case 'ArrowLeft':
-        case 'ArrowUp':
-          e.preventDefault();
-          commitPct(pct - step);
-          return;
-        case 'ArrowRight':
-        case 'ArrowDown':
-          e.preventDefault();
-          commitPct(pct + step);
-          return;
-        case 'Home':
-          e.preventDefault();
-          commitPct(MIN_PCT);
-          return;
-        case 'End':
-          e.preventDefault();
-          commitPct(MAX_PCT);
-          return;
-        case 'Enter':
-        case ' ':
-          e.preventDefault();
-          commitPct(SNAP_PCT);
-          return;
-      }
-    },
-    [pct, commitPct],
-  );
 
 export const useDividerControls = (
   value: number,
   onChange: (value: number) => void,
 ): SplitDividerControls => {
-  const stacked = useMediaQuery(STACKED_QUERY);
-  const [pct, setPct] = useState<number>(value);
-  const containerRef = useRef<HTMLElement | null>(null);
-  const draggingRef = useRef(false);
-  const prevCursorRef = useRef<string>('');
-  const prevUserSelectRef = useRef<string>('');
+  const isStacked = useMediaQuery(STACKED_QUERY);
+  const [percentage, setPercentage] = useState(clampPercentage(value));
+  const drag = useRef<Drag | null>(null);
 
-  // Sync local state when external store changes (e.g., other tabs). The
-  // stacked (portrait phone) layout always starts at an even split rather
-  // than inheriting a divider position dragged on a wide screen.
   useEffect(() => {
-    if (draggingRef.current) return;
-    setPct(stacked ? SNAP_PCT : value);
-  }, [value, stacked]);
+    if (!drag.current) setPercentage(isStacked ? EVEN_SPLIT : clampPercentage(value));
+  }, [value, isStacked]);
 
-  const commitPct = useCallback(
-    (next: number) => {
-      const clamped = clampPct(next);
-      setPct(clamped);
-      // Stacked drags stay session-local so they don't clobber the persisted
-      // side-by-side position.
-      if (!stacked) onChange(clamped);
+  useEffect(() => () => {
+    if (drag.current) restoreDocument(drag.current);
+  }, []);
+
+  const commitPercentage = (next: number) => {
+    const clamped = clampPercentage(next);
+    setPercentage(clamped);
+    // Portrait resizing should leave the saved landscape position intact.
+    if (!isStacked) onChange(clamped);
+  };
+
+  const finishDrag = (event: PointerEvent<HTMLDivElement>, cancelled: boolean) => {
+    const current = drag.current;
+    if (current?.pointerId !== event.pointerId) return;
+    drag.current = null;
+    restoreDocument(current);
+    if (cancelled) setPercentage(current.startPercentage);
+    else commitPercentage(Math.abs(percentage - EVEN_SPLIT) <= SNAP_TOLERANCE ? EVEN_SPLIT : percentage);
+  };
+
+  return {
+    percentage, isStacked, commitPercentage,
+    onPointerDown(event) {
+      if (event.button !== 0 || drag.current) return;
+      event.preventDefault();
+      event.currentTarget.setPointerCapture(event.pointerId);
+      const { cursor, userSelect } = document.body.style;
+      drag.current = { pointerId: event.pointerId, startPercentage: percentage, cursor, userSelect };
+      document.body.style.cursor = isStacked ? 'row-resize' : 'col-resize';
+      document.body.style.userSelect = 'none';
     },
-    [onChange, stacked],
-  );
-
-  const pointer = usePointerHandlers({
-    pct,
-    stacked,
-    setPct,
-    containerRef,
-    draggingRef,
-    prevCursorRef,
-    prevUserSelectRef,
-    commitPct,
-  });
-  const onKeyDown = useKeyboardHandler(pct, commitPct);
-
-  return { pct, stacked, containerRef, commitPct, onKeyDown, ...pointer };
+    onPointerMove(event) {
+      if (drag.current?.pointerId !== event.pointerId) return;
+      const next = getPercentage(event, isStacked);
+      if (next !== undefined) setPercentage(next);
+    },
+    onPointerUp: (event) => { finishDrag(event, false); },
+    onPointerCancel: (event) => { finishDrag(event, true); },
+    onKeyDown(event) {
+      const next = keyboardPercentage(event, percentage);
+      if (next === undefined) return;
+      event.preventDefault();
+      commitPercentage(next);
+    },
+  };
 };

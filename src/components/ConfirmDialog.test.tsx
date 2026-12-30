@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import userEvent from '@testing-library/user-event';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { ConfirmDialog } from './ConfirmDialog.js';
 
 const Harness = ({ onConfirm }: { onConfirm: () => void }) => {
@@ -42,5 +42,37 @@ describe('ConfirmDialog', () => {
     await userEvent.click(screen.getByTestId('confirm-dialog-cancel'));
     expect(confirmed).toBe(0);
     expect(screen.queryByTestId('confirm-dialog')).not.toBeInTheDocument();
+  });
+
+  it.each(['Escape', 'Cancel', 'Close', 'Delete'])('starts on Cancel and restores focus after %s', async (action) => {
+    const user = userEvent.setup();
+    const onConfirm = vi.fn();
+    const Example = () => {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button onClick={() => { setOpen(true); }}>Open</button>
+          <ConfirmDialog
+            open={open}
+            onOpenChange={setOpen}
+            title="Delete section?"
+            description="This cannot be undone."
+            confirmKind="dangerous"
+            confirmLabel="Delete"
+            cancelLabel="Cancel"
+            closeLabel="Close"
+            onConfirm={onConfirm}
+          />
+        </>
+      );
+    };
+    render(<Example />);
+    const trigger = screen.getByRole('button', { name: 'Open' });
+    await user.click(trigger);
+    expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus();
+    if (action === 'Escape') await user.keyboard('{Escape}');
+    else await user.click(screen.getByRole('button', { name: action }));
+    await waitFor(() => { expect(trigger).toHaveFocus(); });
+    expect(onConfirm).toHaveBeenCalledTimes(action === 'Delete' ? 1 : 0);
   });
 });

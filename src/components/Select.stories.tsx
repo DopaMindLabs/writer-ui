@@ -15,7 +15,7 @@ const THEMES: SelectOption[] = [
 const meta = {
   title: 'Forms/Select',
   component: Select,
-  args: { options: THEMES },
+  args: { 'aria-label': 'Theme', options: THEMES },
 } satisfies Meta<typeof Select>;
 
 export default meta;
@@ -29,16 +29,16 @@ export const Error: Story = { args: { error: true, defaultValue: 'dark' } };
 export const Controlled: Story = {
   render: (args) => {
     const Controlled = () => {
-      const [v, setV] = useState('dark');
+      const [theme, setTheme] = useState('dark');
       return (
         <div className="w-72">
           <Select
             {...args}
-            value={v}
-            onChange={(e) => { setV(e.target.value); }}
+            value={theme}
+            onValueChange={setTheme}
           />
           <Eyebrow className="mt-2">
-            Selected: {v}
+            Selected: {theme}
           </Eyebrow>
         </div>
       );

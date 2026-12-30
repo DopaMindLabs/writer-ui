@@ -65,12 +65,12 @@ describe('Checkbox', () => {
   describe('behaviour', () => {
     it('should toggle when clicked and call onChange', () => {
       const Wrapper = () => {
-        const [v, setV] = useState(false);
+        const [isChecked, setChecked] = useState(false);
         return (
           <Checkbox
             data-testid="cb-toggle"
-            checked={v}
-            onChange={(e) => { setV(e.target.checked); }}
+            checked={isChecked}
+            onChange={(e) => { setChecked(e.target.checked); }}
             label="t"
           />
         );

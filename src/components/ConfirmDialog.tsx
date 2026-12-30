@@ -1,3 +1,5 @@
+import { useRef } from '@/libs/react.js';
+import { useDialogFocus } from '@/elements/Dialog/useDialogFocus.js';
 import {
   Dialog,
   DialogClose,
@@ -31,6 +33,10 @@ export const ConfirmDialog = ({
   confirmKind = 'primary',
   onConfirm,
 }: ConfirmDialogProps) => {
+  const initialFocus = useRef<HTMLButtonElement>(null);
+  const focusProps = useDialogFocus({ initialFocus });
+  const isDestructive = confirmKind === 'dangerous';
+
   const handleConfirm = (): void => {
     onConfirm();
     onOpenChange(false);
@@ -38,9 +44,10 @@ export const ConfirmDialog = ({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
+        {...focusProps}
         data-testid="confirm-dialog"
         closeLabel={closeLabel}
-        className="max-w-[400px]"
+        className="max-w-(--writer-confirm-width)"
         {...(description ? {} : { 'aria-describedby': undefined })}
       >
         <DialogHeader>
@@ -53,7 +60,12 @@ export const ConfirmDialog = ({
         </DialogHeader>
         <div className="writer-dialog-footer">
           <DialogClose asChild>
-            <Button kind="secondary" size="sm" data-testid="confirm-dialog-cancel">
+            <Button
+              ref={isDestructive ? initialFocus : undefined}
+              kind="secondary"
+              size="sm"
+              data-testid="confirm-dialog-cancel"
+            >
               {cancelLabel}
             </Button>
           </DialogClose>
@@ -61,7 +73,7 @@ export const ConfirmDialog = ({
             kind={confirmKind}
             size="sm"
             data-testid="confirm-dialog-confirm"
-            autoFocus
+            ref={isDestructive ? undefined : initialFocus}
             onClick={handleConfirm}
           >
             {confirmLabel}

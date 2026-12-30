@@ -17,7 +17,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Empty: Story = {
   render: (args) => (
-    <div className="w-[640px]">
+    <div className="w-[min(640px,100vw-2rem)] max-w-full">
       <Fieldset {...args}>
         <div className="py-3 text-note text-ink-3">No rows yet.</div>
       </Fieldset>
@@ -27,7 +27,7 @@ export const Empty: Story = {
 
 export const WithRows: Story = {
   render: (args) => (
-    <div className="w-[640px]">
+    <div className="w-[min(640px,100vw-2rem)] max-w-full">
       <Fieldset {...args}>
         <FormRow label="Display name" hint="Visible to everyone.">
           <TextField defaultValue="Lila Soko" />
@@ -48,7 +48,7 @@ export const WithRows: Story = {
 
 export const TwoGroups: Story = {
   render: () => (
-    <div className="flex w-[640px] flex-col gap-10">
+    <div className="flex w-[min(640px,100vw-2rem)] max-w-full flex-col gap-10">
       <Fieldset label="Profile · 01">
         <FormRow label="Display name">
           <TextField defaultValue="Lila" />

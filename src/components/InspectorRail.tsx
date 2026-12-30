@@ -19,11 +19,12 @@ export const InspectorRail = <Key extends string>({
 }: InspectorRailProps<Key>) => (
   <aside
     data-testid={testId}
-    className="hidden w-11 shrink-0 flex-col items-center gap-1 border-l border-rule bg-paper-2 py-3.5 md:flex"
+    className="hidden w-11 shrink-0 flex-col items-center gap-1 border-s border-rule bg-paper-2 py-3.5 md:flex"
   >
     <IconButton
       data-testid={testId && `${testId}-expand`}
       icon={ChevronLeftIcon}
+      className="rtl:rotate-180"
       label={expandLabel}
       title={expandLabel}
       onClick={onExpand}

@@ -1,0 +1,57 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`names its field and connects the error to it 1`] = `
+<div>
+  <div
+    class="grid gap-1.5"
+  >
+    <div
+      class="grid gap-0.5"
+    >
+      <label
+        class="text-ink-3 font-normal text-caption"
+        for="_r_*_"
+      >
+        Year
+      </label>
+      <input
+        aria-describedby="_r_*_-error"
+        aria-invalid="true"
+        class="writer-field text-field leading-tight writer-field-line writer-field-padded"
+        id="_r_*_"
+        type="text"
+        value="19"
+      />
+    </div>
+    <span
+      class="inline-flex items-center gap-1.5 text-danger text-caption"
+      id="_r_*_-error"
+      role="alert"
+    >
+      <svg
+        aria-hidden="true"
+        class="lucide lucide-x h-3 w-3 text-danger-base"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="24"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M18 6 6 18"
+        />
+        <path
+          d="m6 6 12 12"
+        />
+      </svg>
+      <span>
+        Use four digits.
+      </span>
+    </span>
+  </div>
+</div>
+`;

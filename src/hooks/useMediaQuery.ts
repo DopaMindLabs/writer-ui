@@ -7,14 +7,14 @@ export const useMediaQuery = (query: string): boolean => {
   );
 
   useEffect(() => {
-    const mql = window.matchMedia(query);
-    setMatches(mql.matches);
-    const onChange = (e: MediaQueryListEvent) => {
-      setMatches(e.matches);
+    const mediaQuery = window.matchMedia(query);
+    setMatches(mediaQuery.matches);
+    const handleChange = (event: MediaQueryListEvent) => {
+      setMatches(event.matches);
     };
-    mql.addEventListener('change', onChange);
+    mediaQuery.addEventListener('change', handleChange);
     return () => {
-      mql.removeEventListener('change', onChange);
+      mediaQuery.removeEventListener('change', handleChange);
     };
   }, [query]);
 

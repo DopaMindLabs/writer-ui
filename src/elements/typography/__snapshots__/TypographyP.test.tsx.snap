@@ -24,7 +24,7 @@ exports[`TypographyP > snapshot > should match the snapshot across all variants 
       Description
     </p>
     <p
-      class="text-note text-ink-3"
+      class="text-caption text-ink-3"
     >
       Caption
     </p>

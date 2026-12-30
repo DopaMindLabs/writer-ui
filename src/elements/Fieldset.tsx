@@ -4,6 +4,7 @@ import { eyebrowRecipe } from './Eyebrow.recipe.js';
 
 export interface FieldsetProps
   extends Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, 'children'> {
+  'data-testid'?: string;
   label: ReactNode;
   children: ReactNode;
   labelClassName?: string;
@@ -11,7 +12,7 @@ export interface FieldsetProps
 
 export const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(
   ({ label, labelClassName, className, children, ...rest }, ref) => {
-    const testId = (rest as { 'data-testid'?: string })['data-testid'];
+    const testId = rest['data-testid'];
     const legendTestId = testId ? `${testId}-legend` : undefined;
     const bodyTestId = testId ? `${testId}-body` : undefined;
 

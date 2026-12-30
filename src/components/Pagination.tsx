@@ -22,7 +22,7 @@ export const Pagination = ({
         onClick={() => { onSetPage((page) => Math.max(0, page - 1)); }}
         disabled={currentPage === 0}
         iconSize="xs"
-        className="writer-icon-inline"
+        className="writer-icon-inline rtl:rotate-180"
         data-testid={testId && `${testId}-prev-page`}
       />
       <span data-testid={testId && `${testId}-page-indicator`}>
@@ -34,7 +34,7 @@ export const Pagination = ({
         onClick={() => { onSetPage((page) => Math.min(totalPages - 1, page + 1)); }}
         disabled={currentPage >= totalPages - 1}
         iconSize="xs"
-        className="writer-icon-inline"
+        className="writer-icon-inline rtl:rotate-180"
         data-testid={testId && `${testId}-next-page`}
       />
     </span>

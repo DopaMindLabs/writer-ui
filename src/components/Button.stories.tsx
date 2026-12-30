@@ -19,36 +19,48 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Primary: Story = { args: { kind: 'primary', children: 'Save as my night queue' } };
-export const Secondary: Story = { args: { kind: 'secondary', children: 'Peek inside' } };
+export const Primary: Story = { args: { kind: 'primary', children: 'Save changes' } };
+export const Secondary: Story = { args: { kind: 'secondary', children: 'Preview' } };
 export const Ghost: Story = { args: { kind: 'ghost', children: 'Continue reading →' } };
 export const Dangerous: Story = { args: { kind: 'dangerous', children: 'Delete space…' } };
+
+/** Tab from Save changes to Delete draft to compare standard and enhanced focus. */
+export const KeyboardFocus: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-4">
+      <Button>Save changes</Button>
+      <div data-focus="enhanced">
+        <Button kind="dangerous">Delete draft</Button>
+      </div>
+    </div>
+  ),
+};
 
 const kinds: ButtonKind[] = ['primary', 'secondary', 'ghost', 'dangerous'];
 const sizes: ButtonSize[] = ['sm', 'md', 'lg'];
 
 export const Matrix: Story = {
   render: () => (
-    <table className="border-separate border-spacing-4">
+    <table className="border-separate border-spacing-1 sm:border-spacing-4">
       <thead>
         <tr>
           <th />
-          {sizes.map((s) => (
-            <Eyebrow key={s} asChild>
-              <th>{s}</th>
+          {sizes.map((size) => (
+            <Eyebrow key={size} asChild>
+              <th scope="col">{size}</th>
             </Eyebrow>
           ))}
         </tr>
       </thead>
       <tbody>
-        {kinds.map((k) => (
-          <tr key={k}>
+        {kinds.map((kind) => (
+          <tr key={kind}>
             <Eyebrow asChild>
-              <th className="text-left">{k}</th>
+              <th scope="row" className="text-start">{kind}</th>
             </Eyebrow>
-            {sizes.map((s) => (
-              <td key={s}>
-                <Button kind={k} size={s}>
+            {sizes.map((size) => (
+              <td key={size}>
+                <Button kind={kind} size={size}>
                   Follow
                 </Button>
               </td>
