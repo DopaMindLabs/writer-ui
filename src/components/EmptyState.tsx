@@ -1,14 +1,17 @@
-import { forwardRef, type HTMLAttributes } from '@/libs/react.js';
+import { forwardRef, type HTMLAttributes, type ReactNode } from '@/libs/react.js';
 import { TypographyLabel, TypographyP } from '@/elements/typography/index.js';
 import { cn } from '@/utils/cn.js';
 
 export interface EmptyStateProps extends HTMLAttributes<HTMLDivElement> {
   title?: string;
-  caption: string;
+  caption?: string;
+  picture?: ReactNode;
+  /** One or two buttons. */
+  actions?: ReactNode;
 }
 
 export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
-  ({ title, caption, className, ...props }, ref) => (
+  ({ title, caption, picture, actions, className, ...props }, ref) => (
     <div
       ref={ref}
       className={cn(
@@ -17,14 +20,20 @@ export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
       )}
       {...props}
     >
+      {picture !== undefined ? <div className="mb-4 flex justify-center">{picture}</div> : null}
       {title !== undefined ? (
         <TypographyLabel asChild>
           <h3 className="mb-2">{title}</h3>
         </TypographyLabel>
       ) : null}
-      <TypographyP variant="caption" className="text-note-lg text-ink-2">
-        {caption}
-      </TypographyP>
+      {caption !== undefined ? (
+        <TypographyP variant="caption" className="text-note-lg text-ink-2">
+          {caption}
+        </TypographyP>
+      ) : null}
+      {actions !== undefined ? (
+        <div className="mt-4 flex flex-wrap justify-center gap-2.5">{actions}</div>
+      ) : null}
     </div>
   ),
 );

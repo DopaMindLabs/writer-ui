@@ -75,6 +75,7 @@ export * from '@/components/SwitchRow.js';
 export * from '@/elements/TextArea.js';
 export * from '@/components/TextField.js';
 export * from '@/components/TextSetting.js';
+export * from '@/components/Toast.js';
 export * from '@/components/ToolbarSeparator.js';
 export * from '@/elements/VisuallyHidden.js';
 export * from '@/components/ZoomControls.js';

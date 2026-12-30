@@ -399,6 +399,10 @@
       "types": "./dist/components/TextSetting.d.ts",
       "default": "./dist/components/TextSetting.js"
     },
+    "./Toast": {
+      "types": "./dist/components/Toast.d.ts",
+      "default": "./dist/components/Toast.js"
+    },
     "./ToolbarSeparator": {
       "types": "./dist/components/ToolbarSeparator.d.ts",
       "default": "./dist/components/ToolbarSeparator.js"
