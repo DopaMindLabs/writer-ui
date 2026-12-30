@@ -31,12 +31,12 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
         class="min-w-0 flex-1 wrap-anywhere"
       >
         <p
-          class="text-control font-semibold"
+          class="text-control font-medium"
         >
           Sync failed
         </p>
         <div
-          class="text-body-sm leading-relaxed"
+          class="mt-0.5 text-notice"
         >
           The remote rejected the last push.
         </div>
@@ -73,12 +73,12 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
         class="min-w-0 flex-1 wrap-anywhere"
       >
         <p
-          class="text-control font-semibold"
+          class="text-control font-medium"
         >
           Permission lapsed
         </p>
         <div
-          class="text-body-sm leading-relaxed"
+          class="mt-0.5 text-notice"
         >
           Reconnect to resume syncing.
         </div>
@@ -109,7 +109,7 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
         class="min-w-0 flex-1 wrap-anywhere"
       >
         <p
-          class="text-control font-semibold"
+          class="text-control font-medium"
         >
           Imported
         </p>
@@ -148,12 +148,12 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
         class="min-w-0 flex-1 wrap-anywhere"
       >
         <div
-          class="text-body-sm leading-relaxed"
+          class="mt-0.5 text-notice"
         >
           Body copy.
         </div>
         <button
-          class="writer-focus-ring mt-1 text-caption font-medium underline underline-offset-2 focus-visible:outline-current"
+          class="writer-focus-ring mt-2 text-caption font-medium underline underline-offset-2 focus-visible:outline-current"
           type="button"
         >
           Reconnect
@@ -193,7 +193,7 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
         class="min-w-0 flex-1 wrap-anywhere"
       >
         <div
-          class="text-body-sm leading-relaxed"
+          class="mt-0.5 text-notice"
         >
           Dismissible body.
         </div>

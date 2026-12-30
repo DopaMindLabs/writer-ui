@@ -1,6 +1,5 @@
 import type { ReactNode } from '@/libs/react.js';
 import { ButtonBase } from '@/elements/ButtonBase.js';
-import { cn } from '@/utils/cn.js';
 import { Eyebrow } from '@/elements/Eyebrow.js';
 import { Icon, type IconSource } from '@/elements/Icon.js';
 
@@ -25,10 +24,7 @@ export const ReaderRail = <Key extends string>({
           data-testid={itemId}
           aria-pressed={active === id}
           onClick={() => { onChange(active === id ? null : id); }}
-          className={cn(
-            'pointer-events-auto relative flex h-8 w-8 items-center justify-center writer-transition',
-            active === id ? 'writer-selected' : 'text-ink-3 hover:text-ink',
-          )}
+          className="writer-tool-button pointer-events-auto relative size-8"
         >
           <span className="sr-only">{label}</span>
           <Icon icon={icon} />

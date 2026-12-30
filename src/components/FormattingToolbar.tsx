@@ -18,7 +18,7 @@ export const FormattingToolbar = forwardRef<HTMLDivElement, FormattingToolbarPro
       aria-label={label}
       style={style}
       onMouseDown={(event) => { event.preventDefault(); }}
-      className="z-50 flex max-w-full flex-wrap items-center gap-0.5 border border-rule bg-paper p-1 shadow-overlay-popover"
+      className="z-50 flex max-w-full flex-wrap items-center gap-0.5 border border-rule bg-paper p-1"
     >
       {groups.filter((group) => group.length > 0).map((group, index) => (
         <Fragment key={group[0].ariaLabel}>

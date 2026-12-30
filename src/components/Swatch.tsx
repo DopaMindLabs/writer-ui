@@ -14,7 +14,7 @@ export interface SwatchProps {
   className?: string;
 }
 
-/** One flat colour. The double outline marks the chosen one, so choice never rests on colour. */
+/** One flat colour. An outline marks the chosen one, so choice never rests on colour. */
 export const Swatch = ({ colour, label, selected, onSelect, disabled, className }: SwatchProps) => (
   <ButtonBase
     aria-label={label}
@@ -26,8 +26,7 @@ export const Swatch = ({ colour, label, selected, onSelect, disabled, className 
       ? { background: `var(--check, ${check})` }
       : { backgroundColor: colour }}
     className={cn(
-      'size-6 flex-none border border-rule',
-      selected && 'shadow-[0_0_0_2px_var(--paper),0_0_0_3px_var(--ink)]',
+      'writer-swatch size-6 flex-none',
       className,
     )}
   />

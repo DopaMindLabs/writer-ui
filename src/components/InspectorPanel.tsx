@@ -46,7 +46,7 @@ export const InspectorPanel = <Key extends string>({
           data-testid={testId && `${testId}-tab-${id}`}
           onClick={() => { onSelect(id); }}
           aria-current={active === id ? 'page' : undefined}
-          className="writer-tab -mb-px flex-1 border-b-2 px-1.5 py-2 text-center text-caption"
+          className="writer-tab -mb-px flex-1 px-1.5 py-2 text-center text-caption"
         >
           {label}
         </ButtonBase>

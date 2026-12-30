@@ -53,7 +53,7 @@ export const ImageThumb = forwardRef<HTMLDivElement, ImageThumbProps>(
             onClick={onOpen}
             aria-label={openLabel}
             data-testid={openTestId}
-            className="h-full w-full cursor-zoom-in focus-visible:inset-ring focus-visible:inset-ring-ink"
+            className="h-full w-full cursor-zoom-in focus-visible:inset-ring-(length:--focus-ring-width) focus-visible:inset-ring-ink"
           >
             {image}
           </ButtonBase>
@@ -66,7 +66,7 @@ export const ImageThumb = forwardRef<HTMLDivElement, ImageThumbProps>(
             iconSize="xs"
             onClick={onRemove}
             data-testid={removeTestId}
-            className="writer-reveal-action absolute end-0 top-0 size-6 bg-paper text-ink-3 hover:text-ink focus-visible:inset-ring focus-visible:inset-ring-ink"
+            className="writer-reveal-action absolute end-0 top-0 size-6 bg-paper text-ink-3 hover:text-ink focus-visible:inset-ring-(length:--focus-ring-width) focus-visible:inset-ring-ink"
           />
         ) : null}
       </div>

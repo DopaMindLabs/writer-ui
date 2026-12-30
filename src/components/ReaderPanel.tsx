@@ -30,7 +30,7 @@ export const ReaderPanel = ({
       className="flex w-(--writer-reader-width) max-w-full flex-col border-s border-rule bg-paper"
     >
       <div className="flex h-12 items-center justify-between border-b border-rule px-5">
-        <TypographyP variant="caption" className="truncate font-medium text-ink">
+        <TypographyP variant="caption" className="truncate text-ink">
           {title}
         </TypographyP>
         {count !== undefined && <Eyebrow>{count}</Eyebrow>}

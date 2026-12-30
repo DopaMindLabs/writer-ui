@@ -28,7 +28,7 @@ export const Bare: Story = {
   args: {
     variant: 'bare',
     defaultValue: 'borderless inline edit',
-    className: 'text-heading font-medium',
+    className: 'text-heading',
   },
 };
 
@@ -42,7 +42,7 @@ export const InlineEdit: Story = {
         variant="bare"
         aria-labelledby="space-name"
         defaultValue="On reading slowly"
-        className="text-heading font-medium"
+        className="text-heading"
       />
       <Eyebrow id="document-name" className="pt-4">
         Document name
@@ -51,7 +51,7 @@ export const InlineEdit: Story = {
         variant="bare"
         aria-labelledby="document-name"
         defaultValue="The bell-keeper"
-        className="w-40 text-body font-medium"
+        className="w-40 text-body"
       />
     </div>
   ),

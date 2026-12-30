@@ -1,18 +1,21 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
+import type { CSSProperties } from 'react';
 import { preprocessCSS, resolveConfig } from 'vite';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Button } from '@dopamindlabs/writer-ui/Button';
 import { Checkbox } from '@dopamindlabs/writer-ui/Checkbox';
 import { Chip } from '@dopamindlabs/writer-ui/Chip';
+import { IconButton } from '@dopamindlabs/writer-ui/IconButton';
 import { MenuItem } from '@dopamindlabs/writer-ui/MenuItem';
 import { PillToggle } from '@dopamindlabs/writer-ui/PillToggle';
 import { PlaceholderChips, PlaceholderToggle } from '@dopamindlabs/writer-ui/placeholders';
 import { Select } from '@dopamindlabs/writer-ui/Select';
 import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
+import { BrushIcon, FormattingButton, SettingsIcon } from '@dopamindlabs/writer-ui';
 
 const resolve = createRequire(import.meta.url).resolve;
 const styles = readFileSync(resolve('@dopamindlabs/writer-ui/styles.css'), 'utf8');
@@ -140,4 +143,73 @@ it.each(['hc-light', 'hc-dark'])('marks a highlighted menu item in %s even on a 
   );
   expect(getComputedStyle(screen.getByRole('button', { name: 'Open' })).outlineStyle).toBe('solid');
   expect(getComputedStyle(screen.getByRole('button', { name: 'Save' })).outlineStyle).not.toBe('solid');
+});
+
+const drawingTools = (
+  <>
+    <style>{styles}</style>
+    <style>{':root { --ink: black; --paper: white; }'}</style>
+    <IconButton variant="tool" icon={BrushIcon} label="Brush" active />
+    <IconButton icon={SettingsIcon} label="Settings" active />
+  </>
+);
+
+it('marks an icon button that is on with a black icon and no fill', () => {
+  render(<div data-theme="light">{drawingTools}</div>);
+  for (const name of ['Brush', 'Settings']) {
+    const style = getComputedStyle(screen.getByRole('button', { name, pressed: true }));
+    expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    expect(style.color).toBe('rgb(0, 0, 0)');
+  }
+});
+
+it.each([
+  { 'data-theme': 'light', 'data-icons-on': 'filled' },
+  { 'data-theme': 'hc-light' },
+])('fills every icon button that is on with %o', (theme) => {
+  render(<div {...theme} style={{ '--ink': 'black', '--paper': 'white' } as CSSProperties}>{drawingTools}</div>);
+  for (const name of ['Brush', 'Settings']) {
+    const style = getComputedStyle(screen.getByRole('button', { name, pressed: true }));
+    expect(style.backgroundColor).toBe('rgb(0, 0, 0)');
+    expect(style.color).toBe('rgb(255, 255, 255)');
+  }
+});
+
+it('thickens the ring around a focused button when the reader asks for a stronger focus', async () => {
+  const user = userEvent.setup();
+  render(
+    <div data-focus="enhanced">
+      <style>{styles}</style>
+      <Button>Save</Button>
+    </div>,
+  );
+
+  await user.tab();
+
+  const save = getComputedStyle(screen.getByRole('button', { name: 'Save' }));
+  expect(save.getPropertyValue('--tw-ring-shadow')).toContain('2px');
+});
+
+it.each([
+  { 'data-theme': 'light', 'data-icons-on': 'filled' },
+  { 'data-theme': 'hc-light' },
+  { 'data-theme': 'hc-dark' },
+])('preserves selected icon colours on hover with %o', (theme) => {
+  render(
+    <div {...theme} style={{ '--ink': 'black', '--paper': 'white', '--paper-2': 'gray' } as CSSProperties}>
+      {/* jsdom has no pointing device. An attribute has the same specificity as :hover. */}
+      <style>{styles.replaceAll(':hover', '[data-hover]')}</style>
+      <IconButton icon={SettingsIcon} label="Settings" active />
+      <IconButton variant="tool" icon={BrushIcon} label="Brush" active />
+      <IconButton icon={SettingsIcon} label="Open menu" data-state="open" />
+      <IconButton icon={SettingsIcon} label="Current page" aria-current="page" />
+      <FormattingButton ariaLabel="Bold" label="B" active onPress={vi.fn()} />
+    </div>,
+  );
+  for (const button of screen.getAllByRole('button')) {
+    button.setAttribute('data-hover', '');
+    const style = getComputedStyle(button);
+    expect(style.backgroundColor).toBe('rgb(0, 0, 0)');
+    expect(style.color).toBe('rgb(255, 255, 255)');
+  }
 });

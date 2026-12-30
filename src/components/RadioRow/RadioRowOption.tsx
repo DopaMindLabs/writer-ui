@@ -55,7 +55,7 @@ export const RadioRowOption = ({
         className={cn(
           'relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border writer-transition',
           active ? 'border-(--writer-action-bg)' : 'border-ink-3',
-          'peer-focus-visible:ring-1 peer-focus-visible:ring-ink',
+          'peer-focus-visible:ring-(length:--focus-ring-width) peer-focus-visible:ring-ink',
         )}
       >
         {active && <span className="size-1.5 rounded-full bg-(--writer-action-bg)" />}

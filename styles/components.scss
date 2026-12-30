@@ -18,7 +18,7 @@
 /* Menu rows already share a focus highlight and a high-contrast inset outline. */
 .writer-focus-ring:not(.writer-menu-item):focus-visible,
 .writer-button:focus-visible {
-  @apply outline-none ring-1 ring-ink;
+  @apply outline-none ring-(length:--focus-ring-width) ring-ink;
 }
 
 .writer-caption {
@@ -35,17 +35,10 @@
 }
 
 .writer-formatting-button {
-  @apply inline-flex h-(--writer-control-sm) min-w-(--writer-control-sm) items-center justify-center px-1.5 text-caption text-ink-2;
-}
-
-.writer-formatting-button:not([aria-pressed='true']):hover {
-  @apply bg-paper-2 text-ink;
+  @apply inline-flex h-(--writer-control-sm) min-w-(--writer-control-sm) items-center justify-center px-1.5 text-caption text-ink-3;
 }
 
 .writer-button-filled,
-.writer-formatting-button[aria-pressed='true'],
-.writer-selected,
-.writer-tool-button[aria-pressed='true'],
 .writer-chip:is([aria-pressed='true'], [data-active]),
 .writer-toggle:is([aria-checked='true'], [data-checked]),
 .writer-checkbox:checked {
@@ -75,15 +68,7 @@
 }
 
 .writer-tool-button {
-  @apply inline-flex size-[var(--hit,var(--writer-control-sm))] flex-none items-center justify-center;
-}
-
-.writer-tool-button:not([aria-pressed='true']) {
-  @apply text-ink-3;
-
-  &:enabled:not([aria-disabled='true']):hover {
-    @apply text-ink;
-  }
+  @apply inline-flex size-[var(--hit,var(--writer-control-sm))] flex-none items-center justify-center text-ink-3;
 }
 
 .writer-icon-button {
@@ -92,12 +77,16 @@
   height: var(--writer-control-sm);
 }
 
-.writer-icon-button:not(:disabled, [aria-disabled='true']):is(:hover, [data-state='open']) {
-  @apply bg-paper-2 text-ink;
-}
+:is(.writer-icon-button, .writer-tool-button, .writer-formatting-button) {
+  /* Keep hover weaker than the theme's pressed, current and open states. */
+  &:where(:hover:not(:disabled, [aria-disabled='true'])) {
+    @apply bg-paper-2 text-ink;
+  }
 
-.writer-icon-button:is([aria-current='page'], [aria-pressed='true']) {
-  @apply text-ink;
+  &:is([aria-current='page'], [aria-pressed='true'], [data-state='open']) {
+    background-color: var(--writer-icon-on-bg);
+    color: var(--writer-icon-on-ink);
+  }
 }
 
 .writer-checkbox {
@@ -160,7 +149,7 @@ textarea.writer-field {
 .writer-menu-panel {
   max-height: var(--radix-popper-available-height, 100dvh);
   max-width: var(--radix-popper-available-width, 100vw);
-  @apply z-50 min-w-40 overflow-y-auto border border-rule bg-paper text-ink shadow-overlay-popover;
+  @apply z-50 min-w-40 overflow-y-auto border border-rule bg-paper text-ink;
   padding-block: var(--writer-menu-padding-y);
 }
 
@@ -256,14 +245,12 @@ textarea.writer-field {
 }
 
 .writer-toggle {
-  @apply relative inline-flex h-4 w-7 shrink-0 items-center rounded-full border bg-paper;
-  border-color: var(--edge, var(--ink-3));
+  @apply relative inline-flex h-4 w-7 shrink-0 items-center rounded-full border border-transparent bg-rule bg-origin-border;
 }
 
 .writer-toggle-thumb {
-  @apply absolute start-px top-px size-3 rounded-full border bg-paper transition-transform;
+  @apply absolute start-px top-px size-3 rounded-full bg-paper transition-transform;
   transition-duration: var(--motion-duration);
-  border-color: inherit;
 }
 
 .writer-toggle-md {
@@ -275,8 +262,30 @@ textarea.writer-field {
 }
 
 .writer-toggle:is([aria-checked='true'], [data-checked]) > .writer-toggle-thumb {
-  @apply translate-x-full border-0 rtl:-translate-x-full;
+  @apply translate-x-full rtl:-translate-x-full;
   background-color: var(--writer-action-ink);
+}
+
+/* The rule is as dark as the fill in high contrast, so what is off is drawn as an outline. */
+:is([data-theme='hc-light'], [data-theme='hc-dark']) .writer-toggle:not([aria-checked='true'], [data-checked]) {
+  @apply border-ink bg-paper;
+
+  > .writer-toggle-thumb {
+    @apply bg-ink;
+  }
+}
+
+.writer-swatch {
+  @apply border border-rule;
+}
+
+.writer-swatch[aria-pressed='true'] {
+  @apply border-2 border-paper outline outline-ink;
+}
+
+.writer-swatch[aria-pressed='true']:focus-visible {
+  outline-width: var(--focus-ring-width);
+  @apply outline-offset-2;
 }
 
 .writer-tab {
@@ -287,7 +296,7 @@ textarea.writer-field {
   }
 }
 
-.writer-tab:is([aria-current='page'], [data-state='active']) {
+.writer-tab:is([aria-current='page'], [aria-pressed='true'], [data-state='active']) {
   @apply font-medium text-ink;
   border-color: var(--writer-action-bg);
 }
@@ -298,7 +307,7 @@ textarea.writer-field {
 }
 
 .writer-dialog {
-  @apply fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 border border-rule bg-paper shadow-overlay-dialog;
+  @apply fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 border border-rule bg-paper;
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
   overflow-wrap: anywhere;
@@ -337,11 +346,11 @@ textarea.writer-field {
 }
 
 .writer-notice-dock {
-  @apply pointer-events-none fixed inset-x-2 z-40 flex flex-col gap-2;
-  bottom: var(--notice-bottom, calc(4rem + env(safe-area-inset-bottom)));
+  @apply pointer-events-none fixed inset-x-3 z-40 flex flex-col gap-2;
+  bottom: var(--notice-bottom, calc(4.25rem + env(safe-area-inset-bottom)));
 
   @media (width >= theme(--breakpoint-md)) {
     @apply bottom-auto left-auto right-4 max-w-96;
-    top: var(--notice-top, 3rem);
+    top: var(--notice-top, 4rem);
   }
 }
