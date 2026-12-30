@@ -82,6 +82,7 @@ Set `data-theme` on the document element so menus, dialogs and tooltips mounted 
 - Give dialogs a title and description. Put focus on the first useful control, support Escape to dismiss, and return focus to the trigger. Keep the trigger mounted until focus returns. `ConfirmDialog` initially focuses Cancel for destructive actions and the confirm button for other actions. Controlled confirmations and lightboxes restore focus to the element that opened them.
 - Use `Slider` for a value judged by eye and `ChipGroup` for three or four clear steps. Choose the `wedge` track for size, `centre` for adjustments around a midpoint and `opacity` for transparency. The thumb and default label follow the nearest valid step. Pass `valueLabel` to include a unit.
 - `Toast` is an `InlineBanner` with a fixed width. Put it in `NoticeDock` when it must be seen from any screen. The dock sits top right on tablet and desktop, and across the full width above the bottom tabs on phones. Set `--notice-top` or `--notice-bottom` when the app's bars have a different height.
+- Use `SheetContent` inside `Dialog` for a drawer from the side or a sheet from the bottom edge. Use `Panel` for a title, close button and optional footer. To choose a focus target, call `preventDefault()` in `onOpenAutoFocus` or `onCloseAutoFocus` and focus the target. Otherwise the sheet returns focus to its opener on close.
 - Use menus for actions and popovers for small panels. When a modal dropdown hides the surrounding page, keep its trigger out of the tab order while open. Test arrow keys and dismissal. Tooltip content supplements the control's accessible name.
 - Pass `active` only to toggle actions in a `FormattingToolbar`. Use Tab to enter or leave, the horizontal arrow keys to move, Home and End to jump and Enter or Space to activate. Set `dir="rtl"` for right-to-left navigation.
 - Use `writer-transition` for colour changes and `writer-animated` alongside overlay animation classes. They follow `--motion-duration` without changing unrelated host animations.
@@ -95,7 +96,8 @@ The application supplies translated labels, navigation destinations and any doma
 - `QrScanInput` accepts a `scanner` implementing [QrScanner](../src/components/QrScanInput/QrScanner.ts), `onScan` and labels. The host supplies the decoder and any WASM assets.
 - `LanguagePicker` receives the host's available languages and selection handler. The host applies and stores the preference.
 - `SplitPanes` accepts a percentage and reports changes to the host. Pass headers, pane contents and an optional `InspectorRail` as slots. The host chooses how to store the divider position and active section.
-- Pass a count to `SidebarCount` from the root entry. Set `locale` when the selected language differs from the browser default. Use `marked` for a trailing circle. The component aligns empty and populated counts across rows.
+- `SidebarRow` is one destination. Pass `asChild` with an empty `Link` to navigate. `SidebarGroup` opens to show its rows and goes one level deep. In both, `actions` replace the count on hover and focus, and always show on touch screens.
+- Set `locale` on `SidebarGroup` and `SidebarCount` when the selected language differs from the browser default. Use `marked` on `SidebarCount` for a trailing circle. The component aligns empty and populated counts across rows.
 - `ReaderRail` accepts labelled destinations and optional counts. Selecting the active panel closes it and reports `null`. The app can supply page markers as an overlay while the rail is closed.
 - `PageControls`, `StepNavigation` and `PageThumbnail` use one-based page numbers. `Pagination` accepts a zero-based list index. Pass labels in the current locale. Use `ZoomControls` with a scale of 1 for 100%.
 - `SidebarInput` and `InlineRenameField` take a draft value and report edits. The host handles validation, keyboard commands and saving. The rename field connects the error to the input.
@@ -103,7 +105,7 @@ The application supplies translated labels, navigation destinations and any doma
 
 ## Interface icons
 
-Pass an icon component to `IconButton`, `MenuItem`, `FormattingToolbar`, `TabLink`, `MobileTabBar`, `ChipGroup` or `QuickLink`. Import it alongside the control from `@dopamindlabs/writer-ui`. For example, `<IconButton icon={SearchIcon} label="Search" />` gives the button an accessible name and keeps the drawing decorative. Use `Icon` with an `aria-label` when a standalone icon carries meaning.
+Pass an icon component to `IconButton`, `MenuItem`, `FormattingToolbar`, `TabLink`, `MobileTabBar`, `ChipGroup`, `SidebarRow` or `QuickLink`. Import it alongside the control from `@dopamindlabs/writer-ui`. For example, `<IconButton icon={SearchIcon} label="Search" />` gives the button an accessible name and keeps the drawing decorative. Use `Icon` with an `aria-label` when a standalone icon carries meaning.
 
 Share `{ id, label, icon }` items, the active ID and the selection handler between `InspectorRail` and `InspectorPanel`. IDs identify the section. Its icon can change independently. `ReaderRail` accepts the same items with optional counts.
 

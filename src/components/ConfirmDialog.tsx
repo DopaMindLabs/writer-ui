@@ -34,7 +34,7 @@ export const ConfirmDialog = ({
   onConfirm,
 }: ConfirmDialogProps) => {
   const initialFocus = useRef<HTMLButtonElement>(null);
-  const focusProps = useDialogFocus(initialFocus);
+  const focusProps = useDialogFocus({ initialFocus });
   const isDestructive = confirmKind === 'dangerous';
 
   const handleConfirm = (): void => {

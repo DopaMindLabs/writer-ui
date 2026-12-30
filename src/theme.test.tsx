@@ -15,7 +15,7 @@ import { PlaceholderChips, PlaceholderToggle } from '@dopamindlabs/writer-ui/pla
 import { Select } from '@dopamindlabs/writer-ui/Select';
 import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
-import { BrushIcon, FormattingButton, SettingsIcon, Slider } from '@dopamindlabs/writer-ui';
+import { BrushIcon, Dialog, FormattingButton, SettingsIcon, SheetContent, Slider } from '@dopamindlabs/writer-ui';
 
 const resolve = createRequire(import.meta.url).resolve;
 const styles = readFileSync(resolve('@dopamindlabs/writer-ui/styles.css'), 'utf8');
@@ -188,6 +188,20 @@ it('thickens the ring around a focused button when the reader asks for a stronge
 
   const save = getComputedStyle(screen.getByRole('button', { name: 'Save' }));
   expect(save.getPropertyValue('--tw-ring-shadow')).toContain('2px');
+});
+
+it('keeps long sheet content scrollable inside the viewport', () => {
+  render(
+    <>
+      <style>{styles}</style>
+      <Dialog open>
+        <SheetContent side="bottom" title="Options">
+          <div style={{ minHeight: '200vh' }}>Choices</div>
+        </SheetContent>
+      </Dialog>
+    </>,
+  );
+  expect(getComputedStyle(screen.getByRole('dialog')).overflowY).toBe('auto');
 });
 
 it.each([

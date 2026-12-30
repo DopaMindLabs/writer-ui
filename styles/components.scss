@@ -203,6 +203,11 @@ textarea.writer-field {
 /* Both paper steps are identical in high contrast. */
 :is([data-theme='hc-light'], [data-theme='hc-dark']) {
   --writer-menu-outline: var(--focus-ring-width) solid var(--ink);
+  --writer-row-highlight: var(--paper);
+
+  .writer-sidebar-row[data-current] {
+    @apply underline underline-offset-4;
+  }
 }
 
 @media (forced-colors: active) {
@@ -355,6 +360,79 @@ textarea.writer-field {
   &::-moz-progress-bar {
     @apply bg-ink;
   }
+}
+
+/* The negative margin puts the chosen row's line over the sidebar's edge. */
+.writer-sidebar-row {
+  @apply relative -ms-px flex border-s border-transparent text-control text-ink-2;
+}
+
+.writer-sidebar-row:is(:hover, :focus-within, :has([data-state='open'])) {
+  background-color: var(--writer-row-highlight, var(--rule-s));
+  @apply text-ink;
+}
+
+.writer-sidebar-row[data-current] {
+  @apply border-ink bg-paper font-medium text-ink;
+}
+
+.writer-sidebar-row-button {
+  @apply flex min-w-0 flex-1 items-center gap-2 py-1.5 pe-3 text-start;
+}
+
+.writer-sidebar-row:is(:hover, :focus-within) > .writer-sidebar-row-button {
+  @apply text-ink;
+}
+
+.writer-sidebar-row-meta {
+  @apply shrink-0 text-caption font-normal text-ink-3;
+}
+
+.writer-sidebar-row-actions {
+  @apply me-1.5 flex shrink-0 items-center;
+}
+
+/* Actions take their actual width. Keep the count in the accessible name. */
+.writer-sidebar-row:has(> .writer-sidebar-row-actions) .writer-sidebar-row-meta {
+  @apply sr-only;
+}
+
+/* Touch and hybrid devices always show the actions. Elsewhere they wait for hover or focus. */
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  .writer-sidebar-row:not(:hover, :focus-within, :has([data-state='open'])) {
+    > .writer-sidebar-row-actions {
+      @apply pointer-events-none absolute inset-y-0 end-0 opacity-0;
+    }
+
+    .writer-sidebar-row-meta {
+      @apply not-sr-only;
+    }
+  }
+}
+
+.writer-sheet {
+  @apply fixed z-50 flex overflow-y-auto;
+}
+
+.writer-sheet-start,
+.writer-sheet-end {
+  @apply inset-y-0 w-[min(320px,85vw)] bg-paper-2 pb-[env(safe-area-inset-bottom)];
+}
+
+.writer-sheet-start {
+  @apply start-0 ps-[env(safe-area-inset-left)] shadow-overlay-drawer-start rtl:ps-[env(safe-area-inset-right)] rtl:shadow-overlay-drawer;
+}
+
+.writer-sheet-end {
+  @apply end-0 pe-[env(safe-area-inset-right)] shadow-overlay-drawer rtl:pe-[env(safe-area-inset-left)] rtl:shadow-overlay-drawer-start;
+}
+
+.writer-sheet-bottom {
+  @apply inset-x-0 bottom-0 max-h-[80vh] flex-col rounded-t-2xl bg-paper pb-[env(safe-area-inset-bottom)] shadow-overlay-sheet;
+}
+
+.writer-sheet-handle {
+  @apply mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-rule;
 }
 
 /* The rule is as dark as the fill in high contrast, so the track is an outline. */

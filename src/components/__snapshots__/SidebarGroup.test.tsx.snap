@@ -1,0 +1,106 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`shows how many rows it holds until it opens 1`] = `
+<div>
+  <div>
+    <div
+      class="writer-sidebar-row"
+    >
+      <button
+        aria-expanded="false"
+        class="writer-focus-ring writer-sidebar-row-button ps-5 text-caption font-medium text-ink-3"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-chevron-right h-3 w-3 shrink-0 rtl:-scale-x-100"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="m9 18 6-6-6-6"
+          />
+        </svg>
+        <span
+          class="min-w-0 flex-1 truncate"
+        >
+          Drafts
+        </span>
+        {' '}
+        <span
+          class="writer-sidebar-row-meta"
+        >
+          2
+        </span>
+      </button>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`shows how many rows it holds until it opens 2`] = `
+<div>
+  <div>
+    <div
+      class="writer-sidebar-row"
+    >
+      <button
+        aria-controls="_r_*_"
+        aria-expanded="true"
+        class="writer-focus-ring writer-sidebar-row-button ps-5 text-caption font-medium text-ink-3"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-chevron-down h-3 w-3 shrink-0 rtl:-scale-x-100"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="m6 9 6 6 6-6"
+          />
+        </svg>
+        <span
+          class="min-w-0 flex-1 truncate"
+        >
+          Drafts
+        </span>
+        {' '}
+      </button>
+    </div>
+    <div
+      id="_r_*_"
+    >
+      <div
+        class="writer-sidebar-row"
+      >
+        <button
+          class="writer-focus-ring writer-sidebar-row-button ps-8"
+          type="button"
+        >
+          <span
+            class="min-w-0 flex-1 truncate"
+          >
+            Tollhouse
+          </span>
+          {' '}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+`;
