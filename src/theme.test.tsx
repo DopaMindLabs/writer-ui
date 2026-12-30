@@ -15,7 +15,7 @@ import { PlaceholderChips, PlaceholderToggle } from '@dopamindlabs/writer-ui/pla
 import { Select } from '@dopamindlabs/writer-ui/Select';
 import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
-import { BrushIcon, Dialog, FormattingButton, SettingsIcon, SheetContent, Slider } from '@dopamindlabs/writer-ui';
+import { BrushIcon, Dialog, FormattingButton, SettingsIcon, SheetContent, Slider, Swatch } from '@dopamindlabs/writer-ui';
 
 const resolve = createRequire(import.meta.url).resolve;
 const styles = readFileSync(resolve('@dopamindlabs/writer-ui/styles.css'), 'utf8');
@@ -188,6 +188,25 @@ it('thickens the ring around a focused button when the reader asks for a stronge
 
   const save = getComputedStyle(screen.getByRole('button', { name: 'Save' }));
   expect(save.getPropertyValue('--tw-ring-shadow')).toContain('2px');
+});
+
+it.each([
+  { focus: 'standard', offset: '2px' },
+  { focus: 'enhanced', offset: '3px' },
+])('keeps the selection and $focus keyboard focus rings separate on a swatch', async ({ focus, offset }) => {
+  const user = userEvent.setup();
+  render(
+    <div data-focus={focus}>
+      <style>{styles}</style>
+      <Swatch colour="red" label="Red" selected onSelect={vi.fn()} />
+    </div>,
+  );
+  await user.tab();
+  const swatch = screen.getByRole('button', { name: 'Red', pressed: true });
+  expect(swatch).toHaveFocus();
+  const style = getComputedStyle(swatch);
+  expect(style.outlineStyle).toBe('solid');
+  expect(style.outlineOffset).toBe(offset);
 });
 
 it('keeps long sheet content scrollable inside the viewport', () => {

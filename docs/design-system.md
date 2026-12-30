@@ -144,5 +144,9 @@ filled selection. Supply `active` for toggles and omit it for commands.
 The host can set `--hit` and `--glyph` to enlarge buttons and icons together.
 Use `StrokeSample` inside a labelled control to preview a line weight.
 
-Use `Swatch` for named colour choices and `SwitchRow` when the entire
-labelled setting toggles. The row height follows `--control` when set.
+Use `Swatch` for named colour choices. When a selected swatch has keyboard
+focus, keep a one-pixel gap between the selection and focus rings, including
+with `data-focus="enhanced"`.
+
+Use `SwitchRow` when the entire labelled setting toggles. The row height
+follows `--control` when set.

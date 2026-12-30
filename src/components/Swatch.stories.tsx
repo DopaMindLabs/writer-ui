@@ -23,3 +23,9 @@ export const Palette: StoryObj<typeof Swatch> = {
     );
   },
 };
+
+/** Tab to the selected colour to see the thicker focus ring outside the selection. */
+export const EnhancedFocus: StoryObj<typeof Swatch> = {
+  ...Palette,
+  decorators: [(Story) => <div data-focus="enhanced"><Story /></div>],
+};

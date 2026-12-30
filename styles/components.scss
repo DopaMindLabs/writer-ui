@@ -288,9 +288,11 @@ textarea.writer-field {
   @apply border-2 border-paper outline outline-ink;
 }
 
+/* Leave a pixel between the selection and focus rings at either thickness. */
 .writer-swatch[aria-pressed='true']:focus-visible {
-  outline-width: var(--focus-ring-width);
-  @apply outline-offset-2;
+  --writer-focus-offset: calc(var(--focus-ring-width) + 1px);
+  outline: var(--focus-ring-width) solid var(--ink);
+  outline-offset: var(--writer-focus-offset);
 }
 
 .writer-slider-track {
