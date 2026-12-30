@@ -8,7 +8,7 @@ export const PlaceholderAccentDots = () => {
       {accentSwatches.map((colour, index) => (
         <span
           key={colour}
-          className="inline-flex h-[22px] w-[22px] items-center justify-center rounded-full text-paper"
+          className="inline-flex size-5.5 items-center justify-center rounded-full text-paper"
           style={{ background: index === 0 ? 'var(--ink)' : colour }}
           aria-hidden
         >

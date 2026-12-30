@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { SearchableMenuList, type SearchableMenuItem } from './SearchableMenuList.js';
 
@@ -86,5 +86,27 @@ describe('SearchableMenuList', () => {
     );
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
     expect(screen.getByText('No sections found')).toBeInTheDocument();
+  });
+
+  it('ignores secondary and middle clicks and keeps the search focused on selection', async () => {
+    const user = userEvent.setup();
+    const { onSelect } = renderList();
+    const target = screen.getByRole('option', { name: 'World' });
+    await user.pointer({ target, keys: '[MouseRight][MouseMiddle]' });
+    expect(onSelect).not.toHaveBeenCalled();
+    const input = screen.getByRole('combobox');
+    input.focus();
+    await user.click(target);
+    expect(onSelect).toHaveBeenCalledExactlyOnceWith('b');
+    expect(input).toHaveFocus();
+  });
+
+  it('lets the input method finish composing text before Enter selects a result', () => {
+    const { onSelect } = renderList();
+    const input = screen.getByRole('combobox');
+    fireEvent.keyDown(input, { key: 'Enter', isComposing: true });
+    expect(onSelect).not.toHaveBeenCalled();
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(onSelect).toHaveBeenCalledExactlyOnceWith('a');
   });
 });

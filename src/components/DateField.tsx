@@ -1,20 +1,25 @@
 import { forwardRef, type InputHTMLAttributes } from '@/libs/react.js';
 import { TextField } from './TextField.js';
 
-const pad = (value: number): string => String(value).padStart(2, '0');
+const padDatePart = (value: number): string => String(value).padStart(2, '0');
 
-const toInputValue = (ms: number | undefined): string => {
-  if (ms === undefined) return '';
-  const date = new Date(ms);
+const toInputValue = (timestamp: number | undefined): string => {
+  if (timestamp === undefined) return '';
+  const date = new Date(timestamp);
   if (Number.isNaN(date.getTime())) return '';
-  return `${String(date.getFullYear())}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  const year = String(date.getFullYear()).padStart(4, '0');
+  return `${year}-${padDatePart(date.getMonth() + 1)}-${padDatePart(date.getDate())}`;
 };
 
 const fromInputValue = (value: string): number | undefined => {
   if (!value) return undefined;
   const parts = value.split('-');
   if (parts.length !== 3) return undefined;
-  const date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  const [year, month, day] = parts.map(Number);
+  // The multi-argument Date constructor maps years 1–99 to 1901–1999.
+  const date = new Date(0);
+  date.setFullYear(year, month - 1, day);
+  date.setHours(0, 0, 0, 0);
   return Number.isNaN(date.getTime()) ? undefined : date.getTime();
 };
 

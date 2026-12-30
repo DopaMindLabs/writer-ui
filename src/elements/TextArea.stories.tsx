@@ -4,7 +4,7 @@ import { TextArea } from './TextArea.js';
 const meta = {
   title: 'Forms/TextArea',
   component: TextArea,
-  args: { placeholder: 'leave a note…', rows: 4 },
+  args: { 'aria-label': 'Note', placeholder: 'Leave a note…', rows: 4 },
   argTypes: {
     variant: { control: 'inline-radio', options: ['framed', 'bare'] },
   },
@@ -31,7 +31,7 @@ export const Bare: Story = {
   args: {
     variant: 'bare',
     defaultValue:
-      'Borderless inline body — used in brain-space note inline edits.',
+      'Edit this note in place.',
     rows: 3,
   },
 };

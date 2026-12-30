@@ -14,7 +14,7 @@ type Story = StoryObj<typeof meta>;
 
 export const WithHint: Story = {
   render: (args) => (
-    <div className="w-[560px]">
+    <div className="w-[min(560px,100vw-2rem)] max-w-full">
       <SettingRow {...args} hint="Tighter spacing across the app.">
         <Button kind="secondary" size="sm">
           Toggle
@@ -26,7 +26,7 @@ export const WithHint: Story = {
 
 export const NoHint: Story = {
   render: (args) => (
-    <div className="w-[560px]">
+    <div className="w-[min(560px,100vw-2rem)] max-w-full">
       <SettingRow {...args}>
         <Button kind="secondary" size="sm">
           Toggle
@@ -38,7 +38,7 @@ export const NoHint: Story = {
 
 export const Disabled: Story = {
   render: (args) => (
-    <div className="w-[560px]">
+    <div className="w-[min(560px,100vw-2rem)] max-w-full">
       <SettingRow {...args} hint="Coming soon." disabled>
         <Button kind="secondary" size="sm" disabled>
           Toggle

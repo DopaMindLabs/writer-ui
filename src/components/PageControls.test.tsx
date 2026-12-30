@@ -42,7 +42,7 @@ it('renders scale as a percentage and reports zoom and reset actions', () => {
   );
   expect(screen.getByRole('button', { name: 'Reduce' })).toBeDisabled();
   fireEvent.click(screen.getByRole('button', { name: 'Enlarge' }));
-  fireEvent.click(screen.getByText('125%'));
+  fireEvent.click(screen.getByRole('button', { name: /125%.*Reset/ }));
   expect(actions.onZoomIn).toHaveBeenCalledOnce();
   expect(actions.onResetZoom).toHaveBeenCalledOnce();
 });

@@ -1,5 +1,7 @@
 /* Shared component rules sit below utilities so a host's className can override them. */
+.writer-transition,
 .writer-button,
+.writer-formatting-button,
 .writer-icon-button,
 .writer-tool-button,
 .writer-checkbox,
@@ -24,10 +26,24 @@
 }
 
 .writer-button {
-  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-medium tracking-control disabled:pointer-events-none disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none font-medium tracking-control;
+}
+
+/* An unavailable action can still be a keyboard stop when aria-disabled. */
+:is(button.writer-focus-ring, a.writer-focus-ring, .writer-button):not(.writer-menu-item):is(:disabled, [aria-disabled='true']) {
+  @apply cursor-not-allowed opacity-50;
+}
+
+.writer-formatting-button {
+  @apply inline-flex h-(--writer-control-sm) min-w-(--writer-control-sm) items-center justify-center px-1.5 text-caption text-ink-2;
+}
+
+.writer-formatting-button:not([aria-pressed='true']):hover {
+  @apply bg-paper-2 text-ink;
 }
 
 .writer-button-filled,
+.writer-formatting-button[aria-pressed='true'],
 .writer-selected,
 .writer-tool-button[aria-pressed='true'],
 .writer-chip:is([aria-pressed='true'], [data-active]),
@@ -38,24 +54,36 @@
   color: var(--writer-action-ink);
 }
 
-.writer-button-filled:not(:disabled):hover {
+.writer-button-filled:not(:disabled, [aria-disabled='true']):hover {
   background-color: var(--writer-action-hover);
 }
 
 .writer-button-outline {
-  @apply border border-ink bg-transparent text-ink hover:bg-paper-2;
+  @apply border border-ink bg-transparent text-ink;
+
+  &:not(:disabled, [aria-disabled='true']):hover {
+    @apply bg-paper-2;
+  }
 }
 
 .writer-button-ghost {
-  @apply border-b border-ink bg-transparent text-ink hover:text-ink-2;
+  @apply border-b border-ink bg-transparent text-ink;
+
+  &:not(:disabled, [aria-disabled='true']):hover {
+    @apply text-ink-2;
+  }
 }
 
 .writer-tool-button {
-  @apply inline-flex size-[var(--hit,var(--writer-control-sm))] flex-none items-center justify-center disabled:pointer-events-none disabled:opacity-50;
+  @apply inline-flex size-[var(--hit,var(--writer-control-sm))] flex-none items-center justify-center;
 }
 
 .writer-tool-button:not([aria-pressed='true']) {
-  @apply text-ink-3 enabled:hover:text-ink;
+  @apply text-ink-3;
+
+  &:enabled:not([aria-disabled='true']):hover {
+    @apply text-ink;
+  }
 }
 
 .writer-icon-button {
@@ -64,7 +92,7 @@
   height: var(--writer-control-sm);
 }
 
-.writer-icon-button:is(:hover, [data-state='open']) {
+.writer-icon-button:not(:disabled, [aria-disabled='true']):is(:hover, [data-state='open']) {
   @apply bg-paper-2 text-ink;
 }
 
@@ -95,7 +123,7 @@ textarea.writer-field {
   @apply text-ink-2 placeholder:italic;
 }
 
-.writer-field:disabled {
+.writer-field:is(:disabled, [aria-disabled='true']) {
   @apply cursor-not-allowed bg-paper-2 text-ink-4;
 }
 
@@ -111,7 +139,7 @@ textarea.writer-field {
   padding-block: var(--writer-field-padding-y);
 }
 
-.writer-field-line:has(> .writer-field:disabled) {
+.writer-field-line:has(> .writer-field:is(:disabled, [aria-disabled='true'])) {
   @apply bg-paper-2;
 }
 
@@ -130,7 +158,9 @@ textarea.writer-field {
 }
 
 .writer-menu-panel {
-  @apply z-50 min-w-40 overflow-hidden border border-rule bg-paper text-ink shadow-overlay-popover;
+  max-height: var(--radix-popper-available-height, 100dvh);
+  max-width: var(--radix-popper-available-width, 100vw);
+  @apply z-50 min-w-40 overflow-y-auto border border-rule bg-paper text-ink shadow-overlay-popover;
   padding-block: var(--writer-menu-padding-y);
 }
 
@@ -147,7 +177,7 @@ textarea.writer-field {
 }
 
 .writer-menu-item {
-  @apply relative w-full cursor-pointer select-none text-left font-normal outline-none;
+  @apply relative w-full cursor-pointer select-none text-start font-normal outline-none;
 }
 
 .writer-action-item:hover {
@@ -155,7 +185,7 @@ textarea.writer-field {
 }
 
 .writer-menu-radio {
-  padding-left: calc(var(--writer-menu-padding-x) + 1.375rem);
+  padding-inline-start: calc(var(--writer-menu-padding-x) + 1.375rem);
 }
 
 .writer-menu-item-danger {
@@ -164,6 +194,14 @@ textarea.writer-field {
 
 .writer-menu-item-muted {
   @apply text-ink-3;
+}
+
+.writer-menu-icon {
+  @apply text-ink-3;
+}
+
+.writer-menu-check {
+  @apply text-ink;
 }
 
 .writer-menu-item:is(:hover, :focus-visible, [data-highlighted], [data-state='open']) {
@@ -184,8 +222,20 @@ textarea.writer-field {
   }
 }
 
-.writer-menu-item:is(.writer-menu-item-disabled, [data-disabled]) {
-  @apply pointer-events-none cursor-not-allowed bg-transparent text-ink-4 outline-none;
+.writer-menu-item:is(.writer-menu-item-disabled, [data-disabled], [aria-disabled='true']) {
+  @apply cursor-not-allowed bg-transparent text-ink-4;
+}
+
+.writer-menu-item[aria-disabled='true']:focus-visible {
+  outline: var(--focus-ring-width) solid var(--ink);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+/* The host may invert both colours on highlight. Keep every detail legible. */
+.writer-menu-item:is(:hover, :focus-visible, [data-highlighted], [data-state='open'],
+  .writer-menu-item-disabled, [data-disabled], [aria-disabled='true'])
+  :is(.writer-caption, .writer-menu-icon, .writer-menu-check) {
+  color: inherit;
 }
 
 .writer-menu-separator {
@@ -194,10 +244,10 @@ textarea.writer-field {
 }
 
 .writer-chip {
-  @apply inline-flex items-center justify-center border border-rule bg-transparent px-3.5 py-1.5 text-caption tracking-control text-ink-2;
+  @apply inline-flex items-center justify-center border border-rule bg-transparent px-3.5 py-1.5 text-caption text-ink-2;
 }
 
-.writer-chip[aria-pressed='false']:enabled:hover {
+.writer-chip[aria-pressed='false']:enabled:not([aria-disabled='true']):hover {
   @apply border-ink text-ink;
 }
 
@@ -211,7 +261,7 @@ textarea.writer-field {
 }
 
 .writer-toggle-thumb {
-  @apply absolute left-px top-px size-3 rounded-full border bg-paper transition-transform;
+  @apply absolute start-px top-px size-3 rounded-full border bg-paper transition-transform;
   transition-duration: var(--motion-duration);
   border-color: inherit;
 }
@@ -225,12 +275,16 @@ textarea.writer-field {
 }
 
 .writer-toggle:is([aria-checked='true'], [data-checked]) > .writer-toggle-thumb {
-  @apply translate-x-full border-0;
+  @apply translate-x-full border-0 rtl:-translate-x-full;
   background-color: var(--writer-action-ink);
 }
 
 .writer-tab {
-  @apply border-b border-transparent text-ink-3 hover:text-ink;
+  @apply border-b border-transparent text-ink-3;
+
+  &:not(:disabled, [aria-disabled='true']):hover {
+    @apply text-ink;
+  }
 }
 
 .writer-tab:is([aria-current='page'], [data-state='active']) {
@@ -240,16 +294,19 @@ textarea.writer-field {
 
 .writer-info-row {
   @apply grid items-center gap-2.5 border-b border-rule-s py-1.5;
-  grid-template-columns: var(--writer-info-label-width) 1fr;
+  grid-template-columns: var(--writer-info-label-width) minmax(0, 1fr);
 }
 
 .writer-dialog {
   @apply fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 border border-rule bg-paper shadow-overlay-dialog;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
   padding: var(--writer-dialog-padding);
 }
 
 .writer-dialog-footer {
-  @apply mt-2 flex justify-end gap-2 border-t border-rule py-3.5;
+  @apply mt-2 flex flex-wrap justify-end gap-2 border-t border-rule py-3.5;
   padding-inline: var(--writer-dialog-padding);
   margin-inline: calc(-1 * var(--writer-dialog-padding));
   margin-bottom: calc(-1 * var(--writer-dialog-padding));
@@ -263,13 +320,20 @@ textarea.writer-field {
 }
 
 .writer-banner {
-  @apply flex items-start gap-3 border-l-[3px] px-4 py-3;
+  @apply flex items-start gap-3 border-s-[3px] px-4 py-3;
   border-color: var(--writer-status-edge);
 }
 
 .writer-badge {
   @apply inline-flex items-center gap-1.5 border text-caption leading-none;
   border-color: color-mix(in oklab, var(--writer-status-edge) 20%, transparent);
+}
+
+/* Touch and hybrid devices need a visible action before the first tap. */
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  .writer-reveal:not(:hover, :focus-within) .writer-reveal-action {
+    opacity: 0;
+  }
 }
 
 .writer-notice-dock {

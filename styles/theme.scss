@@ -179,3 +179,8 @@
 @layer components {
   @include meta.load-css('components');
 }
+
+/* Only affect Writer animations. The host may have its own motion policy. */
+.writer-animated {
+  animation-duration: var(--motion-duration);
+}

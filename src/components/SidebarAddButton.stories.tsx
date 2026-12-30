@@ -1,3 +1,4 @@
+import { expect } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SidebarAddButton } from './SidebarAddButton.js';
 
@@ -17,8 +18,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Hidden until the pointer or the keyboard reaches it. */
-export const Default: Story = {};
+/** Visible on touch screens and revealed by hover or keyboard focus on desktop. */
+export const Default: Story = {
+  play: async ({ canvas }) => {
+    if (matchMedia('(hover: none), (any-pointer: coarse)').matches) {
+      await expect(canvas.getByRole('button')).toBeVisible();
+    }
+  },
+};
 
 export const Revealed: Story = {
   render: (args) => (

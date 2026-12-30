@@ -1,5 +1,5 @@
 /* Writer supplies this reset to the controls. Storybook is a host too, so it does the same. */
-@import 'tailwindcss/preflight.css' layer(writer-base);
+@import 'tailwindcss/preflight.css' layer(base);
 
 body,
 .sb-show-main,

@@ -12,7 +12,7 @@ const THEMES: RadioOption[] = [
 const meta = {
   title: 'Forms/RadioRow',
   component: RadioRow,
-  args: { name: 'theme', options: THEMES, value: 'light', onChange: () => {} },
+  args: { 'aria-label': 'Theme', name: 'theme', options: THEMES, value: 'light', onChange: () => {} },
 } satisfies Meta<typeof RadioRow>;
 
 export default meta;
@@ -25,12 +25,12 @@ export const Disabled: Story = { args: { disabled: true } };
 export const Controlled: Story = {
   render: (args) => {
     const Controlled = () => {
-      const [v, setV] = useState('light');
+      const [theme, setTheme] = useState('light');
       return (
         <div className="space-y-2">
-          <RadioRow {...args} value={v} onChange={setV} />
+          <RadioRow {...args} value={theme} onChange={setTheme} />
           <Eyebrow>
-            Selected: {v}
+            Selected: {theme}
           </Eyebrow>
         </div>
       );

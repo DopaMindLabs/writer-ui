@@ -43,7 +43,7 @@ export const ZoomControls = ({
       />
       <ButtonBase
         data-testid={testId && `${testId}-reset`}
-        aria-label={resetLabel}
+        aria-label={`${String(zoomPercent)}% ${resetLabel}`}
         onClick={onResetZoom}
         className="px-1 hover:bg-paper-2"
       >

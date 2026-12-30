@@ -14,7 +14,7 @@ const tokens = Object.keys(palettes.light) as ColourToken[];
 
 export const Palettes: StoryObj<typeof meta> = {
   render: () => (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto" tabIndex={0}>
       <table className="w-full text-left text-field">
         <caption className="sr-only">Colour tokens by theme</caption>
         <thead>
@@ -54,7 +54,7 @@ export const Palettes: StoryObj<typeof meta> = {
 
 export const StatusRoles: StoryObj<typeof meta> = {
   render: () => (
-    <div className="grid w-96 gap-3">
+    <div className="grid w-96 max-w-full gap-3">
       {(['error', 'warning', 'success', 'info'] as const).map((kind) => (
         <div key={kind} className="grid gap-1.5">
           <StatusGlyph kind={kind}>On the page</StatusGlyph>
@@ -75,14 +75,15 @@ const INKS = [
 ] as const;
 
 export const Inks: StoryObj<typeof meta> = {
-  // The faintest ink is for greyed-out controls, which need no text contrast.
-  parameters: { a11y: { test: 'off' } },
   render: () => (
-    <dl className="grid w-[520px] max-w-full grid-cols-[72px_1fr] items-baseline gap-y-3">
+    <dl className="grid w-[min(520px,100vw-2rem)] max-w-full grid-cols-[72px_1fr] items-baseline gap-y-3">
       {INKS.map(([name, className, use]) => (
         <div key={name} className="contents">
           <dt className="writer-caption">{name}</dt>
-          <dd className={`text-lead ${className}`}>{use}</dd>
+          <dd className="flex items-center gap-2 text-lead">
+            <span className={`size-4 shrink-0 bg-current ${className}`} aria-hidden />
+            <span className={name === 'ink-4' ? 'text-ink-3' : className}>{use}</span>
+          </dd>
         </div>
       ))}
     </dl>

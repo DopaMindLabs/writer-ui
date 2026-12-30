@@ -40,4 +40,16 @@ describe('DateField', () => {
     render(<DateField aria-label="Due date" disabled onChange={vi.fn()} />);
     expect(screen.getByLabelText('Due date')).toBeDisabled();
   });
+
+  it('preserves years below 100 when editing a historical date', () => {
+    const onChange = vi.fn();
+    const date = new Date(2026, 2, 14);
+    date.setFullYear(42);
+    render(<DateField aria-label="Date" value={date.getTime()} onChange={onChange} />);
+    const input = screen.getByLabelText('Date');
+    expect(input).toHaveValue('0042-03-14');
+    fireEvent.change(input, { target: { value: '0042-03-15' } });
+    date.setDate(15);
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(date.getTime());
+  });
 });

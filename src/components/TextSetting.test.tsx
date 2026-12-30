@@ -21,6 +21,7 @@ describe('TextSetting', () => {
       />,
     );
     const input = screen.getByTestId('field');
+    expect(input).toHaveAccessibleDescription('The space name');
     fireEvent.change(input, { target: { value: 'Essays' } });
     expect(onChange).toHaveBeenCalledWith('Essays');
     fireEvent.blur(input);

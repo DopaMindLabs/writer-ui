@@ -101,7 +101,7 @@ export const VariableWeights: StoryObj<{ weight: number }> = {
 /** Two rules, both 1 px. Corners are square. */
 export const Rules: Story = {
   render: () => (
-    <div className="grid w-[520px] max-w-full gap-5">
+    <div className="grid w-[min(520px,100vw-2rem)] max-w-full gap-5">
       <div className="flex items-center gap-4">
         <span className="w-16 writer-caption">rule</span>
         <span className="h-px flex-1 bg-rule" />

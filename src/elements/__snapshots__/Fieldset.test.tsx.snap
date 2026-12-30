@@ -44,16 +44,20 @@ exports[`Fieldset > snapshot > should match the snapshot with and without rows 1
             <label
               class="text-control leading-tight text-ink font-medium"
               data-testid="fs-snap-rows-row-label"
+              for="_r_*_-field"
+              id="_r_*_-label"
             >
               Name
             </label>
           </div>
           <div
-            class="flex flex-col gap-1.5"
+            class="flex min-w-0 flex-col gap-1.5"
           >
             <div>
               <input
+                aria-labelledby="_r_*_-label"
                 class="writer-field text-field leading-tight writer-field-line writer-field-padded"
+                id="_r_*_-field"
                 type="text"
               />
             </div>

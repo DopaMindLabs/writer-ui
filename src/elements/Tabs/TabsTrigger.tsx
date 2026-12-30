@@ -9,7 +9,7 @@ export const TabsTrigger = forwardRef<
   <RadixTabs.Trigger
     ref={ref}
     className={cn(
-      'writer-tab writer-focus-ring inline-flex items-center justify-center whitespace-nowrap pb-0.5 text-control disabled:pointer-events-none disabled:opacity-50',
+      'writer-tab writer-focus-ring inline-flex items-center justify-center whitespace-nowrap pb-0.5 text-control',
       className,
     )}
     {...props}

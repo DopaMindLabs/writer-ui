@@ -47,7 +47,7 @@ export const InlineBanner = forwardRef<HTMLDivElement, InlineBannerProps>(
         size="sm"
         className={cn('mt-0.5 shrink-0', STATUS_ICON_TONE_ON_BG[kind])}
       />
-      <div className="flex-1">
+      <div className="min-w-0 flex-1 wrap-anywhere">
         {title ? (
           <p className="text-control font-semibold">{title}</p>
         ) : null}

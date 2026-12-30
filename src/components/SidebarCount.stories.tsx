@@ -11,5 +11,5 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Empty: Story = { args: { count: 0 } };
-export const Words: Story = { args: { count: 1234 } };
+export const Words: Story = { args: { count: 1234, locale: 'en-GB' } };
 export const Marked: Story = { args: { count: 6, marked: true } };

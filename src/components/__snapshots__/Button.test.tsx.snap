@@ -40,7 +40,7 @@ exports[`Button > snapshot > should match the snapshot across kinds, sizes and s
       medium
     </button>
     <button
-      class="writer-focus-ring writer-button writer-button-filled h-(--writer-control-lg) px-[22px] text-field"
+      class="writer-focus-ring writer-button writer-button-filled h-(--writer-control-lg) px-5.5 text-field"
       type="button"
     >
       large

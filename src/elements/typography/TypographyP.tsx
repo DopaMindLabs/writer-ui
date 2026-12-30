@@ -9,7 +9,7 @@ const paragraphRecipe = cva('text-ink-2', {
       lead: 'text-lead',
       tagline: 'text-quote',
       description: 'text-description text-ink-3',
-      caption: 'text-note text-ink-3',
+      caption: 'text-caption text-ink-3',
       empty: 'text-empty-title text-ink',
       emptyHint: 'text-quote-lg text-ink-3',
     },

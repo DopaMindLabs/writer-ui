@@ -3,10 +3,10 @@ import { Select } from './Select.js';
 
 const getOptionLabel = (code: string): string => {
   try {
-    const nativeFmt = new Intl.DisplayNames([code], { type: 'language' });
-    const englishFmt = new Intl.DisplayNames(['en'], { type: 'language' });
-    const native = nativeFmt.of(code);
-    const english = englishFmt.of(code);
+    const nativeNames = new Intl.DisplayNames([code], { type: 'language' });
+    const englishNames = new Intl.DisplayNames(['en'], { type: 'language' });
+    const native = nativeNames.of(code);
+    const english = englishNames.of(code);
     if (!native || !english) return code;
     if (native.toLowerCase() === english.toLowerCase()) return english;
     return `${native} (${english})`;

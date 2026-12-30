@@ -17,7 +17,7 @@ const THEME_CARDS = [
 ] as const;
 
 const Gallery = () => (
-  <div className="flex w-[560px] flex-col gap-6">
+  <div className="flex w-[min(560px,100vw-2rem)] max-w-full flex-col gap-6">
     <div className="flex items-center gap-4">
       <PlaceholderToggle />
       <PlaceholderToggle on />
@@ -67,7 +67,7 @@ export const Chips: Story = {
 
 export const ThemeCards: Story = {
   render: () => (
-    <div className="w-[560px]">
+    <div className="w-[min(560px,100vw-2rem)] max-w-full">
       <PlaceholderThemeCards cards={THEME_CARDS} activeLabel="On" />
     </div>
   ),

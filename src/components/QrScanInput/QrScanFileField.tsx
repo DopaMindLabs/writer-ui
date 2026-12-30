@@ -50,7 +50,7 @@ export const QrScanFileField = ({
       <FileInput
         id={fieldId}
         accept="image/*"
-        className="text-control text-ink-3 file:mr-3 file:border file:border-ink file:bg-transparent file:px-3 file:py-1 file:text-caption file:font-medium file:text-ink"
+        className="text-control text-ink-3 max-w-full file:me-3 file:border file:border-ink file:bg-transparent file:px-3 file:py-1 file:text-caption file:font-medium file:text-ink"
         onPick={([photo]) => { void scanPhoto(photo); }}
       />
     </div>

@@ -172,7 +172,11 @@ export default tseslint.config(
   {
     files: ['src/**/*.{ts,tsx}'],
     ignores: ['src/libs/**', ...examples],
-    rules: restrictImports(externalImports),
+    rules: {
+      ...restrictImports(externalImports),
+      'no-nested-ternary': 'error',
+      'id-denylist': ['error', 'btn', 'val', 'idx', 'tmp'],
+    },
   },
 
   {

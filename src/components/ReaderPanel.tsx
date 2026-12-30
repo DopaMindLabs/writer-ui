@@ -2,7 +2,6 @@ import type { ReactNode } from '@/libs/react.js';
 import { Eyebrow } from '@/elements/Eyebrow.js';
 import { TypographyP } from '@/elements/typography/index.js';
 
-
 interface ReaderPanelProps {
   title: string;
   testId?: string;
@@ -28,10 +27,10 @@ export const ReaderPanel = ({
     <aside
       data-testid={testId}
       aria-label={title}
-      className="flex w-[286px] flex-col border-l border-rule bg-paper"
+      className="flex w-(--writer-reader-width) max-w-full flex-col border-s border-rule bg-paper"
     >
       <div className="flex h-12 items-center justify-between border-b border-rule px-5">
-        <TypographyP variant="caption" className="not-italic font-medium text-ink">
+        <TypographyP variant="caption" className="truncate font-medium text-ink">
           {title}
         </TypographyP>
         {count !== undefined && <Eyebrow>{count}</Eyebrow>}

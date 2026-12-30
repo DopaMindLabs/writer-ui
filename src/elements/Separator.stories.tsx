@@ -61,7 +61,7 @@ export const VerticalLight: Story = {
 
 export const Matrix: Story = {
   render: () => (
-    <div className="grid w-96 grid-cols-2 gap-6">
+    <div className="grid w-96 max-w-full grid-cols-2 gap-6">
       <div>
         <Eyebrow className="pb-2">
           Default

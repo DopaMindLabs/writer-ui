@@ -8,7 +8,7 @@ import { ButtonBase } from '@/elements/ButtonBase.js';
 export const MobileTab = ({ item, testId }: { item: MobileTabItem; testId?: string }) => {
   const { active, icon } = item;
   const className = cn(
-    'flex flex-1 flex-col items-center justify-center gap-0.5 px-1 transition-colors active:text-ink',
+    'flex flex-1 flex-col items-center justify-center gap-0.5 px-1 writer-transition active:text-ink',
     active ? 'text-ink' : 'text-ink-3 hover:text-ink',
   );
   const inner = (

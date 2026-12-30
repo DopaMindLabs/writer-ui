@@ -16,12 +16,12 @@ export const DialogContent = forwardRef<
 >(({ className, closeLabel, children, ...props }, ref) => (
   <DialogSurface
     ref={ref}
-    className={cn('grid w-full max-w-lg gap-4 duration-200', overlayZoomClass, className)}
+    className={cn('grid w-full max-w-lg gap-4', overlayZoomClass, className)}
     {...props}
   >
     {children}
     <DialogClose asChild>
-      <IconButton icon={CloseIcon} label={closeLabel} className="absolute right-2.5 top-2.5" />
+      <IconButton icon={CloseIcon} label={closeLabel} className="absolute end-2.5 top-2.5" />
     </DialogClose>
   </DialogSurface>
 ));

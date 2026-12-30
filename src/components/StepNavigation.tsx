@@ -27,7 +27,7 @@ export const StepNavigation = ({
         disabled={current <= 1}
         onClick={onPrevious}
       >
-        {arrows ? <Icon icon={ArrowLeftIcon} /> : previousLabel}
+        {arrows ? <Icon icon={ArrowLeftIcon} className="rtl:rotate-180" /> : previousLabel}
       </Button>
       {arrows ? (
         <span className="writer-caption">{positionLabel}</span>
@@ -41,7 +41,7 @@ export const StepNavigation = ({
         disabled={current >= total}
         onClick={onNext}
       >
-        {arrows ? <Icon icon={ArrowRightIcon} /> : nextLabel}
+        {arrows ? <Icon icon={ArrowRightIcon} className="rtl:rotate-180" /> : nextLabel}
       </Button>
     </div>
   );

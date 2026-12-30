@@ -8,7 +8,7 @@ export const DialogHeader = ({
   return (
     <div
       className={cn(
-        'flex flex-col space-y-1.5 text-center sm:text-left',
+        'flex flex-col space-y-1.5 pe-(--writer-control-sm) text-center sm:text-start',
         className,
       )}
       {...props}

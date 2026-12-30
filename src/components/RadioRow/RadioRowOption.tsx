@@ -1,4 +1,5 @@
 import type { AriaAttributes } from '@/libs/react.js';
+import { isAriaDisabled } from '@/elements/activation.js';
 import { cn } from '@/utils/cn.js';
 import { InputBase } from '@/elements/InputBase.js';
 import { Label } from '@/elements/Label.js';
@@ -32,7 +33,7 @@ export const RadioRowOption = ({
       data-testid={optionTestId ? `${optionTestId}-label` : undefined}
       className={cn(
         'inline-flex items-center gap-2',
-        disabled ? 'cursor-not-allowed' : 'cursor-pointer',
+        disabled || isAriaDisabled(ariaDisabled) ? 'cursor-not-allowed' : 'cursor-pointer',
       )}
     >
       <InputBase
@@ -52,7 +53,7 @@ export const RadioRowOption = ({
       <span
         aria-hidden
         className={cn(
-          'relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border transition-colors',
+          'relative inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border writer-transition',
           active ? 'border-(--writer-action-bg)' : 'border-ink-3',
           'peer-focus-visible:ring-1 peer-focus-visible:ring-ink',
         )}

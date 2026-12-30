@@ -5,7 +5,7 @@ import { SearchField } from './SearchField.js';
 const meta = {
   title: 'Forms/SearchField',
   component: SearchField,
-  args: { placeholder: 'Title, writer or call number…', clearLabel: 'Clear search' },
+  args: { 'aria-label': 'Search the library', placeholder: 'Title, writer or call number…', clearLabel: 'Clear search' },
 } satisfies Meta<typeof SearchField>;
 
 export default meta;
@@ -19,14 +19,13 @@ export const Disabled: Story = { args: { disabled: true } };
 export const Controlled: Story = {
   render: (args) => {
     const Controlled = () => {
-      const [v, setV] = useState('the lighthouse');
+      const [query, setQuery] = useState('the lighthouse');
       return (
         <div className="w-80">
           <SearchField
             {...args}
-            value={v}
-            onChange={(e) => { setV(e.target.value); }}
-            onClear={() => { setV(''); }}
+            value={query}
+            onChange={(event) => { setQuery(event.currentTarget.value); }}
           />
         </div>
       );

@@ -28,7 +28,7 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
         />
       </svg>
       <div
-        class="flex-1"
+        class="min-w-0 flex-1 wrap-anywhere"
       >
         <p
           class="text-control font-semibold"
@@ -70,7 +70,7 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
         />
       </svg>
       <div
-        class="flex-1"
+        class="min-w-0 flex-1 wrap-anywhere"
       >
         <p
           class="text-control font-semibold"
@@ -106,7 +106,7 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
         />
       </svg>
       <div
-        class="flex-1"
+        class="min-w-0 flex-1 wrap-anywhere"
       >
         <p
           class="text-control font-semibold"
@@ -145,7 +145,7 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
         />
       </svg>
       <div
-        class="flex-1"
+        class="min-w-0 flex-1 wrap-anywhere"
       >
         <div
           class="text-body-sm leading-relaxed"
@@ -190,7 +190,7 @@ exports[`InlineBanner > snapshot > should match the snapshot across kinds, actio
         />
       </svg>
       <div
-        class="flex-1"
+        class="min-w-0 flex-1 wrap-anywhere"
       >
         <div
           class="text-body-sm leading-relaxed"

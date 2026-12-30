@@ -11,7 +11,7 @@ export const SidebarEmpty = ({
   return (
     <div
       data-testid={testId}
-      className={cn('text-note-sm text-ink-3', indented ? 'pl-7 pr-5 py-1' : 'px-5 py-1.5')}
+      className={cn('text-note-sm text-ink-3', indented ? 'ps-7 pe-5 py-1' : 'px-5 py-1.5')}
     >
       {label}
     </div>

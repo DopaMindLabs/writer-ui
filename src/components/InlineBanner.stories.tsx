@@ -47,7 +47,7 @@ export const Error: Story = {
 
 export const AllKinds: Story = {
   render: () => (
-    <div className="grid w-[480px] gap-3">
+    <div className="grid w-[min(480px,100vw-2rem)] max-w-full gap-3">
       <InlineBanner kind="error" title="Backup failed" action="Try again">
         The folder could not be reached.
       </InlineBanner>

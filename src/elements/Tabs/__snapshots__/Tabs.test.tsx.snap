@@ -17,7 +17,7 @@ exports[`Tabs > renders tab list and content 1`] = `
       <button
         aria-controls="radix-_r_*_-content-a"
         aria-selected="true"
-        class="writer-tab writer-focus-ring inline-flex items-center justify-center whitespace-nowrap pb-0.5 text-control disabled:pointer-events-none disabled:opacity-50"
+        class="writer-tab writer-focus-ring inline-flex items-center justify-center whitespace-nowrap pb-0.5 text-control"
         data-orientation="horizontal"
         data-radix-collection-item=""
         data-state="active"
@@ -31,7 +31,7 @@ exports[`Tabs > renders tab list and content 1`] = `
       <button
         aria-controls="radix-_r_*_-content-b"
         aria-selected="false"
-        class="writer-tab writer-focus-ring inline-flex items-center justify-center whitespace-nowrap pb-0.5 text-control disabled:pointer-events-none disabled:opacity-50"
+        class="writer-tab writer-focus-ring inline-flex items-center justify-center whitespace-nowrap pb-0.5 text-control"
         data-orientation="horizontal"
         data-radix-collection-item=""
         data-state="inactive"

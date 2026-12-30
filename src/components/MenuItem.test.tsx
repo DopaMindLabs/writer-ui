@@ -148,4 +148,11 @@ describe('MenuItem', () => {
       expect(clickEvent.defaultPrevented).toBe(true);
     });
   });
+
+  it('exposes checked menu buttons as toggles and leaves commands unpressed', () => {
+    render(<><MenuItem label="Grid" checked /><MenuItem label="Guides" checked={false} /><MenuItem label="Save" /></>);
+    expect(screen.getByRole('button', { name: 'Grid', pressed: true })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Guides', pressed: false })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Save' })).not.toHaveAttribute('aria-pressed');
+  });
 });

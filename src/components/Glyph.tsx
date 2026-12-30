@@ -4,12 +4,12 @@ import { cn } from '@/utils/cn.js';
 import { ButtonBase } from '@/elements/ButtonBase.js';
 
 const glyphRecipe = cva(
-  'inline-flex items-center justify-center bg-transparent transition-colors disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center bg-transparent writer-transition',
   {
     variants: {
       on: {
         true: 'font-semibold text-ink',
-        false: 'font-normal text-ink-3 hover:bg-paper-2 hover:text-ink',
+        false: 'font-normal text-ink-3 enabled:not-aria-disabled:hover:bg-paper-2 enabled:not-aria-disabled:hover:text-ink',
       },
       italic: {
         true: 'font-serif italic',
@@ -34,7 +34,7 @@ export const Glyph = forwardRef<HTMLButtonElement, GlyphProps>(
   (
     {
       children,
-      size = 28,
+      size,
       on,
       italic,
       label,
@@ -51,9 +51,9 @@ export const Glyph = forwardRef<HTMLButtonElement, GlyphProps>(
         aria-pressed={on ?? undefined}
         className={cn(glyphRecipe({ on, italic }), className)}
         style={{
-          width: size,
-          height: size,
-          fontSize: Math.round(size * 0.5),
+          width: size ?? 'var(--writer-control-sm)',
+          height: size ?? 'var(--writer-control-sm)',
+          fontSize: size === undefined ? 'var(--writer-text-field)' : Math.round(size / 2),
           lineHeight: 1,
           ...style,
         }}

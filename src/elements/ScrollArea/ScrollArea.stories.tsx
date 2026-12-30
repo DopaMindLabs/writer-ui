@@ -17,7 +17,7 @@ export const Vertical: Story = {
     <ScrollArea className="h-48 w-64 border border-rule">
       <div className="p-3">
         {lines.map((line) => (
-          <div key={line} className="py-1 text-sm text-ink-2">
+          <div key={line} className="py-1 text-field text-ink-2">
             {line}
           </div>
         ))}
@@ -33,7 +33,7 @@ export const Horizontal: Story = {
         {lines.map((line) => (
           <div
             key={line}
-            className="whitespace-nowrap text-sm text-ink-2"
+            className="whitespace-nowrap text-field text-ink-2"
           >
             {line}
           </div>

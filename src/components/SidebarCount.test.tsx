@@ -12,3 +12,8 @@ it('aligns the empty, marked and plain counts and preserves the accessible label
   expect(screen.getByText('4◦')).toHaveClass('min-w-3');
   expect(screen.getByLabelText('Page count')).toHaveTextContent((1234).toLocaleString());
 });
+
+it('uses the host locale when grouping digits', () => {
+  render(<SidebarCount count={12345} locale="de-DE" marked />);
+  expect(screen.getByText('12.345◦')).toBeInTheDocument();
+});

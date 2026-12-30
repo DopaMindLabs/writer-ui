@@ -1,3 +1,4 @@
+import { expect } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MenuItem } from './MenuItem.js';
 import { CopyIcon, PencilIcon, SaveIcon } from '@/elements/icons/index.js';
@@ -60,4 +61,22 @@ export const DangerUnderDivider: Story = {
       <MenuItem label="Delete document" danger />
     </>
   ),
+};
+
+export const InvertedHighlight: Story = {
+  args: WithShortcut.args,
+  play: async ({ canvas }) => {
+    const row = canvas.getByRole('button');
+    const foreground = getComputedStyle(row).color;
+    await expect(row.querySelector('svg')).toHaveStyle({ color: foreground });
+    await expect(canvas.getByText('S')).toHaveStyle({ color: foreground });
+  },
+  render: (args) => <MenuItem {...args} data-highlighted="" />,
+  decorators: [
+    (Story) => (
+      <div className="[--writer-menu-highlight:var(--ink)] [--writer-menu-highlight-ink:var(--paper)]">
+        <Story />
+      </div>
+    ),
+  ],
 };

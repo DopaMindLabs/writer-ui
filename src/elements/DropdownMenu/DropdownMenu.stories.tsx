@@ -28,7 +28,7 @@ export const Default: Story = {
       const [open, setOpen] = useState(false);
       return (
         <DropdownMenu open={open} onOpenChange={setOpen}>
-          <DropdownMenuTrigger asChild>
+          <DropdownMenuTrigger asChild tabIndex={open ? -1 : undefined}>
             <Button kind="secondary" size="sm">
               Actions
             </Button>
@@ -54,7 +54,7 @@ export const WithSubmenu: Story = {
       const [open, setOpen] = useState(true);
       return (
         <DropdownMenu open={open} onOpenChange={setOpen}>
-          <DropdownMenuTrigger asChild>
+          <DropdownMenuTrigger asChild tabIndex={open ? -1 : undefined}>
             <Button kind="secondary" size="sm">
               Actions
             </Button>
@@ -85,7 +85,7 @@ export const OpenByDefault: Story = {
       const [open, setOpen] = useState(true);
       return (
         <DropdownMenu open={open} onOpenChange={setOpen}>
-          <DropdownMenuTrigger asChild>
+          <DropdownMenuTrigger asChild tabIndex={open ? -1 : undefined}>
             <Button kind="secondary" size="sm">
               Actions
             </Button>

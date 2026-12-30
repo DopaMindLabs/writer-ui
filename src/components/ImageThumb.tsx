@@ -7,7 +7,7 @@ import { CloseIcon } from '@/elements/icons/index.js';
 import { ButtonBase } from '@/elements/ButtonBase.js';
 
 const imageThumbRecipe = cva(
-  'group/thumb relative inline-flex shrink-0 overflow-hidden border border-rule bg-paper-2',
+  'writer-reveal relative inline-flex shrink-0 overflow-hidden border border-rule bg-paper-2',
   {
     variants: {
       size: {
@@ -53,7 +53,7 @@ export const ImageThumb = forwardRef<HTMLDivElement, ImageThumbProps>(
             onClick={onOpen}
             aria-label={openLabel}
             data-testid={openTestId}
-            className="h-full w-full cursor-zoom-in"
+            className="h-full w-full cursor-zoom-in focus-visible:inset-ring focus-visible:inset-ring-ink"
           >
             {image}
           </ButtonBase>
@@ -66,7 +66,7 @@ export const ImageThumb = forwardRef<HTMLDivElement, ImageThumbProps>(
             iconSize="xs"
             onClick={onRemove}
             data-testid={removeTestId}
-            className="absolute right-0 top-0 h-5 w-5 rounded-none bg-paper/80 text-ink-3 opacity-0 hover:bg-paper hover:text-ink group-hover/thumb:opacity-100 focus-visible:opacity-100"
+            className="writer-reveal-action absolute end-0 top-0 size-6 bg-paper text-ink-3 hover:text-ink focus-visible:inset-ring focus-visible:inset-ring-ink"
           />
         ) : null}
       </div>

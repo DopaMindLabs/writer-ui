@@ -14,7 +14,7 @@ type Story = StoryObj<typeof meta>;
 
 export const WithIcon: Story = { args: { active: false } };
 export const Active: Story = { args: { active: true } };
-export const WithText: Story = { args: { icon: undefined, label: '+ comment', ariaLabel: 'Add comment' } };
+export const WithText: Story = { args: { icon: undefined, label: 'Add comment', ariaLabel: 'Add comment' } };
 
 export const WithSeparator: Story = {
   render: () => (
@@ -22,7 +22,7 @@ export const WithSeparator: Story = {
       <FormattingButton icon={BoldIcon} ariaLabel="Bold" active onPress={() => {}} />
       <FormattingButton icon={ItalicIcon} ariaLabel="Italic" onPress={() => {}} />
       <ToolbarSeparator />
-      <FormattingButton label="+ comment" ariaLabel="Add comment" onPress={() => {}} />
+      <FormattingButton label="Add comment" ariaLabel="Add comment" onPress={() => {}} />
     </div>
   ),
 };

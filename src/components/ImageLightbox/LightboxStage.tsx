@@ -23,7 +23,7 @@ export const LightboxStage = ({
         label={previousLabel}
         onClick={() => { onPage(-1); }}
         data-testid="image-lightbox-prev"
-        className="absolute left-1 z-10 bg-paper/80 text-ink-3 hover:bg-paper hover:text-ink"
+        className="absolute start-1 rtl:rotate-180 z-10 bg-paper/80 text-ink-3 hover:bg-paper hover:text-ink"
       />
     )}
     {image ? (
@@ -40,7 +40,7 @@ export const LightboxStage = ({
         label={nextLabel}
         onClick={() => { onPage(1); }}
         data-testid="image-lightbox-next"
-        className="absolute right-1 z-10 bg-paper/80 text-ink-3 hover:bg-paper hover:text-ink"
+        className="absolute end-1 rtl:rotate-180 z-10 bg-paper/80 text-ink-3 hover:bg-paper hover:text-ink"
       />
     )}
   </div>

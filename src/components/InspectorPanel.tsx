@@ -23,7 +23,7 @@ export const InspectorPanel = <Key extends string>({
   <aside
     data-testid={testId}
     className={cn(
-      'relative hidden w-[280px] shrink-0 flex-col border-l border-rule bg-paper-2 md:flex',
+      'relative hidden w-(--writer-inspector-width) shrink-0 flex-col border-s border-rule bg-paper-2 md:flex',
       className,
     )}
   >
@@ -36,7 +36,7 @@ export const InspectorPanel = <Key extends string>({
         icon={ChevronRightIcon}
         label={collapseLabel}
         onClick={onCollapse}
-        className="writer-icon-inline hidden md:inline-flex"
+        className="writer-icon-inline rtl:rotate-180 hidden md:inline-flex"
       />
     </div>
     <div className="flex border-b border-rule-s">

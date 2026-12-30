@@ -50,3 +50,36 @@ it('releases the document cursor and selection if unmounted during a drag', () =
   expect(document.body.style.cursor).toBe(cursor);
   expect(document.body.style.userSelect).toBe(userSelect);
 });
+
+it('ignores a secondary button press on the divider', () => {
+  const { divider, onChange } = mount();
+  fireEvent.pointerDown(divider, { button: 2, pointerId: 1 });
+  fireEvent.pointerUp(divider, { button: 2, pointerId: 1 });
+  expect(onChange).not.toHaveBeenCalled();
+});
+
+it('cancels a drag without saving a partial resize', () => {
+  const { divider, onChange } = mount();
+  fireEvent.pointerDown(divider, { pointerId: 1 });
+  fireEvent.pointerCancel(divider, { pointerId: 1 });
+  expect(onChange).not.toHaveBeenCalled();
+  expect(divider).toHaveAttribute('aria-valuenow', '40');
+});
+
+it('measures a drag across both panes and ignores movements from another pointer', () => {
+  const { divider, onChange } = mount();
+  vi.spyOn(screen.getByText('One').parentElement!, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 160, 300));
+  vi.spyOn(screen.getByText('Two').parentElement!, 'getBoundingClientRect').mockReturnValue(new DOMRect(164, 0, 240, 300));
+  fireEvent.pointerDown(divider, { pointerId: 1 });
+  fireEvent.pointerMove(divider, { pointerId: 1, clientX: 240 });
+  fireEvent.pointerMove(divider, { pointerId: 2, clientX: 80 });
+  fireEvent.pointerUp(divider, { pointerId: 1 });
+  expect(onChange).toHaveBeenCalledExactlyOnceWith(60);
+});
+
+it('grows the first pane with ArrowLeft in a right-to-left layout', () => {
+  const { divider, onChange } = mount();
+  divider.dir = 'rtl';
+  fireEvent.keyDown(divider, { key: 'ArrowLeft' });
+  expect(onChange).toHaveBeenCalledExactlyOnceWith(42);
+});

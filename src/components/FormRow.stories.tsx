@@ -27,7 +27,7 @@ type Story = StoryObj<typeof meta>;
 
 export const WithTextField: Story = {
   render: (args) => (
-    <div className="w-[640px]">
+    <div className="w-[min(640px,100vw-2rem)] max-w-full">
       <FormRow {...args} htmlFor="story-doc-name">
         <TextField id="story-doc-name" placeholder="Untitled" />
       </FormRow>
@@ -37,7 +37,7 @@ export const WithTextField: Story = {
 
 export const WithHint: Story = {
   render: () => (
-    <div className="w-[640px]">
+    <div className="w-[min(640px,100vw-2rem)] max-w-full">
       <FormRow
         label="Document name"
         hint="Visible to collaborators and in the URL."
@@ -50,9 +50,9 @@ export const WithHint: Story = {
 
 export const WithError: Story = {
   render: () => (
-    <div className="w-[640px]">
+    <div className="w-[min(640px,100vw-2rem)] max-w-full">
       <FormRow label="Document name" error="Name is required.">
-        <TextField defaultValue="" error />
+        <TextField defaultValue="" />
       </FormRow>
     </div>
   ),
@@ -60,7 +60,7 @@ export const WithError: Story = {
 
 export const Composed: Story = {
   render: () => (
-    <div className="w-[640px]">
+    <div className="w-[min(640px,100vw-2rem)] max-w-full">
       <FormRow label="Document name" hint="Visible to collaborators.">
         <TextField defaultValue="On reading slowly" />
       </FormRow>

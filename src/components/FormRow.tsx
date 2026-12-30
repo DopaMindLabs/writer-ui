@@ -1,17 +1,20 @@
 import {
+  Fragment,
   cloneElement,
   forwardRef,
   isValidElement,
   useId,
+  type AriaAttributes,
   type HTMLAttributes,
-  type ReactNode,
   type ReactElement,
+  type ReactNode,
 } from '@/libs/react.js';
 import { cn } from '@/utils/cn.js';
 import { StatusGlyph } from './StatusGlyph.js';
 import { FormRowLabel } from '@/components/FormRow/FormRowLabel.js';
 
 export interface FormRowProps extends HTMLAttributes<HTMLDivElement> {
+  'data-testid'?: string;
   label: ReactNode;
   hint?: ReactNode;
   error?: ReactNode;
@@ -19,19 +22,40 @@ export interface FormRowProps extends HTMLAttributes<HTMLDivElement> {
   labelClassName?: string;
 }
 
-const describeChild = (
-  children: ReactNode,
-  ids: string[],
-): ReactNode => {
-  if (ids.length === 0 || !isValidElement(children)) return children;
-  const existing = (children.props as { 'aria-describedby'?: string })[
-    'aria-describedby'
-  ];
-  const describedBy = [existing, ...ids].filter(Boolean).join(' ');
-  return cloneElement(
-    children as ReactElement<{ 'aria-describedby'?: string }>,
-    { 'aria-describedby': describedBy },
-  );
+interface FieldProps extends AriaAttributes {
+  children?: ReactNode;
+  id?: string;
+  label?: ReactNode;
+}
+
+interface RowIds {
+  fieldId: string;
+  labelId: string;
+  hintId?: string;
+  errorId?: string;
+}
+
+const getDirectField = (children: ReactNode, htmlFor?: string) => {
+  if (!isValidElement<FieldProps>(children) || children.type === Fragment) return;
+  const { id, children: content } = children.props;
+  // An explicit target can belong to a nested field. Never copy its ID onto a wrapper.
+  if (htmlFor && id !== htmlFor && (id || content !== undefined)) return;
+  return children;
+};
+
+const connectField = (field: ReactElement<FieldProps>, ids: RowIds) => {
+  const { fieldId, labelId, hintId, errorId } = ids;
+  const { props } = field;
+  const descriptions = [props['aria-describedby'], hintId, errorId].filter(Boolean);
+  return cloneElement(field, {
+    id: fieldId,
+    // A group such as RadioRow cannot be named by a native label alone.
+    ...(!props.label && !props['aria-label'] && !props['aria-labelledby'] && {
+      'aria-labelledby': labelId,
+    }),
+    ...(errorId && { 'aria-invalid': props['aria-invalid'] ?? true }),
+    ...(descriptions.length > 0 && { 'aria-describedby': descriptions.join(' ') }),
+  });
 };
 
 export const FormRow = forwardRef<HTMLDivElement, FormRowProps>(
@@ -48,7 +72,7 @@ export const FormRow = forwardRef<HTMLDivElement, FormRowProps>(
     },
     ref,
   ) => {
-    const testId = (rest as { 'data-testid'?: string })['data-testid'];
+    const testId = rest['data-testid'];
     const labelTestId = testId ? `${testId}-label` : undefined;
     const hintTestId = testId ? `${testId}-hint` : undefined;
     const errorTestId = testId ? `${testId}-error` : undefined;
@@ -56,9 +80,9 @@ export const FormRow = forwardRef<HTMLDivElement, FormRowProps>(
     const baseId = useId();
     const hintId = hint ? `${baseId}-hint` : undefined;
     const errorId = error ? `${baseId}-error` : undefined;
-    const describedIds = [hintId, errorId].filter(
-      (id): id is string => Boolean(id),
-    );
+    const labelId = `${baseId}-label`;
+    const field = getDirectField(children, htmlFor);
+    const fieldId = htmlFor ?? field?.props.id ?? `${baseId}-field`;
 
     return (
       <div
@@ -72,14 +96,17 @@ export const FormRow = forwardRef<HTMLDivElement, FormRowProps>(
         <FormRowLabel
           label={label}
           hint={hint}
-          htmlFor={htmlFor}
+          htmlFor={fieldId}
+          labelId={labelId}
           labelClassName={labelClassName}
           labelTestId={labelTestId}
           hintTestId={hintTestId}
           hintId={hintId}
         />
-        <div className="flex flex-col gap-1.5">
-          <div>{describeChild(children, describedIds)}</div>
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <div>
+            {field ? connectField(field, { fieldId, labelId, hintId, errorId }) : children}
+          </div>
           {error ? (
             <StatusGlyph kind="error" id={errorId} data-testid={errorTestId} role="alert">
               {error}

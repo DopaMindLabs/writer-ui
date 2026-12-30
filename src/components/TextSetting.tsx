@@ -1,3 +1,4 @@
+import { useId } from '@/libs/react.js';
 import { SettingRow } from './SettingRow.js';
 import { TextField } from './TextField.js';
 
@@ -23,19 +24,24 @@ export const TextSetting = ({
   onCommit,
   onReset,
   inputClassName,
-}: TextSettingProps) => (
-  <SettingRow label={label} hint={hint}>
-    <TextField
-      data-testid={testId}
-      value={value}
-      onValueChange={onChange}
-      onBlur={onCommit}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter') e.currentTarget.blur();
-        if (e.key === 'Escape') onReset();
-      }}
-      aria-label={ariaLabel}
-      className={inputClassName}
-    />
-  </SettingRow>
-);
+}: TextSettingProps) => {
+  const hintId = useId();
+  return (
+    <SettingRow label={label} hint={hint} hintId={hintId}>
+      <TextField
+        data-testid={testId}
+        value={value}
+        onValueChange={onChange}
+        onBlur={onCommit}
+        onKeyDown={(event) => {
+          if (event.nativeEvent.isComposing) return;
+          if (event.key === 'Enter') event.currentTarget.blur();
+          if (event.key === 'Escape') onReset();
+        }}
+        aria-label={ariaLabel}
+        aria-describedby={hint ? hintId : undefined}
+        className={inputClassName}
+      />
+    </SettingRow>
+  );
+};

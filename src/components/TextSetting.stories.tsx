@@ -26,7 +26,7 @@ export const Default: Story = {
     const Demo = () => {
       const [value, setValue] = useState('Novel');
       return (
-        <div className="w-[560px]">
+        <div className="w-[min(560px,100vw-2rem)] max-w-full">
           <TextSetting
             {...args}
             value={value}

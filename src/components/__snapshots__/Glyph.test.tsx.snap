@@ -5,9 +5,9 @@ exports[`Glyph > snapshot > should match the snapshot across all variants 1`] = 
   <div>
     <button
       aria-label="more"
-      class="writer-focus-ring inline-flex items-center justify-center bg-transparent transition-colors disabled:pointer-events-none disabled:opacity-50 font-normal text-ink-3 hover:bg-paper-2 hover:text-ink"
+      class="writer-focus-ring inline-flex items-center justify-center bg-transparent writer-transition font-normal text-ink-3 enabled:not-aria-disabled:hover:bg-paper-2 enabled:not-aria-disabled:hover:text-ink"
       data-testid="g-snap-off"
-      style="width: 28px; height: 28px; font-size: 14px; line-height: 1;"
+      style="width: var(--writer-control-sm); height: var(--writer-control-sm); font-size: var(--writer-text-field); line-height: 1;"
       type="button"
     >
       ⋯
@@ -15,25 +15,25 @@ exports[`Glyph > snapshot > should match the snapshot across all variants 1`] = 
     <button
       aria-label="more on"
       aria-pressed="true"
-      class="writer-focus-ring inline-flex items-center justify-center bg-transparent transition-colors disabled:pointer-events-none disabled:opacity-50 font-semibold text-ink"
+      class="writer-focus-ring inline-flex items-center justify-center bg-transparent writer-transition font-semibold text-ink"
       data-testid="g-snap-on"
-      style="width: 28px; height: 28px; font-size: 14px; line-height: 1;"
+      style="width: var(--writer-control-sm); height: var(--writer-control-sm); font-size: var(--writer-text-field); line-height: 1;"
       type="button"
     >
       ⋯
     </button>
     <button
       aria-label="help"
-      class="writer-focus-ring inline-flex items-center justify-center bg-transparent transition-colors disabled:pointer-events-none disabled:opacity-50 font-normal text-ink-3 hover:bg-paper-2 hover:text-ink font-serif italic"
+      class="writer-focus-ring inline-flex items-center justify-center bg-transparent writer-transition font-normal text-ink-3 enabled:not-aria-disabled:hover:bg-paper-2 enabled:not-aria-disabled:hover:text-ink font-serif italic"
       data-testid="g-snap-italic"
-      style="width: 28px; height: 28px; font-size: 14px; line-height: 1;"
+      style="width: var(--writer-control-sm); height: var(--writer-control-sm); font-size: var(--writer-text-field); line-height: 1;"
       type="button"
     >
       ?
     </button>
     <button
       aria-label="big"
-      class="writer-focus-ring inline-flex items-center justify-center bg-transparent transition-colors disabled:pointer-events-none disabled:opacity-50 font-normal text-ink-3 hover:bg-paper-2 hover:text-ink"
+      class="writer-focus-ring inline-flex items-center justify-center bg-transparent writer-transition font-normal text-ink-3 enabled:not-aria-disabled:hover:bg-paper-2 enabled:not-aria-disabled:hover:text-ink"
       data-testid="g-snap-size"
       style="width: 22px; height: 22px; font-size: 11px; line-height: 1;"
       type="button"

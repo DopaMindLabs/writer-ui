@@ -18,7 +18,12 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const Ink2: Story = { args: { tone: 'ink2', children: 'Strong tone' } };
-export const Ink4: Story = { args: { tone: 'ink4', children: 'Disabled text' } };
+export const Ink4: Story = {
+  args: { tone: 'ink4', children: 'Unavailable' },
+  render: ({ children, ...args }) => (
+    <Eyebrow {...args} asChild><button type="button" disabled>{children}</button></Eyebrow>
+  ),
+};
 export const Ink: Story = { args: { tone: 'ink', children: 'Full strength' } };
 
 /**
@@ -60,8 +65,8 @@ export const Matrix: Story = {
   render: () => (
     <div className="grid grid-cols-4 gap-6">
       {(['ink', 'ink2', 'ink3', 'ink4'] as const).map((tone) => (
-        <Eyebrow key={tone} tone={tone}>
-          {tone}
+        <Eyebrow key={tone} tone={tone} asChild>
+          {tone === 'ink4' ? <button type="button" disabled>{tone}</button> : <span>{tone}</span>}
         </Eyebrow>
       ))}
     </div>

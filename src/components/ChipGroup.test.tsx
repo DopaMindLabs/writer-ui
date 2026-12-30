@@ -48,4 +48,12 @@ describe('ChipGroup', () => {
       expect(container).toMatchSnapshot();
     });
   });
+
+  it('keeps unavailable chip options named and blocks selection', async () => {
+    const onChange = vi.fn();
+    render(<ChipGroup options={themes} value="light" onChange={onChange} aria-label="Theme" aria-disabled />);
+    expect(screen.getByRole('group', { name: 'Theme' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Dark' }));
+    expect(onChange).not.toHaveBeenCalled();
+  });
 });
